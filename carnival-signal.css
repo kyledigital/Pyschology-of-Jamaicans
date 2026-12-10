@@ -39,36 +39,6 @@
   --ease: cubic-bezier(.22, .9, .24, 1);
 }
 
-body[data-theme="pulse"] {
-  --bg: #071812;
-  --bg-soft: #10281f;
-  --ink: #fff8ea;
-  --ink-soft: rgba(250, 247, 242, 0.76);
-  --ink-faint: rgba(250, 247, 242, 0.56);
-  --surface: rgba(20, 50, 39, 0.72);
-  --surface-strong: rgba(35, 72, 56, 0.84);
-  --line: rgba(232, 185, 106, 0.18);
-  --line-strong: rgba(232, 185, 106, 0.3);
-  --orange: var(--home-gold);
-  --mango: var(--home-gold-light);
-  --pink: #58c76e;
-  --aqua: #7bf0ee;
-  --blue: #26aeb5;
-  --lime: #a8f19d;
-  --accent-line: rgba(232, 185, 106, 0.22);
-  --accent-text: rgba(232, 185, 106, 0.9);
-  --heading-gradient: linear-gradient(135deg, #fff8ea 0%, var(--home-gold-light) 42%, #77e368 100%);
-  --meter-gradient: linear-gradient(90deg, #77e368, #26aeb5 40%, var(--home-gold-light) 72%, var(--home-gold));
-  --button-gradient: linear-gradient(135deg, #2e8650, #77e368 48%, var(--home-gold-light));
-  --page-background:
-    radial-gradient(circle at 10% 12%, rgba(119, 227, 104, 0.18), transparent 25%),
-    radial-gradient(circle at 84% 8%, rgba(232, 185, 106, 0.16), transparent 22%),
-    radial-gradient(circle at 78% 78%, rgba(38, 174, 181, 0.16), transparent 25%),
-    linear-gradient(180deg, #071812 0%, #10281f 46%, #143227 100%);
-  --shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
-  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.18);
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -86,7 +56,7 @@ body {
   min-height: 100svh;
   background: var(--page-background);
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--print-body);
   overflow-x: hidden;
   transition: background 0.45s var(--ease), color 0.3s var(--ease);
 }
@@ -251,7 +221,7 @@ img {
 .beacon-label,
 .ribbon-chip,
 .theme-toggle-kicker {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--print-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -262,7 +232,7 @@ img {
 }
 
 .brand-title {
-  font-family: "Syne", sans-serif;
+  font-family: var(--print-display);
   font-size: 1.38rem;
   line-height: 0.95;
   letter-spacing: 0;
@@ -408,7 +378,7 @@ img {
 
 .ribbon-chip strong {
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--print-body);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -523,7 +493,7 @@ img {
 .vibe-copy h2,
 .heat-pill strong,
 .hero-beacon strong {
-  font-family: "Syne", sans-serif;
+  font-family: var(--print-display);
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -622,7 +592,7 @@ img {
 .hero-stat span {
   display: block;
   color: var(--ink-faint);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--print-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -980,7 +950,7 @@ img {
 
 .photo-context-copy h2 {
   max-width: 9ch;
-  font-family: "Syne", sans-serif;
+  font-family: var(--print-display);
   font-size: 3.6rem;
   line-height: 0.92;
   font-weight: 700;
@@ -1013,7 +983,7 @@ img {
   border: 1px solid rgba(232, 185, 106, 0.2);
   background: rgba(250, 247, 242, 0.08);
   color: var(--ink-soft);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--print-mono);
   font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1399,157 +1369,6 @@ body[data-theme="pulse"]::after {
 body[data-theme="pulse"] .ambient {
   mix-blend-mode: normal;
   opacity: 0.45;
-}
-
-body[data-theme="pulse"] .ambient-one {
-  background: radial-gradient(circle, rgba(119, 227, 104, 0.38), transparent 70%);
-}
-
-body[data-theme="pulse"] .ambient-two {
-  background: radial-gradient(circle, rgba(232, 185, 106, 0.34), transparent 70%);
-}
-
-body[data-theme="pulse"] .ambient-three {
-  background: radial-gradient(circle, rgba(38, 174, 181, 0.3), transparent 70%);
-}
-
-body[data-theme="pulse"] .topbar {
-  border-color: rgba(232, 185, 106, 0.24);
-  background: rgba(10, 34, 26, 0.76);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-}
-
-body[data-theme="pulse"] .home-link,
-body[data-theme="pulse"] .theme-toggle,
-body[data-theme="pulse"] .button-secondary {
-  border-color: rgba(232, 185, 106, 0.38);
-  background: rgba(250, 247, 242, 0.12);
-  color: var(--ink);
-}
-
-body[data-theme="pulse"] .theme-toggle-kicker {
-  color: rgba(232, 185, 106, 0.88);
-}
-
-body[data-theme="pulse"] .theme-toggle-label,
-body[data-theme="pulse"] .home-link,
-body[data-theme="pulse"] .button-secondary {
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
-}
-
-body[data-theme="pulse"] .theme-toggle::before {
-  background: linear-gradient(135deg, rgba(119, 227, 104, 0.85), rgba(232, 185, 106, 0.95));
-  opacity: 0.22;
-}
-
-body[data-theme="pulse"] .brand-kicker,
-body[data-theme="pulse"] .eyebrow,
-body[data-theme="pulse"] .section-tag,
-body[data-theme="pulse"] .mini-tag,
-body[data-theme="pulse"] .signal-label,
-body[data-theme="pulse"] .beacon-label,
-body[data-theme="pulse"] .sound-index,
-body[data-theme="pulse"] .note-index,
-body[data-theme="pulse"] .sound-link,
-body[data-theme="pulse"] .note-pill,
-body[data-theme="pulse"] .sound-note,
-body[data-theme="pulse"] .result-value {
-  color: var(--accent-text);
-}
-
-body[data-theme="pulse"] .energy-ribbon,
-body[data-theme="pulse"] .section-panel {
-  border-color: rgba(232, 185, 106, 0.2);
-  background:
-    linear-gradient(180deg, rgba(20, 50, 39, 0.9), rgba(10, 34, 26, 0.74)),
-    linear-gradient(135deg, rgba(201, 150, 58, 0.18), rgba(119, 227, 104, 0.08));
-}
-
-body[data-theme="pulse"] .energy-ribbon::before,
-body[data-theme="pulse"] .section-panel::before,
-body[data-theme="pulse"] .note-card::before {
-  background: linear-gradient(90deg, rgba(119, 227, 104, 0.74), rgba(232, 185, 106, 0.68), rgba(38, 174, 181, 0.28));
-}
-
-body[data-theme="pulse"] .hero::after {
-  background: conic-gradient(from 120deg, rgba(119, 227, 104, 0.22), rgba(232, 185, 106, 0.18), rgba(38, 174, 181, 0.16), rgba(119, 227, 104, 0.22));
-}
-
-body[data-theme="pulse"] .button-primary {
-  color: #071812;
-  box-shadow: 0 16px 30px rgba(119, 227, 104, 0.2);
-}
-
-body[data-theme="pulse"] .ribbon-chip,
-body[data-theme="pulse"] .hero-stat,
-body[data-theme="pulse"] .aspect-chip,
-body[data-theme="pulse"] .chip-list li,
-body[data-theme="pulse"] .strip-item {
-  border-color: rgba(232, 185, 106, 0.18);
-  background: rgba(250, 247, 242, 0.08);
-  box-shadow: var(--shadow-soft);
-}
-
-body[data-theme="pulse"] .hero-note,
-body[data-theme="pulse"] .signal-card,
-body[data-theme="pulse"] .results-panel,
-body[data-theme="pulse"] .sound-card,
-body[data-theme="pulse"] .note-card,
-body[data-theme="pulse"] .closing-panel {
-  border-color: rgba(232, 185, 106, 0.2);
-  background:
-    radial-gradient(circle at top right, rgba(232, 185, 106, 0.12), transparent 32%),
-    radial-gradient(circle at 18% 0%, rgba(119, 227, 104, 0.1), transparent 22%),
-    linear-gradient(180deg, rgba(35, 72, 56, 0.9), rgba(10, 34, 26, 0.72));
-}
-
-body[data-theme="pulse"] .signal-card::after {
-  background: radial-gradient(circle, rgba(119, 227, 104, 0.16), transparent 70%);
-}
-
-body[data-theme="pulse"] .hero-beacon,
-body[data-theme="pulse"] .signal-meta,
-body[data-theme="pulse"] .heat-pill {
-  border-color: rgba(232, 185, 106, 0.2);
-  background: linear-gradient(135deg, rgba(232, 185, 106, 0.14), rgba(119, 227, 104, 0.09), rgba(38, 174, 181, 0.08));
-}
-
-body[data-theme="pulse"] .vibe-option {
-  border-color: rgba(232, 185, 106, 0.18);
-  background: rgba(250, 247, 242, 0.08);
-  box-shadow: var(--shadow-soft);
-}
-
-body[data-theme="pulse"] .vibe-option:nth-child(1),
-body[data-theme="pulse"] .vibe-option:nth-child(2),
-body[data-theme="pulse"] .vibe-option:nth-child(3),
-body[data-theme="pulse"] .vibe-option:nth-child(4),
-body[data-theme="pulse"] .vibe-option:nth-child(5),
-body[data-theme="pulse"] .sound-card:nth-child(1),
-body[data-theme="pulse"] .sound-card:nth-child(2),
-body[data-theme="pulse"] .sound-card:nth-child(3),
-body[data-theme="pulse"] .sound-card:nth-child(4),
-body[data-theme="pulse"] .sound-card:nth-child(5),
-body[data-theme="pulse"] .note-card:nth-child(1),
-body[data-theme="pulse"] .note-card:nth-child(2),
-body[data-theme="pulse"] .note-card:nth-child(3),
-body[data-theme="pulse"] .note-card:nth-child(4) {
-  background:
-    linear-gradient(135deg, rgba(232, 185, 106, 0.12), rgba(119, 227, 104, 0.07)),
-    rgba(250, 247, 242, 0.08);
-}
-
-body[data-theme="pulse"] .vibe-option.is-selected {
-  border-color: rgba(232, 185, 106, 0.42);
-  box-shadow: 0 0 0 4px rgba(232, 185, 106, 0.1), 0 18px 34px rgba(0, 0, 0, 0.16);
-}
-
-body[data-theme="pulse"] .note-pill {
-  border-color: rgba(250, 247, 242, 0.78);
-  background: rgba(250, 247, 242, 0.88);
-  color: #0a221a;
-  font-weight: 700;
-  text-shadow: none;
 }
 
 .reveal {

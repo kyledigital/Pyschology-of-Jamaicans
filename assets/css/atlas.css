@@ -1,0 +1,199 @@
+/* The atlas uses the book's paper, display faces and rules. The two party inks
+   come from the existing shared election palette. */
+.print-politics { --atlas-blue: #384f60; --atlas-faint: #d3c6a8; }
+.atlas-lead { padding-top: clamp(.8rem, 2vw, 1.6rem); }
+.atlas-folio, .atlas-contents, .map-foot, .map-reading > .kicker {
+  display: flex; align-items: center; justify-content: space-between; gap: .55rem 1.1rem;
+}
+.atlas-folio, .map-foot, .record-label, .atlas-contents a {
+  font: 600 .73rem/1.35 var(--mono); letter-spacing: .035em; text-transform: uppercase;
+}
+.atlas-folio { border-block: 3px double var(--ink); padding: .46rem 0; }
+.atlas-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.2rem; padding: clamp(1rem, 2.6vw, 2.15rem) 0 clamp(.95rem, 2.1vw, 1.8rem); }
+.atlas-heading h1 { font-size: clamp(3.5rem, 7.9vw, 7.6rem); letter-spacing: -.04em; line-height: .87; }
+.atlas-heading em, .dossier-heading h2 em, .atlas-scenario h2 em {
+  font: italic 400 1.03em/.8 var(--serif); text-transform: none; letter-spacing: -.055em;
+}
+.atlas-heading > p { max-width: 28ch; padding-bottom: .14rem; font: 400 clamp(1.1rem, 1.65vw, 1.55rem)/1.12 var(--serif); }
+.atlas-spread { grid-template-columns: minmax(0, 2.13fr) minmax(17rem, .92fr); border-block: 2px solid var(--ink); gap: 0; }
+.atlas-spread .map-view { display: flex; flex-direction: column; background: transparent; border: 0; }
+.atlas-find { display: flex; align-items: center; gap: .6rem 1.2rem; padding: .85rem clamp(.8rem, 1.6vw, 1.45rem); background: var(--page); border-bottom: 1px solid var(--line); }
+.atlas-find > label { font: 800 clamp(1.18rem, 1.6vw, 1.5rem)/1 var(--display); text-transform: uppercase; }
+.atlas-search-field { display: flex; position: relative; flex: 1; min-width: 0; }
+.atlas-search-field input { color: var(--ink); border: 1px solid var(--ink); border-radius: 0; width: 0; min-width: 0; flex: 1; padding: .47rem .65rem; background: #fffaeb; font-size: .92rem; }
+.atlas-search-field button, .scenario-foot button { background: var(--ink); color: var(--page); border: 1px solid var(--ink); padding: .46rem .62rem; min-height: 2.6rem; cursor: pointer; font: 600 .76rem/1.25 var(--mono); }
+.atlas-options { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 15rem; overflow: auto; background: var(--page); border: 1px solid var(--ink); box-shadow: .22rem .25rem 0 #201c1740; }
+.atlas-options ul { margin: 0; padding: 0; list-style: none; }
+.atlas-options li, .atlas-options p { padding: .66rem .8rem; font-size: .87rem; }
+.atlas-options li { cursor: pointer; border-bottom: 1px solid var(--atlas-faint); }
+.atlas-options li:is(:hover, [aria-selected="true"]) { background: var(--ink); color: var(--page); }
+.atlas-spread .map-view-header { border: 0; background: var(--page); padding: .6rem clamp(.8rem, 1.6vw, 1.45rem); }
+.map-view-header .map-modes { gap: 0; }
+.map-view-header .map-modes button + button { border-left: 0; }
+.map-view-header .map-zoom button { font: 600 1.17rem/1 var(--mono); min-width: 2.55rem; }
+.atlas-spread .map-canvas { isolation: isolate; position: relative; flex: 1; display: grid; place-items: center; padding: 2.5rem .6rem 2.15rem;
+  border-block: 1px solid var(--atlas-faint);
+  background-color: #e9dfc0;
+  background-image: linear-gradient(#6a61391a 1px, transparent 1px), linear-gradient(90deg, #6a61391a 1px, transparent 1px), var(--print-grain);
+  background-size: 3rem 3rem, 3rem 3rem, 4px 4px;
+}
+.atlas-spread #map-shapes { width: 100%; filter: drop-shadow(0 2px 0 #5b4e3760); }
+.atlas-spread .map-region { stroke: #fff4d7; stroke-width: 1; }
+.atlas-spread .map-region:hover, .atlas-spread .map-region.is-selected { stroke: var(--ink); stroke-width: 2.6; }
+.seat-locator { fill: #ffeabb66; stroke: var(--ink); stroke-width: 2; pointer-events: none; vector-effect: non-scaling-stroke; }
+.seat-leader { pointer-events: none; stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.map-place-name { pointer-events: none; font: 600 12px var(--mono); fill: var(--ink); stroke: var(--page); stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; paint-order: stroke; }
+.map-caption, .map-water { position: absolute; pointer-events: none; }
+.map-caption { top: .6rem; left: 1rem; font: 800 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: .12em; color: #4d4b3c; }
+.map-water { bottom: .65rem; left: 3.8%; font: italic 400 1rem/1 var(--serif); letter-spacing: .09em; color: #5d5a4f; }
+.atlas-spread .map-legend { border: 0; padding: .72rem 1rem; font-weight: 600; }
+.atlas-spread [data-fill="d0"] { --map-fill: #e9e4db; }
+.atlas-spread [data-fill="d1"] { --map-fill: #bdc8ce; }
+.atlas-spread [data-fill="d2"] { --map-fill: #899daa; }
+.atlas-spread [data-fill="d3"] { --map-fill: #526c7e; }
+.atlas-spread [data-fill="d4"] { --map-fill: #233f50; }
+.map-foot { padding: .48rem 1rem; border-top: 1px solid var(--atlas-faint); font-size: .66rem; }
+.map-foot a { text-underline-offset: .25em; }
+.atlas-spread .map-reading { padding: clamp(1rem, 1.7vw, 1.55rem); background: var(--page); border: 0; border-left: 2px solid var(--ink); }
+.map-reading > .kicker { padding-bottom: .5rem; border-bottom: 1px solid var(--ink); }
+.map-reading h2 { font: 800 clamp(2.05rem, 2.5vw, 3rem)/.94 var(--display); text-transform: uppercase; letter-spacing: -.02em; margin: .78rem 0 .9rem; }
+.member-line { display: grid; grid-template-columns: 4.65rem 1fr; gap: .85rem; align-items: center; }
+.atlas-portrait { width: 100%; aspect-ratio: 3/4; background: repeating-linear-gradient(135deg, transparent 0 3px, #8d77501c 3px 4px), var(--paper); border: 1px solid var(--ink); overflow: hidden; display: grid; place-items: center; margin: 0; }
+.atlas-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.atlas-portrait span { font: 800 1.9rem/1 var(--display); color: var(--muted); }
+.member-line h3 { font: 400 clamp(1.65rem, 2.15vw, 2.4rem)/1 var(--serif); margin: .2rem 0; }
+.member-line a, .clock-readout a, .atlas-note a, .clock-notes a { text-underline-offset: .2em; }
+.member-line a, .record-date { font-size: .77rem; }
+.record-date { margin: .48rem 0 .8rem; color: var(--muted); }
+.result-imprint { padding-top: .72rem; border-top: 3px double var(--ink); }
+.record-label { font-size: .69rem; }
+#historic-winner { font-size: .94rem; margin: .35rem 0 .65rem; }
+.seat-votes { padding-block: .32rem; border-block: 1px solid var(--atlas-faint); margin-bottom: .65rem; }
+.seat-votes div { display: grid; grid-template-columns: 3em 1fr auto; gap: .35rem; align-items: center; font-size: .79rem; }
+.seat-votes i { background: var(--map-fill, var(--atlas-blue)); height: .46rem; }
+.seat-votes b { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+#map-facts, #map-geography { display: grid; align-items: baseline; grid-template-columns: 1fr auto; gap: .28rem .4rem; margin: .55rem 0; font-size: .84rem; }
+#map-facts dd, #map-geography dd { font-weight: 700; margin: 0; text-align: right; }
+.atlas-note { font-size: .8rem; }
+.atlas-note summary, .track-archive summary { cursor: pointer; padding: .65rem 0; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.atlas-note p { margin-bottom: .6rem; }
+.atlas-note .civic-links a { font-size: .76rem; }
+.atlas-contents { justify-content: start; flex-wrap: wrap; gap: .1rem 1.45rem; padding: .42rem 0; border-bottom: 3px double var(--ink); }
+.atlas-contents a { display: inline-flex; align-items: center; min-height: 2.15rem; text-underline-offset: .24em; }
+.election-clock, .pulse-dossier, .why-here, .atlas-civic { margin-block: clamp(2.5rem, 5vw, 5rem); }
+.election-clock { position: relative; color: var(--page); background: var(--ink); padding: clamp(1.05rem, 2.7vw, 2.5rem); border-top: .38rem solid var(--print-gold); }
+.election-clock h2 { font-size: clamp(3rem, 5.2vw, 5.25rem); margin: .4rem 0 .9rem; }
+.clock-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.18fr); gap: 1.2rem 3rem; align-items: start; padding: .85rem 0; border-block: 1px solid #d7caaa78; }
+.clock-readout h3 { font: 400 clamp(1.6rem, 2.7vw, 2.6rem)/1.1 var(--serif); color: #f7d88b; margin-bottom: .35rem; }
+.clock-readout p, .clock-progress label, .clock-notes { font-size: .84rem; }
+.clock-progress { margin: .8rem 0 .25rem; }
+.clock-progress label { display: block; }
+.clock-progress progress { display: block; margin: .28rem 0 0; height: .55rem; width: 100%; appearance: none; background: #605a4c; border: 0; }
+.clock-progress progress::-webkit-progress-bar { background: #605a4c; }
+.clock-progress progress::-webkit-progress-value { background: var(--paper); }
+.clock-progress progress::-moz-progress-bar { background: var(--paper); }
+.clock-dates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin: .28rem 0; }
+.clock-dates dt { font: 600 .71rem/1.3 var(--mono); }
+.clock-dates dd { font: 800 clamp(1.38rem, 2.3vw, 2.35rem)/1 var(--display); margin: .48rem 0; }
+.clock-notes { margin-top: .85rem; max-width: 96ch; }
+.clock-notes + .clock-notes { margin-top: .25rem; }
+.clock-links, .pulse-dossier .source-links, .why-here .source-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: start; gap: .25rem .7rem; }
+.clock-links { margin-top: .8rem; gap: .5rem 1.2rem; }
+.clock-links a { color: #ffe198; font-weight: 700; text-underline-offset: .2em; }
+.election-clock .map-source { color: #ded3ba; }
+.election-clock :focus-visible { outline-color: var(--print-gold); }
+.dossier-heading { border-top: 5px double var(--ink); padding: .85rem 0 1.15rem; }
+.dossier-heading h2 { margin: .38rem 0 .55rem; }
+.pulse-dossier { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); gap: clamp(1.6rem, 4.5vw, 5rem); }
+.pulse-dossier .dossier-heading h2 { line-height: .92; }
+.pulse-topic { font: 400 clamp(1.85rem, 3.3vw, 3.5rem)/1 var(--serif); padding: .28rem 0 .65rem; }
+.pulse-tracks { border-top: 2px solid var(--ink); }
+.pulse-track { padding: .85rem 0 1.1rem; border-bottom: 1px solid var(--line); }
+.pulse-track h3, .policy-story h3 { margin: .3rem 0 .5rem; font: 800 clamp(1.8rem, 3vw, 3.45rem)/.99 var(--display); text-transform: uppercase; }
+.track-value { font: 800 3.65rem/.95 var(--display); }
+.report-graphic { display: flex; gap: 1.3rem; align-items: center; color: var(--atlas-blue); margin: .48rem 0; }
+.four-voters { display: flex; gap: .36rem; }
+.four-voters i { width: 1.4rem; aspect-ratio: 1; border: 1.5px solid var(--atlas-blue); border-radius: 100%; }
+.four-voters i:first-child { background: var(--atlas-blue); }
+.track-body { max-width: 75ch; }
+.track-body p + p, .track-body details p, .track-body .source-links { margin-top: .55rem; }
+.track-method { color: var(--muted); font-size: .86rem; }
+.pulse-dossier .source-links, .why-here .source-links { font-size: .79rem; }
+.pulse-dossier .source-links a, .why-here .source-links a { font: inherit; font-weight: 600; }
+.track-archive { margin-top: .55rem; padding: 0 .8rem; border-left: 3px solid var(--atlas-faint); }
+.track-archive p { font-size: .86rem; }
+.price-graphic { margin: .65rem 0; }
+.price-graphic figcaption, .market-prices caption { font: 600 .76rem var(--mono); text-align: left; margin-bottom: .45rem; }
+.price-graphic div { display: grid; grid-template-columns: minmax(5.8rem, 1fr) 1.5fr 3.7rem; gap: .5rem; align-items: center; margin-top: .26rem; font-size: .82rem; }
+.price-graphic i { background: var(--atlas-blue); width: var(--price-width); height: .74rem; }
+.price-graphic b { font-variant-numeric: tabular-nums; }
+.track-body h4 { font: 400 1.65rem/1.1 var(--serif); margin-block: .55rem .3rem; }
+.market-prices { margin-top: .55rem; min-width: 0; max-width: 30rem; }
+.market-prices thead, .market-prices th, .market-prices td { position: static; white-space: normal; padding: .35rem; }
+.why-here .dossier-heading { padding-bottom: .25rem; }
+.policy-story { border-top: 1px solid var(--ink); padding: 1.15rem 0 1.45rem; }
+.policy-story h3 { max-width: 38ch; text-transform: none; font: 400 clamp(1.85rem, 3.25vw, 3.35rem)/1.02 var(--serif); }
+.policy-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.3rem; }
+.policy-steps > div { border-top: 1px solid var(--line); padding-top: .45rem; }
+.policy-steps dt { font: 800 1.25rem/1.18 var(--display); text-transform: uppercase; }
+.policy-steps dt small { font: 600 .62rem var(--mono); color: var(--atlas-blue); display: inline-block; border: 1px solid currentColor; padding: .12rem .27rem; vertical-align: middle; }
+.policy-steps dd { margin: .45rem 0 0; font-size: .92rem; }
+.atlas-civic { padding-block: 1.4rem; border-block: 3px double var(--ink); }
+.service-lines { margin-top: 1.25rem; }
+.service-lines > h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; }
+.service-lines p { margin-top: .8rem; }
+.service-lines strong { display: block; }
+.service-lines .civic-links { margin-top: .25rem; }
+.atlas-offices article { grid-template-columns: 3.5rem 1fr; align-items: start; gap: 1rem; }
+.office-mark { font: 800 2.5rem/1 var(--display); }
+.office-mark.office-local { font-size: 1.5rem; }
+.atlas-offices .office-mark { color: var(--ink); }
+.atlas-offices .atlas-portrait { margin-top: .2rem; }
+.print-politics .register-summary strong { color: var(--ink); }
+.atlas-scenario { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(1.2rem, 5vw, 5rem); padding: clamp(1rem, 2.4vw, 2.2rem); margin-block: 2rem; border: 2px dashed var(--ink); background: var(--page); }
+.scenario-intro h2 { margin: .45rem 0 .65rem; }
+.scenario-intro > p:not(.kicker) { max-width: 40ch; }
+.scenario-workbench { align-self: center; }
+.scenario-workbench > label, .scenario-workbench h3 { display: block; font: 600 .75rem var(--mono); text-transform: uppercase; }
+.scenario-workbench output { display: block; margin: .25rem 0; font: 400 1.6rem/1.1 var(--serif); }
+.scenario-workbench input { width: 100%; min-height: 2rem; accent-color: var(--ink); margin: 0; }
+.scenario-scale, .scenario-foot, .scenario-tally { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.scenario-scale, .scenario-foot { font-size: .77rem; }
+.scenario-workbench h3 { margin: 1rem 0 .1rem; }
+.scenario-tally { justify-content: start; gap: 1.6rem; font: 600 .8rem var(--mono); }
+.scenario-tally b { font: 800 2.7rem/1 var(--display); }
+.scenario-bar { display: flex; height: .85rem; background: #ddd2b7; margin: .45rem 0 .65rem; }
+.scenario-bar span[data-party="jlp"] { background: var(--jlp); }
+.scenario-bar span[data-party="pnp"] { background: var(--pnp); }
+@media (prefers-reduced-motion: no-preference) {
+  .map-region { transition: fill .18s ease-out; }
+  .scenario-bar span { transition: width .16s ease-out; }
+}
+@media (max-width: 56rem) {
+  .atlas-heading { display: block; }
+  .atlas-heading > p { max-width: 60ch; margin-top: .5rem; }
+  .atlas-spread { grid-template-columns: minmax(0,1.4fr) minmax(15rem,1fr); }
+  .atlas-find { display: block; }
+  .atlas-find label { display: block; margin-bottom: .4rem; }
+  .clock-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 44rem) {
+  .atlas-folio { flex-wrap: wrap; gap: .24rem .5rem; font-size: .64rem; }
+  .atlas-spread, .pulse-dossier, .policy-steps, .atlas-scenario { grid-template-columns: minmax(0,1fr); }
+  .atlas-heading h1 { font-size: clamp(3.3rem, 12vw, 5.15rem); }
+  .atlas-heading > p { font-size: 1.1rem; }
+  .atlas-spread .map-canvas { padding: 1.9rem .2rem 1.7rem; }
+  .map-caption { font-size: 1rem; }
+  .map-water { bottom: .44rem; font-size: .8rem; }
+  .atlas-spread .map-reading { border-left: 0; border-top: 2px solid var(--ink); }
+  .atlas-contents { column-gap: 1.1rem; }
+  .atlas-contents a { font-size: .67rem; }
+  .clock-dates { gap: .72rem; }
+  .clock-dates dt { min-height: 2.7em; }
+  .clock-dates dd { font-size: 1.35rem; }
+  .pulse-dossier { gap: .65rem; }
+  .pulse-dossier .dossier-heading h2 { margin-bottom: .2rem; }
+  .policy-steps { gap: .8rem; }
+  .atlas-spread .map-legend { column-gap: .8rem; font-size: .71rem; }
+  .atlas-offices { align-self: start; }
+}

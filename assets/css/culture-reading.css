@@ -1,0 +1,40 @@
+.culture-method { margin-top: .7rem; font: .9rem/1.55 var(--print-body); color: var(--print-ink); }
+.culture-method summary { width: fit-content; padding-block: .6rem; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.culture-method p { max-width: 62ch; }
+.print-carnival .page-content { gap: 1.4rem; }
+.road-intro { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,.85fr); grid-template-areas: "title title" "photo reading"; gap: 1.2rem clamp(1.3rem,4vw,4rem); }
+.road-intro > header { grid-area: title; padding: .6rem 0 .85rem; border-block: 1px solid var(--print-ink); }
+.road-heading-line { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.road-heading-line .theme-toggle { min-width: 0; padding: .35rem .65rem; min-height: 2.75rem; }
+.road-intro h1 { margin: .3rem 0 0; color: var(--print-ink); font: 900 clamp(3.8rem,7.4vw,7.8rem)/.9 var(--print-display); text-transform: uppercase; letter-spacing: -.028em; }
+.road-intro h1 em { font: italic 400 1.02em/.84 var(--print-serif); text-transform: none; }
+.road-photo { grid-area: photo; margin: 0; }
+.road-photo img { width: 100%; height: auto; display: block; border: 1px solid var(--print-ink); }
+.road-photo figcaption { margin: .45rem 0; font: .71rem/1.45 var(--print-mono); }
+.road-reading { grid-area: reading; align-self: center; }
+.road-reading h2, .road-sounds h2 { font: 800 clamp(2.2rem,3.25vw,3.6rem)/.99 var(--print-display); text-transform: uppercase; }
+.road-reading > p, .road-sounds > p { margin-top: .6rem; }
+.road-reading .option-grid { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.road-reading .vibe-option { flex: 0 1 auto; width: auto; border: 1px solid var(--print-ink); min-height: 2.75rem; padding: .45rem .9rem; font-weight: 650; }
+.road-reading .results-panel { min-height: 0; padding: .85rem; margin: .85rem 0 0; }
+.road-reading #vibe-insight { margin-top: .32rem; }
+.road-sounds { padding: 1.2rem 0; border-block: 3px double var(--print-ink); }
+.road-sounds ul { padding: 0; margin: .4rem 0; max-width: 54rem; list-style: none; }
+.road-sounds li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .52rem 0; border-top: 1px solid var(--print-rule); }
+.road-sounds li a { font-weight: 700; }
+.road-actions { display: flex; flex-wrap: wrap; gap: .65rem; padding-block: .3rem 1.6rem; }
+.print-decoder [hidden], .print-carnival [hidden] { display: none !important; }
+.print-decoder .hero-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+.decoder-example { padding: clamp(1.4rem,3vw,3.5rem); display: flex; flex-direction: column; justify-content: center; min-height: 17rem; background: var(--print-ink); color: var(--print-paper); }
+.decoder-example .eyebrow { align-self: start; color: var(--print-gold); background: transparent; }
+.decoder-example blockquote { margin: .65rem 0; font: 400 clamp(2.75rem,5.2vw,6rem)/1 var(--print-serif); }
+.print-decoder .hero .decoder-example p { color: var(--print-paper); }
+.print-decoder .hero-copy h1 { font-size: clamp(3.5rem,6vw,7rem); }
+.print-decoder .hero-grid { align-items: stretch; }
+@media (max-width: 44rem) {
+  .road-intro { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "photo" "reading"; gap: .9rem; }
+  .road-photo figcaption { font-size: .68rem; }
+  .road-sounds li { display: grid; gap: .1rem; }
+  .print-decoder .hero-grid { grid-template-columns: minmax(0,1fr); }
+  .decoder-example { min-height: 10rem; }
+}

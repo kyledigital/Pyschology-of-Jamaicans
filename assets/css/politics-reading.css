@@ -1,0 +1,45 @@
+.term-scale { display: flex; justify-content: space-between; font: .72rem var(--mono); margin-top: .4rem; }
+.clock-progress progress { height: .85rem; }
+.election-clock > .know { color: var(--page); }
+.election-clock .clock-dates > div { border-inline-start: 1px solid #c5b89578; padding-inline-start: .65rem; }
+.policy-steps { gap: 0; padding-block: .45rem; }
+.policy-steps > div { position: relative; border-color: var(--ink); padding: 1rem 1.4rem .25rem 0; }
+.policy-steps > div::before { content: ""; position: absolute; left: 0; top: -.29rem; width: .49rem; height: .49rem; background: var(--ink); border-radius: 100%; }
+.policy-steps dd { max-width: 36ch; }
+.policy-steps dd b { display: block; margin: .25rem 0 .45rem; font: 400 clamp(1.8rem,3vw,3rem)/1 var(--serif); }
+.policy-story .source-links { margin-top: .4rem; }
+.atlas-offices .know { margin-top: 0; }
+.atlas-offices .know summary { min-height: 2rem; padding-block: .3rem; font-size: .8rem; }
+.atlas-civic { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.atlas-offices { order: -1; }
+.print-politics .metric-grid { margin-block: .85rem; gap: 0; border-block: 1px solid var(--line); }
+.print-politics .metric { border: 0; background: transparent; padding: .8rem .7rem; }
+.print-politics .metric + .metric { border-left: 1px solid var(--line); }
+.print-politics .metric strong { font-size: clamp(2rem,3vw,3.4rem); }
+.pulse-pointer { padding: 1.15rem 0; border-block: 1px solid var(--line); }
+.pulse-pointer h2 { font-size: clamp(2.4rem,3.2vw,4rem); margin: .45rem 0; }
+.council-returns { min-width: 0; width: 100%; max-width: 56rem; }
+.council-returns thead, .council-returns th:first-child { position: static; }
+.council-returns th, .council-returns td { white-space: normal; padding: .62rem .4rem; }
+.council-returns th[data-party]::before { content: ""; display: inline-block; width: .65em; height: .65em; margin-right: .35em; background: var(--jlp); }
+.council-returns th[data-party=pnp]::before { background: var(--pnp); }
+@media (max-width: 46rem) {
+  .atlas-civic { display: flex; flex-direction: column; align-items: stretch; }
+  .civic-guide-intro { display: contents; }
+  .atlas-civic .kicker, .atlas-civic h2, .civic-guide-intro > p { order: 0; }
+  .atlas-civic { gap: .7rem; }
+  .atlas-civic h2 { margin: 0; }
+  .atlas-offices { order: 1; width: 100%; }
+  .atlas-civic .service-lines { order: 2; }
+  .policy-steps > div { border: 0; border-left: 1px solid var(--line); padding: 0 0 1rem 1rem; }
+  .policy-steps > div::before { left: -.285rem; top: .47rem; }
+  .policy-steps dd { margin-top: .15rem; }
+  .policy-steps dd b { font-size: 1.8rem; }
+  .clock-dates, .clock-layout { gap: .6rem; }
+}
+@media (max-width: 28rem) {
+  .election-clock .clock-dates { display: block; }
+  .election-clock .clock-dates > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .55rem; padding: .48rem 0; border: 0; border-top: 1px solid #c5b89578; }
+  .election-clock .clock-dates dt { min-height: 0; max-width: 16ch; }
+  .election-clock .clock-dates dd { margin: 0; }
+}

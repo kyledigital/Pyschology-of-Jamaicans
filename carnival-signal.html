@@ -1,412 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-JM">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carnival Signal | Jamaica Pulse</title>
   <meta name="description" content="A Jamaica Carnival signal read on movement, visibility, cost, timing, awareness, social pressure, and release.">
   <meta name="theme-color" content="#143227">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+
+
   <link rel="stylesheet" href="carnival-signal.css">
   <script src="carnival-signal.js" defer></script>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/print-features.css">
+  <link rel="stylesheet" href="assets/css/culture-reading.css">
 </head>
-<body data-theme="pulse">
+<body class="print-site print-carnival" data-theme="pulse">
+  <a class="print-skip" href="#main">Skip to content</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse" aria-current="true">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+      <a class="masthead-buy" href="index.html#buy">Get the book</a>
+    </div>
+  </header>
   <div class="page-shell">
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
-    <div class="ambient ambient-three" aria-hidden="true"></div>
 
-    <header class="topbar">
-      <a class="brand-lockup" href="index.html#jamaica-pulse" aria-label="Back to Jamaica Pulse">
-        <span class="brand-kicker">Jamaica Pulse</span>
-        <span class="brand-title">Carnival Signal</span>
-      </a>
-      <div class="topbar-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true">
-          <span class="theme-toggle-kicker">Theme</span>
-          <span class="theme-toggle-label">Pulse green</span>
-        </button>
-        <a class="home-link" href="index.html#jamaica-pulse">Back to Jamaica Pulse</a>
-      </div>
-    </header>
-
-    <section class="energy-ribbon reveal is-visible" aria-label="Live carnival indicators">
-      <div class="ribbon-track">
-        <span class="ribbon-chip">Live signal <strong>78 / 100</strong></span>
-        <span class="ribbon-chip">Mood <strong>Charged</strong></span>
-        <span class="ribbon-chip">Crowd <strong>Rising</strong></span>
-        <span class="ribbon-chip">Sound truck <strong>Soca up, dancehall close</strong></span>
-        <span class="ribbon-chip">Camera energy <strong>High</strong></span>
-        <span class="ribbon-chip">Road read <strong>Pretty, pricey, watchful</strong></span>
-        <span class="ribbon-chip">Live signal <strong>78 / 100</strong></span>
-        <span class="ribbon-chip">Mood <strong>Charged</strong></span>
-        <span class="ribbon-chip">Crowd <strong>Rising</strong></span>
-        <span class="ribbon-chip">Sound truck <strong>Soca up, dancehall close</strong></span>
-        <span class="ribbon-chip">Camera energy <strong>High</strong></span>
-        <span class="ribbon-chip">Road read <strong>Pretty, pricey, watchful</strong></span>
-      </div>
-    </section>
-
-    <main class="page-content">
-      <section class="hero section-panel reveal is-visible" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Jamaica Carnival read</p>
-          <h1 id="page-title">Road energy. Real life.</h1>
-          <p class="hero-subheadline">The road looks exciting. But there's more going on than what you see.</p>
-          <p class="hero-support">This is the local read.</p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#featured-signal">Open the live signal</a>
-            <a class="button button-secondary" href="index.html#buy">Get the full guide</a>
-          </div>
-
-          <div class="hero-stat-row" aria-label="Quick carnival stats">
-            <article class="hero-stat">
-              <span>Camera pull</span>
-              <strong>High</strong>
-            </article>
-            <article class="hero-stat">
-              <span>Road pressure</span>
-              <strong>Climbing</strong>
-            </article>
-            <article class="hero-stat">
-              <span>Local feel</span>
-              <strong>Charged</strong>
-            </article>
-          </div>
-
-          <p class="hero-footnote">Looks fun. Still calculated.</p>
-        </div>
-
-        <aside class="hero-note" aria-label="Live signal note">
-          <span class="mini-tag">Live board</span>
-          <figure class="hero-image-frame">
-            <img src="assets/images/carnival-road-signal.jpg" alt="Carnival masqueraders in bright feathers moving on the road." loading="lazy" width="1800" height="1200">
-          </figure>
-          <p class="hero-quote">Enjoy it. Read the room.</p>
-
-          <div class="hero-beacon" aria-label="Signal intensity">
-            <span class="beacon-label">Signal intensity</span>
-            <strong>78 / 100</strong>
-            <p>High energy, real pressure.</p>
-          </div>
-
-          <div class="aspect-list" aria-label="Signal dimensions">
-            <span class="aspect-chip">Mood</span>
-            <span class="aspect-chip">Energy</span>
-            <span class="aspect-chip">Behaviour</span>
-            <span class="aspect-chip">Pressure</span>
-            <span class="aspect-chip">Awareness</span>
-          </div>
-          <p class="hero-note-copy">People are out for release. They are still watching money, transport, timing, and who is around them.</p>
-        </aside>
-      </section>
-
-      <section class="featured-section section-panel reveal" id="featured-signal" aria-labelledby="featured-title">
-        <div class="section-copy">
-          <span class="section-tag">Live road signal</span>
-          <h2 id="featured-title">This is how the road feels right now.</h2>
-          <p>Joy is high. People still have limits.</p>
-        </div>
-
-        <div class="signal-card">
-          <div class="signal-top">
-            <div>
-              <span class="signal-label">Mood</span>
-              <div class="signal-lockup">
-                <span class="signal-emoji" aria-hidden="true">&#9889;</span>
-                <strong>Charged</strong>
-              </div>
-            </div>
-
-            <div class="signal-score-block">
-              <span class="signal-label">Score</span>
-              <strong class="signal-score">78</strong>
-            </div>
-          </div>
-
-          <div class="signal-meter" data-meter="78" aria-label="Carnival signal meter">
-            <div class="meter-track" role="img" aria-label="Signal level 78 out of 100">
-              <span class="meter-fill" aria-hidden="true"></span>
-              <span class="meter-marker" aria-hidden="true"></span>
-            </div>
-            <div class="meter-labels" aria-hidden="true">
-              <span>Muted</span>
-              <span>Balanced</span>
-              <span>Charged</span>
-              <span>Peak</span>
-            </div>
-          </div>
-
-          <div class="signal-layout">
-            <div class="signal-story">
-              <ul class="interpretation-list" aria-label="Signal interpretation">
-                <li>People are outside for joy, but they are still moving with limits.</li>
-                <li>Looking good matters, and it costs.</li>
-                <li>The vibe is real, but it is still managed.</li>
-              </ul>
-              <p class="credibility">Observed across road, fetes, music, and social media.</p>
-            </div>
-
-            <aside class="signal-meta">
-              <div>
-                <span class="signal-label">Shaped by</span>
-                <ul class="chip-list" aria-label="Signal drivers">
-                  <li>Being seen</li>
-                  <li>Costume cost</li>
-                  <li>Cost pressure</li>
-                  <li>Transport timing</li>
-                  <li>Soca and dancehall pull</li>
-                </ul>
-              </div>
-
-              <div class="updated-row">
-                <span>Updated</span>
-                <strong>Tonight</strong>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="photo-context section-panel reveal" aria-label="Carnival visual context">
-        <figure class="photo-context-main">
-          <img src="assets/images/carnival-movement-signal.jpg" alt="Carnival masqueraders laughing together in bright yellow costume details." loading="lazy" width="1800" height="1201">
+<main class="page-content" id="main">
+      <section class="road-intro" aria-labelledby="page-title">
+        <header><div class="road-heading-line"><p class="section-tag">Culture / Kingston</p>        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true">
+          <span class="theme-toggle-kicker">Ink colour</span>
+          <span class="theme-toggle-label">Green ink</span>
+        </button></div><h1 id="page-title">Carnival <em>Signal.</em></h1></header>
+        <figure class="road-photo"><img src="assets/images/kingston-road-march-xaymacan.jpg" alt="Costumed masqueraders on the road in Kingston" width="1500" height="836" fetchpriority="high">
+          <figcaption>Kingston Road March · <a href="https://commons.wikimedia.org/wiki/File:Jamaica_Carnival_Masqueraders.jpg">Xaymacan / Tuson Photography</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized and displayed cropped</figcaption>
         </figure>
-        <div class="photo-context-copy">
-          <span class="section-tag">Context</span>
-          <h2>More than what you see</h2>
-          <p>Outfits, music, and movement are only part of it. Behind that is planning, spending, timing, and intention.</p>
-          <div class="context-pill-row" aria-label="Carnival context signals">
-            <span>Costume</span>
-            <span>Fete</span>
-            <span>Camera</span>
-            <span>Transport</span>
-            <span>After-move</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="vibe-section section-panel reveal" aria-labelledby="vibe-title">
-        <div class="vibe-layout">
-          <div class="vibe-copy">
-            <span class="section-tag">Public vibe test</span>
-            <h2 id="vibe-title">Pick your read.</h2>
-            <p>First answer is usually the honest one.</p>
-
-            <div class="option-grid" role="group" aria-label="Public vibe options">
+        <div class="road-reading" id="featured-signal"><h2 id="vibe-title">How do you read the road?</h2><p>Use the photograph to pick the feeling you notice first.</p>
+            <div class="option-grid" role="group" aria-label="Your reading of the photograph">
               <button class="vibe-option" type="button" data-option="Sweet" aria-pressed="false">Sweet</button>
               <button class="vibe-option" type="button" data-option="Hype" aria-pressed="false">Hype</button>
               <button class="vibe-option" type="button" data-option="Flirty" aria-pressed="false">Flirty</button>
               <button class="vibe-option" type="button" data-option="Watchful" aria-pressed="false">Watchful</button>
               <button class="vibe-option" type="button" data-option="Too much" aria-pressed="false">Too much</button>
             </div>
-          </div>
-
           <div class="results-panel" id="vibe-results" hidden aria-live="polite">
-            <div class="results-head">
-              <div>
-                <span class="mini-tag">Crowd read</span>
-                <p class="selected-read">Your pick: <strong id="selected-vibe">Sweet</strong></p>
-              </div>
-              <div class="heat-pill">
-                <span>Heat level</span>
-                <strong id="vibe-heat">Hot</strong>
-              </div>
-            </div>
-
-            <div class="result-list" aria-label="Public vibe results">
-              <div class="result-row">
-                <div class="result-meta">
-                  <span>Sweet</span>
-                  <strong class="result-value">34%</strong>
-                </div>
-                <div class="result-bar">
-                  <span class="result-bar-fill" data-value="34" aria-hidden="true"></span>
-                </div>
-              </div>
-
-              <div class="result-row">
-                <div class="result-meta">
-                  <span>Hype</span>
-                  <strong class="result-value">18%</strong>
-                </div>
-                <div class="result-bar">
-                  <span class="result-bar-fill" data-value="18" aria-hidden="true"></span>
-                </div>
-              </div>
-
-              <div class="result-row">
-                <div class="result-meta">
-                  <span>Flirty</span>
-                  <strong class="result-value">22%</strong>
-                </div>
-                <div class="result-bar">
-                  <span class="result-bar-fill" data-value="22" aria-hidden="true"></span>
-                </div>
-              </div>
-
-              <div class="result-row">
-                <div class="result-meta">
-                  <span>Watchful</span>
-                  <strong class="result-value">17%</strong>
-                </div>
-                <div class="result-bar">
-                  <span class="result-bar-fill" data-value="17" aria-hidden="true"></span>
-                </div>
-              </div>
-
-              <div class="result-row">
-                <div class="result-meta">
-                  <span>Too much</span>
-                  <strong class="result-value">9%</strong>
-                </div>
-                <div class="result-bar">
-                  <span class="result-bar-fill" data-value="9" aria-hidden="true"></span>
-                </div>
-              </div>
-            </div>
-
-            <p class="results-insight" id="vibe-insight">The crowd is leaning toward release over calm.</p>
+            <p>Your read · <strong id="selected-vibe"></strong></p><p id="vibe-insight"></p>
           </div>
+          <details class="culture-method"><summary>How we know</summary><p>This exercise pairs a documented Kingston Road March photograph with five readings drawn from the book. Your choice stays on this page. The readings describe possible interpretations of the scene.</p></details>
         </div>
       </section>
-
-      <section class="sound-section section-panel reveal" aria-labelledby="sound-title">
-        <div class="section-copy">
-          <span class="section-tag">Sound pressure</span>
-          <h2 id="sound-title">Music and reaction</h2>
-          <p>The music sets the tone. How people move tells you what's real.</p>
-          <p class="sound-note">Sound is the signal. The response is the proof.</p>
-        </div>
-
-        <div class="sound-grid">
-          <article class="sound-card">
-            <div class="sound-card-head">
-              <span class="sound-index">01</span>
-              <a class="sound-link" href="https://open.spotify.com/search/Different%20Machel%20Montano" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
-            </div>
-            <h3>Different</h3>
-            <p class="sound-artist">Machel Montano</p>
-            <p class="sound-insight">The kind of song that makes the section answer back</p>
-          </article>
-
-          <article class="sound-card">
-            <div class="sound-card-head">
-              <span class="sound-index">02</span>
-              <a class="sound-link" href="https://open.spotify.com/search/Famalay" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
-            </div>
-            <h3>Famalay</h3>
-            <p class="sound-artist">Skinny Fabulous, Machel Montano, Bunji Garlin</p>
-            <p class="sound-insight">Easy to catch, easy to shout, easy to move with</p>
-          </article>
-
-          <article class="sound-card">
-            <div class="sound-card-head">
-              <span class="sound-index">03</span>
-              <a class="sound-link" href="https://open.spotify.com/search/Shake%20It%20To%20The%20Max" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
-            </div>
-            <h3>Shake It to the Max</h3>
-            <p class="sound-artist">Moliy</p>
-            <p class="sound-insight">A bounce people can dance to and post fast</p>
-          </article>
-
-          <article class="sound-card">
-            <div class="sound-card-head">
-              <span class="sound-index">04</span>
-              <a class="sound-link" href="https://open.spotify.com/search/Party%20Nice%20Kes" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
-            </div>
-            <h3>Party Nice</h3>
-            <p class="sound-artist">Kes</p>
-            <p class="sound-insight">Smooth energy before the road gets heavier</p>
-          </article>
-
-          <article class="sound-card sound-card-wide">
-            <div class="sound-card-head">
-              <span class="sound-index">05</span>
-              <a class="sound-link" href="https://open.spotify.com/search/Talibans%20II" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
-            </div>
-            <h3>Talibans II</h3>
-            <p class="sound-artist">Byron Messia</p>
-            <p class="sound-insight">Dancehall keeps the read grounded in Jamaica</p>
-          </article>
-        </div>
+      <section class="road-sounds" aria-labelledby="sound-title"><h2 id="sound-title">Music on the road.</h2>
+        <p>Listen for what changes when a chorus arrives.</p>
+        <details class="culture-method"><summary>Open the five-track listening list</summary>
+          <ul>
+              <li><a href="https://open.spotify.com/search/Different%20Machel%20Montano">Different</a><span>Machel Montano</span></li>
+              <li><a href="https://open.spotify.com/search/Famalay">Famalay</a><span>Skinny Fabulous, Machel Montano, Bunji Garlin</span></li>
+              <li><a href="https://open.spotify.com/search/Shake%20It%20To%20The%20Max">Shake It to the Max</a><span>Moliy</span></li>
+              <li><a href="https://open.spotify.com/search/Party%20Nice%20Kes">Party Nice</a><span>Kes</span></li>
+              <li><a href="https://open.spotify.com/search/Talibans%20II">Talibans II</a><span>Byron Messia</span></li>
+          </ul>
+        </details>
       </section>
-
-      <section class="street-section reveal" aria-labelledby="street-title">
-        <div class="section-copy section-copy-inline">
-          <span class="section-tag">Street notes</span>
-          <h2 id="street-title">What people still read.</h2>
-        </div>
-
-        <div class="notes-grid">
-          <article class="note-card">
-            <span class="note-index">01</span>
-            <h3>Looking good costs</h3>
-            <p>The outfit says joy. It also says planning, money, confidence, and pressure.</p>
-            <span class="note-pill">Camera ready</span>
-          </article>
-
-          <article class="note-card">
-            <span class="note-index">02</span>
-            <h3>Space changes fast</h3>
-            <p>People are present, but still aware. Friends, gaps, elbows, and timing matter.</p>
-            <span class="note-pill">Stay close</span>
-          </article>
-
-          <article class="note-card">
-            <span class="note-index">03</span>
-            <h3>The exit matters</h3>
-            <p>The night is not just where you go. It is how you leave and who you leave with.</p>
-            <span class="note-pill">Plan the exit</span>
-          </article>
-
-          <article class="note-card">
-            <span class="note-index">04</span>
-            <h3>Not every smile is simple</h3>
-            <p>Everyone looks happy, not everyone is. The moment is real, but it does not last.</p>
-            <span class="note-pill">Visible</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="mini-strip section-panel reveal" aria-label="Mini signal strip">
-        <div class="strip-list">
-          <article class="strip-item">
-            <span>Sound truck pull</span>
-            <strong>High</strong>
-          </article>
-          <article class="strip-item">
-            <span>Road density</span>
-            <strong>Rising</strong>
-          </article>
-          <article class="strip-item">
-            <span>Social heat</span>
-            <strong>Elevated</strong>
-          </article>
-          <article class="strip-item">
-            <span>Transport read</span>
-            <strong>Plan early</strong>
-          </article>
-        </div>
-      </section>
-
-      <section class="closing-panel section-panel reveal" aria-labelledby="closing-title">
-        <span class="section-tag">Move smarter</span>
-        <h2 id="closing-title">Enjoy it. Just don't misunderstand it.</h2>
-        <p>Carnival looks easy from the outside. It isn't. If you only read the surface, you miss what is really going on.</p>
-        <div class="closing-actions">
-          <a class="button button-primary" href="index.html#buy">Explore the full guide</a>
-          <a class="button button-secondary" href="index.html#jamaica-pulse">Back to Jamaica Pulse</a>
-        </div>
-      </section>
+      <nav class="road-actions" aria-label="More Culture tools"><a class="button button-primary" href="decode.html">Try the Signal Decoder</a><a class="button button-secondary" href="index.html#jamaica-pulse">Back to Culture</a></nav>
     </main>
 
-    <footer class="site-footer">
-      <p>Jamaica Pulse &middot; Carnival Signal</p>
-    </footer>
   </div>
+  <footer class="print-footer">
+    <div class="print-wrap print-footer-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <p>An independent project by Kyle Hector</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

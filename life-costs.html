@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#201c17">
+  <title>What life costs | Jamaica Pulse</title>
+  <meta name="description" content="Follow Jamaica’s official food price index, compare monthly changes and hear what shoppers and vendors report.">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/life-costs.css">
+  <script src="assets/js/jamaica-food-prices.js" defer></script>
+  <script src="assets/js/life-costs.js" defer></script>
+</head>
+<body class="print-site costs-page">
+  <a class="print-skip" href="#main">Skip to content</a>
+  <header class="print-masthead"><div class="print-wrap masthead-inner">
+    <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+    <nav aria-label="Main navigation"><a href="index.html#inside">The Book</a><a href="pulse.html">Jamaica Pulse</a><a href="index.html#jamaica-pulse">Culture</a><a href="politics.html">Politics</a></nav>
+    <a class="masthead-buy" href="index.html#buy">Get the book</a>
+  </div></header>
+  <main id="main" class="print-wrap costs-main">
+    <header class="costs-head">
+      <p class="costs-folio"><a href="pulse.html">National Pulse</a><span>Household budgets</span></p>
+      <h1>What life <em>costs.</em></h1>
+    </header>
+    <nav class="evidence-switch" id="evidence-switch" aria-label="Evidence views">
+      <a href="#prices">Official prices</a><a href="#survey">Public survey</a><a href="#market">Market reporting</a>
+    </nav>
+    <section id="prices" class="evidence-view" aria-labelledby="price-title">
+      <div class="food-board" data-price-chart="JAMAICA_FOOD_PRICES">
+        <header class="board-head"><div><p class="costs-tag">All Jamaica · October 2025 to October 2026</p><h2 id="price-title">Food and non-alcoholic drinks</h2></div>
+          <div class="measure-switch" role="group" aria-label="Chart measure" data-measures hidden>
+            <button type="button" data-measure="index" aria-pressed="true">Price index</button>
+            <button type="button" data-measure="change" aria-pressed="false">Monthly change</button>
+          </div>
+        </header>
+        <div class="board-body" data-plot-area hidden>
+          <div class="price-plot"><svg data-price-plot aria-hidden="true"></svg></div>
+          <div class="price-readout">
+            <span data-period class="costs-tag">October 2026</span>
+            <strong data-number>178.5</strong>
+            <span data-unit>Index points · 2019 = 100</span>
+            <label class="month-picker">Explore month <select data-month></select></label>
+          </div>
+        </div>
+        <p class="series-fallback" data-unavailable>For the official figures, see <a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20October%202026.pdf_STATINJa.pdf">STATIN’s October 2026 bulletin</a>.</p>
+        <span data-reading-status class="costs-sr-only" role="status"></span>
+        <div class="price-table-wrap" data-table-wrap hidden>
+          <details><summary>Read the monthly figures</summary><table><caption>All Jamaica · Food and non-alcoholic beverages</caption><thead><tr><th scope="col">Month</th><th scope="col">Index<br>2019 = 100</th><th scope="col">Monthly<br>change</th><th scope="col">Bulletin</th></tr></thead><tbody data-price-rows></tbody></table></details>
+        </div>
+      </div>
+      <p class="cost-takeaway">The food and drink basket cost <strong>10.9% more</strong> in October than a year earlier.</p>
+      <details class="cost-method"><summary>How we know</summary>
+        <p>STATIN’s All Jamaica Consumer Price Index measures the prices of a weighted basket. The average in 2019 is set to 100. An index of 178.5 represents a price level 78.5% above that base. Each household buys a different mix of goods.</p>
+        <p>October 2026 was the latest published month on 10 December 2026. The chart uses division 01 in each bulletin and the published monthly rates, which STATIN calculates before rounding its index. Each month in the data table links to its bulletin.</p>
+        <p><a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20October%202026.pdf_STATINJa.pdf">October bulletin · released 16 November</a> · <a href="https://new.statinja.gov.jm/CPI.aspx">STATIN’s CPI archive</a></p>
+      </details>
+      <section class="slow-section" aria-labelledby="slow-title">
+        <div><p class="costs-tag">Reading a price rise</p><h2 id="slow-title">A slower climb.</h2></div>
+        <div><figure class="slow-figure">
+          <figcaption>Monthly increase in the price of the basket</figcaption>
+          <div><span>Sep ’26</span><span class="slow-track"><i style="--bar:96.67%"></i></span><b>+2.9%</b></div>
+          <div><span>Oct ’26</span><span class="slow-track"><i style="--bar:6.67%"></i></span><b>+0.2%</b></div>
+        </figure>
+        <p class="slow-takeaway">Both increases added to the price level. October’s smaller rise took the index from 178.2 to 178.5.</p>
+        <details class="cost-method"><summary>How we know</summary><p>The bars compare each month with the month before it. A rate below zero would mean the basket got cheaper, as it did in February 2026. <a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20September%202026.pdf_STATINJa.pdf">September bulletin</a> · <a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20October%202026.pdf_STATINJa.pdf">October bulletin</a></p></details></div>
+      </section>
+    </section>
+    <section id="survey" class="evidence-view" aria-labelledby="survey-title">
+      <div class="survey-panel"><div><p class="costs-tag">Nationwide/Bluedot · Jamaica · 5–28 September 2026</p><h2 id="survey-title">What people report</h2></div>
+        <div class="survey-reading"><strong>25%</strong><div class="survey-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <p class="cost-takeaway">One in four registered voters surveyed named the cost of living as Jamaica’s biggest problem.</p>
+      <details class="cost-method"><summary>How we know</summary>
+        <p>The poll asked <q>What would you consider to be Jamaica’s biggest problem today?</q> Fieldwork ran 5–28 September 2026 among 1,568 registered voters islandwide. Nationwide reported a margin of error of ±2.5 percentage points. Its published reports omit recruitment, interview mode and weighting. The estimate applies to the national sample.</p>
+        <p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-cost-of-living-overtakes-crime-as-publics-biggest-concern/">Published question and responses</a> · <a href="https://nationwideradiojm.com/nnn-bluedot-poll-45-of-jamaicans-shun-political-affiliation/">Sample and fieldwork</a></p>
+      </details>
+      <details class="cost-method"><summary>Earlier household evidence · 2023</summary>
+        <p>In Jamaica’s 2023 AmericasBarometer, 52% answered yes to <q>In the past three months, because of a lack of money or other resources, did your household ever run out of food?</q></p>
+        <p>UWI interviewed 1,521 voting-age adults in English, face to face, from 7 July to 5 September 2023. The national probability sample used several stages across urban and rural areas. This older survey measured a household experience. The 2026 survey asked respondents to rank a national problem.</p>
+        <p><a href="https://www.vanderbilt.edu/cgd/wp-content/uploads/sites/157/lapop/ab2023/AB2023-Pulse-of-Democracy-final-20231127.pdf#page=48">LAPOP’s published result</a> · <a href="https://www.vanderbilt.edu/center-for-global-democracy/data/directory/?dset=1454">Questionnaire and sample design</a></p>
+      </details>
+    </section>
+    <section id="market" class="evidence-view" aria-labelledby="market-title">
+      <div class="market-spread">
+        <figure><img src="assets/images/kingston-market-1990.jpg" loading="lazy" alt="Bags of produce, vendors and shoppers at an open-air market in downtown Kingston." width="960" height="641">
+          <figcaption>Archive photograph · Downtown Kingston, 22 December 1990. <a href="https://commons.wikimedia.org/wiki/File:Downtown_market_Kingston_1990_(1).jpg">Gzzz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+        </figure>
+        <div class="market-copy"><p class="costs-tag">Local reporting · Kingston · July 2026</p><h2 id="market-title">Half a pound <br>at a time.</h2>
+          <p>Joy, a Coronation Market vendor, told <cite>The Sunday Gleaner</cite> that she sold some customers half-pounds of imported onions so they could buy what they could afford.</p>
+          <details class="cost-method"><summary>How we know</summary><p>Karen Madden reported from Coronation Market on 12 July 2026. Joy described her own customers and the higher cost of buying imported onions for her stall. The photograph shows downtown market life in 1990.</p><p><a href="https://jamaica-gleaner.com/article/news/20260712/bulb-blues-seasonal-reality-behind-jamaicas-onion-price-spike">Read Madden’s reporting in The Gleaner</a></p></details>
+        </div>
+      </div>
+      <section class="coverage-strip"><p class="costs-tag">What’s getting attention · 4 December 2026</p><h3>Two peppers, two directions</h3><p>The <cite>Jamaica Observer</cite> found higher Scotch bonnet prices and lower sweet pepper prices than the week before at Coronation Market.</p><details class="cost-method"><summary>How we know</summary><p>This comparison records one newsroom’s market visit in Kingston. It measures neither national opinion nor islandwide prices. <a href="https://www.jamaicaobserver.com/2026/12/04/market-bag-living-good-curry-ministry-national-security-peace/">The Observer’s market report</a></p></details></section>
+    </section>
+    <aside class="basket-action"><div><p class="costs-tag">For your next shop</p><h2>Compare a grocery basket.</h2><p>Choose items and outlets in the Consumer Affairs Commission’s survey, then check when each price was collected.</p></div><a href="https://www.cac.gov.jm/dev/SurveyEnquiry/GroceryBasket.php">Compare surveyed prices</a></aside>
+  </main>
+  <footer class="print-footer"><div class="print-wrap print-footer-inner"><a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a><p>An independent project by Kyle Hector</p><nav aria-label="Footer navigation"><a href="index.html#inside">The Book</a><a href="pulse.html">Jamaica Pulse</a><a href="index.html#jamaica-pulse">Culture</a><a href="politics.html">Politics</a></nav></div></footer>
+</body>
+</html>

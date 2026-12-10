@@ -1,0 +1,168 @@
+/* Interactive culture pages share the same paper, ink and masthead. */
+.print-decoder {
+  --text: var(--print-ink);
+  --muted: var(--print-muted);
+  --soft: var(--print-muted);
+  --line: var(--print-rule);
+  --gold: var(--print-red);
+  --gold-soft: #eed4b2;
+  --shadow: .27rem .27rem 0 var(--print-ink);
+  --radius-xl: 0px;
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-pill: 0px;
+  background: var(--print-grain) 0 0 / 4px 4px, var(--print-paper);
+  font-family: var(--print-body);
+}
+.print-decoder::before { content: none; }
+.print-decoder .page-shell, .print-carnival .page-shell { width: min(100% - 3.5rem, var(--print-width)); }
+.print-decoder .hero, .print-decoder .experience-shell,
+.print-decoder .stat-card, .print-decoder .start-card,
+.print-decoder .result-card, .print-decoder .status-card, .print-decoder .scenario-card {
+  background: var(--print-white);
+  border-color: var(--print-ink);
+  box-shadow: none;
+}
+.print-decoder .hero {
+  padding: clamp(.9rem, 3.4vw, 2.7rem);
+  background: var(--print-grain) 0 0 / 4px 4px, var(--print-gold);
+  border: 2px solid var(--print-ink);
+  box-shadow: var(--shadow);
+}
+.print-decoder .hero-copy h1,
+.print-decoder .start-card h2,
+.print-decoder .scenario-title,
+.print-decoder .result-card h2,
+.print-decoder .result-score,
+.print-decoder .result-cta strong,
+.print-decoder .stat-card strong {
+  font-family: var(--print-display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.print-decoder .hero-copy h1 { max-width: 10ch; font-size: clamp(3.6rem, 1.4rem + 7.7vw, 9rem); }
+.print-decoder .hero-note { background: #eee3c6 url("../images/decoder-tech-graphic.jpg") 56% center / cover; border-color: var(--print-ink); box-shadow: .28rem .28rem var(--print-ink); min-height: 16rem; }
+.print-decoder .hero-note::after { content: none; }
+.print-decoder .hero-note .mini-label { align-self: start; background: var(--print-ink); color: var(--print-paper); padding: .4rem .55rem; font-size: .66rem; }
+.print-decoder .button.primary, .print-decoder .advance-button { background: var(--print-ink); border-color: var(--print-ink); color: var(--print-white); }
+.print-decoder .button.secondary { border-color: var(--print-ink); background: var(--print-white); color: var(--print-ink); }
+.print-decoder .button:hover, .print-decoder .advance-button:hover { background: var(--print-red); color: var(--print-white); }
+.print-decoder .hero p { color: var(--print-ink); }
+.print-decoder .stat-card { border: 0; border-top: 1px solid var(--print-ink); background: none; padding: .75rem .15rem; }
+.print-decoder .experience-shell { border-top: 5px double var(--print-ink); margin-top: 1.75rem; }
+.print-decoder .start-screen.active { min-height: clamp(20rem, 35vw, 28rem); }
+.print-decoder .scenario-card { border-radius: 0; }
+.print-decoder .scenario-body { background: var(--print-white); }
+.print-decoder .scenario-card .card-meta, .print-decoder .swipe-pill { color: var(--print-paper); background: var(--print-ink); padding: .3rem .5rem; }
+.print-decoder .swipe-pill:first-child { background: var(--print-red); }
+.print-decoder .progress-track, .print-decoder .metric-pill, .print-decoder .chip { background: var(--print-paper); }
+.print-decoder .progress-fill { background: var(--print-green); }
+.print-decoder .signal-context, .print-decoder .reveal-status { background: #edd9ad; border-color: var(--print-rule); }
+.print-decoder .decision-button { background: #f1e5c9; border-color: var(--print-rule); }
+.print-decoder .decision-button strong { font-family: var(--print-body); }
+.print-decoder .decision-button:hover, .print-decoder .active-card.choice-left [data-choice="left"], .print-decoder .active-card.choice-right [data-choice="right"] { background: #f0d58a; border-color: var(--print-ink); }
+.print-decoder .reveal-block { background: #f1e5c9; border-color: var(--print-rule); }
+.print-decoder .reveal-block.emphasis { background: #efdaa6; border-color: var(--print-rule); }
+.print-decoder .result-cta { background: var(--print-green); color: var(--print-paper); border-color: var(--print-ink); box-shadow: none; }
+.print-decoder .result-cta p { color: var(--print-paper); }
+.print-decoder .result-cta .mini-label { color: var(--print-gold); }
+.print-decoder :is(.button, .decision-button, .advance-button):focus-visible { outline: 3px solid var(--print-red); outline-offset: 3px; }
+
+.print-carnival {
+  --carnival-accent: var(--print-green);
+  --ink: var(--print-ink);
+  --ink-soft: #4b402f;
+  --ink-faint: #53432c;
+  --accent-text: var(--carnival-accent);
+  --heading-gradient: none;
+  --meter-gradient: var(--carnival-accent);
+  --button-gradient: var(--carnival-accent);
+  --line: var(--print-rule);
+  --line-strong: var(--print-ink);
+  --shadow: none;
+  --shadow-soft: none;
+  --radius-xl: 0px;
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-pill: 0px;
+  background: var(--print-grain) 0 0 / 4px 4px, var(--print-paper);
+}
+.print-carnival[data-theme="carnival"] { --carnival-accent: var(--print-red); }
+.print-carnival::before, .print-carnival::after, .print-carnival .hero::after { content: none; }
+.print-carnival .page-shell { padding-top: 1rem; }
+.print-carnival .topbar {
+  position: static;
+  flex-direction: row;
+  padding: .6rem 0;
+  border: 0;
+  border-block: 1px solid var(--print-ink);
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  margin-bottom: .65rem;
+}
+.print-carnival .brand-kicker { color: var(--carnival-accent); font-weight: 600; }
+.print-carnival .theme-toggle, .print-carnival .button-secondary { background: var(--print-white); border-color: var(--print-ink); color: var(--print-ink); }
+.print-carnival .theme-toggle { min-width: 0; }
+.print-carnival .theme-toggle-kicker { color: var(--carnival-accent); }
+.print-carnival .theme-toggle::before { content: none; }
+.print-carnival .energy-ribbon {
+  padding: .48rem 0;
+  margin-bottom: 0;
+  border-color: var(--print-ink);
+  background: var(--carnival-accent);
+}
+.print-carnival .ribbon-track { flex-wrap: wrap; width: auto; gap: .25rem .65rem; animation: none; }
+.print-carnival .ribbon-chip { background: none; border: 0; padding: .2rem; color: var(--print-paper); gap: .35rem; white-space: normal; }
+.print-carnival .ribbon-chip strong { color: var(--print-paper); }
+.print-carnival .section-panel, .print-carnival .note-card {
+  background: var(--print-white);
+  border: 1px solid var(--print-ink);
+  backdrop-filter: none;
+}
+.print-carnival .energy-ribbon::before, .print-carnival .section-panel::before, .print-carnival .note-card::before, .print-carnival .signal-card::after { content: none; }
+.print-carnival .hero { background: var(--print-grain) 0 0 / 4px 4px, var(--print-gold); border-width: 2px; box-shadow: .32rem .32rem var(--print-ink); }
+.print-carnival .hero-copy h1 { font-size: clamp(3.7rem, 1.5rem + 6.7vw, 8.4rem); max-width: 10ch; }
+.print-carnival :is(.hero-copy h1, .section-copy h2, .closing-panel h2, .vibe-copy h2, .note-card h3, .sound-card h3) { color: var(--print-ink); background: none; font-weight: 900; text-transform: uppercase; }
+.print-carnival :is(.eyebrow, .section-tag, .mini-tag, .signal-label, .beacon-label, .sound-index, .note-index, .sound-link, .result-value, .sound-note) { color: var(--carnival-accent); }
+.print-carnival .button-primary { background: var(--carnival-accent); border-color: var(--carnival-accent); color: var(--print-white); }
+.print-carnival .button:hover, .print-carnival .theme-toggle:hover { background: var(--print-ink); color: var(--print-white); }
+.print-carnival .theme-toggle:hover .theme-toggle-kicker { color: var(--print-gold); }
+.print-carnival .hero-note, .print-carnival .results-panel, .print-carnival .signal-card, .print-carnival .photo-context-copy,
+.print-carnival .sound-card:nth-child(n), .print-carnival .note-card:nth-child(n), .print-carnival .vibe-option:nth-child(n) {
+  background: var(--print-paper); border-color: var(--print-ink);
+}
+.print-carnival .hero-note { padding: .8rem; border-radius: 0; }
+.print-carnival .hero-image-frame, .print-carnival .photo-context-main { border: 1px solid var(--print-ink); }
+.print-carnival .hero-image-frame::after { content: none; }
+.print-carnival :is(.hero-image-frame, .photo-context-main) img { filter: saturate(.79) contrast(1.12); }
+.print-carnival :is(.hero-beacon, .signal-meta, .heat-pill, .hero-stat, .aspect-chip, .chip-list li, .strip-item, .note-pill, .result-chip, .context-pill) { background: #f1e1ba; border-color: var(--print-rule); color: var(--print-ink); }
+.print-carnival .vibe-option.is-selected { background: var(--print-gold); border-color: var(--print-ink); box-shadow: 0 0 0 2px var(--print-ink); }
+.print-carnival :is(.meter-track, .result-bar) { background: #dfc994; border-color: var(--print-rule); }
+.print-carnival .meter-marker { background: var(--print-ink); border-color: var(--print-white); }
+.print-carnival .meter-track::before, .print-carnival .meter-track::after { animation: none; }
+.print-carnival :is(.button, .theme-toggle, .vibe-option):focus-visible { outline: 3px solid var(--print-red); outline-offset: 3px; }
+
+.print-receipt { min-height: 100svh; display: flex; flex-direction: column; }
+.receipt {
+  width: min(100% - 2rem, 48rem);
+  margin-block: clamp(1.5rem, 6vw, 5rem);
+  padding: clamp(1.2rem, 4vw, 3rem);
+  border: 2px solid var(--print-ink);
+  box-shadow: .38rem .38rem var(--print-ink);
+  background: var(--print-white);
+  overflow-wrap: anywhere;
+}
+.receipt-label, .receipt .footer-note { font: 600 .77rem/1.4 var(--print-mono); text-transform: uppercase; }
+.receipt-label { border-bottom: 5px double var(--print-ink); padding-bottom: .6rem; }
+.receipt h1 { font: 900 clamp(3.4rem, 1.3rem + 5vw, 7rem)/.86 var(--print-display); text-transform: uppercase; margin-block: .5em .3em; }
+.receipt .btn-primary { display: inline-block; background: var(--print-ink); color: var(--print-white); padding: .65rem .9rem; font-weight: 700; text-decoration: none; }
+.receipt .btn-primary:hover { background: var(--print-red); }
+.receipt .footer-note { border-top: 1px solid var(--print-ink); margin: 1.1rem 0 0; padding: .65rem 0 0; }
+.print-receipt .print-footer { margin-top: auto; }
+
+@media (max-width: 44rem) {
+  .print-decoder .page-shell, .print-carnival .page-shell { width: calc(100% - 1.5rem); }
+  .print-decoder .hero-copy h1 { font-size: clamp(3.25rem, 1.3rem + 10vw, 5.6rem); }
+  .print-carnival .hero-copy h1 { font-size: clamp(3.3rem, 1.3rem + 10vw, 5.6rem); }
+}

@@ -1,0 +1,72 @@
+.space-main { max-width: 82rem; padding-block: clamp(1.4rem, 5vw, 4.3rem) 3.25rem; }
+.space-main a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.space-main h1, .space-main h2, .space-main h3, .space-main p, .space-main figure { margin: 0; }
+.space-lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "map heading" "map intro"; gap: .9rem clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
+.space-heading { grid-area: heading; }
+.space-kicker, .space-label, .space-map figcaption, .space-timeline time { font: 600 .75rem/1.45 var(--print-mono); }
+.space-kicker, .space-label { text-transform: uppercase; letter-spacing: .055em; }
+.space-kicker { color: var(--print-muted); }
+.space-heading h1 { margin-top: .7rem; font: 900 clamp(3.25rem, 6.1vw, 6.3rem)/.84 var(--print-display); text-transform: uppercase; letter-spacing: -.035em; }
+.space-heading h1 em { font: italic 400 .94em/.95 var(--print-serif); text-transform: none; letter-spacing: -.04em; color: var(--print-green); }
+.space-map { grid-area: map; align-self: start; background: var(--print-white); border-block: 2px solid var(--print-ink); }
+.space-map img { display: block; width: 100%; height: auto; }
+.space-map figcaption { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .24rem .8rem; border-top: 1px solid var(--print-rule); padding: .57rem .8rem; color: var(--print-ink); font-size: .72rem; }
+.space-map figcaption a { font-family: var(--print-body); font-weight: 500; }
+.space-intro { grid-area: intro; }
+.space-takeaway { max-width: 22em; font: 400 clamp(1.45rem, 2.15vw, 2.4rem)/1.11 var(--print-serif); }
+.space-label { margin-top: 1.3rem !important; }
+.space-hours { margin: .4rem 0 .6rem; width: 100%; }
+.space-hours > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .5rem; padding: .44rem 0; border-top: 1px solid var(--print-rule); }
+.space-hours dt { font-weight: 700; }
+.space-hours dd { margin: 0; font-size: .9rem; }
+.space-hours dd b { display: inline-block; margin-left: .25rem; }
+.space-address { max-width: 40ch; font-size: .9rem; line-height: 1.4; }
+.space-directions { display: inline-block; padding-block: .55rem; font-weight: 700; }
+.space-method { border-top: 1px solid var(--print-rule); margin-top: .4rem; }
+.space-method summary { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .65rem .1rem; min-height: 2.8rem; list-style: none; width: 100%; cursor: pointer; font: 600 .77rem/1.4 var(--print-mono); text-transform: uppercase; }
+.space-method summary::-webkit-details-marker { display: none; }
+.space-method summary::after { content: "+"; font: 600 1.2rem/1 var(--print-mono); }
+.space-method[open] summary::after { content: "−"; }
+.space-method p, .space-evidence { color: var(--print-muted); font-size: .9rem; line-height: 1.55; }
+.space-method p + p { margin-top: .5rem; }
+.space-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .65rem 0; font-size: .85rem; }
+.space-history { margin-block: clamp(2.25rem, 5.2vw, 5rem); }
+.space-main h2 { font: 800 clamp(2.1rem, 4.6vw, 4rem)/.97 var(--print-display); text-transform: uppercase; letter-spacing: -.018em; }
+.space-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 1.5rem 0 1.4rem; padding: 0; }
+.space-timeline li { position: relative; padding: .95rem clamp(.7rem, 1.75vw, 1.6rem) 0 0; border-top: 2px solid #546955; }
+.space-timeline li::before { content: ""; position: absolute; inset: -.37rem auto auto 0; width: .66rem; height: .66rem; background: var(--print-green); border-radius: 50%; }
+.space-timeline time { color: var(--print-muted); text-transform: uppercase; }
+.space-timeline h3 { margin: .38rem 0 .5rem; max-width: 12em; font: 800 clamp(1.4rem, 2.2vw, 1.85rem)/1.02 var(--print-display); }
+.space-timeline p, .space-followup, .space-action p { font-size: .98rem; line-height: 1.5; }
+.space-followup { padding: .7rem 0; border-top: 1px solid var(--print-rule); color: var(--print-muted); max-width: 80ch; }
+.space-followup strong { display: block; color: var(--print-ink); }
+.space-history-method { max-width: 80ch; }
+.space-evidence { margin: 0; padding: 0 0 .5rem 1.1rem; }
+.space-evidence li { margin-bottom: .55rem; }
+.space-evidence span { display: block; }
+.space-action { display: flex; align-items: center; justify-content: space-between; gap: 1.3rem 3rem; padding: clamp(1rem, 3.3vw, 2.4rem); background: var(--print-green); color: var(--print-white); border-top: .35rem solid var(--print-gold); }
+.space-action h2 { font-size: clamp(1.95rem, 3.2vw, 2.8rem); }
+.space-action p { max-width: 55ch; margin-top: .45rem; }
+.space-action .space-action-link { display: inline-flex; justify-content: center; flex-shrink: 0; align-items: center; min-height: 2.8rem; padding: .65rem .85rem; background: var(--print-gold); color: var(--print-ink); font-weight: 700; }
+.space-action :focus-visible { outline-color: var(--print-white); }
+@media (max-width: 60rem) and (min-width: 45.01rem) {
+  .space-lead { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .75rem 1.3rem; }
+  .space-timeline { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem 0; }
+}
+@media (max-width: 45rem) {
+  .space-main { padding-block: 1.25rem 2rem; }
+  .space-lead { grid-template-areas: "heading" "map" "intro"; grid-template-rows: auto; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .space-heading h1 { font-size: clamp(3.25rem, 11.3vw, 5.7rem); line-height: .95; margin-top: .4rem; }
+  .space-heading h1 br { display: none; }
+  .space-map figcaption { padding-inline: .45rem; font-size: .66rem; }
+  .space-takeaway { max-width: 28em; font-size: 1.65rem; }
+  .space-label { margin-top: .9rem !important; }
+  .space-hours dd { font-size: .95rem; }
+  .space-timeline { display: block; margin: 1.15rem 0 .8rem .28rem; }
+  .space-timeline li { border: 0; border-left: 2px solid #546955; padding: 0 0 1.15rem 1.1rem; }
+  .space-timeline li:last-child { border-left-color: transparent; padding-bottom: .4rem; }
+  .space-timeline li::before { inset: .26rem auto auto -.405rem; }
+  .space-timeline h3 { max-width: 100%; font-size: 1.55rem; margin: .15rem 0 .16rem; }
+  .space-action { display: block; }
+  .space-action .space-action-link { margin-top: .95rem; }
+}

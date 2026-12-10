@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --print-paper: #eee3c6;
+  --print-white: #faf1d7;
+  --print-ink: #201c17;
+  --print-muted: #564b37;
+  --print-rule: #968360;
+  --print-gold: #f3c344;
+  --print-red: #912d23;
+  --print-green: #263b2e;
+  --print-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --print-serif: "Instrument Serif", Georgia, serif;
+  --print-mono: "IBM Plex Mono", Consolas, monospace;
+  --print-body: "DM Sans", system-ui, sans-serif;
+  --print-grain: radial-gradient(circle at 1px 1px, #3a29131b .5px, transparent .65px);
+  --print-width: 82rem;
+}
+
+.print-site {
+  margin: 0;
+  color: var(--print-ink);
+  background: var(--print-grain) 0 0 / 4px 4px, var(--print-paper);
+  font-family: var(--print-body);
+}
+.print-site, .print-site *, .print-site *::before, .print-site *::after { box-sizing: border-box; }
+.print-wrap { width: min(100% - 3.5rem, var(--print-width)); margin-inline: auto; }
+.print-site :focus-visible { outline: 3px solid #a32d22; outline-offset: 3px; }
+.print-masthead :focus-visible, .print-footer :focus-visible { outline-color: var(--print-gold); }
+.print-skip {
+  position: absolute;
+  inset: .4rem auto auto .5rem;
+  z-index: 5;
+  transform: translateY(-175%);
+  color: var(--print-ink);
+  background: var(--print-gold);
+  padding: .55rem .8rem;
+}
+.print-skip:focus { transform: none; }
+
+.print-masthead, .print-footer {
+  background: var(--print-ink);
+  color: var(--print-paper);
+}
+.print-masthead { border-bottom: 5px solid var(--print-gold); }
+.masthead-inner, .print-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem 1.5rem;
+}
+.masthead-inner { min-height: 4.85rem; padding-block: .65rem; }
+.print-wordmark {
+  display: inline-grid;
+  align-content: center;
+  flex: none;
+  font-family: var(--print-display);
+  text-transform: uppercase;
+  line-height: .86;
+  text-decoration: none;
+  color: var(--print-paper);
+}
+.print-wordmark span { font-size: .83rem; font-weight: 700; letter-spacing: .07em; }
+.print-wordmark strong { font-size: 2.25rem; font-weight: 900; color: var(--print-gold); }
+.print-masthead nav, .print-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem clamp(.75rem, 3vw, 2.4rem);
+}
+.print-masthead nav a, .print-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  font: 600 .79rem/1.2 var(--print-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--print-paper);
+}
+.print-masthead nav a[aria-current], .print-masthead nav a:hover, .print-footer nav a:hover {
+  color: var(--print-gold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .38em;
+}
+.masthead-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  flex: none;
+  padding: .44rem .82rem;
+  text-decoration: none;
+  font: 600 .78rem/1.25 var(--print-mono);
+  text-transform: uppercase;
+  color: var(--print-ink);
+  background: var(--print-gold);
+  border: 1px solid var(--print-gold);
+}
+.masthead-buy:hover { color: var(--print-gold); background: var(--print-ink); }
+.print-footer { border-top: 5px solid var(--print-gold); }
+.print-footer-inner { flex-wrap: wrap; padding-block: 1.5rem; }
+.print-footer p { margin: 0; color: var(--print-paper); font-size: .86rem; }
+
+@media (max-width: 44rem) {
+  .print-wrap { width: calc(100% - 1.5rem); }
+  .masthead-inner { flex-wrap: wrap; gap: .45rem .8rem; padding-bottom: .1rem; }
+  .print-masthead nav { order: 3; flex-basis: 100%; gap: .4rem 1.4rem; border-top: 1px solid #eee3c669; }
+  .print-wordmark strong { font-size: 1.9rem; }
+  .print-footer { margin-top: 1rem; }
+}

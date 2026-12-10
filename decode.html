@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Jamaican Signal Decoder | The Psychology of Jamaicans</title>
   <meta name="description" content="Read real Jamaican social situations, unlock the hidden meaning, and sharpen how you read respect, tone, pressure, timing, and social signals."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+
+
   <style>
     :root{
       --bg:#09110e;
@@ -343,65 +343,37 @@
       *,*::before,*::after{animation:none !important;transition:none !important}
     }
   </style>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/print-features.css">
+  <link rel="stylesheet" href="assets/css/culture-reading.css">
 </head>
-<body>
-  <div class="page-shell">
-    <div class="topbar">
-      <a class="home-link" href="index.html" aria-label="Back to homepage">Back to homepage</a>
+<body class="print-site print-decoder">
+  <a class="print-skip" href="#main">Skip to content</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse" aria-current="true">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+      <a class="masthead-buy" href="index.html#buy">Get the book</a>
     </div>
-
-    <section class="hero" aria-labelledby="page-title">
+  </header>
+  <main class="page-shell" id="main">
+    <section class="hero active" id="start-screen" aria-labelledby="page-title">
       <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Swipe decoder</span>
-          <h1 id="page-title">Read the signal before the room reads you.</h1>
-          <p>Move through real Jamaican situations, make your read, and unlock what was really happening beneath the words.</p>
-          <div class="hero-actions">
-            <button class="button primary" id="hero-start-button" type="button">Enter the signal deck</button>
-            <a class="button secondary" href="index.html#buy">Get the full guide</a>
-          </div>
+        <div class="decoder-example"><span class="eyebrow">From the first situation</span><blockquote>“Mi soon forward.”</blockquote><p>A friend texts this after you say you’re outside.</p></div>
+        <div class="hero-copy"><span class="eyebrow">Culture / Signal Decoder</span><h1 id="page-title">Read the room.</h1>
+          <p>Choose what the line means, then try five more situations from the book.</p>
+          <div class="hero-actions"><button class="button primary" id="hero-start-button" type="button">Start the six situations</button></div>
+          <details class="culture-method"><summary>How we know</summary><p>Each explanation reflects Kyle Hector’s reading of a scene in Volume One. Tone, relationships and setting can change what a phrase means.</p></details>
         </div>
-
-        <aside class="hero-note" aria-label="What this experience is">
-          <span class="mini-label">Signal archive sample</span>
-          <strong>This is discovery, not grading.</strong>
-          <p>Each card is built from real Jamaican pressure, respect, timing, tone, links, and visibility.</p>
-        </aside>
-      </div>
-
-      <div class="stats-grid" aria-label="Experience highlights">
-        <article class="stat-card">
-          <strong>6</strong>
-          <span>social signal cards</span>
-        </article>
-        <article class="stat-card">
-          <strong>Read</strong>
-          <span>swipe or tap the meaning that feels true</span>
-        </article>
-        <article class="stat-card">
-          <strong>Unlock</strong>
-          <span>the hidden meaning after every read</span>
-        </article>
       </div>
     </section>
-
-    <main class="experience-shell" aria-live="polite">
-      <section class="screen start-screen active" id="start-screen">
-        <div class="start-card">
-          <span class="section-tag">Signal deck</span>
-          <h2>Read the room. Then see the deeper signal.</h2>
-          <p style="margin-top:1rem;">You will get one Jamaican social moment at a time. Make your read first. The hidden meaning opens straight after.</p>
-          <div class="chip-row">
-            <span class="chip">Swipe or tap</span>
-            <span class="chip">Built from lived behaviour</span>
-            <span class="chip">Pulled from the archive</span>
-          </div>
-          <div class="button-row" style="justify-content:center;margin-top:1.4rem;">
-            <button class="button primary" id="start-button" type="button">Start the deck</button>
-          </div>
-        </div>
-      </section>
-
+    <div class="experience-shell" hidden>
       <section class="screen play-screen" id="play-screen">
         <div class="status-row">
           <div class="status-card">
@@ -443,15 +415,23 @@
           </div>
         </div>
 
-        <div class="result-cta">
-          <span class="mini-label">Go deeper</span>
-          <strong>This deck is only one slice of the archive.</strong>
-          <p>The full guide keeps going into respect, links, tone, pressure, safety, trust, and the unwritten rules behind how people really move in Jamaica.</p>
-          <a class="button primary" href="index.html#buy">Unlock the full read</a>
-        </div>
       </section>
-    </main>
-  </div>
+    </div>
+  </main>
+
+
+  <footer class="print-footer">
+    <div class="print-wrap print-footer-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <p>An independent project by Kyle Hector</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="assets/js/cultural-signals.js"></script>
   <script>
@@ -461,7 +441,8 @@
     const startScreen = document.getElementById("start-screen");
     const playScreen = document.getElementById("play-screen");
     const resultScreen = document.getElementById("result-screen");
-    const startButton = document.getElementById("start-button");
+    const experience = document.querySelector(".experience-shell");
+    const scrollStyle = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     const heroStartButton = document.getElementById("hero-start-button");
     const restartButton = document.getElementById("restart-button");
     const progressLabel = document.getElementById("progress-label");
@@ -497,6 +478,7 @@
     function setActiveScreen(target) {
       [startScreen, playScreen, resultScreen].forEach((screen) => {
         screen.classList.toggle("active", screen === target);
+        screen.hidden = screen !== target;
       });
     }
 
@@ -688,7 +670,8 @@
       }
 
       scheduleStackHeightSync();
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      card.querySelector("[data-advance]")?.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: scrollStyle(), block: "nearest" });
     }
 
     function handleChoice(choice) {
@@ -800,7 +783,8 @@
       resultMissed.textContent = `${getMissedCount()} still hidden`;
 
       setActiveScreen(resultScreen);
-      resultScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+      restartButton.focus({ preventScroll: true });
+      resultScreen.scrollIntoView({ behavior: scrollStyle(), block: "start" });
     }
 
     function advanceScenario() {
@@ -814,7 +798,8 @@
       state.currentIndex += 1;
       state.locked = false;
       renderScenario();
-      playScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+      playScreen.querySelector("[data-choice]")?.focus({ preventScroll: true });
+      playScreen.scrollIntoView({ behavior: scrollStyle(), block: "start" });
     }
 
     function startExperience() {
@@ -826,13 +811,15 @@
       state.locked = false;
       state.dragging = null;
 
+      experience.hidden = false;
       setActiveScreen(playScreen);
       renderScenario();
-      playScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+      playScreen.querySelector("[data-choice]")?.focus({ preventScroll: true });
+      playScreen.scrollIntoView({ behavior: scrollStyle(), block: "start" });
     }
 
     document.addEventListener("keydown", (event) => {
-      if (!playScreen.classList.contains("active")) return;
+      if (!playScreen.classList.contains("active") || !playScreen.contains(event.target)) return;
 
       if (!state.locked && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
         event.preventDefault();
@@ -845,7 +832,6 @@
       }
     });
 
-    startButton.addEventListener("click", startExperience);
     heroStartButton.addEventListener("click", startExperience);
     restartButton.addEventListener("click", startExperience);
     window.addEventListener("resize", syncStackHeight);

@@ -1,0 +1,82 @@
+/* Common print furniture for the Pulse front page and the evidence notes. */
+.front-dateline, .hub-mast, .front-quick, .hub-beach figcaption, .edition-note { border-color: var(--print-rule); }
+.front-dateline, .hub-mast { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.front-dateline { margin-top: 1.3rem; padding-block: .4rem; border-block: 1px solid var(--ink); font: 600 .76rem/1.4 var(--mono); text-transform: uppercase; }
+.front-cover { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-areas: "title chart" "deck chart"; gap: .9rem clamp(1rem, 5vw, 5rem); padding: clamp(1rem, 2.5vw, 2.5rem) 0; align-items: center; }
+.front-head { grid-area: title; align-self: end; }
+.front-head h1 { font-size: clamp(4.85rem, 9.5vw, 10rem); letter-spacing: -.035em; margin-top: .35rem; }
+.front-head h1 em, .pulse-hub h1 em, .pulse-hub h2 em { font: italic 400 1.04em/.83 var(--serif); letter-spacing: -.055em; text-transform: none; }
+.front-cover > figure { grid-area: chart; }
+.front-deck { grid-area: deck; align-self: start; }
+.front-deck > p, .hub-price-reading > p:not(.kicker), .hub-beach > div > p:not(.kicker) { font: 400 clamp(1.35rem, 1.8vw, 1.85rem)/1.13 var(--serif); max-width: 35ch; }
+.front-deck .actions, .hub-price-reading .button { margin-top: .95rem; }
+.front-quick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.2rem; padding: .42rem 0; border-block: 3px double var(--ink); }
+.front-quick a { padding: .45rem 0; font: 600 .8rem/1.2 var(--mono); text-underline-offset: .25em; }
+.index-preview { min-width: 0; margin: 0; padding: clamp(1.1rem, 2.7vw, 2.45rem); color: #fff3d7; background: radial-gradient(#eee3c616 .75px, transparent .8px) 0 0/4px 4px, #273b4c; border: 1px solid var(--ink); }
+.index-preview figcaption { font: 800 clamp(1.45rem, 2.65vw, 2.5rem)/1 var(--display); }
+.index-preview figcaption small { display: block; margin-top: .5rem; font: 500 .76rem/1.3 var(--mono); color: #ece0c2; }
+.index-preview [data-price-preview] { margin-top: clamp(.8rem, 2.6vw, 2.4rem); }
+.index-preview svg { display: block; width: 100%; height: auto; overflow: visible; }
+.preview-grid { stroke: #e2d9c952; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.preview-axis { font: 11px var(--mono); fill: #ece0c2; }
+.preview-value { font: 800 16px var(--display); fill: #fff3d7; }
+.preview-segment { stroke: #f6ce67; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.preview-point { fill: #f6ce67; stroke: #273b4c; stroke-width: 1.5; }
+.know { margin-top: .65rem; max-width: 75ch; color: inherit; font: 400 .87rem/1.55 var(--print-body); }
+.know summary { width: fit-content; cursor: pointer; min-height: 2.35rem; padding-block: .48rem; font-weight: 680; text-decoration: underline; text-underline-offset: .22em; }
+.know summary::marker { color: currentColor; }
+.know p + p { margin-top: .4rem; }
+.know a { text-underline-offset: .19em; }
+.know[open] { padding-bottom: .6rem; }
+.pulse-hub { padding-block: 1.3rem 3rem; }
+.hub-mast { border-block: 3px double var(--ink); padding-block: clamp(.7rem,1.8vw,1.45rem); }
+.hub-mast h1 { font-size: clamp(4.1rem, 8.2vw, 8.3rem); letter-spacing: -.03em; }
+.hub-price, .hub-beach, .hub-directory { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); align-items: center; gap: clamp(1rem,4vw,4.2rem); padding-block: clamp(1.15rem, 3vw, 2.7rem); }
+.pulse-hub h2 { margin-block: .35rem .65rem; font-size: clamp(3.15rem, 5.6vw, 6rem); }
+.hub-beach { border-block: 1px solid var(--ink); grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); grid-template-areas: "story map"; }
+.hub-beach > div { grid-area: story; }
+.hub-beach > figure { grid-area: map; }
+.hub-beach img { display: block; height: auto; width: 100%; max-height: 27rem; border: 1px solid var(--line); background: var(--page); object-fit: contain; }
+.hub-beach figcaption { font: .67rem/1.4 var(--mono); margin-top: .3rem; }
+.hub-directory { grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); align-items: start; }
+.hub-directory h2 { font-size: clamp(2.5rem,3.2vw,3.7rem); }
+.hub-directory nav { display: grid; }
+.hub-directory nav a { width: fit-content; padding: .33rem 0; text-underline-offset: .22em; font-weight: 600; }
+.pulse-hub .pulse-metrics { margin: .6rem 0; padding: .5rem 0; border-block: 1px solid var(--line); }
+.pulse-hub .pulse-metrics dd { color: var(--ink); }
+.edition-note { border-top: 1px solid var(--line); padding-top: .8rem; font-size: .83rem; color: var(--muted); }
+.hub-enterprise { padding-block: clamp(1.2rem,3vw,2.8rem); border-top: 3px double var(--ink); }
+.hub-enterprise h2 { font-size: clamp(2.65rem,4.4vw,4.8rem); }
+.customer-journey { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 1.2rem 0; padding: 0; list-style: none; counter-reset: customer; }
+.customer-journey li { counter-increment: customer; padding: .6rem 1rem .35rem 0; border-top: 2px solid var(--ink); }
+.customer-journey li::before { content: counter(customer); display: inline-grid; place-items: center; width: 1.5rem; aspect-ratio: 1; background: var(--ink); color: var(--paper); border-radius: 50%; font: 600 .75rem var(--mono); }
+.customer-journey h3 { margin: .45rem 0 .15rem; font: 800 1.65rem/1 var(--display); }
+.customer-journey p, .customer-case { max-width: 64ch; font-size: .95rem; }
+.customer-case strong { display: block; }
+.print-home .feature-figure { order: -1; }
+.print-home .story-grid { margin-block: .8rem; }
+.print-home #book-title { margin: 0; }
+@media (max-width: 44rem) {
+  .front-dateline { margin-top: .75rem; font-size: .66rem; }
+  .front-cover, .hub-price, .hub-beach, .hub-directory { grid-template-columns: minmax(0,1fr); }
+  .front-cover { grid-template-areas: "title" "chart" "deck"; gap: .9rem; }
+  .front-head h1 { font-size: clamp(3.8rem,15vw,6rem); }
+  .front-head h1 br { display: none; }
+  .front-head h1 em::before { content: " "; }
+  .front-deck > p { max-width: 41ch; }
+  .front-quick { justify-content: start; gap: 0 1rem; }
+  .front-quick a { font-size: .73rem; min-height: 2.35rem; }
+  .hub-mast { flex-wrap: wrap; gap: .45rem; }
+  .hub-mast h1 { font-size: clamp(3.65rem,15vw,6rem); }
+  .hub-beach { grid-template-areas: "map" "story"; }
+  .hub-directory { gap: 1.6rem; }
+  .hub-directory nav { grid-template-columns: 1fr 1fr; }
+  .hub-directory nav a { min-height: 2.6rem; }
+  .index-preview [data-price-preview] { margin-top: .7rem; }
+  .customer-journey { grid-template-columns: 1fr; gap: .5rem; }
+  .customer-journey li { border: 0; position: relative; padding: .25rem 0 .65rem 2.2rem; }
+  .customer-journey li::before { position: absolute; left: 0; top: .2rem; }
+  .customer-journey h3 { margin-top: 0; }
+  .preview-axis { font-size: 14px; }
+  .preview-value { font-size: 18px; }
+}
