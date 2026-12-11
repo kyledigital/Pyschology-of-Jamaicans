@@ -8,7 +8,8 @@
 .front-head h1 em, .pulse-hub h1 em, .pulse-hub h2 em { font: italic 400 1.04em/.83 var(--serif); letter-spacing: -.055em; text-transform: none; }
 .front-cover > figure { grid-area: chart; }
 .front-deck { grid-area: deck; align-self: start; }
-.front-deck > p, .hub-price-reading > p:not(.kicker), .hub-beach > div > p:not(.kicker) { font: 400 clamp(1.35rem, 1.8vw, 1.85rem)/1.13 var(--serif); max-width: 35ch; }
+.front-deck > p { font: 450 clamp(1.06rem, 1.35vw, 1.32rem)/1.5 var(--print-body); max-width: 40ch; }
+.hub-price-reading > p:not(.kicker), .hub-beach > div > p:not(.kicker) { font: 400 clamp(1.35rem, 1.8vw, 1.85rem)/1.13 var(--serif); max-width: 35ch; }
 .front-deck .actions, .hub-price-reading .button { margin-top: .95rem; }
 .front-quick { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.2rem; padding: .42rem 0; border-block: 3px double var(--ink); }
 .front-quick a { padding: .45rem 0; font: 600 .8rem/1.2 var(--mono); text-underline-offset: .25em; }
