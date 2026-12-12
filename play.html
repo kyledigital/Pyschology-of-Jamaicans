@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#213e41">
+  <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/play.html">
+  <meta name="description" content="Take a five-stop trip through Jamaica. Pick an answer, discover a story and collect a passport stamp.">
+  <title>Island Passport | Jamaica Pulse</title>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/play.css">
+  <script src="assets/play.js" defer></script>
+</head>
+<body class="print-site passport">
+  <a class="print-skip" href="#passport">Skip to the game</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="alive/">Jamaica Alive</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="jamaican.html">Culture quiz</a>
+      </nav>
+      <a class="masthead-buy" href="index.html#preview">Chapter 24</a>
+    </div>
+  </header>
+  <main id="passport" tabindex="-1">
+    <div class="journal">
+      <div class="left">
+        <header class="cover">
+          <p class="mono"><span>Jamaica</span> <span>Field notes <span id="edition">01</span></span></p>
+          <h1>Island <em>Passport</em></h1>
+          <p>Five stops. Take a guess to earn each stamp.</p>
+        </header>
+        <figure id="postcard">
+          <div class="scene">
+            <img id="scene-image" src="assets/images/jamaica-plate.svg" alt="An illustrated plate of smoky chicken, rice and sides">
+            <div class="cancel" hidden aria-hidden="true"><span>Jamaica</span><b>★</b><span>Stamped</span></div>
+          </div>
+          <figcaption><span id="where">Boston Bay, Portland</span><small id="post-no">01 / 05</small></figcaption>
+        </figure>
+        <nav id="stamps" aria-label="Stamp album" hidden>
+          <div class="mono"><span id="progress">0 of 5 stamps</span><button type="button" id="album" hidden>View album</button></div>
+          <div id="stamp-list"></div>
+        </nav>
+      </div>
+      <section class="right" aria-label="Play Island Passport">
+        <div id="activity"></div>
+        <noscript>
+          <h2>Explore the island</h2>
+          <p>Turn on JavaScript to collect stamps. You can still visit all five stops.</p>
+          <a href="market.html#eat">Food stops</a>
+          <a href="alive/?view=wild">Wildlife</a>
+          <a href="alive/?view=towns">Town guide</a>
+          <a href="life-costs.html#food-shop">Grocery prices</a>
+          <a href="index.html#preview">From chapter 24</a>
+        </noscript>
+      </section>
+    </div>
+    <footer class="notices">
+      <p id="saved"></p>
+      <button id="reset" type="button" hidden>Reset passport</button>
+    </footer>
+    <nav class="notices" style="margin-top:0" aria-label="More stops">
+      <a href="jamaican.html" style="color:inherit">Play How Jamaican are you?</a>
+      <a href="market.html" style="color:inherit">Market day</a>
+    </nav>
+    <dialog id="reset-prompt" aria-labelledby="reset-title">
+      <h2 id="reset-title">Start over?</h2>
+      <p>This clears your stamps for this trip on this browser.</p>
+      <form method="dialog">
+        <button value="keep" autofocus>Keep playing</button>
+        <button value="clear" class="next">Clear stamps</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

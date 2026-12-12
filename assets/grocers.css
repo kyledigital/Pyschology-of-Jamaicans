@@ -1,0 +1,47 @@
+#specialty-grocers {
+  --gr-dark:#33304a;
+  --gr-spice:#8e3224;
+  --gr-cream:#fff3d3;
+  border-top:1px solid var(--print-rule);padding-top:1.5rem;margin-top:1.6rem;
+  scroll-margin-top:1rem;
+}
+#specialty-grocers p,#specialty-grocers h3,#specialty-grocers h4 {margin:0}
+#specialty-grocers .gr-heading{display:flex;align-items:end;justify-content:space-between;gap:.65rem 1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+#specialty-grocers #grocer-title {margin-top:.3rem;font:900 clamp(2.35rem,4.5vw,4.5rem)/1 var(--print-display);text-transform:uppercase;letter-spacing:-.025em}
+#grocer-title em{font:italic 400 1.09em/.94 var(--print-serif);color:var(--gr-spice);text-transform:none}
+#specialty-grocers .gr-intro {max-width:39ch;font-size:1rem;line-height:1.4}
+.gr-bench{display:grid;grid-template-columns:26% minmax(0,1fr);background:var(--print-grain) 0 0/5px 5px,var(--gr-cream);border:1.5px solid var(--gr-dark)}
+.gr-picture{background:var(--print-grain) 0 0/4px 4px,#f7c555;border-right:1px solid var(--gr-dark);display:grid;place-items:center;overflow:hidden}
+.gr-picture img{display:block;width:min(100%,350px);height:auto}
+.gr-guide{min-width:0;padding:clamp(.85rem,1.55vw,1.4rem);align-self:center}
+.gr-options{display:flex;flex-wrap:wrap;gap:.35rem}
+.gr-options button{border:1px solid var(--gr-dark);background:transparent;color:var(--gr-dark);padding:.45rem .8rem;min-height:44px;cursor:pointer;font:700 .99rem/1.15 var(--print-body);flex:auto;touch-action:manipulation}
+.gr-options button:hover{background:#ffdf8c}
+.gr-options button[aria-pressed=true]{background:var(--gr-dark);color:var(--gr-cream);box-shadow:inset 0 -4px #e9a548}
+#grocer-match{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(.85rem,1.55vw,1.4rem);margin-top:1.25rem;align-items:start}
+#grocer-match h4{font:800 clamp(1.65rem,2.6vw,2.45rem)/1.03 var(--print-display);color:var(--gr-dark);letter-spacing:-.015em}
+#grocer-match p{line-height:1.36;font:500 1rem/1.36 var(--print-body);margin-top:.48rem}
+#grocer-match a{color:var(--gr-spice);font-weight:750;display:inline-flex;align-items:center;text-underline-offset:3px;min-height:34px}
+.gr-sources{font-size:.875rem;display:flex;gap:0 .75rem;flex-wrap:wrap;margin-top:.25rem}
+.gr-location{border-left:1px dashed #987852;padding-left:1.3rem}
+.gr-location label{display:grid;gap:.3rem;font:600 .78rem/1.2 var(--print-mono)}
+.gr-location select{min-width:0;max-width:100%;border:1px solid var(--gr-dark);background-color:#fffcf2;color:var(--gr-dark);min-height:44px;padding:.4rem .5rem;font:700 1rem/1.2 var(--print-body);cursor:pointer}
+#grocer-match .gr-address p{font-size:.99rem;font-weight:650}
+#specialty-grocers .gr-credit{margin-top:.6rem;font:500 .84rem/1.4 var(--print-body);color:var(--print-muted)}
+@media(max-width:960px){
+  .gr-bench{grid-template-columns:22% minmax(0,1fr)}
+  .gr-options button{font-size:.91rem;padding:.4rem .55rem}
+  .gr-location{padding-left:.9rem}
+  #grocer-match{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .gr-bench{display:block}
+  .gr-picture{height:8.5rem;border-right:0;border-bottom:1px solid var(--gr-dark)}
+  .gr-picture img{width:auto;height:8.5rem}
+  .gr-options{gap:.3rem}
+  .gr-options button{font-size:.92rem;padding:.4rem .5rem}
+  #grocer-match{grid-template-columns:1fr;gap:.65rem;margin-top:1rem}
+  .gr-location{border-left:0;border-top:1px dashed #987852;padding:.65rem 0 0}
+  .gr-location label{grid-template-columns:auto minmax(0,1fr);gap:.45rem;align-items:center;font-family:var(--print-body);font-size:.87rem}
+  #grocer-match a{min-height:40px}
+}

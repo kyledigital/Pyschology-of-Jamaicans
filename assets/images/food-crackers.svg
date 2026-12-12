@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="125" viewBox="0 0 180 125" stroke="#492f24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" fill="#4b260e" opacity=".4" stroke="none"><circle cx="1" cy="1" r=".63"/><circle cx="3" cy="3" r=".55"/></pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" opacity=".55" stroke-width=".82"/></pattern>
+<linearGradient id="metal"><stop stop-color="#90744d"/><stop offset=".33" stop-color="#ffffdf"/><stop offset=".78" stop-color="#c2bba2"/><stop offset="1" stop-color="#88826f"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ce7113"/><stop offset=".32" stop-color="#ffde68"/><stop offset=".66" stop-color="#ffc93a"/><stop offset="1" stop-color="#db8322"/></linearGradient>
+<linearGradient id="lake"><stop stop-color="#4b8688"/><stop offset=".28" stop-color="#b2ebdf"/><stop offset=".66" stop-color="#91cfce"/><stop offset="1" stop-color="#3a8599"/></linearGradient>
+</defs>
+<ellipse cx="94" cy="111" rx="53" ry="7" fill="url(#etch)" stroke="none" opacity=".63"/>
+<defs>
+<g id="wafer">
+<ellipse cy="3.5" rx="38" ry="30" fill="#c68037"/>
+<ellipse rx="38" ry="30" fill="#f4ce79"/>
+<path d="M-33 1Q-26-18-14-22C3-30 22-19 30-11Q41 1 22 17 14 29-9 25Q-34 17-33 1Z" fill="#ffedb0" stroke-width=".8" stroke="#c98231"/>
+<ellipse rx="35" ry="28" fill="url(#dots)" opacity=".3" stroke="none"/>
+<ellipse cx="-10.5" cy="-16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="0" cy="-16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="10.5" cy="-16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-15.75" cy="-8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-5.25" cy="-8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="5.25" cy="-8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="15.75" cy="-8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-21" cy="0" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-10.5" cy="0" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="0" cy="0" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="10.5" cy="0" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="21" cy="0" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-15.75" cy="8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-5.25" cy="8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="5.25" cy="8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="15.75" cy="8" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="-10.5" cy="16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="0" cy="16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/><ellipse cx="10.5" cy="16" rx="1.28" ry="1.02" stroke-width=".5" fill="#aa5828"/>
+<path d="M-31 8q5 9 15 12m-5-37q5-5 12-5m11-4 13 3m16 14 3 7" stroke-width="2.1" stroke="#e4a151"/>
+<path d="M-33-5q0-2 5-8M0 25q8 2 14-2M20-16l6 6" stroke-width="2" stroke="#fffdde"/>
+</g></defs>
+<use href="#wafer" transform="translate(64 85) scale(1 .77)"/>
+<use href="#wafer" transform="translate(63 76) scale(1 .77)"/>
+<use href="#wafer" transform="translate(66 67) scale(1 .77)"/>
+<use href="#wafer" transform="translate(69 58) scale(1 .77)"/>
+<use href="#wafer" transform="translate(66 49) scale(1 .77)"/>
+<use href="#wafer" transform="translate(114 75) rotate(64) scale(1.04 1.1)"/>
+<path d="M87 106l6 1-3 4-4-2ZM148 98l4 2 2-5ZM71 111l4-2 2 2Z" stroke-width=".9" fill="#e4af5e"/>
+</svg>

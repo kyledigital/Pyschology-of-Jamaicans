@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 44">
+ <symbol id="taste" viewBox="0 0 60 44">
+  <path d="M7 21h46Q49 37 30 37T7 21Zm15 16v3h16v-3M10 21q4-8 12-6 6-9 14-2 8-4 13 8M20 10q-5-2-2-7m10 5q-3-2-1-6"/>
+  <path d="M34 14Q41 1 55 4 53 15 41 14m3-4 6-3M14 26l4 4m3-4 4 4m3-4 4 4m3-4 4 4m3-4 3 3"/>
+ </symbol>
+ <symbol id="wild" viewBox="0 0 60 44">
+  <path d="M5 13l15 1q8-7 14 2Q45 2 55 3 50 17 40 19q-1 7-11 9l-11 7 2-9-7 2 7-9-15-6ZM20 18h8m-4-3h.4M32 22l14-11M28 29q-4 8-16 11m19-12q-2 9-13 13"/>
+ </symbol>
+ <symbol id="town" viewBox="0 0 60 44">
+  <path d="M6 40V22h13V12h5V7l6-5 6 5v5h5v10h13v18ZM3 40h54M19 21v19m22-19v19M6 22l7-8 5 7m23 1 6-8 7 8M11 28h3m-3 6h3m32-6h3m-3 6h3m-24 5V30q5-4 9 0v9M30 17v3h3"/>
+  <circle cx="30" cy="20" r="6.5"/>
+ </symbol>
+ <symbol id="money" viewBox="0 0 60 44">
+  <path d="M8 7h32l8 6v23H8Z M15 12h23m-23 6h13M15 24h8M8 7l-3 3v29h41l2-3"/>
+  <circle cx="41" cy="25" r="14" fill="var(--paper,#faf1d7)"/>
+  <path d="M46 19q-9-4-9 2c0 5 9 1 9 7q0 6-10 3m5-15v18"/>
+ </symbol>
+ <symbol id="culture" viewBox="0 0 60 44">
+  <path d="M30 11Q20 3 7 6v27q12-2 23 6 8-7 23-6V6q-14-3-23 5Zm0 0v28M7 11H3v26h13l10 3h8l10-3h13V11h-4M13 14l10 2m-10 4 10 2m-10 4 10 2m14-12 10-2m-10 8 10-2m-10 8 10-2"/>
+ </symbol>
+</svg>

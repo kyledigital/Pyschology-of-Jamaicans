@@ -1,0 +1,158 @@
+/* One atlas, two ways in. The directory follows the same camera as the field guide. */
+#routes{gap:clamp(12px,1.5vw,35px);padding-inline:2.5vw}
+#routes button{font-size:clamp(.79rem,1vw,.95rem);min-height:45px;justify-content:center}
+#routes [aria-current]{box-shadow:inset 0 -3px var(--coral)}
+.pin.central>span{bottom:auto;top:calc(100% + 12px);background:#ffda73}
+.pin.central img{width:clamp(60px,6.5vw,97px)}
+.with-story .central,.zoomed .central,body:not([data-layer-active=land]) .central,
+[data-explore] :is(.pin,.town-life,.sea-name,#map-key,.sky,.sailer,#bird-pin){display:none!important}
+[data-explore] #detail{width:clamp(380px,35vw,555px)}
+[data-explore] #content{padding-inline:clamp(19px,2vw,36px)}
+[data-explore] #waters #lights{opacity:.12;animation:none}
+[data-explore] #waters #terrain{filter:saturate(.78) brightness(.97)}
+.dusk[data-explore] #waters #terrain{filter:saturate(.82) brightness(.83)}
+#overlay{position:absolute;inset:0;pointer-events:none}
+.chart-title,.map-legend,.eco-scene>span{position:absolute;left:4%;bottom:5%;color:var(--cream);text-shadow:0 1px 4px #082a35}
+.chart-title{top:5%;bottom:auto;display:flex;flex-direction:column}
+.chart-title span,.eco-scene>span,.g-path,.g-stamp,.g-select{font:var(--fine);letter-spacing:.055em;text-transform:uppercase}
+.chart-title b{font:850 clamp(1.55rem,2.55vw,3rem)/1.1 Ink;text-transform:uppercase;margin-top:.24em}
+.map-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem;max-width:calc(95% - 170px)}
+.map-legend button{pointer-events:auto;text-decoration:underline;text-underline-offset:3px;color:#ffe08b;min-height:40px}
+.sample-dot,.town-dot:after{background:#d24e27;border:2px solid #fff6d8;outline:1.5px solid #263d3a;border-radius:50%;width:11px;height:11px}
+#localities{position:absolute;inset:0;pointer-events:none}
+.town-dot{pointer-events:auto;position:absolute;transform:translate(-50%,-50%) scale(var(--inv));height:32px;width:32px;display:grid;place-content:center;border-radius:50%}
+.town-dot:after{content:'';width:13px;height:13px;box-shadow:0 1px 5px #24251973}
+.town-dot>span{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:102%;white-space:nowrap;border:1.5px solid;background:var(--cream);color:var(--ink);font-size:.93rem;padding:.34rem .67rem;border-radius:4px;box-shadow:0 2px var(--ink);pointer-events:none}
+.town-dot[aria-pressed=true]{z-index:1}
+.town-dot[aria-pressed=true]:after{width:19px;height:19px;background:#ffb31a;border:3px solid #fff7b9;box-shadow:0 0 0 8px #ffec9d88}
+.town-dot:is(:hover,:focus-visible,[aria-pressed=true]) span{display:block}
+.town-dot[aria-pressed=true] span{background:#ffdb71}
+.town-dot:is(:hover,:focus-visible){z-index:3}
+.town-dot:is(:hover,:focus-visible):after{background:#ffc836}
+.town-dot[data-town=negril]>span{left:10%;transform:none}
+[data-explore] #waters .geo .parish{stroke:#fffee3;stroke-width:1;stroke-dasharray:none}
+[data-explore=towns] #waters .geo .parish{stroke:#fffbedb0}
+[data-explore=density] #waters .geo .parish{fill:var(--tint);fill-opacity:.92;stroke-width:1.5}
+[data-explore=roads] #waters .geo .picked,[data-explore=towns] #waters .geo .picked{fill:#ffc93599}
+[data-explore] #waters .geo .parish:is(.intent,.picked){stroke:#fff3a8;stroke-width:3;filter:drop-shadow(1px 1px 1px #4b321f)}
+[data-explore=density] #waters .geo .parish.picked{stroke:#132f39}
+.ranges{font:var(--fine);display:flex;gap:3px}
+.ranges span{width:max-content;min-width:56px}
+.ranges i{height:10px;border:1px solid #fffbcc99;display:block;margin-bottom:5px}
+.g-path,.g-stamp{color:#9a3d27}
+.g-stamp{margin:1.1rem 0 .56rem}
+.g-title{display:flex;justify-content:space-between;align-items:end;margin-top:1rem;flex-wrap:wrap;column-gap:7px}
+#content .g-title h2{margin:0}
+.panorama{width:100%;display:block;margin:.85rem 0;outline:1px solid var(--rule)}
+.g-select{flex:1;min-width:0;display:block;margin-top:12px}
+.g-select select{display:block;width:100%;color:var(--ink);font:700 1rem/1.3 Desk,sans-serif;background:#fffcf0;border:1.4px solid var(--ink);padding:8px;min-height:44px;margin-top:4px;border-radius:3px}
+.g-select select:focus-visible,.town-item:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.g-pair{display:flex;gap:12px}
+.g-pair label{margin-top:0}
+.g-pair label:first-child{flex:1.18}
+.service,.town-item,.road-report{border-top:1px solid var(--rule)}
+#content .service>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0;line-height:1.23;font-weight:800;letter-spacing:-.012em}
+.service>summary::-webkit-details-marker{display:none}
+.service>summary:after{content:'+';margin-left:auto;font:700 1.3rem/1 Desk}
+.service[open]>summary:after{content:'−'}
+.service>summary img{width:54px}
+.service span small,.town-item small{display:block;letter-spacing:0;margin-top:3px}
+.service>div{margin:0 0 1.25rem 64px}
+#content .service>div p{margin:0 0 .35rem;line-height:1.37}
+.service summary:hover,.town-item:hover,.record-link{color:#983b21}
+.town-item{width:100%;display:flex;text-align:left;justify-content:space-between;align-items:center;min-height:48px;padding:.48rem 0;line-height:1.25}
+.town-item small{font:500 .82rem/1.33 Desk}
+#content .crumb+.crumb{margin-left:.75rem}
+.g-related{margin:16px 0 0;padding-top:12px;display:flex;gap:4px 15px;flex-wrap:wrap;border-top:1px solid var(--rule);font-size:.86rem;font-weight:700}
+.g-related a{padding:9px 0}
+.g-switch{margin:1rem 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.g-switch button{min-height:44px;font-size:.93rem}
+.g-switch button+button{border-left:1px solid var(--ink)}
+.g-switch [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.g-switch button:focus-visible{outline-offset:-4px;outline:3px solid #d46633}
+.road-report{margin-bottom:1.25rem}
+#content .road-report h3{font-size:1.45rem;margin:0 0 .2rem}
+.readout{font-size:1.1rem;font-weight:750;display:flex;align-items:center;gap:.85rem}
+.readout b{font:900 4.6rem/1 Ink;color:#a63d23}
+.arithmetic,.habitat-web{display:flex;align-items:center;gap:16px;border-block:1px solid var(--rule);padding:12px 0;font-size:1.25rem;font-weight:750}
+.arithmetic>div,.habitat-web>div{flex:1}
+.arithmetic small,.habitat-web span{display:block;font-size:.92rem;font-weight:500}
+.habitat-web{font-size:1rem;align-items:start}
+.habitat-web div+div{border-left:1px solid var(--rule);padding-left:14px}
+.crime-chart{border-block:1px solid var(--rule);padding:.8rem 0}
+.crime-chart>div{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:700;margin-bottom:13px}
+.crime-chart b{font:900 2.4rem/1 Ink}
+.crime-chart i{display:block;grid-column:span 2;margin-top:5px;height:18px;background:#163b3912}
+.crime-chart i:before{display:block;content:"";width:var(--val);height:100%;background:#627b86;animation:chart-in .48s ease-out;transform-origin:left}
+.crime-chart>div+div i:before{background:#9f452a}
+@keyframes chart-in{from{transform:scaleX(.001)}}
+[data-explore=wild] #waters :is(#camera,#zoom,.compass,.wake){display:none}
+.eco-scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#104c4f}
+.eco-scene>img:first-child{width:100%;height:100%;position:absolute;object-fit:cover;animation:appear .5s ease-out}
+.eco-scene>span{padding:.55rem .8rem;background:#123b36eb;border:1px solid #fee8ab77;bottom:4%}
+.bird-portrait{width:60%;position:absolute;animation:hover-bird 3s ease-in-out infinite alternate}
+@keyframes appear{from{opacity:.3}}
+@keyframes hover-bird{to{transform:translateY(-7px)}}
+@media(max-width:1170px){
+ #routes .return{display:none}#routes{justify-content:space-evenly;gap:6px;padding:0 6px}#routes button{font-size:.81rem;gap:5px}#routes svg{max-width:23px}
+ .ranges{font-size:.62rem;max-width:90%;bottom:72px}
+ .chart-title b{font-size:1.57rem}
+}
+@media(min-width:761px) and (max-width:930px){
+ #routes button{flex-direction:column;gap:2px;line-height:1.15;min-height:55px}
+ #routes .return{display:none}
+ .map-legend{font-size:.74rem;max-width:87%;bottom:68px}
+ .eco-scene>img:first-child{object-fit:contain}
+ .town-dot{width:21px;height:21px}.town-dot:after{width:10px;height:10px}
+ .pin.central{min-width:32px}.pin.central img{width:55px}
+}
+@media(max-width:760px){
+ #routes{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:0}
+ #routes button{min-height:43px;flex-direction:row;font-size:clamp(.66rem,2.95vw,.85rem);gap:4px;line-height:1.06}
+ #routes button:nth-of-type(n+4){border-top:1px solid #18393644}
+ #routes button svg{height:17px;max-width:19px}
+ #routes .return{display:none}
+ .pin.central img{width:clamp(37px,10vw,57px)!important}
+ .pin.central>span{font-size:.7rem;top:calc(100% + 11px);right:9%;transform:none;padding:5px 7px}
+ [data-explore] #scene #waters{height:clamp(260px,34svh,345px);touch-action:pan-y}
+ [data-explore]:not(.zoomed) #scene #waters #camera{touch-action:pan-y}
+ [data-explore] #scene #detail{width:100%}
+ .chart-title{top:10px;max-width:96%}.chart-title span{font-size:.57rem}
+ .chart-title b{font-size:1.14rem;line-height:1}
+ .map-legend{font-size:.67rem;bottom:6px;max-width:calc(100% - 155px);gap:4px}
+ .ranges{bottom:49px;font-size:.56rem;gap:2px;max-width:95%}
+ .ranges span{min-width:48px}.ranges i{height:7px;margin-bottom:3px}
+ .town-dot{height:21px;width:21px}.town-dot:after{width:10px;height:10px}
+ .town-dot[aria-pressed=true]:after{width:14px;height:14px}
+ .town-dot>span{font-size:.7rem;padding:.2rem .42rem}
+ .g-title{margin-top:.6rem}
+ .g-title .crumb{margin-right:.25rem}
+ .panorama{margin:.65rem 0}
+ .g-select{font-size:.63rem}
+ .g-switch button{font-size:.85rem}
+ .service>div{margin-left:0}
+ #content .service>summary{font-size:.93rem}
+ .eco-scene>span{font-size:.58rem}
+ .bird-portrait{max-height:75%}
+}
+@media(max-width:369px){
+ #routes button svg{height:13px;max-width:15px}#routes button{font-size:.61rem}
+ .g-select select{padding-inline:3px}.g-pair{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.eco-scene img,.crime-chart i:before{animation:none}}
+[data-explore] #waters .compass{display:none}
+
+/* Offset labels in the capital cluster. The thin stems end on the town coordinates. */
+@media(max-width:1060px){
+ [data-explore=towns]:not(.zoomed) .town-dot[data-town=kingston]{margin-top:calc(15px * var(--inv))}
+ [data-explore=towns]:not(.zoomed) .town-dot[data-town=half-way-tree]{margin-top:calc(-15px * var(--inv))}
+ [data-explore=towns]:not(.zoomed) .town-dot:is([data-town=kingston],[data-town=half-way-tree]):before{content:'';position:absolute;width:1.7px;height:12px;bottom:67%;left:calc(50% - 1px);background:#182d2d;box-shadow:0 0 0 .7px #ffedb6}
+ [data-explore=towns]:not(.zoomed) .town-dot[data-town=half-way-tree]:before{top:67%;bottom:auto}
+ [data-explore=towns] .town-dot:is([data-town=mandeville],[data-town=kingston],[data-town=savanna-la-mar],[data-town=black-river],[data-town=portmore],[data-town=spanish]) span{top:110%;bottom:auto}
+}
+@media(max-width:430px){
+ .town-dot[data-town=morant-bay] span,.town-dot[data-town=port-antonio] span{right:0;left:auto;transform:none}
+ .map-legend{max-width:calc(100% - 147px)}
+ .map-legend button{min-height:28px}
+}
+.town-outings{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap;margin:-6px 0 6px}.town-outings a{font-weight:730;font-size:.84rem;padding:6px 0;color:#903822;text-underline-offset:3px}

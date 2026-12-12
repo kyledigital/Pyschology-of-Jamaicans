@@ -1,0 +1,84 @@
+.costs-links,.fuel-foot,.fuel>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.55rem 1.2rem}
+.costs-links{justify-content:start;align-items:center;gap:0 clamp(.8rem,2.5vw,2.1rem)}
+.costs-links a,.fuel-jump{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.23em;font:750 clamp(.85rem,1.3vw,1rem)/1.28 var(--print-body)}
+.fuel{--sky:#b8dad7;--pump:#873327;--board:#263749;--stock:#fff3d5;scroll-margin-top:.8rem;margin-block:1.8rem 2.5rem;font-variant-numeric:tabular-nums}
+.fuel>header{align-items:end;gap:.65rem 1rem;margin-bottom:1rem}
+.fuel>header>p{max-width:46ch;font-size:1rem;line-height:1.42}
+.fuel h2{font:900 clamp(3.4rem,5vw,5.35rem)/1 var(--print-display);letter-spacing:-.03em;text-transform:uppercase;margin-top:.22rem}
+.fuel h2 em{color:var(--pump);font:italic 400 1.11em/.84 var(--print-serif);text-transform:none}
+.fuel-panel{border:2px solid var(--board);background:var(--print-grain) 0 0/4px 4px,var(--stock)}
+.fuel button{cursor:pointer;border:0;color:inherit;min-height:44px;touch-action:manipulation;border-radius:0}
+.fuel button:focus-visible{outline:3px double currentColor;outline-offset:-4px}
+.fuel-grades{display:grid;grid-template-columns:repeat(4,1fr);background:var(--board);color:var(--stock);border-bottom:2px solid var(--board)}
+.fuel-grades button{font:750 clamp(1.06rem,1.8vw,1.42rem)/1.1 var(--print-body);padding:.9rem .2rem;background:none}
+.fuel-grades button+button{border-left:1px solid #ffffff40}
+.fuel-grades button[aria-pressed=true]{background:var(--print-gold);color:var(--print-ink);box-shadow:inset 0 -4px #b76230}
+.fuel-grades button:hover,.fuel-rows button:enabled:hover b{text-decoration:underline;text-underline-offset:4px}
+.fuel-body{display:grid;grid-template-columns:42% 58%}
+.fuel-gauge{display:flex;justify-content:space-between;flex-direction:column;background:var(--board);color:var(--stock);border-right:2px solid var(--board)}
+.fuel-scene{background:var(--print-grain) 0 0/4px 4px,linear-gradient(var(--sky) 67%,#e4bc79 70%);color:var(--print-ink);display:grid;align-content:end;justify-items:center;flex:1;padding-bottom:.7rem}
+.fuel-instrument{position:relative;width:min(100%,34rem);aspect-ratio:420/290;container-type:inline-size}
+.fuel-instrument img{display:block;width:100%;height:auto}
+.fuel-needle{position:absolute;bottom:60.345%;left:calc(47.857% - .73%);width:1.46%;height:18%;background:#952a1b;clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:center bottom}
+.fuel-meter{position:absolute;inset:48% 32.8% 24.7% 28%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;color:var(--stock);font:600 2.38cqw/1 var(--print-mono);text-transform:uppercase;white-space:nowrap;text-align:center}
+.fuel-meter b{font:900 8.1cqw/.94 var(--print-display);color:#ffd369;letter-spacing:-.025em}
+#fuel-station{font:800 1.08rem/1.28 var(--print-body);text-align:center;padding-inline:.35rem}
+.fuel-litres{padding:.95rem clamp(.9rem,2vw,2rem) 1.15rem}
+.fuel-litres label,.fuel-litres>div{display:flex;align-items:center;justify-content:space-between;gap:.7rem;font-weight:700}
+.fuel-litres label b{font:900 2rem/1 var(--print-display);color:#ffd469}
+.fuel-litres>div{margin-top:.42rem}
+.fuel-litres button{background:transparent;border:1px solid var(--stock);width:44px;font:600 1.6rem/1 var(--print-body)}
+.fuel-litres button:hover{background:#ffffff20}
+.fuel-litres button[aria-disabled=true]{opacity:.5;cursor:default}
+.fuel-litres input{flex:1;min-width:0;cursor:pointer;height:44px;accent-color:#ffd469;background:none}
+.fuel-litres input:focus-visible{outline-color:#ffd469}
+.fuel-list{padding:clamp(.9rem,2.6vw,2.5rem);display:flex;flex-direction:column;justify-content:center}
+.fuel-list h3{font:900 clamp(1.95rem,3.1vw,3.1rem)/1 var(--print-display);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:1rem}
+.fuel-key,.fuel-rows button{display:grid;grid-template-columns:1.25fr .75fr 1fr;align-items:center;gap:.3rem;text-align:right;width:100%;padding:.45rem .75rem}
+.fuel-key{font:600 .77rem/1.3 var(--print-mono);text-transform:uppercase;border-bottom:2px solid var(--board)}
+.fuel-rows button{background:none;border-bottom:1px solid var(--print-rule);padding-block:.72rem;font:700 clamp(1rem,1.58vw,1.45rem)/1.16 var(--print-body)}
+.fuel-rows button>span:first-child,.fuel-key>span:first-child{text-align:left}
+.fuel-rows small{display:block;margin-top:.24rem;font:500 .87rem/1.22 var(--print-body)}
+.fuel-rows button>span:nth-child(2){font:600 clamp(.9rem,1.25vw,1.25rem)/1 var(--print-mono)}
+.fuel-rows strong{font:900 clamp(1.6rem,2.65vw,2.6rem)/1 var(--print-display);letter-spacing:-.02em}
+.fuel-rows button[aria-pressed=true]{background:#f7d77b;box-shadow:inset 5px 0 var(--pump)}
+.fuel-rows button:disabled{color:#645b4a;cursor:default}
+.fuel .fuel-gap{margin-top:1rem;font:600 clamp(1rem,1.48vw,1.35rem)/1.32 var(--print-body);text-wrap:pretty}
+.fuel-gap b{display:inline-block;color:var(--pump);font:900 clamp(1.52rem,2.3vw,2.45rem)/.96 var(--print-display);vertical-align:-.04em}
+.fuel-foot{border-bottom:1px solid var(--print-ink);gap:0 1rem;padding:.14rem 0 .4rem}
+.fuel-foot details{font:500 .95rem/1.48 var(--print-body);max-width:74ch}
+.fuel-foot details p{margin-bottom:.85rem}
+.fuel-foot ul{display:flex;flex-wrap:wrap;gap:.68rem 1.5rem;list-style:none;margin:0 0 1rem;padding:0}
+.fuel-foot li a{font-weight:700}
+@media(max-width:880px){
+  .fuel-body{grid-template-columns:1fr}
+  .fuel-gauge{border-right:0;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .fuel-scene{padding-bottom:.45rem}
+  .fuel-instrument{max-width:23rem}
+  .fuel-list{padding:1.05rem}
+  .fuel-rows button{padding-block:.56rem}
+}
+@media(max-width:600px){
+  .fuel-gauge{display:block}
+  .fuel-panel{border-width:1px}
+  .fuel-instrument{max-width:20rem;margin-top:-.45rem}
+  .fuel-scene{background:var(--print-grain) 0 0/4px 4px,linear-gradient(var(--sky) 69%,#e4bc79 70%);overflow:hidden}
+  .fuel-grades button{padding:.55rem .05rem;font-size:1rem;min-height:50px}
+  .fuel-grades span{display:block;font-size:.83rem}
+  .fuel-litres{padding:.6rem .9rem .78rem}
+  .fuel-litres label b{font-size:1.7rem}
+  .fuel-litres>div{margin-top:.1rem}
+  .fuel-list{padding:.86rem .65rem 1rem}
+  .fuel-list h3{font-size:1.72rem;margin-bottom:.4rem}
+  .fuel-key,.fuel-rows button{grid-template-columns:1.17fr .8fr 1fr;padding-inline:.5rem}
+  .fuel-key{font-size:.69rem}
+  .fuel-rows strong{font-size:clamp(1.32rem,5.6vw,1.64rem)}
+  .fuel-rows small{font-size:.78rem}
+  .fuel-rows button>span:nth-child(2){font-size:clamp(.76rem,3.35vw,.93rem)}
+  #fuel-station{font-size:.98rem}
+  .fuel-gap{margin-top:.78rem}
+  .costs-links {gap:.2rem .85rem}
+  .costs-links a{font-size:clamp(.73rem,3.6vw,.89rem)}
+}
+@media(max-width:355px){.fuel-rows strong{font-size:1.16rem}.fuel-list{padding-inline:.3rem}.fuel-foot{gap:0 .5rem}}
+@media(prefers-reduced-motion:no-preference){.fuel-needle{transition:transform .32s cubic-bezier(.22,.85,.28,1.12)}.fuel-grades button,.fuel-rows button{transition:background-color .16s ease}}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07191f">
+<link rel="canonical" href="https://jamaicanpsychology.kylehector.com/people.html">
+<title>Mood Reader &amp; Population | Jamaica Pulse</title>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/hud.css">
+<script defer src="alive/data/map.js"></script>
+<script defer src="alive/data/conditions.js"></script>
+<script defer src="assets/js/jamaica-pulse-live-data.js"></script>
+<script defer src="assets/people-data.js"></script>
+<script defer src="assets/atmosphere-data.js"></script>
+<script defer src="assets/dispatches.js"></script>
+<link rel="stylesheet" href="assets/daily.css">
+<script defer src="assets/daily.js"></script>
+<script defer src="assets/hud.js"></script>
+</head>
+<body>
+<a href="#controls" class="skip">Skip to controls</a>
+<header><a id="logo" href="pulse.html"><svg viewBox="0 0 66 55" aria-hidden="true"><path fill="#ffbc47" d="M3 30a30 30 0 0160 0Z"/><path fill="none" stroke="#abe7d9" stroke-width="4" d="M1 36q8-4 16 0t16 0t16 0t16 0M1 44q8-4 16 0t16 0t16 0t16 0M1 52q8-4 16 0t16 0t16 0t16 0"/></svg>Jamaica<br>Pulse</a>
+<nav aria-label="Explore Pulse"><a href="./">The book</a><a href="alive/">Jamaica Alive</a><a href="politics.html">Politics</a><a href="jamaican.html">Quiz</a></nav>
+<button id="animation" aria-pressed="false">Motion off</button></header>
+<main>
+ <div class="hud-heading"><h1 id="title">Mood Reader</h1>
+ <nav aria-label="Display"><a id="mood" href="#mood" data-mode="mood">Mood Reader</a><a id="people" href="#people" data-mode="people">Population</a></nav></div>
+ <div id="modes" role="group" aria-label="What the evidence shows">
+  <button id="headlines" data-panel="headlines">In the news</button><button id="voices" data-panel="voices">On the ground</button><button id="polls" data-panel="polls">Public opinion</button><button id="economy" data-panel="economy">Economy</button>
+ </div>
+ <div id="daily" hidden></div>
+ <div id="controls"></div>
+ <section class="instrument" aria-labelledby="title">
+  <div id="display">
+   <div class="scope"><span id="scope"></span><span id="period"></span></div>
+   <div class="screen">
+     <div class="target"></div>
+     <svg id="island" viewBox="-15 -10 1566 735" aria-hidden="true">
+      <defs>
+       <pattern id="screen-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="currentColor"/></pattern>
+       <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M1 0V11" stroke="currentColor" stroke-width="5"/></pattern>
+       <linearGradient id="shading" x1="0" y1="0" x2="0.05" y2="1"><stop stop-color="currentColor" stop-opacity=".25"/><stop offset=".71" stop-color="currentColor" stop-opacity=".03"/><stop offset="1" stop-color="#061922" stop-opacity=".45"/></linearGradient>
+       <g id="outline"></g>
+      </defs>
+      <use href="#outline" y="36" class="deep"/><use href="#outline" y="26" class="deep"/><use href="#outline" y="16" class="deep"/><use href="#outline" y="7" class="deep"/>
+      <use href="#outline" fill="#122e34" stroke="currentColor" stroke-width="2"/>
+      <use href="#outline" fill="url(#screen-dots)" opacity=".78"/>
+      <use href="#outline" fill="url(#shading)"/>
+      <g id="geo-active"></g>
+     </svg>
+     <div class="line"></div>
+   </div>
+   <div class="track"><span id="channel"></span><span class="tickmarks"></span><span id="pageno"></span></div>
+  </div>
+  <article id="readout" aria-live="polite" aria-atomic="true"></article>
+ </section>
+ <div id="context"></div>
+ <div id="notes"></div>
+ <details class="credits daily-info" id="method" hidden><summary>How we read the mood</summary>
+ <p>An automatic check looks for local reporting and published letters each morning. We link to news from Nationwide and official updates from JIS. The chart counts selected accounts by publication date in Jamaica. Each report contributes at most one voice. Letters can include Jamaicans abroad. The map shows the place being discussed when we can identify it.</p>
+ <p>We describe what each person expressed. Hope means confidence or optimism. Pressure means a worry or a struggle. Mixed means both. Other means the feeling is unclear. A dash means we have no matching account.</p>
+ <p>Hand-picked accounts are paraphrased and dated. Automatic entries link to letters in The Gleaner. We tag topics and look for direct first-person expressions of hope or concern. We leave other letters unclassified. The rules can miss irony, context or Jamaican phrasing. The original letter is always the best guide.</p>
+ <p>The people chosen by reporters and editors change day to day. These counts can show a shift in our selection. Only a properly sampled poll can estimate what Jamaicans as a whole think. The news labels describe events separately.</p>
+ <p id="feed-state"></p></details>
+ <footer><a href="jamaican.html">How Jamaican are you?</a><a href="play.html">Island Passport</a><a href="pulse.html#guide">Plan a day</a><a href="events.html">What’s on</a><a href="market.html">Market day</a><a href="life-costs.html">What Life Costs</a><a href="index.html#preview">Read chapter 24</a></footer>
+ <details class="credits"><summary>Map credits</summary><p>Adapted from <a href="https://www.geoboundaries.org/api/current/gbOpen/JAM/ADM1/">geoBoundaries gbOpen JAM ADM1</a> · 2011 boundaries, Wambacher and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="alive/data/map.js">Adapted paths</a>. Dots and scan lines illustrate geography. They carry no counts or live signals.</p></details>
+ <noscript>This interactive display needs JavaScript. <a href="pulse.html">Return to Jamaica Pulse.</a></noscript>
+</main></body></html>

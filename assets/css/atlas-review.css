@@ -1,0 +1,32 @@
+/* Retain the book masthead and footer. The atlas uses its own ink and paper. */
+.print-politics #main {
+  background: var(--print-grain) 0 0/4px 4px, var(--page);
+  display: flow-root;
+}
+.print-politics #main .read-aloud {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  min-height: 2.75rem;
+  background: transparent;
+  padding: .38rem .75rem;
+  border: 1px solid currentColor;
+  margin-top: .8rem;
+  color: var(--atlas-blue);
+  font: 700 .88rem/1.25 var(--print-body);
+  cursor: pointer;
+}
+.print-politics #main .read-aloud:is(:hover,:focus-visible,[aria-pressed=true]) {
+  color: var(--page);
+  background: var(--atlas-blue);
+}
+.print-politics #main .bench-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+}
+.bench-title > .kicker { width: 100%; }
+.print-politics #main .bench-title .read-aloud { margin: 0; }
+.print-politics #main #election-clock :focus-visible { outline-color: #f7c754; }

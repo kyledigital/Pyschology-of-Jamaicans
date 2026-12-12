@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#201c17">
   <title>What life costs | Jamaica Pulse</title>
-  <meta name="description" content="Follow Jamaica’s official food price index, compare monthly changes and hear what shoppers and vendors report.">
+  <meta name="description" content="Compare the cost of groceries and fuel in Jamaica using dated shop and pump prices. Explore the official food index and hear from shoppers and vendors.">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/print.css">
   <link rel="stylesheet" href="assets/css/life-costs.css">
@@ -15,6 +15,12 @@
   <script src="assets/js/life-basket.js" defer></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
   <link rel="stylesheet" href="assets/css/shop-counter.css">
+  <link rel="stylesheet" href="assets/css/food-shop.css">
+  <script defer src="assets/js/food-shop.js"></script>
+  <link rel="stylesheet" href="assets/css/fuel.css">
+  <script defer src="assets/js/fuel.js"></script>
+  <link rel="stylesheet" href="assets/grocers.css">
+  <script defer src="assets/grocers.js"></script>
 </head>
 <body class="print-site costs-page">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -32,6 +38,13 @@
       <a href="#prices">Official prices</a><a href="#survey">Public survey</a><a href="#market">Market reporting</a>
     </nav>
     <section id="prices" class="evidence-view" aria-labelledby="price-title">
+      <nav class="costs-links" aria-label="Price tools">
+        <a href="#food-shop">Shop with J$1,000</a>
+        <a href="#fuel">Gas prices</a>
+        <a href="#price-title">Food history</a>
+        <a href="market.html">Market estimate</a>
+        <a href="#specialty-grocers">International foods</a>
+      </nav>
       <section class="grocery-example" aria-labelledby="grocery-title" hidden>
         <p id="grocery-title" class="costs-tag">J$1,000 example · Food and non-alcoholic drinks</p>
         <div class="grocery-art" aria-hidden="true">
@@ -62,7 +75,7 @@
       </section>
       <section id="at-the-counter" class="shop-counter" aria-labelledby="counter-title">
         <header><h2 id="counter-title">At the counter</h2>
-          <p>Two prices recorded in Jamaica. Each has its own date and seller. They stay put when you move the national basket above.</p></header>
+          <p>Two prices, two sellers. <a href="#food-shop">Try a J$1,000 shop</a> below with prices from the same grocery survey.</p></header>
         <div class="shop-pair">
           <article><img loading="lazy" src="assets/images/bread.svg" width="180" height="125" alt="">
             <div><h3>Hard dough bread</h3><b>J$560</b>
@@ -74,6 +87,118 @@
               <a href="https://nationwideradiojm.com/tastee-patties-to-cost-more/">Nationwide 90FM · Tastee report</a></div></article>
         </div>
         <details><summary>How to read these prices</summary><p>The grocery survey lists the loaf as non-taxable. A Tastee representative confirmed the patty price to Nationwide. The report gives no branch, weight or tax breakdown. These are dated examples. There’s no national shelf price or current quote here.</p></details>
+        <section class="food-shop" id="food-shop" aria-labelledby="food-title">
+          <div class="food-heading">
+            <div><p class="costs-tag">18 shops · 3–4 August 2026</p>
+            <h3 id="food-title">What could <em>J$1,000</em> buy?</h3></div>
+            <p>Start with bread, milk powder and crackers. Add or take away items with + and −. <a href="#food-ranking">Compare the bill across 18 shops.</a></p>
+          </div>
+          <div class="food-stage" hidden>
+            <div class="food-switch" role="group" aria-label="Choose the shop for these groceries">
+              <button type="button" data-outlet="0" aria-pressed="true"><span>Master Mac <small>Stony Hill</small></span><b></b></button>
+              <button type="button" data-outlet="1" aria-pressed="false"><span>Hi-Lo <small>Cross Roads</small></span><b></b></button>
+              <div class="food-wallet"><span></span><strong></strong></div>
+            </div>
+            <div class="food-market">
+              <div class="food-shelf" role="group" aria-label="Choose groceries"></div>
+              <div class="food-receipt">
+                <p class="food-bill-label">Your receipt</p>
+                <h4 id="food-store"></h4>
+                <p class="food-day">3–4 Aug 2026 · Sample bill</p>
+                <ul id="food-lines" aria-label="Items on the receipt"></ul>
+                <p class="food-row">Total <b id="food-total"></b></p>
+                <p class="food-row food-due"><strong></strong><b></b></p>
+                <p class="food-diff"></p>
+                <div class="food-tools"><button type="button" id="food-clear">Clear basket</button><button type="button" id="food-reset">Start again</button></div>
+              </div>
+            </div>
+            <p class="costs-sr-only" role="status" aria-atomic="true" id="food-status"></p>
+            <div id="food-ranking" class="food-ranking">
+              <div class="food-rank-top">
+                <h4>Who charged less?</h4>
+                <div>
+                  <label>Area <select id="food-area"><option value="">All areas</option><option>Corporate Area</option><option>St. Mary</option><option>Clarendon</option></select></label>
+                  <label>Sort by <select id="food-order"><option value="low">Lowest bill first</option><option value="high">Highest bill first</option><option value="name">Shop name</option></select></label>
+                </div>
+              </div>
+              <p id="food-scope" role="status" aria-atomic="true"></p>
+              <p id="food-guide">Choose a shop to see its receipt beside the shelf. Switch between this shop and your previous one above.</p>
+              <div id="food-rows" role="group" aria-label="Compare the same basket" aria-describedby="food-guide"></div>
+              <div class="food-extra">
+                <button type="button" id="food-expand" aria-controls="food-rows" aria-expanded="false">See all quotes</button>
+                <a href="#food-shop">Edit basket</a>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The three groceries cost J$977.97 at Master Mac in Stony Hill and J$1,002.82 at Hi-Lo in Cross Roads.</p></noscript>
+          <details><summary>Where the prices came from</summary>
+            <p>The Consumer Affairs Commission surveyed these 18 shops on 3–4 August 2026. Bills use the same brands, pack sizes and quantities, including tax where it applies. A missing quote tells us nothing about stock. We show a total only when every item you picked has a matching price.</p>
+            <p>The St. Mary and Clarendon columns list Wata in a 600 mL bottle. Our basket uses Catherine’s Peak in a 500 mL bottle, so those shops have no matching water price. The patty above has a different seller and date, so it stays off this bill. Results cover these shops only and exclude travel costs.</p>
+            <p>These drawings show the type of food. Packaging may look different. Prices may have changed since the survey.</p>
+            <p><a href="https://www.cac.gov.jm/portal/index.php/special-features/publications/category/21-consumer-alert?download=616%3Aconsumer-alert-survey-of-grocery-item-august-3-4-2026#page=1">See all three areas in the CAC grocery survey (PDF)</a></p>
+          </details>
+          <a class="fuel-jump" href="#fuel">Compare gas prices</a>
+        </section>
+        <section id="specialty-grocers"></section>
+      </section>
+      <section class="fuel" id="fuel" aria-labelledby="fuel-title">
+        <header>
+          <div><p class="costs-tag">Four stations · Week ending 9 December 2026</p>
+            <h2 id="fuel-title">At the <em>pump</em></h2></div>
+          <p>Pick a fuel and slide to set your litres. Compare the same fill-up at each station. These are reported prices from that week. Today’s prices may differ.</p>
+        </header>
+        <div class="fuel-panel" hidden>
+          <div class="fuel-grades" role="group" aria-label="Choose a fuel">
+            <button type="button" aria-pressed="true" data-grade="0">87 <span>petrol</span></button>
+            <button type="button" aria-pressed="false" data-grade="1">90 <span>petrol</span></button>
+            <button type="button" aria-pressed="false" data-grade="2">Diesel</button>
+            <button type="button" aria-pressed="false" data-grade="3" aria-label="ULSD, ultra-low sulphur diesel">ULSD</button>
+          </div>
+          <div class="fuel-body">
+            <div class="fuel-gauge">
+              <div class="fuel-scene">
+                <div class="fuel-instrument">
+                  <img src="assets/images/fuel-pump.svg" alt="" width="420" height="290" loading="lazy">
+                  <span class="fuel-needle" aria-hidden="true"></span>
+                  <div class="fuel-meter">
+                    <span id="fuel-type"></span><b id="fuel-total"></b><span id="fuel-rate"></span>
+                  </div>
+                </div>
+                <p id="fuel-station"></p>
+              </div>
+              <div class="fuel-litres">
+                <label for="fuel-volume">How many litres? <b id="fuel-count">30 L</b></label>
+                <div>
+                  <button type="button" id="fuel-less" aria-label="One litre less">−</button>
+                  <input type="range" id="fuel-volume" min="1" max="80" step="1" value="30">
+                  <button type="button" id="fuel-more" aria-label="One litre more">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="fuel-list">
+              <h3>Choose a station</h3>
+              <div class="fuel-key" aria-hidden="true"><span>Station</span><span>Per litre</span><span id="fuel-fill"></span></div>
+              <div class="fuel-rows" role="group" aria-label="Choose a station to see it on the pump"></div>
+              <p class="fuel-gap"></p>
+            </div>
+          </div>
+          <div class="costs-sr-only" role="status" aria-atomic="true" id="fuel-status"></div>
+        </div>
+        <noscript><p>For 30 litres of 87 petrol, the signs showed prices equivalent to J$6,177 at Multipet, Church Pen and J$6,555 at RUBiS, Manor Park.</p></noscript>
+        <div class="fuel-foot">
+          <details><summary>How we checked the signs</summary>
+            <p>We matched the prices on four station signs to <a href="https://bussgasja.com/bussgas/dashboard">BussgasJA’s station map</a>. The site groups these community reports under the week ending 9 December 2026. Exact photo times are unknown. This small sample can’t tell us the national average or which station is cheapest today.</p>
+            <p>Each figure is in Jamaican dollars per litre at the pump. Petrojam’s refinery rates are separate. The calculator multiplies a sign price by your litres and excludes the cost of driving there. ULSD means ultra-low sulphur diesel. Both diesel prices are blank on the Manor Park sign.</p>
+            <p>Check the original signs on BussgasJA</p>
+            <ul>
+              <li><a href="https://bussgasja.com/files/uploads/2026/12/03/89f52dc464bc448ead4949549db5a532.jpg">Multipet · Church Pen</a></li>
+              <li><a href="https://bussgasja.com/files/uploads/2026/12/09/b819a65185c042c79d41f252086b736c.jpg">Total · 250 Spanish Town Road</a></li>
+              <li><a href="https://bussgasja.com/files/uploads/2026/12/04/e84819311a5947a789664bc8f63c0be6.jpg">FESCO · Mandela Highway</a></li>
+              <li><a href="https://bussgasja.com/files/uploads/2026/12/09/defa6b74bc294ebd8063f4b019858001.jpg">RUBiS · Manor Park</a></li>
+            </ul>
+          </details>
+          <a class="fuel-jump" href="#food-shop">Shop for groceries</a>
+        </div>
       </section>
       <div class="food-board" data-price-chart="JAMAICA_FOOD_PRICES">
         <header class="board-head"><div><p class="costs-tag">All Jamaica · October 2025 to October 2026</p><h2 id="price-title">Food and non-alcoholic drinks</h2></div>
@@ -147,7 +272,7 @@
   <div class="atlas-copy">
    <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>What grows in the Blue Mountains? Which beach is free in Montego Bay? Explore three places on an illustrated island.</p>
+   <p>Find town services, follow road repairs and meet Jamaica’s wildlife. Choose from 22 town guides.</p>
    <span id="isle-alive-open">Explore the island</span>
   </div>
   <div class="atlas-view" aria-hidden="true">

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="125" viewBox="0 0 180 125" stroke="#492f24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" fill="#4b260e" opacity=".4" stroke="none"><circle cx="1" cy="1" r=".63"/><circle cx="3" cy="3" r=".55"/></pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" opacity=".55" stroke-width=".82"/></pattern>
+<linearGradient id="metal"><stop stop-color="#90744d"/><stop offset=".33" stop-color="#ffffdf"/><stop offset=".78" stop-color="#c2bba2"/><stop offset="1" stop-color="#88826f"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ce7113"/><stop offset=".32" stop-color="#ffde68"/><stop offset=".66" stop-color="#ffc93a"/><stop offset="1" stop-color="#db8322"/></linearGradient>
+<linearGradient id="lake"><stop stop-color="#4b8688"/><stop offset=".28" stop-color="#b2ebdf"/><stop offset=".66" stop-color="#91cfce"/><stop offset="1" stop-color="#3a8599"/></linearGradient>
+</defs>
+<ellipse cx="94" cy="111" rx="53" ry="7" fill="url(#etch)" stroke="none" opacity=".63"/>
+<g transform="rotate(-6 90 59)">
+<path d="M49 28V98C49 115 132 115 132 98V28Z" fill="url(#metal)"/>
+<path d="M49 31Q90 49 132 31V94Q91 111 49 94Z" fill="#b54528"/>
+<path d="M49 41Q91 58 132 41V84Q91 102 49 84Z" stroke="#f3c056" stroke-width="2" fill="#ffda69"/>
+<path d="M49 46Q60 51 78 53L74 91 49 84ZM114 49 132 42V84L118 89Z" fill="url(#dots)" opacity=".55" stroke="none"/>
+<path d="M111 70 124 57Q119 69 124 80L110 74C89 88 73 81 58 67Q70 57 81 57L94 51 93 57Q107 60 111 70Z" fill="#fff5cb"/>
+<path d="M60 67Q81 47 109 68Q84 63 77 69Z" stroke="none" fill="#235475"/>
+<path d="M75 59Q81 67 73 76M78 72l9-3-6 5M90 72l13-2M94 66l4-1M81 60l4 4M89 59l5 5" stroke-width="1.2"/>
+<circle cx="69" cy="65" r="1.7" fill="#292829" stroke="none"/>
+<path d="M55 34 54 95M58 36V45M58 90v5" stroke="#ffedd7" opacity=".7" stroke-width="2"/>
+<ellipse cx="90.5" cy="27" rx="42" ry="10" fill="url(#metal)"/>
+<ellipse cx="90.5" cy="26" rx="37" ry="7" stroke-width=".85"/>
+<path d="M85 27C88 21 112 22 109 26Q105 31 85 27ZM54 102Q90 115 128 103" stroke-width="1"/>
+</g>
+</svg>

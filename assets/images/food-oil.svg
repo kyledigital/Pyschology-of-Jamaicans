@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="125" viewBox="0 0 180 125" stroke="#492f24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" fill="#4b260e" opacity=".4" stroke="none"><circle cx="1" cy="1" r=".63"/><circle cx="3" cy="3" r=".55"/></pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" opacity=".55" stroke-width=".82"/></pattern>
+<linearGradient id="metal"><stop stop-color="#90744d"/><stop offset=".33" stop-color="#ffffdf"/><stop offset=".78" stop-color="#c2bba2"/><stop offset="1" stop-color="#88826f"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ce7113"/><stop offset=".32" stop-color="#ffde68"/><stop offset=".66" stop-color="#ffc93a"/><stop offset="1" stop-color="#db8322"/></linearGradient>
+<linearGradient id="lake"><stop stop-color="#4b8688"/><stop offset=".28" stop-color="#b2ebdf"/><stop offset=".66" stop-color="#91cfce"/><stop offset="1" stop-color="#3a8599"/></linearGradient>
+</defs>
+<ellipse cx="94" cy="111" rx="53" ry="7" fill="url(#etch)" stroke="none" opacity=".63"/>
+<g transform="rotate(6 90 61)">
+<path d="M78 17V24Q79 30 71 34Q58 40 58 52V94Q55 108 68 111Q88 116 111 111Q124 109 122 94V51Q119 39 106 33L101 28V17Z" fill="#fff2c3"/>
+<path d="M61 46Q91 50 118 46L120 98Q121 107 111 109Q89 113 68 109Q61 107 61 100Z" fill="url(#gold)" stroke="#bc661b"/>
+<path d="M76 9Q91 5 104 9L104 19Q90 23 76 19Z" fill="#b1391f"/>
+<path d="M80 11V17M84 12V18M87 12V18M91 12V18" stroke="#ffbb5b" stroke-width="1"/>
+<path d="M78 24Q89 27 101 24M64 43Q90 47 116 43M59 51Q90 56 121 51M58 95Q90 101 121 95M59 101Q90 107 121 101" stroke-width="1"/>
+<path d="M59 58Q88 63 121 58V89Q92 95 59 89Z" fill="#b74224"/>
+<ellipse cx="90" cy="76" rx="21" ry="17" fill="#fff5ce"/>
+<path d="M91 63C89 70 79 76 84 83S106 83 91 63Z" fill="#f5af1f"/>
+<path d="M89 74q-6 10 4 9M65 50V90M67 46Q69 40 76 37" stroke-width="2.6" stroke="#fffbe3"/>
+<path d="M107 38Q120 45 118 57V103L108 110Z" stroke="none" fill="url(#etch)"/>
+</g>
+</svg>

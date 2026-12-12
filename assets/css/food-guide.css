@@ -1,0 +1,97 @@
+.food-guide{--leaf:#143d3b;--ruby:#99341e;--line:#61432268;--cream:#fff5d8;width:min(91%,1280px);margin:auto;color:#201d16;font:500 1.06rem/1.45 "DM Sans",sans-serif}
+.food-guide a{text-decoration:underline;text-underline-offset:4px;color:inherit;font-weight:750}
+.food-guide :is(button,select){font:inherit;color:inherit;font-weight:700;cursor:pointer;min-height:44px;border:1px solid;border-radius:0;background:#fff5d5;padding:5px 11px}
+.food-guide :is(button:hover,button[aria-pressed=true]){background:var(--leaf);color:var(--cream)}
+.food-guide button:disabled{opacity:.45;cursor:default}
+.food-guide button:focus-visible,.food-guide select:focus-visible,.food-guide a:focus-visible{outline:3px solid #c7492a;outline-offset:3px}
+.food-guide :is(section,#market-notes){scroll-margin-top:20px}
+.food-nav,.fg-foot,.fg-controls,.basket-date{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.food-nav,.fg-foot{padding:18px 0;gap:12px 24px;justify-content:flex-start;font-size:.94rem}
+.food-nav a:first-child{color:var(--ruby)}
+.market-intro,.market-layout,#season,.eater-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw}
+.food-guide .market-intro{background:radial-gradient(#41200917 .85px,transparent 1px) 0 0/4px 4px,#f3c44e;color:#242013;border:2px solid}
+.market-intro>div{padding:clamp(18px,2.8vw,45px) 0 clamp(18px,2.8vw,45px) 3vw}
+.market-intro img{width:100%;height:100%;object-fit:cover;border-left:2px solid}
+.food-guide h1,.food-guide h2,.food-guide h3{font:900 clamp(3rem,6.9vw,7.6rem)/.94 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.03em}
+.food-guide h2{font-size:clamp(2.4rem,4.6vw,5.5rem)}
+.food-guide :is(h1,h2) em{font:italic 400 1.05em/.95 "Instrument Serif",Georgia;text-transform:none;letter-spacing:-.038em}
+.food-guide h3{font-size:clamp(1.55rem,2vw,2.15rem);margin-top:6px}
+.food-guide p{margin:12px 0}
+.fg-note,.basket-date,.fg-select{font:600 .77rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.065em;text-transform:uppercase}
+.basket-date{padding:15px 0;border-bottom:1px solid}
+.market-layout{align-items:start;padding:36px 0}
+.fg-controls button{font-size:.92rem}
+.fg-controls h2,.ticket h2{font-size:clamp(1.96rem,3.15vw,3rem)}
+#presets{justify-content:start;gap:8px;margin:18px 0}
+#presets button{border-radius:2rem;background:none;border:1px solid #795b3c;font-size:.88rem}
+#presets button:hover{color:var(--ruby);background:#fff6df}
+#presets button:last-child{border:none;margin-left:auto;text-decoration:underline}
+.weight{display:grid;align-items:center;grid-template-columns:1fr 44px minmax(91px,auto) 44px;border-top:1px solid var(--line);padding:8px 0;font-size:1.01rem}
+.weight:last-child{border-bottom:1px solid var(--line)}
+.weight button{padding:0;font-size:1.4rem}
+.weight span{text-align:center;font-size:.93rem;font-variant-numeric:tabular-nums}
+.fg-select{display:block;margin-top:22px}
+.fg-select select{display:block;min-width:100%;max-width:100%;font:700 1rem/1.4 "DM Sans";margin-top:8px;color:#211f1b}
+.ticket{position:sticky;top:16px;background:repeating-linear-gradient(135deg,#ffe8ba07 1px,transparent 1px 9px),var(--leaf);color:var(--cream);padding:clamp(18px,2.4vw,37px)}
+.ticket h2{margin:10px 0 18px}
+.fg-price{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-top:1px solid #fff6;padding:11px 0}
+.fg-price strong,.fg-price b{font:800 clamp(1.45rem,2.14vw,2.3rem)/1 "Barlow Condensed";color:#ffda78}
+.fg-price div,.fg-price small{grid-column:span 2}
+.fg-price div{background:#afdfda48}
+.fg-price i{height:9px;display:block;background:linear-gradient(90deg,#eeb344 var(--min),#fff5c1 var(--min));transition:width .3s}
+.food-guide .fine,.eater-intro figcaption,#restaurant-count{font-size:.89rem;line-height:1.45}
+.food-guide #market-notes{padding-bottom:27px}
+.food-guide summary{cursor:pointer;font-weight:750;text-decoration:underline;min-height:44px}
+.fg-table table{width:100%;text-align:left;border-collapse:collapse;font-size:.88rem}
+.fg-table :is(th,td){border-bottom:1px solid var(--line);padding:.48rem .28rem}
+#season,.eater-intro,.fg-foot{border-top:2px solid;padding-block:clamp(24px,4vw,60px)}
+#season{grid-template-columns:2fr 3fr;align-items:start}
+#fruit-art{display:flex;gap:7px;min-height:134px;align-items:end}
+.food-guide figure{margin:0}
+#fruit-art figure{max-width:25%;text-align:center;font-weight:750;font-size:.81rem;animation:fresh .38s ease-out}
+#fruit-art img{max-width:100%;height:auto}
+#fruit-grid{margin-top:15px}
+#fruit-grid>div{display:grid;grid-template-columns:29% repeat(12,1fr);gap:2px;padding:4px 0;border-top:1px solid var(--line);font-size:.86rem;align-items:center}
+#fruit-grid a{text-underline-offset:1px;line-height:1.15}
+#fruit-grid small{display:block;font-size:.78rem;font-weight:550;margin-top:3px}
+#fruit-grid span{text-align:center;min-height:20px;font-weight:750}
+#fruit-grid div+div span{background:#d1bd92}
+#fruit-grid div+div .bearing{background:#2a7363}
+#fruit-grid div+div .selected{outline:2px solid #712a13;outline-offset:1px}
+#fruit-grid div+div .bearing.selected{background:#b84923}
+.eater-intro{padding-bottom:24px}
+.eater-intro img{display:block;width:100%;height:auto}
+.eater-intro figcaption{margin-top:6px}
+#restaurants article{display:grid;grid-template-columns:1.3fr 2fr .67fr;align-items:center;gap:24px;padding:19px 0;border-top:1px solid var(--line);animation:fresh .22s ease-out}
+#restaurants article .fg-note{color:var(--ruby)}
+#restaurants article a{display:block;font-size:.93rem;margin-block:7px}
+#eat{padding-bottom:24px}
+@keyframes fresh{from{transform:translateY(5px);opacity:.7}}
+@media(max-width:840px){
+ .food-guide{font-size:1rem}
+ .market-intro,.market-layout,#season,.eater-intro{grid-template-columns:1fr;gap:19px}
+ .market-intro>div{padding:20px 20px 0}
+ .market-intro img{height:auto;max-height:240px;border:none;border-top:2px solid}
+ .food-guide h1{font-size:clamp(3.8rem,12vw,5rem)}
+ .food-guide h2{font-size:2.7rem}
+ .food-guide :is(.ticket,.fg-controls) h2{font-size:1.9rem}
+ .fg-controls button,#presets button{font-size:.8rem;padding-inline:9px}
+ #presets{gap:3px;margin-block:11px}
+ #presets button:last-child{padding-inline:2px}
+ .food-nav{padding-block:12px;font-size:.82rem;gap:8px 16px}
+ .basket-date,.fg-note{font-size:.67rem;letter-spacing:.03em}
+ .ticket{position:static}
+ .market-layout{padding:20px 0}
+ .weight{font-size:.94rem;grid-template-columns:1fr 44px 74px 44px}
+ .weight span{font-size:.83rem}
+ .fg-price strong{font-size:1.5rem}
+ #fruit-art{min-height:0}
+ #fruit-art figcaption{font-size:.74rem}
+ #fruit-grid>div{font-size:.75rem}
+ .fg-table table{font-size:.7rem;table-layout:fixed}
+ .fg-table :is(th,td){padding-inline:1px;overflow-wrap:anywhere}
+ #restaurants article{grid-template-columns:1fr;gap:5px}
+ #restaurants article p{margin-block:6px}
+ #restaurants article a{display:inline-block;margin-right:16px;padding:4px 0}
+}
+@media(prefers-reduced-motion:reduce){.food-guide *{animation:none!important;transition:none!important}}

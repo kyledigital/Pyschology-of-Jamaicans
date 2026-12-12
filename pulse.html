@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
   <link rel="stylesheet" href="assets/css/market.css">
   <script defer src="assets/js/market.js"></script>
+  <link rel="stylesheet" href="assets/css/island-guide.css">
+  <script src="assets/js/island-guide.js" defer></script>
 </head>
 <body class="print-site print-pulse">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -36,7 +38,22 @@
     </div>
   </header>
   <main id="main" class="wrap pulse-hub">
-    <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">10 December 2026</p></header>
+    <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">11 December 2026</p></header>
+    <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a></nav><section class="jump-guide" id="guide" aria-label="Explore Jamaica">
+      <div class="week-bar" role="group" aria-label="Start with">
+        <button aria-pressed="true" data-spread="visit">First visit</button>
+        <button aria-pressed="false" data-spread="local">Everyday life</button>
+        <button aria-pressed="false" data-spread="island">Explore the island</button>
+      </div>
+      <div class="day-planner" id="day-planner" aria-live="polite">
+        <a class="day-cover" href="market.html#eat"><img src="assets/images/jamaica-plate.svg" alt="" width="620" height="410"><span>Where to eat · 10 stops</span></a>
+        <div><p>From the book to the street</p>
+        <h2>Spend a day <em>in Jamaica.</em></h2>
+        <nav aria-label="First visit"><a href="market.html#eat">Find a Jamaican dish <small>Breakfast to jerk</small></a><a href="events.html">What’s on this week <small>Shows &amp; outings</small></a><a href="market.html#season">Pick fruit in season <small>Choose a month</small></a><a href="alive/?view=towns">Look up a town <small>22 town guides</small></a></nav>
+        </div>
+      </div>
+      <nav class="guide-shortcuts" aria-label="Quick links"><a href="life-costs.html#food-shop">Supermarkets</a><a href="market.html">Market estimate</a><a href="life-costs.html#fuel">Gas prices</a><a href="alive/?view=roads">Roads &amp; safety</a><a href="alive/?view=wild">Wildlife</a><a href="politics.html">Political Atlas</a><a href="index.html#preview">From chapter 24</a></nav>
+    </section>
     <section class="hub-price" aria-labelledby="costs-title">
       <figure class="basket-demo index-preview">
  <div class="basket-top"><span>Same groceries · 2026</span></div>
@@ -72,7 +89,7 @@
   <div class="atlas-copy">
    <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>What grows in the Blue Mountains? Which beach is free in Montego Bay? Explore three places on an illustrated island.</p>
+   <p>Find a library in Mandeville, follow a road repair or meet the American crocodile. Explore 22 town guides across 14 parishes.</p>
    <span id="isle-alive-open">Explore the island</span>
   </div>
   <div class="atlas-view" aria-hidden="true">
@@ -96,7 +113,7 @@
     </section>
     <div class="hub-directory">
       <section aria-labelledby="directory-title"><h2 id="directory-title">Politics &amp; <em>culture.</em></h2>
-        <nav aria-label="Pulse tools"><a href="politics.html">Who represents me?</a><a href="politics.html#election-clock">Election Clock</a><a href="politics.html#election-replay">Election Night Replay</a><a href="politics.html#why-here">Why it matters here</a><a href="index.html#jamaica-pulse">Culture tools</a></nav>
+        <nav aria-label="Pulse tools"><a href="politics.html">Who represents me?</a><a href="politics.html#leadership">Government &amp; opposition</a><a href="politics.html#election-clock">Election Clock</a><a href="politics.html#election-replay">Election Night Replay</a><a href="politics.html#why-here">Why it matters here</a><a href="index.html#jamaica-pulse">Culture tools</a></nav>
       </section>
       <section id="culture-notes" aria-labelledby="notes-title"><p class="kicker">Culture notes / <time id="pulse-date" datetime="2026-12-09">9 December 2026</time></p><h2 id="notes-title">Work, prices &amp; borrowing.</h2>
         <dl class="pulse-metrics" id="pulse-metrics" hidden></dl>

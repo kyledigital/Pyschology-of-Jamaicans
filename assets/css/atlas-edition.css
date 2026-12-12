@@ -1,0 +1,341 @@
+/* Political Atlas. One continuous spread, from the island to the seat. */
+.print-politics #main {
+  --page: #f7f3e6;
+  --paper: #eeecdf;
+  --ink: #211f18;
+  --muted: #4e5148;
+  --line: #95978c;
+  --atlas-blue: #20503e;
+  --atlas-faint: #b8b9ac;
+  --atlas-gold: #efbd48;
+  --space: clamp(1.1rem, 2.5vw, 2.4rem);
+  color: var(--ink);
+}
+.print-politics #main :is(a, summary) { text-underline-offset: .22em; }
+.print-politics #main .wrap { width: var(--measure); }
+.print-politics #main a:hover { text-decoration-thickness: 2px; }
+.print-politics #main :is(h1, h2) em { color: var(--atlas-blue); }
+.print-politics #main .kicker { color: var(--atlas-blue); letter-spacing: .055em; }
+.atlas-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 29fr) minmax(0, 71fr);
+  grid-template-areas: "nav nav" "heading map" "search map" "record record";
+  column-gap: var(--space);
+  padding-top: .2rem;
+}
+.atlas-folio { grid-area: nav; border: 0; border-bottom: 1px solid; padding: .35rem 0; margin-bottom: var(--space); }
+.atlas-folio span a { text-decoration: none; }
+.atlas-folio strong { color: var(--atlas-blue); }
+.atlas-quick { display: flex; margin-left: auto; gap: 1.25rem; }
+.atlas-quick a { text-decoration: none; }
+.atlas-folio a:hover { text-decoration: underline; color: var(--atlas-blue); }
+.atlas-folio .atlas-contents { display: block; position: relative; padding: 0; border: none; }
+.atlas-contents summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  list-style: none;
+  color: var(--atlas-blue);
+  min-height: 2.4rem;
+}
+.atlas-contents summary::-webkit-details-marker { display: none; }
+.atlas-contents summary::after { content: "+"; font-size: 1.15rem; line-height: 1; }
+.atlas-contents[open] summary::after { content: "−"; }
+.atlas-contents > div {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + .34rem);
+  right: 0;
+  min-width: min(20rem, 90vw);
+  max-height: 74dvh;
+  overflow: auto;
+  padding-inline: 1rem;
+  background: var(--ink);
+  color: var(--page);
+  counter-reset: section;
+}
+.atlas-contents a {
+  display: flex;
+  min-height: 2.85rem;
+  align-items: center;
+  border-bottom: 1px solid #ffffff45;
+  text-transform: none;
+  text-decoration: none;
+  font: 600 .94rem var(--sans);
+}
+.atlas-contents a::before { counter-increment: section; content: counter(section, decimal-leading-zero); margin-right: .8rem; font: .75rem var(--mono); color: var(--atlas-gold); }
+.atlas-contents a:is(:hover, :focus-visible) { color: var(--atlas-gold); }
+.atlas-heading {
+  grid-area: heading;
+  align-self: center;
+  display: block;
+  padding: 0;
+  container-type: inline-size;
+}
+.atlas-heading h1 { font-size: 20.4cqi; letter-spacing: -.033em; line-height: .88; }
+.atlas-heading h1 span { display: block; font-size: 1.8em; line-height: .81; }
+.atlas-heading h1 em { display: block; font-size: 1.68em; line-height: .82; margin-top: .055em; transform: translateX(-.035em); }
+.atlas-heading > p { font: 450 clamp(.96rem, 4.55cqi, 1.25rem)/1.42 var(--sans); max-width: 34ch; margin: 1.25rem 0 .5rem; }
+.atlas-spread { display: contents; }
+.atlas-find { grid-area: search; display: block; align-self: center; padding: 0; margin-top: .5rem; border: none; background: none; }
+.atlas-find > label { display: block; font: 600 .72rem var(--mono); letter-spacing: .04em; margin-bottom: .45rem; }
+.atlas-search-field input { background: transparent; font-size: 1rem; padding: .6rem .75rem; }
+.atlas-search-field button, .scenario-foot button { background: var(--atlas-blue); border-color: var(--atlas-blue); min-height: 2.85rem; padding: .55rem .8rem; }
+.atlas-search-field button:hover, .scenario-foot button:hover { background: var(--ink); border-color: var(--ink); }
+.atlas-options { box-shadow: none; max-height: min(18rem, 48dvh); overscroll-behavior: contain; }
+.atlas-options.options-above { top: auto; bottom: 100%; }
+.atlas-options li { font-size: .95rem; min-height: 2.85rem; }
+.atlas-options li:is(:hover, [aria-selected="true"]) { background: var(--atlas-blue); }
+#map-error, .atlas-lead noscript { grid-area: map; align-self: center; }
+.atlas-spread .map-view { grid-area: map; scroll-margin-top: .5rem; }
+.atlas-spread .map-view-header { align-items: center; padding: 0 0 .7rem; background: none; }
+.map-view-header button { font-family: var(--sans); font-size: .88rem; font-weight: 650; min-height: 2.75rem; padding-inline: 1rem; background: transparent; }
+.map-view-header button[aria-pressed="true"] { color: var(--page); background: var(--atlas-blue); border-color: var(--atlas-blue); }
+.map-view-header button:enabled:hover { background: var(--ink); color: var(--page); }
+.map-view-header button:disabled { opacity: .42; }
+.map-view-header .map-zoom { gap: 0; }
+.map-view-header .map-zoom button { min-width: 2.75rem; padding: 0; }
+.map-zoom button + button { margin-left: -1px; }
+#map-caption-text { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .035em; }
+.atlas-spread .map-canvas {
+  padding: 2.2rem .75rem;
+  border-color: #8797b7;
+  background-color: #e3e9ec;
+  background-image: linear-gradient(#20503e14 1px, transparent 1px), linear-gradient(90deg, #20503e14 1px, transparent 1px), var(--print-grain);
+  background-size: 3.2rem 3.2rem, 3.2rem 3.2rem, 4px 4px;
+  background-position: center;
+}
+.map-caption { left: 1rem; top: .85rem; font: 600 .7rem var(--mono); letter-spacing: .06em; color: #374a74; }
+.map-preview { position: absolute; top: .6rem; right: .75rem; background: var(--ink); color: var(--page); padding: .33rem .55rem; font: 600 .76rem var(--mono); pointer-events: none; z-index: 1; }
+.map-water { bottom: .65rem; left: 1rem; color: #374a74; font-size: 1.2rem; }
+.atlas-spread #map-shapes { filter: drop-shadow(0 2px 0 #20503e2e); }
+.atlas-spread .map-region { stroke: var(--page); }
+.seat-locator { fill: var(--atlas-gold); transform-box: fill-box; transform-origin: center; }
+.atlas-spread [data-fill="d0"] { --map-fill: #f5f7fd; }
+.atlas-spread .map-region[data-fill="d0"]:not(:hover, .is-selected) { stroke: #6b83b1; }
+.atlas-spread [data-fill="d1"] { --map-fill: #bbcbeb; }
+.atlas-spread [data-fill="d2"] { --map-fill: #789ada; }
+.atlas-spread [data-fill="d3"] { --map-fill: #3b5cbd; }
+.atlas-spread [data-fill="d4"] { --map-fill: #102364; }
+.map-foot { border: 0; padding: .75rem 0 0; }
+.atlas-spread .map-legend { font: 550 .81rem/1.4 var(--sans); padding: 0; text-transform: none; letter-spacing: 0; gap: .4rem 1.2rem; }
+.map-foot a { flex: none; color: var(--atlas-blue); }
+.map-swatch { border-color: #211f1835; }
+
+/* The seat, the officeholder and the historical result are separate columns. */
+.atlas-spread .map-reading {
+  grid-area: record;
+  display: grid;
+  grid-template-columns: minmax(0, 29fr) minmax(0, 34fr) minmax(0, 37fr);
+  column-gap: var(--space);
+  align-items: start;
+  padding: 1.25rem 0 0;
+  margin-top: var(--space);
+  border: 0;
+  border-block: 2px solid;
+  background: none;
+}
+.seat-heading { container-type: inline-size; }
+.seat-heading .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+#seat-number { color: var(--ink); background: var(--atlas-gold); padding-inline: .3rem; }
+#map-district-name { font-size: min(16.1cqi, 4.4vw, 4.65rem); font-weight: 900; letter-spacing: -.025em; margin-bottom: 0; }
+#seat-replay { display: inline-block; color: var(--atlas-blue); font-size: .86rem; font-weight: 650; margin-top: .8rem; }
+.member-line, .result-imprint { border: 0; border-left: 1px solid var(--line); padding: 0 0 0 var(--space); align-self: stretch; }
+.member-line { grid-template-columns: clamp(4.8rem, 7.3vw, 7.5rem) 1fr; align-content: start; gap: .75rem 1.15rem; }
+.member-line h3 { font: 700 clamp(1.3rem, 2vw, 2rem)/1.04 var(--sans); margin: .4rem 0; letter-spacing: -.033em; }
+.member-line a, #seat-methods a { color: var(--atlas-blue); font-size: .85rem; font-weight: 650; }
+.atlas-portrait { background: repeating-linear-gradient(135deg, #20503e11 0 1px, transparent 1px 4px), #e4e8de; border: none; }
+.atlas-portrait span { font-size: 2.5rem; color: var(--atlas-blue); }
+.record-date { grid-column: 1 / -1; margin: 0; font-size: .78rem; }
+.record-label { font-size: .72rem; }
+#historic-winner { margin: .45rem 0; font-weight: 600; }
+.seat-votes { padding-block: .48rem; }
+.seat-votes div, #map-facts { font-size: .9rem; }
+.seat-votes i { height: .65rem; }
+#map-facts { margin-bottom: 0; scroll-margin-bottom: 1.25rem; }
+#seat-methods { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 1.15rem; font-size: .95rem; }
+#seat-methods summary { padding-block: .92rem; }
+#seat-methods[open] { padding-bottom: 1.25rem; }
+#map-geography { max-width: 32rem; }
+
+/* Parliamentary time is measured from the first sitting. */
+.election-clock {
+  --dial: clamp(8rem, 16vw, 14rem);
+  position: relative;
+  padding: clamp(1rem, 3.4vw, 3.65rem);
+  background: var(--atlas-blue);
+  color: var(--page);
+  border: 0;
+}
+.print-politics #main .election-clock :is(.kicker, h2 em, a) { color: var(--page); }
+.election-clock h2 { font-size: clamp(3.25rem, 7vw, 7rem); margin-block: .6rem 1.6rem; }
+.election-clock h2 em { font: italic 400 1em/.9 var(--serif); text-transform: none; }
+.clock-layout { display: block; border-block: 0; padding: 0; }
+.clock-heading, .clock-readout { padding-right: calc(var(--dial) + var(--space)); }
+.clock-readout h3 { font: 650 clamp(1.3rem, 2vw, 2rem)/1.2 var(--sans); color: var(--atlas-gold); letter-spacing: -.035em; }
+.clock-readout p, .clock-progress label, .election-clock .map-source { color: var(--page); font-size: .95rem; }
+.term-dial {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: clamp(1rem, 3.4vw, 3.65rem);
+  top: clamp(1rem, 3.4vw, 3.65rem);
+  width: var(--dial);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font: 900 calc(var(--dial) * .32)/1 var(--display);
+  background:
+    radial-gradient(circle, var(--atlas-blue) 58%, transparent 58.5%),
+    repeating-conic-gradient(transparent 0 5.3deg, var(--atlas-blue) 5.3deg 6deg),
+    conic-gradient(var(--atlas-gold) var(--elapsed), #ffffff48 var(--elapsed));
+}
+.clock-progress progress, .clock-progress .term-scale { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.clock-dates { margin: 1.6rem 0; padding: 1.25rem 0; border-block: 1px solid #fffc; }
+.election-clock .clock-dates > div { padding-left: 1.3rem; }
+.election-clock .clock-dates > div:first-child { padding-left: 0; border: 0; }
+.clock-dates dt { text-transform: uppercase; font-size: .77rem; }
+.clock-dates dd { margin-bottom: .1rem; font-size: clamp(1.8rem, 3vw, 3rem); }
+
+/* Election archive, public policy and civic directory. */
+.replay-switch input:checked + span { background: var(--atlas-blue); }
+.replay-switch span { font: 650 .93rem var(--sans); min-height: 2.8rem; }
+.replay-sheet { background: var(--paper); }
+.replay-map { padding-inline: 0 var(--space); }
+.replay-takeaway { font: 500 clamp(1.08rem, 1.5vw, 1.4rem)/1.4 var(--sans); max-width: 64ch; }
+.policy-story { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 74fr); gap: 1rem var(--space); padding: 1.5rem 0; }
+.policy-story header { grid-row: 1 / 3; }
+.policy-story h3 { font: 800 clamp(1.85rem, 3vw, 3.15rem)/.99 var(--display); text-transform: uppercase; margin-top: .62rem; }
+.policy-steps { padding: 0; margin: .4rem 0 0; }
+.policy-steps dt { font: 700 1.02rem/1.3 var(--sans); letter-spacing: -.022em; text-transform: none; }
+.policy-steps > div::before { background: var(--atlas-blue); }
+.policy-steps dd b { font: 800 clamp(2.15rem, 3.2vw, 3.5rem)/1 var(--display); color: var(--atlas-blue); }
+.policy-story .know { margin: 0; }
+.atlas-civic { padding: var(--space) 0; border-block: 2px solid; }
+.atlas-civic h2 em { font: italic 400 1em/.95 var(--serif); text-transform: none; }
+.atlas-offices { order: 0; }
+.atlas-offices .office-mark { color: var(--atlas-blue); }
+.register-panel, .print-politics .panel { background: none; border: 0; box-shadow: none; padding: 0; }
+.print-politics .register-summary strong { color: var(--atlas-blue); }
+.register-line { stroke: var(--atlas-blue); }
+.chart-replay { color: var(--page); border: 0; background: var(--atlas-blue); padding: .45rem .85rem; }
+.charts { gap: var(--space); }
+.print-politics .charts .panel { border-top: 1px solid var(--line); padding-block: 1rem; }
+.print-politics .metric { padding: var(--space); }
+.print-politics .metric strong { font-size: clamp(2.5rem, 4vw, 4rem); color: var(--atlas-blue); }
+.print-politics .trend-panel { margin-top: var(--space); }
+.bar-track { background: #d9dcd9; height: .62rem; }
+.bar-row[data-series="active"] .bar-track span { background: var(--atlas-blue); }
+.control select, .control input { font-size: 1rem; min-height: 2.85rem; border-color: var(--ink); }
+.check input { accent-color: var(--atlas-blue); }
+.district-button { color: var(--atlas-blue); }
+thead th { background: var(--ink); color: var(--page); }
+tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #ebeadd; }
+th, td { border-color: #d3d3ca; }
+.atlas-scenario { background: #e9eadd; border: 0; border-top: .42rem solid var(--atlas-blue); padding: var(--space); }
+.scenario-workbench output { font: 650 1.2rem/1.3 var(--sans); }
+.scenario-workbench input { accent-color: var(--atlas-blue); }
+.scenario-bar { background: var(--atlas-faint); }
+.pulse-pointer { padding: var(--space) 0; }
+.sources-section { margin-block: var(--space); }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-spread .map-region { transition: fill .32s ease; }
+  .seat-votes i { transform-origin: left; animation: atlas-bar .54s cubic-bezier(.18,.68,.18,1) both; }
+  .seat-votes div:nth-child(2) i { animation-delay: .09s; }
+  .replay-selected { animation: atlas-trace .7s ease-out; }
+  [data-replay-stage="final"] #replay-shapes { animation: atlas-count .5s ease-out; }
+  [data-replay-stage="final"] .replay-tally strong { display: inline-block; animation: ink-up .42s ease-out; }
+  .term-dial.on-paper { animation: atlas-clock .85s ease-out; }
+  @keyframes atlas-bar { from { transform: scaleX(.03); } }
+  @keyframes atlas-trace { from { stroke-width: 6px; } }
+  @keyframes atlas-count { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes atlas-clock { from { --elapsed: 0%; } }
+}
+@property --elapsed { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@media (prefers-reduced-motion: reduce) {
+  .print-politics .chart-replay { display: none; }
+}
+
+@media (max-width: 67rem) {
+  .atlas-quick { gap: .75rem; }
+  .atlas-lead { grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); }
+  .atlas-spread .map-reading { grid-template-columns: 26fr 35fr 39fr; }
+  .map-foot { flex-wrap: wrap; }
+  .member-line { gap: .8rem; }
+  .map-view-header button { padding-inline: .68rem; }
+  #map-caption-text { font-size: .63rem; }
+  .policy-story { display: block; }
+  .policy-steps { margin-top: 1.75rem; }
+}
+@media (max-width: 51rem) {
+  .atlas-quick { display: none; }
+  .atlas-folio { gap: .3rem; flex-wrap: nowrap; margin-bottom: 1.1rem; }
+  .atlas-lead { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "heading" "search" "map" "record"; }
+  .atlas-heading h1 { font-size: 10.9cqi; line-height: 1; }
+  .atlas-heading h1 span { display: inline; font-size: inherit; }
+  .atlas-heading h1 em { display: inline; font-size: 1.2em; }
+  .atlas-heading > p { max-width: 50ch; margin: .62rem 0; font-size: 1rem; }
+  .atlas-find { margin: .5rem 0 .75rem; }
+  .atlas-spread .map-view { scroll-margin-top: -.3rem; }
+  .atlas-find > label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .atlas-spread .map-view-header { padding-bottom: .5rem; }
+  .atlas-spread .map-legend { gap: .25rem .9rem; font-size: .75rem; }
+  .atlas-spread .map-reading { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1rem; padding-top: .75rem; }
+  .seat-heading { grid-column: 1 / -1; }
+  #map-district-name { margin-top: .4rem; font-size: 2.5rem; }
+  .member-line { padding: 0; border: none; }
+  #seat-methods { margin-top: 0; }
+  .clock-dates dt { font-size: .68rem; }
+  .clock-dates dd { font-size: 1.48rem; }
+  .print-politics .metric { padding: .8rem .45rem; }
+  .print-politics .metric strong { font-size: 2.2rem; }
+}
+@media (max-width: 39rem) {
+  .atlas-folio { font-size: .65rem; }
+  .atlas-heading h1 { font-size: 15cqi; line-height: .86; }
+  .atlas-heading h1 span { display: block; }
+  .atlas-heading h1 em { font-size: 1.12em; }
+  .atlas-heading > p { font-size: .97rem; }
+  .map-view-header { position: relative; }
+  .map-view-header button { padding-inline: .66rem; font-size: .8rem; }
+  .map-preview { top: auto; bottom: .2rem; right: .2rem; font-size: .64rem; }
+  #map-caption-text { position: absolute; z-index: 1; top: calc(100% + .6rem); right: .7rem; font-size: .59rem; color: #374a74; }
+  .map-caption { left: .7rem; top: .6rem; font-size: .59rem; }
+  .map-water { left: .7rem; bottom: .3rem; font-size: .92rem; }
+  .atlas-spread .map-canvas { padding: 1.8rem .1rem 1.6rem; }
+  .atlas-spread .map-region { stroke-width: .7; }
+  .map-foot { flex-wrap: nowrap; padding: .6rem 0 0; }
+  .map-foot a { text-align: right; }
+  .atlas-spread .map-reading { grid-template-columns: minmax(0, 1fr); }
+  .member-line { grid-template-columns: 4.25rem 1fr; gap: .5rem .9rem; }
+  .member-line h3 { font-size: 1.5rem; margin-block: .2rem; }
+  .result-imprint { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); }
+  #map-district-name { font-size: min(8.45vw, 2.22rem); }
+  .election-clock { --dial: 23vw; }
+  .clock-heading { min-height: var(--dial); }
+  .clock-heading .kicker { font-size: .62rem; }
+  .election-clock h2 { font-size: 10vw; margin-bottom: .65rem; }
+  .clock-readout { padding: 0; }
+  .election-clock .clock-dates { display: block; margin: .9rem 0; padding: 0; }
+  .election-clock .clock-dates > div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border: 0; border-top: 1px solid #ffffff5c; padding: .62rem 0; }
+  .clock-dates dt { max-width: 17ch; min-height: 0; }
+  .clock-dates dd { margin: 0; font-size: 1.32rem; }
+  .clock-links { font-size: .87rem; }
+  .replay-map { padding-right: 0; }
+  .policy-steps { margin-top: .8rem; }
+  .policy-steps > div { padding-right: 0; }
+  .atlas-civic .atlas-offices { order: 1; }
+  .print-politics .metric strong { font-size: 1.94rem; }
+}
+@media (max-width: 22rem) {
+  .atlas-folio { font-size: .57rem; }
+  .map-view-header button { padding-inline: .45rem; font-size: .75rem; }
+  .map-view-header .map-zoom button { min-width: 2.45rem; }
+  .map-caption { display: none; }
+  .atlas-spread .map-legend { font-size: .65rem; }
+  .print-politics .metric strong { font-size: 1.56rem; }
+}
+
+.print-politics #main .register-line{stroke:#464d47}
+.print-politics #main .bar-row[data-series="active"] .bar-track span{background:#464d47}
+.print-politics #main :is(.register-summary,.metric) strong{color:#3b433d}

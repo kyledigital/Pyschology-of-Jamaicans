@@ -1,0 +1,50 @@
+name: Jamaica Pulse daily
+on:
+  schedule:
+    - cron: '0 13 * * *'   # 08:00 Jamaica, UTC-5
+    - cron: '37 16 * * *'  # retry if the morning check was missed
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scripts/pulse.py', '.github/workflows/pulse.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pulse-public-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check original publications and validate the link index
+        env:
+          RUN_SLOT: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [[ "$RUN_SLOT" == '37 16 * * *' ]] && python3 .github/scripts/pulse.py --fresh; then
+            echo "Morning update is complete."
+            exit 0
+          fi
+          python3 .github/scripts/pulse.py
+          python3 .github/scripts/pulse.py --check
+      - name: Save only the public index and request a Pages refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/pulse-auto.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          # The Contents API refuses concurrent changes to this file.
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Update Jamaica Pulse daily links", branch:"main", sha:$sha, content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          echo "Checked ${{ github.run_id }} on GitHub." >> "$GITHUB_STEP_SUMMARY"

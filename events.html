@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/events.html">
+  <title>What’s on in Jamaica | Jamaica Pulse</title>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/events.css">
+  <script src="assets/events-list.js" defer></script>
+  <script src="assets/events.js" defer></script>
+</head>
+<body class="print-site events-page">
+  <a class="print-skip" href="#main">Skip to content</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html" aria-current="location">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+      <a class="masthead-buy" href="index.html#buy">Get the book</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="flyer">
+      <div class="print-wrap spread">
+        <div class="banner">
+          <div class="date-line"><a href="pulse.html">Jamaica Pulse</a><span>Entertainment · Preview</span></div>
+          <h1>What’s <span>on</span> <em>in Jamaica</em></h1>
+          <p>Find a show, take a walk or spend the day with family. Save the ones you like.</p>
+        </div>
+        <img src="assets/events-night.svg" alt="" width="700" height="360" fetchpriority="high">
+      </div>
+    </header>
+    <div class="print-wrap programme">
+      <div class="times" role="group" aria-label="When do you want to go?" hidden>
+        <button data-tab="week" aria-pressed="true">This week</button>
+        <button data-tab="later" aria-pressed="false">Later dates</button>
+        <button data-tab="weekly" aria-pressed="false">Every week</button>
+        <button data-tab="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+        <button data-tab="past" aria-pressed="false">Past</button>
+      </div>
+      <div id="filters" hidden>
+        <div class="filters">
+          <label><span>Where</span><select id="town"><option value="">All places</option></select></label>
+          <label><span>What</span><select id="kind"><option value="">All activities</option></select></label>
+          <label class="free"><input type="checkbox" id="free"> Free entry</label>
+          <button id="clear" hidden>Reset filters</button>
+        </div>
+      </div>
+      <div class="subhead"><h2 id="heading">Plan a day out</h2><p id="summary" role="status"></p></div>
+      <p id="scope">Selected listings checked 11 Dec 2026. Times are local to Jamaica. Check with the organiser before leaving.</p>
+      <p id="caution" hidden></p>
+      <p id="storage" class="sr" role="status"></p>
+      <section aria-labelledby="heading" id="list">
+        <p>Use the <a href="https://kingstoncreative.org/kif/">festival guide</a>, <a href="https://touchstonelink.com/event/">ticket listings</a> or <a href="https://www.visitjamaica.com/experiences/events/events-calendar/">Jamaica Tourist Board calendar</a> to check upcoming events.</p>
+      </section>
+      <aside class="guide-note">
+        <h2>Before you go</h2>
+        <p>We check organiser calendars, ticket pages and Jamaica Tourist Board listings. Dates can change. A listed price does not guarantee a ticket. Free events may still require an RSVP. Saved events stay in this browser.</p>
+        <a href="/alive/">Explore Jamaica Alive</a> · <a href="market.html#eat">Where to eat</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="print-footer">
+    <div class="print-wrap print-footer-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <p>An independent project by Kyle Hector</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#inside">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

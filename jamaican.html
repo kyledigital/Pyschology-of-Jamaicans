@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#301e33">
+  <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/jamaican.html">
+  <meta name="description" content="Play a six-question Jamaican culture quiz. Discover a story behind every answer and collect your own record badge.">
+  <title>How Jamaican are you? | Jamaica Pulse</title>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/jamaican-sound.svg">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/jamaican.css">
+  <script defer src="assets/jamaican-bank.js"></script>
+  <script defer src="assets/jamaican.js"></script>
+</head>
+<body class="print-site quiz">
+  <a class="print-skip" href="#round">Skip to the question</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation">
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="alive/">Jamaica Alive</a>
+        <a href="index.html#jamaica-pulse">Culture</a>
+      </nav>
+      <a class="masthead-buy" href="play.html">Island Passport</a>
+    </div>
+  </header>
+  <main id="main">
+    <header class="title">
+      <h1>How <em>Jamaican</em> are you?</h1>
+      <p>Six questions. One record badge. <br>Play for fun. Everyone belongs.</p>
+    </header>
+    <div class="set" id="game">
+      <figure class="sleeve">
+        <div class="vinyl" aria-hidden="true"><span class="label"><b>45</b></span></div>
+        <div class="cover">
+          <div class="art">
+            <img id="scene" src="assets/images/jamaican-sound.svg" width="720" height="450" alt="An outdoor sound system at dusk">
+            <div class="badge" id="badge" hidden>
+              <span>Culture quiz</span>
+              <b id="score"></b>
+              <small id="raw"></small>
+            </div>
+          </div>
+          <figcaption>
+            <span class="waves" aria-hidden="true"></span>
+            <strong id="side">Music</strong>
+            <span class="cut" id="track">01 / 06</span>
+          </figcaption>
+        </div>
+      </figure>
+      <section id="round" tabindex="-1" aria-label="Jamaican culture quiz">
+        <div id="progress" hidden>
+          <div class="line">
+            <span id="place" class="cut"></span>
+            <span id="hits"></span>
+          </div>
+          <div id="grooves" aria-hidden="true"></div>
+        </div>
+        <div id="play"></div>
+        <noscript><p>Turn on JavaScript to play, or explore <a href="index.html#jamaica-pulse">the Culture stories</a>.</p></noscript>
+      </section>
+    </div>
+    <footer>
+      <p>Every answer comes with a source. Your picks stay on this page.</p>
+      <a href="play.html">Collect stamps in Island Passport</a>
+    </footer>
+  </main>
+</body>
+</html>

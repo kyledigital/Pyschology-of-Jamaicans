@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="125" viewBox="0 0 180 125" stroke="#492f24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" fill="#4b260e" opacity=".4" stroke="none"><circle cx="1" cy="1" r=".63"/><circle cx="3" cy="3" r=".55"/></pattern>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" opacity=".55" stroke-width=".82"/></pattern>
+<linearGradient id="metal"><stop stop-color="#90744d"/><stop offset=".33" stop-color="#ffffdf"/><stop offset=".78" stop-color="#c2bba2"/><stop offset="1" stop-color="#88826f"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ce7113"/><stop offset=".32" stop-color="#ffde68"/><stop offset=".66" stop-color="#ffc93a"/><stop offset="1" stop-color="#db8322"/></linearGradient>
+<linearGradient id="lake"><stop stop-color="#4b8688"/><stop offset=".28" stop-color="#b2ebdf"/><stop offset=".66" stop-color="#91cfce"/><stop offset="1" stop-color="#3a8599"/></linearGradient>
+</defs>
+<ellipse cx="94" cy="111" rx="53" ry="7" fill="url(#etch)" stroke="none" opacity=".63"/>
+<path d="M79 12V21C80 29 64 31 64 45L66 52 63 58 66 66 63 75 65 80 64 85 65 90 63 100Q61 113 73 114L82 113Q90 118 98 113C107 117 118 114 116 103L115 90 117 85 115 80 117 75 114 65 116 58 114 51 116 45C116 31 100 29 101 21V12Z" fill="#e0f6ea"/>
+<path d="M67 41Q89 47 113 41L111 51 113 58 111 66 114 75 112 80 114 85 111 90 113 102Q112 112 99 110L91 113 82 110 71 111Q65 109 66 99L68 92 65 85 68 80 66 75 68 66 66 58 69 51Z" stroke="none" fill="url(#lake)"/>
+<path d="M76 6Q90 2 104 6V16Q90 20 76 16Z" fill="#225979"/>
+<path d="M80 7v8m4-7v7m4-7v7m4-7v7" stroke="#92d8df" stroke-width="1.2"/>
+<path d="M78 20Q89 23 102 20M67 51Q88 57 114 51M65 81Q89 87 115 81M65 87Q89 94 115 87M66 94Q89 100 115 94M74 111 78 104M90 114V106M106 111 101 104" stroke-width="1.2"/>
+<path d="M64 56Q89 61 116 56L115 76Q92 83 64 76Z" fill="#226383"/>
+<path d="M65 72 77 65 83 68 92 60 103 69 107 67 114 73Q91 78 65 72Z" stroke="none" fill="#fbffe7"/>
+<path d="M73 48Q71 39 80 33M72 58V74M72 82V101" stroke-width="3.4" stroke="#fffdf0" opacity=".9"/>
+<path d="M104 31Q113 36 112 46L110 106 105 99Z" fill="url(#dots)" opacity=".55" stroke="none"/>
+</svg>

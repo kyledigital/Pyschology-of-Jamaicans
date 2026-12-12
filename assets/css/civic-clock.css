@@ -1,0 +1,193 @@
+/* The election ticket keeps the original dates, links and no-script reading. */
+#election-clock {
+  --ticket: #333f65;
+  --stock: #f7f3e6;
+  --line: #f7f3e64a;
+  --sun: #efbd48;
+  --space: clamp(1rem, 2vw, 2rem);
+  margin-block: clamp(1.8rem, 3vw, 3rem);
+  background: radial-gradient(#f7f3e611 .68px, transparent .89px) 0 0/4px 4px, var(--ticket);
+  color: var(--stock);
+  padding: 1.3rem var(--space) 1rem;
+  border-left: 5px solid var(--sun);
+}
+#election-clock.has-counter {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.25fr;
+  align-items: center;
+  gap: 1.1rem var(--space);
+}
+#election-clock.has-counter .clock-layout { display: contents; }
+#election-clock :is(.clock-heading,.clock-readout) { padding: 0; min-height: 0; }
+#election-clock .clock-heading .kicker { font-size: .69rem; line-height: 1.25; }
+#election-clock #clock-title {
+  font-size: clamp(2.3rem, 4.1vw, 4.4rem);
+  line-height: .97;
+  letter-spacing: -.025em;
+  margin: .35rem 0 .64rem;
+}
+#election-clock #clock-title em { color: var(--sun); }
+#election-clock #clock-status { font: 700 1.05rem/1.28 var(--sans); color: var(--stock); letter-spacing: -.012em; margin: 0; }
+#election-clock .clock-heading p:not(.kicker) { font-size: .8rem; line-height: 1.45; margin-top: .3rem; }
+#election-clock.has-counter .clock-readout {
+  padding-inline: var(--space);
+  border-inline: 1px dashed #fff7;
+}
+#election-clock .clock-progress { margin: 0 auto; max-width: 23rem; }
+#election-clock :is(.term-dial,.term-scale) { display: none; }
+#election-clock .counter-plates {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+}
+#election-clock .counter-face {
+  display: flex;
+  gap: .22rem;
+  font: 900 clamp(2.4rem,3.6vw,3.7rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--stock);
+  text-align: center;
+}
+#election-clock .counter-digit {
+  position: relative;
+  isolation: isolate;
+  width: .82em;
+  height: 1.19em;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #20212a, 0 2px 0 #0f1525;
+  perspective: 9em;
+  background: #1b1e2a;
+}
+#election-clock .counter-digit::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px); left: 0; right: 0; height: 2px;
+  background: #0a0b14cb;
+  border-inline: .052em solid #b39c6b;
+  z-index: 3;
+}
+#election-clock .counter-half {
+  position: absolute;
+  display: block;
+  height: 50%;
+  width: 100%;
+  left: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+#election-clock .counter-half > span {
+  display: grid;
+  width: 100%; height: 200%;
+  position: absolute;
+  place-items: center;
+  padding-bottom: .065em;
+}
+#election-clock .is-top { top: 0; border-radius: 3px 3px 0 0; background: linear-gradient(#292b38,#191c28); transform-origin: center bottom; }
+#election-clock .is-base { bottom: 0; border-radius: 0 0 3px 3px; background: linear-gradient(#151720,#282a34); transform-origin: center top; }
+#election-clock .is-base > span { bottom: 0; }
+#election-clock .counter-caption {
+  font: 600 .73rem/1.25 var(--mono);
+  display: block;
+  max-width: 9ch;
+  color: var(--sun);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+#election-clock .counter-choices { display: flex; justify-content: center; margin: .48rem 0 .34rem; gap: .2rem; }
+#election-clock .counter-unit {
+  cursor: pointer;
+  background: transparent;
+  color: var(--stock);
+  font: 650 .85rem/1.1 var(--sans);
+  padding-inline: .7rem;
+  min-height: 2.48rem;
+  border: 1px solid transparent;
+}
+#election-clock .counter-unit[aria-pressed="true"] { color: #211f18; background: var(--sun); }
+#election-clock .counter-unit:hover { border-color: var(--sun); }
+#election-clock .counter-unit:focus-visible { outline: 2px solid var(--stock); outline-offset: 2px; }
+#election-clock .clock-progress label { font: 500 .78rem/1.35 var(--sans); text-align: center; }
+#election-clock .clock-progress progress {
+  position: static;
+  clip-path: none;
+  height: .28rem;
+  width: 100%;
+  background: var(--line);
+  margin: .43rem 0 0;
+  accent-color: var(--sun);
+}
+#election-clock progress::-webkit-progress-bar { background: transparent; }
+#election-clock progress::-webkit-progress-value { background: var(--sun); }
+#election-clock progress::-moz-progress-bar { background: var(--sun); }
+#election-clock .clock-dates { display: block; margin: 0; border: 0; padding: 0; }
+#election-clock .clock-dates > div {
+  display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+  padding: .56rem 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+}
+#election-clock .clock-dates > div:last-child { border-bottom: 0; }
+#election-clock .clock-dates dt { text-transform: none; font: 500 .84rem/1.28 var(--sans); max-width: 16ch; min-height: 0; }
+#election-clock .clock-dates dd { font: 700 clamp(1.05rem,1.45vw,1.42rem)/1.14 var(--display); margin: 0; text-align: right; }
+#election-clock .clock-links {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: .75rem; margin: 0;
+  font-size: .9rem;
+  padding-right: 15rem;
+  gap: .6rem 1.3rem;
+}
+#election-clock > .know {
+  grid-column: 1/-1;
+  max-width: none;
+  margin: -3.35rem 0 0;
+  pointer-events: none;
+}
+#election-clock > .know > * { pointer-events: auto; }
+#election-clock > .know summary { margin-left: auto; padding-block: .48rem; min-height: auto; color: var(--stock); }
+#election-clock > .know[open] { margin-bottom: .5rem; }
+#election-clock .map-source { font: 400 .84rem/1.55 var(--sans); }
+#election-clock .clock-notes { margin-top: .75rem; }
+@media(prefers-reduced-motion:no-preference) {
+  #election-clock .folding { animation: fold-away .18s var(--stagger) ease-in both; }
+  #election-clock .landing { animation: fold-in .22s calc(.18s + var(--stagger)) ease-out both; }
+  @keyframes fold-away { from { transform: rotateX(0); } to { transform: rotateX(-90deg); filter: brightness(.5); } }
+  @keyframes fold-in { from { transform: rotateX(90deg); filter: brightness(.5); } to { transform: rotateX(0); } }
+}
+@media(max-width:1100px) {
+  #election-clock .counter-unit { padding-inline: .49rem; }
+  #election-clock.has-counter { grid-template-columns: 1fr 1.2fr 1.1fr; }
+  #election-clock .clock-dates dt { font-size: .78rem; }
+}
+@media(max-width:970px) {
+  #election-clock.has-counter { grid-template-columns: 1fr 1fr; }
+  #election-clock.has-counter .clock-readout { border-right: none; padding-right: 0; }
+  #election-clock .clock-dates { margin: .5rem 0; }
+  #election-clock .clock-dates dt { max-width: none; }
+  #election-clock #clock-title { font-size: clamp(2.6rem,5.5vw,3.4rem); }
+}
+@media(max-width:720px) {
+  #election-clock .clock-links { padding-right: 0; }
+  #election-clock > .know { margin-top: -1rem; }
+  #election-clock > .know summary { margin-left: 0; }
+  #election-clock .counter-choices { gap: 0; }
+  #election-clock .counter-unit { padding-inline: .44rem; }
+}
+@media(max-width:620px) {
+  #election-clock.has-counter { grid-template-columns: minmax(0,1fr); padding-block: 1.03rem .25rem; }
+  #election-clock .clock-heading { text-align: center; }
+  #election-clock #clock-title { margin: .23rem 0 .4rem; font-size: clamp(2.15rem,10vw,3.2rem); }
+  #election-clock #clock-status { font-size: 1rem; }
+  #election-clock .clock-heading p:not(.kicker) { margin-top: .23rem; font-size: .75rem; }
+  #election-clock.has-counter .clock-readout { padding: .85rem 0 0; border: 0; border-top: 1px dashed #fff7; }
+  #election-clock .counter-face { font-size: 2.8rem; }
+  #election-clock .counter-unit { min-height: 2.75rem; padding-inline: .86rem; }
+  #election-clock .clock-links { justify-content: center; text-align: center; font-size: .83rem; gap: .6rem 1rem; }
+  #election-clock > .know summary { margin: 0 auto; padding-block: .82rem; }
+  #election-clock .clock-dates dt { max-width: 17ch; }
+}
+@media(max-width:370px) {
+  #election-clock .counter-unit { padding-inline: .55rem; }
+  #election-clock .clock-links { font-size: .75rem; gap: .4rem .7rem; }
+}

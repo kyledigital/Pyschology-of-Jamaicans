@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" fill="none" preserveAspectRatio="none" stroke="#375684" stroke-opacity=".28" stroke-width=".9" stroke-dasharray="1.6 4">
+<defs><path id="shelf" d="M18 117C48 80 74 72 104 73S186 24 272 41S390 52 432 79S535 99 576 107Q628 104 674 162T746 213C788 224 804 278 873 310Q905 335 844 324T694 315Q663 286 591 298Q562 296 534 344T453 335C418 307 395 306 357 301S323 266 273 309Q236 324 219 275T122 199Q68 190 18 117Z"/></defs>
+<use href="#shelf" transform="translate(450 200) scale(1.03 1.09) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.068 1.1680000000000001) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.106 1.246) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.1440000000000001 1.324) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.182 1.4020000000000001) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.22 1.48) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.258 1.558) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.296 1.6360000000000001) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.334 1.714) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.3719999999999999 1.792) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.4100000000000001 1.87) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.448 1.948) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.486 2.026) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.524 2.104) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.562 2.1820000000000004) translate(-450 -200)"/>
+<use href="#shelf" transform="translate(450 200) scale(1.6 2.26) translate(-450 -200)"/></svg>

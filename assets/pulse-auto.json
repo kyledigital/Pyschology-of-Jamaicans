@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "checks": [
+  {
+   "at": "2026-12-11T21:17:49-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 20
+  }
+ ],
+ "letters": [
+  {
+   "date": "2026-12-11",
+   "source": "https://jamaica-gleaner.com/article/letters/20261211/transparency-first-ai-deal-later",
+   "topics": [
+    "Technology",
+    "Bills & prices"
+   ],
+   "tone": "pressure"
+  },
+  {
+   "date": "2026-12-10",
+   "source": "https://jamaica-gleaner.com/article/letters/20261210/human-rights-are-not-optional",
+   "topics": [
+    "Safety & justice",
+    "Children & family"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-09",
+   "source": "https://jamaica-gleaner.com/article/letters/20261209/redibo-joan-frenchs-memoir-chronicles-womens-struggles",
+   "topics": [
+    "Schools & training",
+    "Children & family"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-09",
+   "source": "https://jamaica-gleaner.com/article/letters/20261209/apology-not-enough",
+   "topics": [
+    "Government",
+    "Transport & roads"
+   ],
+   "tone": "other"
+  }
+ ],
+ "reports": [
+  {
+   "source": "https://nationwideradiojm.com/pm-says-one-road-authority-to-prosecute-those-who-damage-roads/",
+   "date": "2026-12-11",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/police-pursuing-all-leads-in-murder-of-developer-warren-ward/",
+   "date": "2026-12-11",
+   "topics": [
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/johnson-smith-rejects-vloggers-claims-about-donor-meeting-as-false/",
+   "date": "2026-12-11",
+   "topics": [
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/tufton-disappointed-by-sick-out-at-national-public-health-laboratory/",
+   "date": "2026-12-11",
+   "topics": [
+    "Health care"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/health-ministry-yet-to-sign-agreement-on-care-for-domestic-violence-survivors/",
+   "date": "2026-12-11",
+   "topics": [
+    "Safety & justice",
+    "Health care"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/longer-hours-digital-addresses-among-planned-post-office-reforms/",
+   "date": "2026-12-11",
+   "topics": [
+    "Technology",
+    "Public services"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/minister-calls-for-proactive-regional-collaboration-ahead-of-el-nino-in-2027/",
+   "date": "2026-12-11",
+   "topics": [
+    "Weather & recovery",
+    "Food & farming"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/three-more-st-elizabeth-families-receive-nshp-homes/",
+   "date": "2026-12-11",
+   "topics": [
+    "Homes & land",
+    "Children & family"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/motorists-urged-to-use-reprieve-period-wisely/",
+   "date": "2026-12-11",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/labour-minister-announces-seven-additional-scholarships-for-children-of-farm-workers/",
+   "date": "2026-12-11",
+   "topics": [
+    "Work & business",
+    "Schools & training"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/government-reconvenes-national-council-on-ocean-and-coastal-zone-management/",
+   "date": "2026-12-11",
+   "topics": [
+    "Nature & coast"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/75-per-cent-of-roofs-programme-grants-disbursed-prime-minister/",
+   "date": "2026-12-11",
+   "topics": [
+    "Government"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/creative-talent-on-show-at-kingston-festival/",
+   "date": "2026-12-11",
+   "topics": [
+    "Arts & culture"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/jamaicans-urged-to-safeguard-their-health-and-safety-during-christmas-season/",
+   "date": "2026-12-11",
+   "topics": [
+    "Health care",
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/young-persons-encouraged-to-pursue-certified-vocational-training/",
+   "date": "2026-12-11",
+   "topics": [
+    "Work & business",
+    "Government"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/government-disburses-9-5-billion-to-beneficiaries-of-roofs-programme-2/",
+   "date": "2026-12-11",
+   "topics": [
+    "Homes & land"
+   ]
+  }
+ ]
+}

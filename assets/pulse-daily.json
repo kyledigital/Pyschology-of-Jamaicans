@@ -1,0 +1,271 @@
+{
+ "schema": 1,
+ "checks": [
+  {
+   "checked": "2026-12-11T20:53:52-05:00",
+   "feeds": 4,
+   "total": 4,
+   "status": "reviewed"
+  }
+ ],
+ "news": [
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/11/shows-can-anderson-hails-new-montego-bay-bypass/",
+   "date": "2026-12-11",
+   "lens": "good",
+   "topic": "Roads",
+   "place": "Montego Bay",
+   "parish": "St. James",
+   "title": "A new way around Montego Bay",
+   "story": "Drivers can now take the first stretch of the perimeter road around the city. It opened on Friday.",
+   "limit": "There’s no measured travel-time saving in this report.",
+   "figure": "15 km",
+   "unit": "of new road open"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/11/rafting-inspiration-reap-award-rocksteady-organics-founder/",
+   "date": "2026-12-11",
+   "lens": "good",
+   "topic": "Enterprise",
+   "place": "Montego Bay",
+   "parish": "St. James",
+   "title": "A business born on the river",
+   "story": "Visitors’ questions about limestone clay gave Dwayne Morgan a business idea. Three years after starting RockSteady Organics, he has won an entrepreneurship award.",
+   "limit": "The prize recognises one small business. It tells us little about conditions for other founders."
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/11/market-bag-sorrel-700-gungo-500-jamaicans-prepare-christmas/",
+   "date": "2026-12-11",
+   "lens": "bad",
+   "topic": "Market prices",
+   "place": "Coronation Market",
+   "parish": "Kingston",
+   "title": "Sorrel costs more this week",
+   "story": "The Observer found sorrel up from J$600 a pound a week earlier. Gungo peas held at J$500 a pound.",
+   "limit": "One Kingston market visit. Prices can vary by stall, weight and date.",
+   "figure": "J$700",
+   "unit": "for a pound of sorrel"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/news/20261211/clarendon-mc-remains-standstill-amid-power-struggle",
+   "date": "2026-12-11",
+   "lens": "bad",
+   "topic": "Local government",
+   "place": "May Pen",
+   "parish": "Clarendon",
+   "title": "Council business stalls again",
+   "story": "A dispute over who should chair the meeting interrupted the December sitting. PNP councillors refused to take their seats. The mayor said an injunction kept him in office.",
+   "limit": "The leadership dispute was still before the court when the paper reported it."
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/news/20261211/tcn-heat-un-calls-jamaica-make-deal-public-raises-red-flag-over-treatment",
+   "date": "2026-12-11",
+   "lens": "ugly",
+   "topic": "Public accountability",
+   "place": "Jamaica",
+   "parish": "",
+   "title": "Calls to open the agreement",
+   "story": "The UN Human Rights Committee called for publication of Jamaica’s agreement with the US on third-country deportees and raised concerns over protections for people seeking asylum.",
+   "limit": "This is the committee’s position. It does not establish an individual violation."
+  },
+  {
+   "source": "https://nationwideradiojm.com/works-minister-insists-graves-were-moved-properly-as-woman-says-relatives-remain-under-highway/",
+   "date": "2026-12-11",
+   "lens": "ugly",
+   "topic": "Land and families",
+   "place": "Sign Irwin",
+   "parish": "St. James",
+   "title": "A family wants answers",
+   "story": "A woman said her relatives’ remains were still beneath the road. The works minister said the graves had been moved properly.",
+   "limit": "The accounts conflict. This report does not settle what happened to the family plot."
+  }
+ ],
+ "voices": [
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/11/market-bag-sorrel-700-gungo-500-jamaicans-prepare-christmas/",
+   "date": "2026-12-11",
+   "tone": "mixed",
+   "topic": "Prices",
+   "place": "Coronation Market",
+   "parish": "Kingston",
+   "speaker": "A shopper interviewed at the market",
+   "voice": "She was comfortable buying at this week’s prices, but started her Christmas shopping early because she expected the bill to go up.",
+   "kind": "Interview"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/11/rafting-inspiration-reap-award-rocksteady-organics-founder/",
+   "date": "2026-12-11",
+   "tone": "hope",
+   "topic": "Small business",
+   "place": "Montego Bay",
+   "parish": "St. James",
+   "speaker": "Dwayne Morgan, small business owner",
+   "voice": "Morgan said recognition for his skincare business made him more confident about pitching it. He wants to get his products into more stores.",
+   "kind": "Interview"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261211/readers-reactions",
+   "date": "2026-12-11",
+   "tone": "pressure",
+   "topic": "Wages",
+   "place": "Jamaica",
+   "parish": "",
+   "speaker": "A reader responding to a call for better pay",
+   "voice": "One reader worried that any raise would disappear if living costs went up at the same time.",
+   "kind": "Reader response"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261211/letter-day-drilling-deep-answers",
+   "date": "2026-12-11",
+   "tone": "mixed",
+   "topic": "Hospital spending",
+   "place": "Kingston",
+   "parish": "Kingston",
+   "speaker": "Rev. Fr. Kingsley Asphall, letter writer",
+   "voice": "He welcomed reports of faster surgery while asking why the cost estimate changed after bids came in. He also wanted a fair hearing for the official involved.",
+   "kind": "Letter"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261210/letter-day-safer-roads-require-more-responsible-pedestrians",
+   "date": "2026-12-10",
+   "tone": "pressure",
+   "topic": "Road safety",
+   "place": "St. Andrew",
+   "parish": "St. Andrew",
+   "speaker": "Rachelle A. McFarlane, letter writer",
+   "voice": "She pointed to stretches of Hope Road and the route from Papine towards Mona where the walking environment can leave pedestrians with few safe choices.",
+   "kind": "Letter"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261210/downtown-kingston-taught-me-culture-belongs-everyone",
+   "date": "2026-12-10",
+   "tone": "hope",
+   "topic": "Culture",
+   "place": "Downtown Kingston",
+   "parish": "Kingston",
+   "speaker": "Deverout Graham, Kingston-raised reader in Britain",
+   "voice": "The festival reminded Graham of the music and creativity shared on the streets where he grew up. He urged other Jamaicans abroad to support the artists.",
+   "kind": "Letter"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/09/dear-santa-jamaica-wishes-christmas/",
+   "date": "2026-12-09",
+   "tone": "pressure",
+   "topic": "Household budgets",
+   "place": "Downtown Kingston",
+   "parish": "Kingston",
+   "speaker": "A man interviewed on the street",
+   "voice": "Asked what Jamaica needed for Christmas, he singled out how hard it was to make ends meet.",
+   "kind": "Interview"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261209/letter-day-piercing-political-bubble",
+   "date": "2026-12-09",
+   "tone": "pressure",
+   "topic": "Political conduct",
+   "place": "Jamaica",
+   "parish": "",
+   "speaker": "Rev. Fr. Donald Chambers, letter writer",
+   "voice": "Chambers questioned why both sides blamed each other after a confrontation in Parliament. He worried that the response catered to party supporters.",
+   "kind": "Letter"
+  },
+  {
+   "source": "https://jamaica-gleaner.com/article/letters/20261208/letter-day-are-we-setting-boys-fail",
+   "date": "2026-12-08",
+   "tone": "pressure",
+   "topic": "Growing up",
+   "place": "Jamaica",
+   "parish": "",
+   "speaker": "Ricardo Smith, letter writer",
+   "voice": "Smith worried that pressure to appear tough stops boys from asking for help. He wanted adults to treat compassion and vulnerability as strengths.",
+   "kind": "Letter"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/07/jamaican-christmas-still-thing/",
+   "date": "2026-12-07",
+   "tone": "mixed",
+   "topic": "Tradition",
+   "place": "Corporate Area",
+   "parish": "",
+   "speaker": "Jay, interviewed about Christmas",
+   "voice": "Jay felt the traditions were still there, but that adults could lose touch with the effort it takes to create the magic they remember as children.",
+   "kind": "Interview"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/06/cant-even-smell-sunday-dinner-braeton-residents-demand-relief-sewage-stench/",
+   "date": "2026-12-06",
+   "tone": "pressure",
+   "topic": "Sewage",
+   "place": "Braeton, Portmore",
+   "parish": "St. Catherine",
+   "speaker": "Tanya Maragh, resident",
+   "voice": "After weeks of sewage overflows, she said the smell made it hard for families to enjoy ordinary things at home, even Sunday dinner.",
+   "kind": "Interview"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/05/want-christmas-benz-gle-63/",
+   "date": "2026-12-05",
+   "tone": "mixed",
+   "topic": "Family",
+   "place": "Half Way Tree",
+   "parish": "St. Andrew",
+   "speaker": "A woman interviewed on the street",
+   "voice": "She described a difficult year and said the Christmas gift she wanted most was for family and friends to stay safe and healthy.",
+   "kind": "Interview"
+  },
+  {
+   "topic": "Sewage and livelihoods",
+   "place": "Trench Town",
+   "parish": "St. Andrew",
+   "date": "2026-12-03",
+   "speaker": "Ann-Marie, resident and business owner",
+   "voice": "She said sewage spilling onto West Road kept customers away from her two businesses. She was worried about covering school expenses for her children.",
+   "source": "https://jamaica-gleaner.com/article/news/20261204/messy-christmas-raw-sewage-floods-trench-town-roadway",
+   "kind": "Interview",
+   "tone": "pressure"
+  },
+  {
+   "topic": "Getting a farm going again",
+   "place": "Cascade",
+   "parish": "Portland",
+   "date": "2026-11-24",
+   "speaker": "Adrian Williams, coffee farmer",
+   "voice": "Williams said Hurricane Melissa damaged his coffee and stopped farm tours. He still hoped to rebuild the family farm his grandparents passed down.",
+   "source": "https://www.jamaicaobserver.com/2026/11/24/melissa-took-farm-not-faith/",
+   "kind": "Interview",
+   "tone": "mixed"
+  },
+  {
+   "topic": "Roads and tourism",
+   "place": "Treasure Beach",
+   "parish": "St. Elizabeth",
+   "date": "2026-11-15",
+   "speaker": "Darin James, hotel transport manager",
+   "voice": "James wanted the worst potholes between Ramble and Montpelier patched while the route awaited a longer-term fix. Even in his largest vehicle, he dreaded the drive.",
+   "source": "https://www.jamaicaobserver.com/2026/11/15/bad-roads-hurting-south-coast-tourism/",
+   "kind": "Interview",
+   "tone": "pressure"
+  }
+ ],
+ "publishers": {
+  "https://www.jamaicaobserver.com/2026/12/11/shows-can-anderson-hails-new-montego-bay-bypass/": "Jamaica Observer",
+  "https://www.jamaicaobserver.com/2026/12/11/rafting-inspiration-reap-award-rocksteady-organics-founder/": "Jamaica Observer",
+  "https://www.jamaicaobserver.com/2026/12/11/market-bag-sorrel-700-gungo-500-jamaicans-prepare-christmas/": "Jamaica Observer",
+  "https://jamaica-gleaner.com/article/news/20261211/clarendon-mc-remains-standstill-amid-power-struggle": "The Gleaner",
+  "https://jamaica-gleaner.com/article/news/20261211/tcn-heat-un-calls-jamaica-make-deal-public-raises-red-flag-over-treatment": "The Gleaner",
+  "https://nationwideradiojm.com/works-minister-insists-graves-were-moved-properly-as-woman-says-relatives-remain-under-highway/": "Nationwide 90FM",
+  "https://jamaica-gleaner.com/article/letters/20261211/readers-reactions": "The Gleaner",
+  "https://jamaica-gleaner.com/article/letters/20261211/letter-day-drilling-deep-answers": "The Gleaner",
+  "https://jamaica-gleaner.com/article/letters/20261210/letter-day-safer-roads-require-more-responsible-pedestrians": "The Gleaner",
+  "https://jamaica-gleaner.com/article/letters/20261210/downtown-kingston-taught-me-culture-belongs-everyone": "The Gleaner",
+  "https://www.jamaicaobserver.com/2026/12/09/dear-santa-jamaica-wishes-christmas/": "Jamaica Observer",
+  "https://jamaica-gleaner.com/article/letters/20261209/letter-day-piercing-political-bubble": "The Gleaner",
+  "https://jamaica-gleaner.com/article/letters/20261208/letter-day-are-we-setting-boys-fail": "The Gleaner",
+  "https://www.jamaicaobserver.com/2026/12/07/jamaican-christmas-still-thing/": "Jamaica Observer",
+  "https://www.jamaicaobserver.com/2026/12/06/cant-even-smell-sunday-dinner-braeton-residents-demand-relief-sewage-stench/": "Jamaica Observer",
+  "https://www.jamaicaobserver.com/2026/12/05/want-christmas-benz-gle-63/": "Jamaica Observer",
+  "https://www.jamaicaobserver.com/2026/11/24/melissa-took-farm-not-faith/": "Jamaica Observer",
+  "https://jamaica-gleaner.com/article/news/20261204/messy-christmas-raw-sewage-floods-trench-town-roadway": "The Gleaner",
+  "https://www.jamaicaobserver.com/2026/11/15/bad-roads-hurting-south-coast-tourism/": "Jamaica Observer"
+ }
+}

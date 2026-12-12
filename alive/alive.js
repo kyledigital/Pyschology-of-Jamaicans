@@ -8,16 +8,16 @@ const svg='http://www.w3.org/2000/svg', clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const xy=([lon,lat])=>[(lon+78.5)*640,(18.65-lat)*610];
 const parishPaths=new Map(),pins=new Map();
 const point=id=>xy(sites[id].geometry.coordinates);
-let field;
+let field,guide;
 let motion=!reduced.matches,level='land',selected='',clock='auto',center=[768,328],zoom=1,scale=1;
 const timeFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Jamaica',hour:'numeric',minute:'2-digit'});
 const links=sources=>sources.map(([name,url,date])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a><small>'+date+'</small>').join('');
 const refs=sources=>'<details class="sources"><summary>How we know</summary>'+links(sources)+'</details>';
 const notes={
  land:['Choose a landmark or explore a parish.','<strong>Land &amp; Water</strong><div class="swatch">Coast <i></i> Highlands</div><span>Pale blue lines trace selected rivers.</span>'],
- living:['See where trees covered the land in 2021.','<strong>Land classed as tree cover · ESA 2021</strong><div class="swatch">Less <i></i> More</div><button data-special="forest">How much is forest?</button>'],
+ living:['See where trees covered the land in 2021.','<strong>Land classed as tree cover · ESA 2021</strong><div class="swatch">Less <i></i> More</div><button data-special="forest">How much is forest?</button><button data-guide="wild">Meet the wildlife</button>'],
  protect:['A national park and a public park.','<strong>Gold outline · National park</strong><button data-special="protected">Compare the two parks</button>'],
- live:['See where people have built towns.','<strong>Red areas · More built-up land</strong><span>ESA 2021 · Buildings and roads</span><button data-place="spanish">Explore the hospital</button>'],
+ live:['See where people have built towns.','<strong>Red areas · More built-up land</strong><span>ESA 2021 · Buildings and roads</span><button data-place="spanish">Explore the hospital</button><button data-guide="towns">Find local services</button>'],
  change:['Follow repairs, housing and openings.','<strong>Building work and handovers</strong><button data-special="projects">See what’s changing</button>']
 };
 function updateMotion(){
@@ -164,6 +164,7 @@ for(const b of all('[data-layer]'))b.onclick=()=>{
 };
 function openStory(key,html,focus=true){
  if(key!=='tour')field.leave();
+ if(key!=='explore')guide?.clear();
  selected=key;story.hidden=false;$('locator').hidden=true;
  root.classList.add('with-story');root.classList.toggle('park-on',key==='holywell'||key==='protected');
  $('content').innerHTML=html;$('content').scrollTop=0;if(short.matches&&focus)window.scrollTo({top:0,behavior:'instant'});
@@ -173,6 +174,7 @@ function openStory(key,html,focus=true){
  $('status').textContent=$('content').querySelector('h2')?.textContent||'';
 }
 function closeStory(){
+ guide?.clear();
  const back=selected==='tour'?$('journey'):pins.get(selected);field.leave();if(short.matches)window.scrollTo({top:0,behavior:'instant'});
  story.hidden=true;selected='';$('content').replaceChildren();
  root.classList.remove('with-story','park-on');
@@ -189,7 +191,7 @@ function showParish(name){
  const box=parishPaths.get(name).getBBox();
  const ids=Object.keys(sites).filter(id=>sites[id].parish===name);
  openStory(name,rootLink+'<div class="stamp">Parish guide</div><h2>'+name+'</h2>'+
- (ids.length?'<p>One place story in this pilot.</p>'+ids.map(listItem).join(''):'<p>We have mapped the parish boundary. Local stories here are not verified yet.</p><button data-open="find" class="action">Choose another place</button>')+
+ ids.map(listItem).join('')+guide.parish(name)+
  '<p class="caption">The gold tint shows the parish. This is a partial guide to Jamaica.</p><button class="crumb" data-open="info">About these boundaries</button>');
  center=[box.x+box.width/2,box.y+box.height/2];zoom=name==='Kingston'?5:short.matches?3.6:2.9;drawCamera();
 }
@@ -202,10 +204,11 @@ function renderPlace(id,focus=true){
    extra='<button class="action" data-tour="0">Follow the mountain to the coast</button><button class="crumb" data-special="protected">See the protected park</button><button class="crumb" data-special="bird">Meet the national bird</button>';
  }else if(id==='harmony'){
    visual='<div class="hours"><span>Park <b>6 am – 10 pm</b>Every day</span><span>Beach <b>9 am – 5 pm</b>Wed to Sun</span></div><p class="caption">Usual hours · Free entry · 16 acres</p>';
-   extra='<details class="guide"><summary>See the park on a street map</summary><img src="../assets/images/harmony-beach-map.svg" alt="Park on Montego Bay waterfront, west of Howard Cooke Boulevard"><small>NEPA location · © OpenStreetMap contributors</small></details><a class="crumb" href="https://jamaicanpsychology.kylehector.com/public-space.html">Read the Public Space story</a>';
+   extra='<details class="guide"><summary>See the park on a street map</summary><img src="../assets/images/harmony-beach-map.svg" alt="Park on Montego Bay waterfront, west of Howard Cooke Boulevard"><small>NEPA location · © OpenStreetMap contributors</small></details><a class="crumb" href="../public-space.html">Read the Public Space story</a>';
  }else{
    visual='<div class="progress"><div><strong>70%</strong> of work complete</div>'+[45,59,70].map((n,i)=>'<div><span>'+['Early Aug ’26','End Sep ’26','SERHA update'][i]+'</span><i style="--n:'+n+'%"></i><b>'+n+'%</b></div>').join('')+'</div>';
  }
+ extra=guide.connect(id)+extra;
  const change='<section class="change"><h3>What’s changing?</h3><b class="tag">'+s.status+'</b><p>'+s.change+'</p></section>';
  openStory(id,rootLink+' / <button class="crumb" data-parish="'+s.parish+'">'+s.parish+'</button>'+
  '<div class="story-art"><img src="assets/'+s.icon+'.svg" alt=""></div><div class="stamp">'+s.type+' · '+s.area+'</div><h2>'+s.place+'</h2><p class="lead">'+lead+'</p>'+visual+
@@ -230,9 +233,9 @@ function special(key){
    openStory(key,top+'<h2>One mountain park.</h2><p class="lead">The gold boundary marks Blue and John Crow Mountains National Park.</p><p>It crosses St. Andrew, St. Mary, Portland and St. Thomas. Holywell is one place inside it.</p>'+listItem('holywell')+'<h3>And a city park</h3><p>People can visit the waterfront in Montego Bay. A public park and a protected natural area have different purposes.</p>'+listItem('harmony')+'<p class="caption">One protected boundary is shown. Jamaica has other protected places.</p>'+refs([sites.holywell.sources[1],sites.harmony.sources[0]]));
    center=[1180,318];zoom=short.matches?2.4:1.95;drawCamera();
  }
- if(key==='projects')openStory(key,top+'<h2>Work around the island</h2><p>Choose a parish to see the latest update we could verify for each project.</p>'+['spanish','holywell','harmony'].map(listItem).join('')+field.housing()+'<p class="caption">Three places and one housing update. A plan is a proposal. Funding secures money. Construction means work has started. An opening needs its own confirmation.</p><button class="action" data-open="find">Look up another parish</button>');
+ if(key==='projects')openStory(key,top+'<h2>Work around the island</h2><button class="action" data-guide="roads">Road work by parish</button><p>Choose a parish to see the latest update we could verify for each project.</p>'+['spanish','holywell','harmony'].map(listItem).join('')+field.housing()+'<p class="caption">Three places and one housing update. A plan is a proposal. Funding secures money. Construction means work has started. An opening needs its own confirmation.</p><button class="action" data-open="find">Look up another parish</button>');
 }
-const about=`<p>Three stories on an illustrated island. Sources checked 11 December 2026. This pilot covers the mainland and a selection of sites.</p>
+const about=`<p>An illustrated island with town guides, wildlife and parish comparisons. Town markers use <a href="https://www.geonames.org/">© GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. These dots locate communities, never individual buildings. Sources checked 11 December 2026. This pilot covers the mainland and a selection of sites.</p>
 <h3>How to read it</h3><p>Tap a landmark or a parish. Use + and − to zoom, drag to move, and use the frame to return to the whole island. Press / to search or Escape to close a story.</p>
 <p>Clouds, ripples, boats, village lights, buildings, plants and landmark drawings are illustrations. They show no live weather, movement, access or wildlife. The mapped layers below are dated.</p>
 <h3>Coast and parishes</h3><p>Simplified from <a href="https://www.geoboundaries.org/api/current/gbOpen/JAM/ADM1/">geoBoundaries gbOpen JAM ADM1</a>, 2011 boundaries, Wambacher and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The adapted outline and parish paths are shared under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> per the source metadata. <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. <a href="data/map.js">Adapted coastline and parish paths</a>.</p>
@@ -242,7 +245,7 @@ const about=`<p>Three stories on an illustrated island. Sources checked 11 Decem
 <p>Colours show the share of land in each small square mapped as tree cover or built-up surfaces. Tree crops can count. Greener means more land classed as tree cover, not denser leaves. Red shows built-up land. Neither buildings nor households were counted individually.</p>
 <h3>Canopy and the mountain profile</h3><p>The straight profile south from near Holywell uses 52 resampled Copernicus heights at 0.0025° intervals. Tree and canopy values use the 0.005° grid square at each sample. Heights are rounded to the nearest ten metres. This is a visual comparison, never a survey or walking route.</p><p><a href="${SECTION.source}">Hansen et al. (2013) · Global Forest Change v1.12</a>, University of Maryland GLAD, treecover2000. Source: Hansen/UMD/Google/USGS/NASA. Canopy closure in 2000 for plants taller than 5 m. Land pixels averaged for display. Water and missing pixels excluded. <a href="${SECTION.license}">CC BY 4.0</a>.</p><h3>Protected land</h3><p><a href="https://www.openstreetmap.org/relation/17870130">Blue and John Crow Mountains National Park</a> · © OpenStreetMap contributors · 2026-02-11. Simplified for display. <a href="data/mountains.js" download>Download the park coordinates</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Check the <a href="https://www.arcgis.com/home/item.html?id=bafe2fe2f7684b4db80b216cc8dc09f8">NEPA park layer</a> for the official outline. The UNESCO site has a different boundary.</p>
 <h3>Island time</h3><p>The default light follows approximate sunrise and sunset at the centre of Jamaica, calculated using <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA’s solar equations</a>. You can also choose a scene.</p>
-<h3>Jamaica Pulse</h3><p><a href="https://jamaicanpsychology.kylehector.com/pulse.html">Visit the journal</a> · <a href="https://jamaicanpsychology.kylehector.com/">The Psychology of Jamaicans</a></p>`;
+<h3>Jamaica Pulse</h3><p><a href="../pulse.html">Visit the journal</a> · <a href="../">The Psychology of Jamaicans</a></p>`;
 function openSheet(id){
  field.stop();const box=$('sheet-content'),titles={beach:'Beach access',lens:'Caribbean Lens',time:'Island light',ask:'Ask the island',info:'About the map',find:'Find a place'};
  $('sheet-name').textContent=titles[id];sheet.dataset.panel=id;
@@ -251,18 +254,19 @@ function openSheet(id){
  else if(id==='time'){
   const sun=daylight(new Date());
   box.innerHTML='<p>In Jamaica it’s '+$('jamaica').textContent+'. Estimated sunrise is '+sun.rise+' and sunset is '+sun.set+'.</p>'+[['auto','Follow Jamaica time'],['day','Day'],['dusk','Dusk'],['night','Night']].map(([key,label])=>'<button class="row" data-clock="'+key+'" aria-pressed="'+(key===clock)+'">'+label+'<span>'+(key===clock?'Selected':'')+'</span></button>').join('')+'<p class="caption">Automatic light uses dusk for the 45 minutes after sunset and before sunrise. The sky and lights are illustrations. No live weather.</p>';
- }else if(id==='ask')box.innerHTML=questions.map(([key,question],i)=>'<button class="row" data-special="'+key+'"><span>0'+(i+1)+'</span>'+question+'</button>').join('')+'<button class="row" data-open="beach"><span>05</span>How do I get onto the beach?</button><button class="row" data-open="lens"><span>06</span>How do our islands compare?</button>';
+ }else if(id==='ask')box.innerHTML=questions.map(([key,question],i)=>'<button class="row" data-special="'+key+'"><span>0'+(i+1)+'</span>'+question+'</button>').join('')+'<button class="row" data-open="beach"><span>05</span>How do I get onto the beach?</button><button class="row" data-open="lens"><span>06</span>How do our islands compare?</button>'+guide.ask();
  else if(id==='info')box.innerHTML=about;
  else{
-   box.innerHTML='<input id="query" autofocus aria-label="Search by place or parish" placeholder="Try Blue Mountains or St. James" autocomplete="off"><div id="results"></div>';
+   box.innerHTML='<input id="query" autofocus aria-label="Search by place, service or topic" placeholder="Try Mandeville, post office or crocodile" autocomplete="off"><div id="results"></div>';
    const input=$('query'),norm=s=>s.toLowerCase().replace(/saint/g,'st').replace(/[^a-z0-9]/g,'');
    const filter=()=>{
      const value=norm(input.value);
      const ids=Object.keys(sites).filter(id=>[sites[id].place,sites[id].area,sites[id].type,sites[id].parish,id==='holywell'?'Blue and John Crow Mountains National Park':''].some(s=>norm(s).includes(value)));
      const par=parishes.filter(p=>norm(p.name).includes(value));
-     $('results').innerHTML=(ids.length?'<div class="stamp">Place stories</div>'+ids.map(listItem).join(''):'')+(par.length?'<div class="stamp">Parish map</div><div class="parishes">'+par.map(p=>'<button data-parish="'+p.name+'">'+p.name+'</button>').join('')+'</div>':'')+(!par.length&&!ids.length?'<p role="status">No match. Try a parish or one of the three place names.</p>':'');
+     const extra=guide.search(value,norm);
+     $('results').innerHTML=extra+(ids.length?'<div class="stamp">Place stories</div>'+ids.map(listItem).join(''):'')+(par.length?'<div class="stamp">Parish map</div><div class="parishes">'+par.map(p=>'<button data-parish="'+p.name+'">'+p.name+'</button>').join('')+'</div>':'')+(!extra&&!par.length&&!ids.length?'<p role="status">No match. Try a town, parish or service.</p>':'');
    };
-   input.oninput=filter;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('results').querySelector('button')?.click()}};filter();
+   input.oninput=filter;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('results').querySelector('button, a[href]')?.click()}};filter();
  }
  sheet.showModal();sheet.scrollTop=0;
  if(id==='find')$('query').focus();
@@ -279,13 +283,13 @@ document.addEventListener('click',e=>{
  else if(d.clock){clock=d.clock;renderTime()}
  else if(d.special)special(d.special);
  else if(d.place)renderPlace(d.place);
- else if(d.parish)showParish(d.parish);
+ else if(d.parish){if(!target.matches('path')||!guide.pick(d.parish))showParish(d.parish);}
  else if(target.id==='park')special('protected');
  else closeStory();
 });
 document.addEventListener('keydown',e=>{
  if(sheet.open||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.target.matches('input[type=range]') && e.key.startsWith('Arrow'))return;
+ if(e.target.matches('input,select,textarea'))return;
  if(e.key==='Escape')closeStory();
  if(e.key==='/'){e.preventDefault();openSheet('find')}
  if(e.key==='+'||e.key==='=')$('plus').click();
@@ -297,5 +301,6 @@ document.addEventListener('keydown',e=>{
  }
 });
 field=window.attachFieldGuide({$,all,root,short,sheet,links,refs,showLayer,openStory,openSheet,closeStory,xy,frame:(v,z)=>{center=v;zoom=z;drawCamera()}});
-showLayer('land');home();
+guide=window.attachIsland({$,all,root,short,sea,sheet,parishPaths,xy,refs,openStory,showLayer,home});
+showLayer('land');home();guide.start();
 })();
