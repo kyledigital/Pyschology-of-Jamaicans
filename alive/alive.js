@@ -27,9 +27,7 @@ function updateMotion(){
  field?.control();
  $('motion-mark').setAttribute('d',motion?'M9 8v8m6-8v8':'M10 7l6 5-6 5z');
 }
-$('motion').onclick=()=>{motion=!motion;updateMotion()};
-reduced.addEventListener('change',e=>{if(e.matches){motion=false;updateMotion()}});
-updateMotion();
+islandMotion.bind($('motion'),on=>{motion=on;updateMotion()});
 // NOAA fractional-year approximation. Jamaica uses UTC−5. Centre of the island, not an observed weather feed.
 function daylight(now){
  const date=new Date(now.getTime()-5*36e5),yr=date.getUTCFullYear();

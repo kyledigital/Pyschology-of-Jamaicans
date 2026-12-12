@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-JM">
+<head><script defer src="/assets/motion.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8bd3cf">
+<title>Lunch Rush · Jamaica Pulse Arcade</title>
+<link rel="stylesheet" href="/assets/lunch.css">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script defer src="/assets/lunch.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+ <div class="sign"><h1>Lunch <em>Rush!</em></h1>
+ <div id="board">
+  <div>Time<strong id="clock">60s</strong></div>
+  <div>Score<strong id="points">0</strong></div>
+  <div>Streak<strong id="streak">0</strong></div>
+  <div>Best<strong id="best">0</strong></div>
+ </div></div>
+ <section aria-label="Cookshop counter" id="shop">
+ <div id="scene">
+  <svg viewBox="0 0 450 275" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <rect fill="#75d7e8" width="450" height="275"/>
+   <circle cx="90" cy="99" r="47" fill="#ffed99"/>
+   <g fill="#fffee6" id="clouds">
+    <path id="cloud" d="M0 77q4-10 25-10q17-33 43-5q22-8 25 8q17-1 18 7Z"/>
+    <use href="#cloud" x="198" y="-24"/><use href="#cloud" x="264" y="33"/>
+   </g>
+   <path fill="#467987" d="M0 155L55 127L92 142L194 94L211 97L264 72L450 149V201H0"/>
+   <path fill="#298680" d="M0 138Q70 127 117 160L189 144L224 162L363 125L450 139V205H0"/>
+   <g id="home"><path fill="#ffd461" d="M0 168H124V215H0"/><path fill="#cc4530" d="M-10 169L14 145H98L132 169Z"/><path stroke="#1c454b" stroke-width="18" d="M20 176V193M59 176V215M98 176V193"/></g>
+   <use href="#home" transform="translate(345,-12)"/>
+   <rect width="450" height="94" y="195" fill="#fab663"/>
+   <path id="palm" stroke="#69352e" fill="none" stroke-width="11" d="M16 237Q45 138 52 83"/>
+   <g id="fronds"><path fill="#195451" d="M52 84Q94 28 144 92Q92 78 52 84Q114 85 104 149Q85 99 51 87Q6 112 8 154Q-21 91 52 84Q8 53 -25 117Q-12 37 51 82Q13 27 71 18Q47 57 52 84Z"/><path stroke="#77b559" stroke-width="3" fill="none" d="M54 84Q93 52 133 85M55 87Q89 97 102 129M46 84Q19 64 -4 83"/></g>
+   <use href="#palm" transform="translate(453 -15) scale(-1.2 .98)"/>
+   <use href="#fronds" transform="translate(453 -15) scale(-1.2 .98)"/>
+   <g id="guest">
+    <path fill="var(--shirt)" stroke="#272039" stroke-width="4" d="M122 286Q130 201 189 194H248Q310 199 316 286Z"/>
+    <path stroke="#ffe79b" stroke-width="5" fill="none" d="M165 264L171 224M276 264L269 224M176 201Q217 274 260 201"/>
+    <rect x="194" y="149" width="49" height="67" rx="21" fill="var(--skin)" stroke="#321f32" stroke-width="3"/>
+    <g id="head">
+     <g fill="#2b1a2b"><circle cx="219" cy="106" r="72"/><circle cx="169" cy="107" r="29"/><circle cx="268" cy="105" r="31"/></g>
+     <g fill="var(--skin)" stroke="#2b1a2b" stroke-width="4">
+      <ellipse cx="157" cy="145" rx="13" ry="17"/><ellipse cx="281" cy="145" rx="13" ry="17"/>
+      <path d="M158 124Q176 127 213 87Q241 113 279 119L275 153Q271 201 220 202Q165 198 163 154Z"/>
+     </g>
+     <g fill="none" stroke="#2b1a2b" stroke-linecap="round"><path stroke-width="5" d="M180 124Q188 117 199 122M238 122Q251 117 257 124"/><path stroke-width="3" d="M216 140L212 153L220 154"/></g>
+     <g id="eyes" fill="#2b1a2b"><ellipse cx="190" cy="139" rx="6" ry="8"/><ellipse cx="247" cy="139" rx="6" ry="8"/></g>
+     <path fill="#fff8d1" stroke="#351d2a" stroke-width="3" d="M195 167Q226 173 242 163Q225 199 195 167Z"/>
+     <g id="wrap"><path fill="#de422c" stroke="#282038" stroke-width="4" d="M142 107Q142 15 221 24Q310 34 292 106Q219 67 142 107Z"/>
+      <path stroke="#ffcc58" stroke-width="13" fill="none" d="M150 82Q219 43 289 81"/>
+      <circle fill="#ffba39" cx="180" cy="44" r="29"/><path fill="none" stroke="#e34c24" stroke-width="9" d="M164 49Q173 26 191 34Q205 47 180 56"/>
+      <g stroke="#ffbf33" stroke-width="5" fill="none"><circle cx="151" cy="167" r="12"/><circle cx="284" cy="167" r="12"/></g></g>
+     <g id="cap"><path fill="#185582" stroke="#212334" stroke-width="4" d="M144 101Q142 23 215 26Q297 22 294 97L199 91Z"/><path fill="#ffd341" stroke="#2d2140" stroke-width="4" d="M155 99Q268 61 329 102Q330 121 246 107Z"/><text x="199" y="75" fill="white" style="font:900 45px Block">JA</text></g>
+    </g>
+   </g>
+   <g id="pot"><g stroke="#fffcef" stroke-width="9" fill="none" stroke-linecap="round"><path class="steam" d="M40 214q-14-13 0-25t-1-28"/><path class="steam" d="M71 214q-8-14 0-23t-1-27"/></g>
+    <rect x="-5" y="231" width="122" height="14" rx="7" fill="#242538"/>
+    <path fill="#284562" stroke="#272039" stroke-width="4" d="M5 222H104V260Q104 278 90 278H23Q5 278 5 261Z"/>
+    <ellipse cx="54" cy="222" rx="50" ry="8" fill="#ea9125" stroke="#182036" stroke-width="4"/>
+    <path stroke="#80c1c9" stroke-width="8" d="M17 234V268"/>
+   </g><use href="#pot" x="303" y="20"/>
+  </svg>
+  <div id="ticket">
+   <div class="stub"><span id="order">Order 01</span><span>Takeaway</span></div>
+   <div id="wants"></div>
+   <p id="notice" role="status">Tap each dish on the ticket.</p>
+  </div>
+ </div>
+ <div id="timer"><div></div></div>
+ <div id="menu" role="group" aria-label="Choose dishes"></div>
+ <div class="till">
+  <p id="guide">Match the ticket in any order. Each plate goes out automatically.</p>
+  <button type="button" id="action">Start shift</button>
+ </div>
+ </section>
+ <p class="how">60 seconds per shift. Each wrong pick costs 2 seconds. Every three perfect plates boost your multiplier, up to 4×.</p>
+ <p class="keys">Use keys 1–6 to choose dishes. Press P to pause or resume.</p>
+ <p class="keys" id="network" role="status"></p>
+ <div id="say" class="sr" role="status"></div>
+</main>
+</body></html>

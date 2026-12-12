@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#221633">
+<title>One and Ready! · Island Arcade</title>
+<link rel="stylesheet" href="/assets/taxi.css">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/taxi-garage.css">
+<link rel="stylesheet" href="/assets/taxi-routes.css">
+<script defer src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script defer src="/assets/taxi-motors.js"></script>
+<script defer src="/assets/taxi-routes.js"></script>
+<script defer src="/assets/taxi-garage.js"></script>
+<script defer src="/assets/taxi-shops.js"></script>
+<script defer src="/assets/taxi-scene.js"></script>
+<script defer src="/assets/taxi-engine.js"></script>
+<script defer src="/assets/taxi.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+<section id="cab" aria-label="One and Ready! Route taxi race">
+<div class="frame">
+ <div id="street">
+  <canvas tabindex="0" id="race" width="1200" height="630" aria-label="Three-lane taxi race. Left and right change lanes. Hold up for boost and down to brake. Space to honk, P to pause." aria-describedby="instructions"></canvas>
+  <section class="poster" id="intro">
+   <div id="dispatch">
+    <button id="routeBtn" aria-haspopup="dialog">
+     <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 7 13 3 26 7 38 3V28L26 33 13 29 2 33Z" fill="#ffe8ab"/><path d="M13 3 26 7V33L13 29Z" fill="#ffbf42"/><path d="M7 23Q10 11 18 16T33 10" fill="none" stroke="#351932" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="32" cy="10" r="4" fill="#de4540"/></svg>
+     <span><b>Routes</b><small id="which">Kingston</small></span>
+    </button>
+    <span id="runStats"></span>
+    <button id="garageBtn" aria-haspopup="dialog">
+     <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 35V9L20 1 39 9V35H34V13H6V35Z" fill="#6be8cf"/><path d="M11 24 14 17H26L29 24 32 25V34H28V32H12V34H8V25Z" fill="#fff1bc"/><path d="M15 19H25L27 24H13Z" fill="#394467"/><path d="M11 28H15M25 28H29" stroke="#321738" stroke-width="2"/></svg>
+     <span><b>Garage</b><small id="bank">J$0</small></span>
+    </button>
+   </div>
+   <div class="brand">
+    <div class="route" id="routeName"></div>
+    <h1>One <i>and</i> <em>Ready!</em></h1>
+   </div>
+   <div class="launch">
+    <div class="choose" role="group" aria-label="Shift">
+     <button data-shift="day" aria-pressed="true">Day shift</button><button data-shift="sunset" aria-pressed="false">Rush hour</button>
+    </div>
+    <button id="start" class="primary">Drive now</button>
+   </div>
+  </section>
+  <div id="raceInfo" hidden>
+   <div class="dash">
+    <div class="cash"><small>Shift net</small><strong id="cash">J$0</strong></div>
+    <div class="riders"><small>Seats <span id="load"></span></small><div id="seats" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="odometer"><small>km/h</small><strong id="speed">0</strong></div>
+    <div class="tank"><small>Fuel <span id="tank"></span></small><div><b id="fuel"></b></div></div>
+    <button id="pause" aria-label="Pause race">Ⅱ</button>
+   </div>
+   <div id="racebar"><div id="track"><span id="you"></span><span id="flash"></span></div></div>
+   <div class="speed"><b id="rank"></b><span id="ahead"></span><span id="left"></span></div>
+   <div id="guide"><b></b><span></span></div>
+   <div id="checkpoint" hidden><b id="limit"></b><span id="patrol"></span></div>
+   <div id="payout"></div>
+  </div>
+  <section id="panel" hidden aria-labelledby="head">
+   <div class="receipt"><small id="outcome"></small><h2 id="head" tabindex="-1"></h2>
+    <div id="summary"></div>
+    <button id="again" class="primary"></button>
+    <button id="fleet" aria-haspopup="dialog">Garage</button>
+    <button id="back">Menu</button>
+   </div>
+  </section>
+ </div>
+ <div class="radio"><span id="name">Loader</span><span id="call" role="status">“One and ready!” Fill the last seat and beat Flash.</span><button id="sound" type="button" aria-label="Game audio" aria-pressed="true">Sound on</button></div>
+ <div id="controls" aria-label="Driving controls">
+  <button data-key="left"><b>Left</b><small>A</small></button>
+  <button data-key="right"><b>Right</b><small>D</small></button>
+  <button data-key="horn"><b>Horn</b><small id="hornKey">Space</small></button>
+  <button data-key="brake"><b>Brake</b><small>S</small></button>
+  <button data-key="boost"><b>Boost</b><small>W</small></button>
+ </div>
+</div>
+<div id="instructions">
+ <div class="pitch">
+  <h2>Beat Flash. <em>Bank the fares.</em></h2>
+  <p>Steer with the arrow keys or tap the buttons. Your taxi starts in the middle. Flash drives the orange Probox. Acceleration is automatic. Tap the horn for a gap. Hold boost to accelerate. Tap the brake as a speed check approaches to hold the limit. Boost cancels the limiter.</p>
+ </div>
+ <div class="rules">
+  <p><b class="yellow">Left lane</b> Pick up waiting riders in yellow zones. They pay at their stops, in any lane.</p>
+  <p><b class="blue">Right lane</b> Pull in for gas and change big bills. Hit a green link road to skip the jam.</p>
+ </div>
+</div>
+<details id="rules"><summary>How the money works &amp; the story behind the game</summary>
+ <div>
+  <p>Start with three riders. Fill the fourth seat for a J$100 bonus. Each route has its own fare. <span id="ruleFare"></span> A pink seat means a rider has a J$1,000 note. Visit the next pump before their stop to make change or you’ll have to give them credit. Credit stays out of your take-home pay.</p>
+  <p>A fuel stop costs J$210 and adds up to 56 percentage points. Holding boost burns more gas. If the tank runs dry, your shift ends. Beat Flash to the terminus for another J$500. Rush hour brings heavier traffic and a quicker rival. Your best completed shift is saved on this device.</p>
+<p>Police check your speed at the marked signs. Each speeding ticket costs J$250, or J$450 if you’re at least 20 km/h over the limit. A clean shift earns J$200. Your receipt shows each ticket. Holding the brake brings you to a stop.</p>
+  <p>Finish the run to bank your shift and any earnings from other taxis. A dry tank ends the run without a payout. Use the garage to buy upgrades, choose your ride or assign drivers to other routes. It all uses game money. Progress stays in this browser.</p>
+  <p>Press A or D to steer, hold W or S for boost or brake, tap Space to honk and P to pause. The horn needs four seconds to recharge. Vehicles move over when there’s room. You can also swipe sideways to change lanes.</p>
+  <p>“One and ready” is a familiar call when a taxi needs its last passenger. Read about <a href="https://www.jamaicaobserver.com/2017/07/26/we-just-waan-mek-a-likkle-money/">the calls at Half-Way Tree</a>, <a href="https://www.jamaicaobserver.com/2022/02/19/bada-bada-lays-down-rules-for-his-passengers/">a driver’s way of making change</a> and <a href="https://www.ta.org.jm/licence-types">how route taxis work</a>.</p>
+  <p>These are fictional races between real Jamaican places. The roads, distances, prices, police checks, limits and penalties are invented for the game.</p>
+ </div>
+</details>
+<footer><a href="/alive/arcade.html">All games</a><span id="network" role="status">Checking offline play…</span><a href="/alive/?view=street">Town life</a></footer>
+</section>
+</main></body></html>

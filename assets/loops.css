@@ -1,0 +1,31 @@
+/* Keep every published value and label visible throughout a loop. */
+.print-masthead nav .loop-control{cursor:pointer;padding:4px 0;font:600 .78rem/1.1 var(--print-mono);color:var(--print-paper);background:none;border:0;min-height:42px}
+.print-masthead nav .loop-control:before{content:"";display:inline-block;margin-right:.45rem;background:#aaa;width:.52rem;height:.52rem;border-radius:50%}
+.print-masthead nav .loop-control[aria-pressed=true]:before{background:#ffcf49}
+.print-masthead nav .loop-control:hover{color:#ffcf49}
+.print-masthead nav .loop-control:focus-visible{outline:2px solid #ffcf49}
+@media(max-width:704px){.print-masthead nav:has(.loop-control){gap:.05rem .83rem;justify-content:space-between}.print-masthead nav:has(.loop-control) :is(a,button){font-size:clamp(.65rem,2.65vw,.78rem)}}
+body.looping #jamaica-alive .atlas-cloud{animation:trade-wind 7s ease-in-out infinite alternate}
+body.looping #jamaica-alive .atlas-bird,body.looping #postcard[data-scene=forest] .scene:before{animation:air-current 3.2s ease-in-out infinite alternate}
+body.looping .wire-dot{animation:send-cash 3s ease-in-out infinite}
+body.looping .vinyl{animation:turntable 8s linear infinite}
+body.looping .sleeve:after{animation:shimmer 2.6s ease-in-out infinite alternate}
+body.looping #postcard{animation:postcard-breeze 5s ease-in-out infinite alternate;transform-origin:48% 4%}
+body.looping .grocery-tag{animation:tag-sway 3.5s ease-in-out infinite alternate}
+body.looping .chart-point,body.looping .register-point,body.looping #seat-chart>span{transform-box:fill-box;transform-origin:center;animation:ink-highlight 6.8s ease-out var(--delay,1s) infinite}
+body.looping .bar-track span, body.looping .chart-bar{animation:ink-flash 5s ease-in-out var(--delay,1s) infinite}
+body.looping .chart-point:nth-child(3n),body.looping .chart-bar:nth-child(3n){--delay:1.4s}
+body.looping .chart-point:nth-child(3n+1),body.looping .chart-bar:nth-child(3n+1){--delay:1.8s}
+body:not(.looping) #jamaica-alive .atlas-cloud,body:not(.looping) .wire-dot,body:not(.looping) .vinyl,body:not(.looping) .sleeve:after{animation:none!important}
+@keyframes ink-highlight{0%,16%,100%{scale:1;filter:none}6%{scale:1.2;filter:brightness(1.25)}}
+@keyframes ink-flash{0%,30%,100%{filter:none}12%{filter:brightness(1.25)}}
+@keyframes tag-sway{from{rotate:-1.75deg}to{rotate:2.4deg}}
+@keyframes turntable{to{rotate:360deg}}
+@keyframes postcard-breeze{from{rotate:-.9deg}to{rotate:1.45deg}}
+@keyframes air-current{from{translate:-2% 2%}to{translate:4% -5%}}
+@media print{body.looping *{animation:none!important}.loop-control{display:none}}
+@media(prefers-reduced-motion: reduce){
+ @keyframes trade-wind{from{transform:translate(-8%,3%)}to{transform:translate(6%,0)}}
+ @keyframes send-cash{0%{offset-distance:0%}100%{offset-distance:100%}}
+ @keyframes shimmer{from{opacity:.25;transform:scale(.5)}55%{opacity:1;transform:scale(1.15)}to{transform:scale(1)}}
+}

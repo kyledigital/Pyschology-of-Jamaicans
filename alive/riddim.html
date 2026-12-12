@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-JM">
+<head><script defer src="/assets/motion.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2d133b">
+<title>Riddim Recall · Jamaica Pulse Arcade</title>
+<link rel="stylesheet" href="/assets/riddim.css">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script defer src="/assets/riddim.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main id="riddim">
+ <section class="flyer">
+  <div class="billing"><span>Kingston, JA</span><i></i> Sound system session</div>
+  <h1>Riddim <em>Recall!</em></h1>
+  <p class="lede">Think you can run the sound?</p>
+  <p class="how">Watch the pads light up, then play them back in order. Tap or press <b>1–4</b>. Take your time.</p>
+  <section class="rules">
+   <h2>On the decks</h2>
+   <p>You’re the selector tonight. A <b>riddim</b> is the backing track an artist voices over. Build yours one sound at a time.</p>
+   <p><b>8 rounds · 3 lives</b> &nbsp; Each round adds a note. Rewind to hear it again, or go without for 50 bonus points.</p>
+  </section>
+  <div id="network" role="status"></div>
+ </section>
+ <section class="console" aria-label="Sound system">
+  <div class="meters"><span>Round<b id="round">01 / 08</b></span><span>Score<b id="score">0000</b></span><span>Best<b id="best">0000</b></span><span>Lives<b id="lives">♥♥♥</b></span><button id="volume" type="button" aria-pressed="true">Sound on</button></div>
+  <svg viewBox="0 0 560 236" class="rig" aria-hidden="true">
+   <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#17142a"/></pattern>
+    <pattern id="lines" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h3" stroke="#462443" stroke-width="1.8"/></pattern>
+    <path id="star" d="M0 -10L3 -3L10 -3L4 1L6 9L0 5L-6 9L-4 1L-10 -3L-3 -3Z"/>
+    <g id="stack">
+     <path d="M0 220V0H119L138 14V211L118 222Z" fill="#be4561" stroke="#1b1130" stroke-width="3"/>
+     <path d="M4 4H116V219H4Z" fill="#f6ab52" stroke="#fff1ac" stroke-width="3"/>
+     <path d="M9 10H110V42H9ZM9 47H110V106H9ZM9 111H110V213H9Z" fill="#1d1230"/>
+     <path d="M15 15H104L81 23H39ZM15 37H104L81 29H39Z" fill="#bf4967"/>
+     <path d="M15 15V37L39 29V23ZM104 15V37L81 29V23Z" fill="#812c64"/>
+     <circle cx="29" cy="76" r="15" fill="#4c2655" stroke="#f17954" stroke-width="3"/>
+     <circle cx="90" cy="76" r="15" fill="#4c2655" stroke="#f17954" stroke-width="3"/>
+     <path d="M47 53H72V100H47Z" fill="url(#lines)"/>
+     <circle cx="29" cy="76" r="7" fill="#ffe98c"/><circle cx="90" cy="76" r="7" fill="#ffe98c"/>
+     <g class="cone">
+      <circle cx="60" cy="162" r="45" fill="#46234d" stroke="#fb855d" stroke-width="3"/>
+      <circle cx="60" cy="162" r="39" fill="#6d2c59" stroke="#211634" stroke-width="4"/>
+      <path d="M21 162A39 39 0 0 0 99 162Z" fill="url(#dots)"/>
+      <circle cx="60" cy="162" r="23" fill="#22122f"/><circle cx="60" cy="162" r="16" fill="#ff607b"/>
+      <use href="#star" transform="translate(60 162) scale(.9)" fill="#fff2aa"/>
+     </g>
+     <path d="M126 32v58m0 18v82" stroke="#602650" stroke-width="5"/>
+    </g>
+   </defs>
+   <path d="M0 0H560V236H0Z" fill="#6f1c53"/>
+   <path d="M0 0H560V236H0Z" fill="url(#dots)"/>
+   <use href="#stack" transform="translate(10 8)"/>
+   <use href="#stack" transform="translate(550 8) scale(-1 1)"/>
+   <rect x="148" y="9" width="264" height="218" rx="7" fill="#ff9557" stroke="#1f1231" stroke-width="4"/>
+   <rect x="152" y="13" width="256" height="208" rx="4" fill="#fece71"/>
+   <path d="M151 179H408V220H151Z" fill="url(#dots)"/>
+   <circle cx="260" cy="116" r="102" stroke="#ff5982" stroke-width="2" fill="#211330"/>
+   <g class="record">
+    <circle cx="260" cy="116" r="96" fill="none" stroke="#f9dc9c" stroke-width="2" stroke-dasharray="2 4"/>
+    <circle cx="260" cy="116" r="88" stroke="#5f3d64" stroke-width="1.5" fill="none"/>
+    <circle cx="260" cy="116" r="76" stroke="#593255" stroke-width="1.5" fill="none"/>
+    <circle cx="260" cy="116" r="62" stroke="#593255" stroke-width="1.5" fill="none"/>
+    <path d="M260 116L178 73A92 92 0 0 1 220 33ZM260 116L342 159A92 92 0 0 1 300 199Z" fill="#f2d7ff" opacity=".16"/>
+    <path d="M260 116L184 64L189 58ZM260 116L336 168L331 174Z" fill="#fac6cd" opacity=".23"/>
+    <circle cx="260" cy="116" r="40" fill="#fc6181" stroke="#ffc35c" stroke-width="2"/>
+    <path d="M221 116H299A39 39 0 0 1 221 116" fill="#ffbf55"/>
+    <text x="260" y="106" text-anchor="middle" fill="#281638" font-family="RRBlock,sans-serif" font-size="17">ONE LOVE</text>
+    <use href="#star" transform="translate(260 135)" fill="#23122e"/>
+   </g>
+   <circle cx="260" cy="116" r="5" fill="#1a1026" stroke="#eee0ab" stroke-width="2"/>
+   <circle cx="376" cy="41" r="20" fill="#28163a" stroke="#dd644b" stroke-width="3"/>
+   <path d="M376 42L350 144L319 166" stroke="#221332" stroke-width="12" fill="none"/>
+   <path d="M375 42L349 143L318 165" stroke="#fff2be" stroke-width="5" fill="none"/>
+   <rect x="307" y="157" width="25" height="16" rx="2" transform="rotate(-35 319 165)" fill="#ff4880" stroke="#231735" stroke-width="3"/>
+   <circle cx="376" cy="41" r="9" fill="#fff0aa"/>
+   <rect x="353" y="174" width="47" height="37" fill="#251534"/>
+   <g id="eq" fill="#8decbf"></g>
+  </svg>
+  <div class="display">
+   <div id="prompt" role="status" aria-atomic="true">Ready, selector?</div>
+   <div id="sequence" aria-hidden="true"></div>
+   <div id="hint">Try the pads, then start the set.</div>
+  </div>
+  <div class="sampler" aria-label="Play sounds" role="group">
+   <button class="pad" aria-keyshortcuts="1 A"><b>1</b>Kick</button>
+   <button class="pad" aria-keyshortcuts="2 S"><b>2</b>Rim</button>
+   <button class="pad" aria-keyshortcuts="3 D"><b>3</b>Bass</button>
+   <button class="pad" aria-keyshortcuts="4 F"><b>4</b>Horn</button>
+  </div>
+  <div class="actions">
+   <button id="start">Start the set</button>
+   <button id="rewind" disabled>Rewind</button>
+  </div>
+ </section>
+</main>
+</body>
+</html>

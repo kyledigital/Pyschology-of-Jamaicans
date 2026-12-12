@@ -18,10 +18,9 @@ function motion(on){
  document.body.classList.toggle('motion-requested',on&&reduce.matches);
  $('animation').setAttribute('aria-pressed',String(on));
  $('animation').textContent=on?'Motion on':'Motion off';
+ window.dispatchEvent(new Event('hudmotion'));
 }
-motion(!reduce.matches);
-$('animation').onclick=()=>motion(document.body.classList.contains('quiet'));
-reduce.addEventListener('change',()=>motion(!reduce.matches));
+islandMotion.bind($('animation'),motion);
 const svg='http://www.w3.org/2000/svg';
 function draw(g,p){
  const path=document.createElementNS(svg,'path');path.setAttribute('d',p.d);g.append(path);
@@ -61,6 +60,7 @@ function paint(){
  $('modes').hidden=mode==='people';
  for(const b of document.querySelectorAll('[data-panel]'))b.setAttribute('aria-pressed',String(panel===b.dataset.panel));
  controls.innerHTML='';
+ window.Vitals?.set(mode==='people'&&!regional,series,selected,i=>{selected=i;annual=true;paint()});
  daily.draw(mode,panel);
  if(mode==='people')people();
  else if(panel==='headlines')headlines();
@@ -148,7 +148,7 @@ function people(){
  const latest=series[n-1],hasCounts=has(r.births)&&has(r.deaths);
  const actual=annual||!hasCounts;
  const daily=amount=>Math.round(amount/(r.year%4===0?366:365));
- $('controls').innerHTML=`<div class="tuner years" role="group" aria-label="Year">${series.map((v,i)=>`<button data-control="${i}" aria-pressed="${selected===i}">${v.year}</button>`).join('')}</div>`+ (hasCounts?`<div class="switch" role="group" aria-label="Counts"><button data-control="annual" aria-pressed="${actual}">Year</button><button data-control="daily" aria-pressed="${!actual}">Average day</button></div>`:'');
+ $('controls').innerHTML=(!$('vitals').hidden?`<b>Jamaica · ${r.year} in detail</b>`:`<div class="tuner years" role="group" aria-label="Year">${series.map((v,i)=>`<button data-control="${i}" aria-pressed="${selected===i}">${v.year}</button>`).join('')}</div>`)+ (hasCounts?`<div class="switch" role="group" aria-label="Counts"><button data-control="annual" aria-pressed="${actual}">Year</button><button data-control="daily" aria-pressed="${!actual}">Average day</button></div>`:'');
  const lines=[['Births',r.births,r.birthRate],['Deaths',r.deaths,r.deathRate]];
  const cards=lines.map(([title,count,rate])=>`<div><span>${title}</span><b>${has(count)?number(actual?count:daily(count)):number(rate)}</b><small>${has(count)?actual?'in '+r.year:'per day, rounded':'per 1,000 people'}</small></div>`).join('');
  const ranks=`<div class="rates"><h3>For every 1,000 people</h3>${lines.map(([title,c,v])=>`<div><span>${title}</span><i><em style="width:${v/20*100}%"></em></i><b>${number(v)}</b></div>`).join('')}<small>Annual rates · scale 0–20</small></div>`;
@@ -159,7 +159,7 @@ function people(){
  const count=P.census?.at(-1);
  const census=has(count?.population)?`<p>${cite(count.source,count.publisher)} · ${count.year} census · ${number(count.population)} people. ${count.note||''}</p>`:'';
  display({tint:'people',scope:'Jamaica',period:'Year end · '+r.year,channel:'Tap map for parish census',page:selected+1+' of '+n,
- body:`<span class="label">Estimated population · ${r.year}</span>${stat(number(r.population),'people','population')}<div class="twins">${cards}</div>${ranks}`,
+ body:`${$('vitals').hidden?`<span class="label">Estimated population · ${r.year}</span>${stat(number(r.population),'people','population')}`:`<span class="label">${r.year} · ${hasCounts?actual?'Annual estimates':'Average per day':'Annual rates'}</span>`}<div class="twins">${cards}</div>${ranks}`,
  context:`<p>${hasCounts?(actual?'Estimates for the year. Switch to an average day to put these numbers in perspective.':'Annual estimates divided by days in the year and rounded. No live counter.'):'Only the rates are available in this comparison.'}</p><button data-control="regional" class="next">See all 14 parishes</button>`,
  notes:`<div class="sources">${cite(r.source,r.publisher+' · '+r.year)}<a href="#polls">Public opinion</a></div>${flow}${extra}${facts(`<p>${r.note}</p>${census}<p>${P.method?.population||''} ${P.method?.birthRate||''} ${P.method?.deathRate||''}</p>`,'Sources and definitions')}`});
 }
@@ -187,9 +187,10 @@ document.addEventListener('click',e=>{
  }
  const key=b.dataset.control;
  if(key!=null){
+  window.Vitals?.stop();
   if(mode==='people'){
    if(key==='regional'||key==='national'){
-    regional=key==='regional';paint();(regional?$('selection'):$('controls').querySelector('button[aria-pressed=true]'))?.focus({preventScroll:true});return;
+    regional=key==='regional';paint();(regional?$('selection'):document.querySelector('#vitals:not([hidden]) [aria-pressed=true], #controls button[aria-pressed=true]'))?.focus({preventScroll:true});return;
    }else if(key==='annual'||key==='daily')annual=key==='annual';
    else {selected=Number(key);annual=true}
   }else{type=key;index=0}

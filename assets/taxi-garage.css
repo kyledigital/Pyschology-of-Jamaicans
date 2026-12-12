@@ -1,0 +1,112 @@
+/* Garage bays and workshop. Scope all controls to the native modal. */
+body:has(#taxi-garage[open]){overflow:hidden}
+#taxi-garage{
+ --head:900 1.6rem/.97 ANHead,Impact,sans-serif;
+ --tag:800 .73rem/1.15 ui-monospace,monospace;
+ width:min(850px,96vw);max-width:none;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:95px 42px;
+ margin:auto;padding:0;color:var(--ink);border:5px solid var(--ink);font:650 1rem/1.32 ANInk,system-ui,sans-serif;
+ background:radial-gradient(#6e412428 .65px,transparent .8px) 0 0/4px 4px,var(--cream);box-shadow:5px 6px 0 var(--red)
+}
+#taxi-garage::backdrop{background:#1c1437cc}
+#taxi-garage :is(button,select){font:inherit;font-weight:850;cursor:pointer;min-height:44px;color:inherit}
+#taxi-garage :is(button,select):focus-visible{outline:3px solid #e7442b;outline-offset:2px}
+#taxi-garage button:disabled{opacity:1;cursor:default}
+#taxi-garage h2,#taxi-garage h3{font:var(--head);text-transform:uppercase;margin:0}
+#taxi-garage .tg-top{
+ background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:22px;padding:12px 22px 16px;
+ position:sticky;top:0;z-index:3
+}
+#taxi-garage .tg-top:after{content:"";position:absolute;inset:auto 0 0;height:6px;background:repeating-linear-gradient(-60deg,var(--yellow) 0 9px,transparent 9px 19px)}
+#taxi-garage h2{font-size:clamp(28px,4vw,50px);letter-spacing:-.022em;transform:skew(-9deg) rotate(-2deg);text-shadow:2px 3px 0 #d2573b}
+#taxi-garage .tg-wallet{font:var(--tag);margin-left:auto;text-transform:uppercase;text-align:right;letter-spacing:.04em}
+#taxi-garage .tg-wallet strong{display:block;font:var(--head);font-size:1.95rem;color:var(--yellow);letter-spacing:0}
+#taxi-garage #tg-close{background:var(--yellow);color:var(--ink);padding:0 19px;box-shadow:2px 3px var(--red);font:var(--head);font-size:1.28rem;text-transform:uppercase}
+#taxi-garage .tg-tabs{display:flex;gap:5px;background:#4a344d;padding:11px 22px 0}
+#taxi-garage .tg-tabs button{font:var(--head);font-size:1.2rem;text-transform:uppercase;color:var(--cream);background:var(--ink);padding:8px 14px 9px;min-width:128px}
+#taxi-garage .tg-tabs small{display:block;font:var(--tag);font-size:.66rem;margin-top:4px;letter-spacing:.04em}
+#taxi-garage .tg-tabs i{box-sizing:content-box;display:inline-block;width:.65em;height:.65em;vertical-align:.02em;background:var(--tg-paint);border:1px solid var(--ink);outline:1px solid var(--cream);margin-right:.35em;transform:skewX(-9deg)}
+#taxi-garage .tg-tabs .tg-more{color:var(--sky);margin-left:auto}
+#taxi-garage .tg-tabs [aria-pressed=true]{background:var(--cream);color:var(--ink);box-shadow:0 -3px var(--yellow)}
+#taxi-garage .tg-floor{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:22px 22px 16px}
+#taxi-garage .tg-bay{position:relative;isolation:isolate;height:217px;overflow:hidden;border:3px solid var(--ink);background:linear-gradient(#468290 5%,#94d2c4 69%,#453f60 69.5%,#6f5a74)}
+#taxi-garage .tg-lift,#taxi-garage .tg-shutter{position:absolute;inset:0;overflow:hidden}
+#taxi-garage .tg-lift:before{content:"";position:absolute;inset:0 0 31%;background:repeating-linear-gradient(90deg,#204569 0 7px,transparent 7px 40px,#264570 40px 45px),linear-gradient(#306576 0 18%,#232143 18% 21%,transparent 21% 60%,#ed9d3e 60% 65%,#1d3452 65%)}
+#taxi-garage .tg-lift:after{content:"";position:absolute;inset:69% -50% -75%;transform-origin:50% 0;transform:perspective(65px) rotateX(57deg);background:conic-gradient(from 90deg,#25193455 25%,#c6f4eb22 0 50%,#25193455 0 75%,#c6f4eb22 0) center 0/55px 55px}
+#taxi-garage .tg-shutter{inset:14% 13% 31%;border:6px solid var(--ink);background:repeating-linear-gradient(#28516c 0 2px,#699b9c 2px 4px,#448197 4px 13px)}
+#taxi-garage .tg-shutter:before,#taxi-garage .tg-shutter:after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:repeating-linear-gradient(-45deg,#eda74b 0 9px,var(--ink) 9px 18px)}
+#taxi-garage .tg-shutter:after{right:0;left:auto;transform:scaleX(-1)}
+#taxi-garage .tg-tyres{position:absolute;left:2%;width:15%;height:9%;bottom:31%;border:3px solid var(--ink);border-radius:6px;background:#352846;box-shadow:0 -9px 0 -1px #352846,0 -9px 0 2px var(--ink),0 -19px 0 -1px #352846,0 -19px 0 2px var(--ink)}
+#taxi-garage .tg-tools{position:absolute;bottom:31%;right:2%;height:23%;width:14%;border:3px solid var(--ink);border-top-width:6px;background:repeating-linear-gradient(transparent 0 6px,#64253d 7px 9px),#e25936}
+#taxi-garage .tg-tools:after{content:"";position:absolute;inset:4px 22% 0;background:repeating-linear-gradient(#eead70 0 2px,transparent 2px 9px)}
+#taxi-garage #tg-car{position:absolute;inset:auto 1% 2%;width:98%;height:79%;object-fit:contain}
+#taxi-garage .tg-bay-id,#taxi-garage .tg-plate{position:absolute;z-index:1;top:8px;left:8px;background:var(--ink);color:var(--cream);font:var(--tag);padding:5px 7px;text-transform:uppercase}
+#taxi-garage .tg-plate{left:auto;right:8px;background:#b7193c;color:white;border:1px solid #ffe7ab;box-shadow:0 0 0 2px var(--ink);letter-spacing:.05em;padding:4px 7px;transform:rotate(3deg)}
+#taxi-garage .tg-name{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:5px}
+#taxi-garage .tg-name h3{font-size:2rem}
+#taxi-garage .tg-name small{font:var(--tag);text-transform:uppercase;color:#72404a}
+#taxi-garage #tg-drive{margin-left:auto;padding:6px 12px;background:var(--sky);border:2px solid var(--ink);box-shadow:2px 2px var(--ink)}
+#taxi-garage .tg-work h3{font-size:2rem;letter-spacing:.01em;border-bottom:3px solid var(--ink);padding-bottom:10px}
+#taxi-garage .tg-part{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:72px;border-bottom:1px dashed #23172f70}
+#taxi-garage .tg-part strong{font:bold 1.08rem/1.15 ANInk,system-ui}
+#taxi-garage .tg-levels{display:inline-flex;gap:3px;transform:skewX(-13deg);margin-left:6px}
+#taxi-garage .tg-levels i{width:12px;height:13px;background:#d6c29f;border:1px solid #857257}
+#taxi-garage .tg-levels .tg-lit{background:#1a8a82;border-color:#24304a}
+#taxi-garage .tg-part small{display:block;margin-top:3px;font-size:.84rem}
+#taxi-garage .tg-work button{background:var(--yellow);font:var(--head);font-size:1.34rem;padding:4px 14px;min-width:112px;box-shadow:2px 3px var(--ink);border:2px solid var(--ink)}
+#taxi-garage .tg-part button span{display:block;font:var(--tag);font-size:.65rem;text-transform:uppercase}
+#taxi-garage .tg-work button:disabled{background:#e6d4b3;color:#614740;border:1px dashed #927361;box-shadow:none}
+#taxi-garage .tg-max{font:var(--head);font-size:1.3rem;text-transform:uppercase;color:#0c605d}
+#taxi-garage .tg-route{margin-top:12px}
+#taxi-garage .tg-route label{display:flex;justify-content:space-between;align-items:baseline;font-weight:850}
+#taxi-garage .tg-route label span{color:#175958;font-size:.9rem}
+#taxi-garage select{display:block;width:100%;border:2px solid var(--ink);border-radius:0;background:#fff8e7;font-size:1rem;padding:6px;margin-top:4px}
+#taxi-garage p{font-size:.91rem;margin:6px 0 0}
+#taxi-garage .tg-route p{font-size:.82rem}
+#taxi-garage .tg-sale>p{margin-top:10px}
+#taxi-garage #tg-buy{margin-top:16px;width:100%}
+#taxi-garage #tg-buy+p{text-align:center}
+#taxi-garage .tg-books{margin:0 22px;padding:14px 0;border-top:3px solid var(--ink)}
+#taxi-garage .tg-books div{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#taxi-garage .tg-books b{font-weight:850}
+#taxi-garage .tg-books div span{font:var(--head);font-size:1.3rem;color:#135958;text-transform:uppercase}
+#taxi-garage ul{padding:0;margin:6px 0;list-style:none}
+#taxi-garage li{display:flex;align-items:center;gap:4px;border-top:1px dashed #bba079;padding:5px 0;font-size:.88rem}
+#taxi-garage li span{margin-left:auto}
+#tg-status{position:sticky;bottom:0;background:var(--ink);color:var(--cream);text-align:center;padding:8px 10px 5px;font-size:.87rem;z-index:3}
+#taxi-garage button:not(:disabled):hover{color:var(--ink);background:#ffdd66}
+#taxi-garage button:not(:disabled):active{transform:translateY(2px)}
+@media(max-width:690px){
+ #taxi-garage{width:96vw;max-height:96svh;border-width:3px;box-shadow:3px 4px var(--red);font-size:.9rem;scroll-padding-block:72px 42px}
+ #taxi-garage .tg-top{gap:11px;padding:7px 11px 12px}
+ #taxi-garage .tg-wallet{font-size:.65rem}
+ #taxi-garage .tg-wallet strong{font-size:1.52rem}
+ #taxi-garage #tg-close{font-size:1.07rem;padding:0 11px}
+ #taxi-garage .tg-tabs{padding:8px 10px 0;gap:3px}
+ #taxi-garage .tg-tabs button{min-width:0;flex:1;padding:7px 2px;font-size:1rem}
+ #taxi-garage .tg-tabs i{margin-right:.16em;width:.54em;height:.54em}
+ #taxi-garage .tg-tabs small{font-size:.57rem}
+ #taxi-garage .tg-floor{display:block;padding:12px}
+ #taxi-garage .tg-bay{height:clamp(144px,22svh,198px)}
+ #taxi-garage .tg-name{margin-top:4px;min-height:34px}
+ #taxi-garage .tg-name h3,#taxi-garage .tg-work h3{font-size:1.55rem}
+ #taxi-garage .tg-name small{font-size:.65rem}
+ #taxi-garage .tg-work h3{padding-bottom:7px;padding-top:10px}
+ #taxi-garage .tg-part{min-height:58px}
+ #taxi-garage .tg-part strong{font-size:.95rem}
+ #taxi-garage .tg-part small{font-size:.74rem}
+ #taxi-garage .tg-levels i{width:10px;height:11px}
+ #taxi-garage .tg-work button{min-width:90px;padding:3px 7px;font-size:1.15rem}
+ #taxi-garage .tg-route{margin-top:8px}
+ #taxi-garage .tg-books{margin:0 12px;padding:10px 0}
+ #taxi-garage .tg-books div span{font-size:1.15rem}
+ #taxi-garage p,#taxi-garage .tg-route p,#taxi-garage li{font-size:.8rem}
+ #tg-status{font-size:.75rem}
+}
+@media(max-width:355px){
+ #taxi-garage .tg-work button{min-width:76px}
+ #taxi-garage .tg-tabs button{font-size:.9rem}
+ #taxi-garage .tg-tabs i{display:none}
+ #taxi-garage .tg-part small{max-width:175px;font-size:.71rem}
+ #taxi-garage .tg-top{gap:5px}
+ #taxi-garage h2{font-size:1.43rem}
+}

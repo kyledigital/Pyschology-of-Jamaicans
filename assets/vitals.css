@@ -1,0 +1,33 @@
+#vitals{display:grid;grid-template-columns:57% 43%;margin-bottom:1.2rem;background:#0b2027;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+#vitals>div{padding:12px clamp(16px,2vw,32px) 16px;min-width:0}
+#day-view{background:radial-gradient(#4271793b .8px,transparent .9px) 0 0/6px 6px,#0b222a;border-left:1px solid var(--line)}
+.v-row,.v-key,.v-count,#v-chart div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v-kicker,#v-chart button{font:var(--dial);color:var(--muted);text-transform:uppercase;letter-spacing:.075em}
+#vitals strong{font:800 clamp(48px,4.6vw,72px)/1 Board,sans-serif;display:block}
+#vitals .v-row button{font-size:.89rem;padding:0 12px;color:var(--signal);border:1px solid var(--line);background:#112f39}
+#vitals button:hover,#vitals button[aria-pressed=true]{background:#64ecd41c;color:var(--signal);border-color:var(--signal)}
+.v-key{margin:12px 0 6px;justify-content:flex-start;gap:14px;flex-wrap:wrap;font-size:.96rem}
+.v-key>span{color:var(--muted)}.v-key b:first-of-type,.v-count{color:var(--signal)}.v-key b:last-child,.v-count+.v-count{color:#ffc766}
+#v-chart{position:relative}#v-chart svg{display:block;width:100%;font:600 17px Dial,monospace}
+#v-chart div{position:absolute;inset:0;gap:0}
+#v-chart button{flex:1;display:flex;justify-content:center;align-items:end;height:100%;padding-bottom:10px;border-bottom:2px solid transparent}
+#v-chart{padding-bottom:36px}
+#v-slider{width:100%;cursor:pointer;accent-color:#ffca65;min-height:34px;margin:0}
+#v-time{width:44%}#day-view svg{width:50%}
+.v-count{justify-content:start;font-size:.95rem;font-weight:750;min-height:48px}
+.v-count b{font:800 36px/1 Board,sans-serif;width:1em}
+.v-count div{display:grid;grid-template-columns:repeat(20,1fr);width:calc(100% - 115px);gap:4px;margin-left:auto}
+.v-count i{display:block;background:#28444a;border-radius:2px;height:6px}
+.v-count i.lit{background:currentColor;box-shadow:0 0 6px color-mix(in srgb,currentColor 26%,transparent)}
+#v-caption{font-size:.87rem;margin:10px 0 0;color:#c7dada}
+@media(max-width:870px){
+ #vitals{grid-template-columns:1fr}
+ #day-view{border-left:none;border-top:1px solid var(--line)}
+ .v-key{gap:8px;font-size:.86rem}.v-key>span{flex-basis:100%}
+ .v-count div{gap:3px}
+ #v-chart svg{font-size:19px}
+ .v-kicker{font-size:.68rem}
+ #vitals .v-row button{padding:0 8px}
+}
+#v-band{transition:x .48s ease-out}
+@media(max-width:365px){#vitals .v-row button{font-size:.77rem;padding:0 6px}.v-kicker{letter-spacing:0}}

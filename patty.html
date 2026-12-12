@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-JM"><head><script defer src="/assets/motion.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#271941">
+<title>Patty Dash · Jamaica Pulse Arcade</title>
+<link rel="stylesheet" href="/assets/patty.css">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<script src="/assets/arcade-nav.js" defer></script>
+<script src="/assets/patty.js" defer></script>
+<script src="/assets/offline.js" defer></script></head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+ <section class="poster">
+  <div class="stamp">Island arcade &nbsp; / &nbsp; 01</div>
+  <h1>Patty <em>Dash!</em></h1>
+  <p class="lead">Catch lunch before it hits the road.</p>
+  <div class="rules" id="rules">
+   <div><canvas width="110" height="100" data-art="patty"></canvas><p><b>Patty</b>10 points. Catch a streak to multiply your score.</p></div>
+   <div><canvas width="110" height="100" data-art="juice"></canvas><p><b>Box juice</b>Cool down one pepper. Catch a patty within 5 seconds for a lunch bonus.</p></div>
+   <div><canvas width="110" height="100" data-art="gold"></canvas><p><b>Golden patty</b>Six seconds of double points.</p></div>
+   <div><canvas width="110" height="100" data-art="pepper"></canvas><p><b>Scotch bonnet</b>Dodge it! A hot hit or a dropped patty costs one heart.</p></div>
+  </div>
+  <p id="network" role="status">Checking offline play…</p>
+ </section>
+ <section class="machine" aria-label="Patty Dash arcade">
+  <div class="scorebar"><div>Score<strong id="score">0000</strong></div><div>Best<strong id="best">0000</strong></div><div>Round<strong id="level">01</strong></div><div>Lives<strong id="hearts">♥♥♥</strong></div><button id="pause" aria-label="Pause game" disabled>Ⅱ</button></div>
+  <div id="playfield">
+   <canvas id="game" tabindex="0" width="960" height="1100" aria-label="Patty Dash. Move left and right with the arrow keys, hold the controls or drag the cart. P to pause." aria-describedby="rules"></canvas>
+   <div id="banner"><div id="card"><small id="state">Three lives · Go for a streak</small><h2 id="call">Ready, set, catch!</h2><p id="tip">Move your cart with the left and right arrow keys, or drag it.</p><button id="start">Play now</button></div></div>
+   <div id="bonuses" hidden></div>
+  </div>
+  <div class="steer"><button id="left">Left</button><button id="right">Right</button></div>
+  <p id="say" class="sr" role="status"></p>
+ </section>
+</main>
+<nav class="more"><a href="/alive/?view=street">Town life</a><a href="/jamaican.html">Culture quiz</a><a href="/play.html">Island Passport</a></nav>
+</body></html>

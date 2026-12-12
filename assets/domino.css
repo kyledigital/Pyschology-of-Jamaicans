@@ -1,0 +1,175 @@
+@font-face{font-family:Block;src:url(fonts/barlow-condensed-latin-900-normal.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#5d341c29 .8px,transparent .98px) center/5px 5px,#ffdf9e;color:#143637;font:540 1rem/1.38 Body,sans-serif}
+#yard{max-width:1190px;width:92vw;margin:auto;display:grid;grid-template-columns:38% 57%;align-items:center;gap:5%;min-height:calc(100svh - 54px);padding:32px 0 44px}
+#yard button{font:800 1rem Body,sans-serif;color:inherit;border:none;cursor:pointer;appearance:none;touch-action:manipulation}
+#yard button:disabled{cursor:default}
+#yard :focus-visible{outline:4px solid #65ecff;outline-offset:3px}
+#yard summary:focus-visible{outline-color:#165946}
+#yard h1,#yard h2,#yard p{margin:0}
+.issue,.rule,#network,.score strong,.cpu>span{text-transform:uppercase;letter-spacing:.07em;font:800 .76rem/1.3 monospace}
+.issue,.rule,.score,.cpu,.ends{display:flex;align-items:center;justify-content:space-between}
+.issue{border-block:2px solid;padding:8px 0}
+#yard h1{font:900 clamp(5rem,10.9vw,9.2rem)/.76 Block,sans-serif;transform:rotate(-4deg);letter-spacing:-.02em;text-transform:uppercase;margin:18px 0 10px;text-shadow:2px 3px #fff6ce;position:relative;z-index:1}
+#yard h1 em{display:block;font-size:1.15em;letter-spacing:-.01em;-webkit-text-stroke:2px #183436;color:#ea5032;text-shadow:2px 4px #153334;padding-left:.32em}
+.scene{display:block;width:100%;margin:-9% 0 1.2em;border:3px solid;box-shadow:3px 4px #153334}
+#yard h2{font:900 clamp(1.8rem,2.65vw,2.6rem)/1.05 Block,sans-serif;text-transform:uppercase;margin-bottom:.25em}
+#yard summary{cursor:pointer;font-weight:850;border-block:1px solid;padding:.7em 0;margin:1em 0 .5em}
+#rules p{margin:.6em 0}
+#network{font-size:.68rem}
+.table{--grain:repeating-linear-gradient(3deg,#753d212b 1px 2px,transparent 2px 5px),linear-gradient(103deg,#8e492c,#b97036 36%,#7f4225 78%,#a15b2d);border-radius:23px;background:var(--grain);box-shadow:inset 0 2px 1px #e99b4b,0 7px #4f291b,0 10px #163332,0 25px 20px -17px #4a180a90;border:4px solid #173337;padding:0 14px;color:#fff8cd}
+.score{height:60px;padding:0 8px;gap:8px}
+.score span{display:flex;align-items:center;gap:.52em;font-weight:850;text-shadow:0 1px #431708}
+.score strong,.cpu>span{color:#fff2ce}
+.score b{display:grid;place-items:center;background:#142e30;color:#ffdc77;font:900 1.65rem/1 Block,sans-serif;width:35px;height:38px;border-radius:4px;box-shadow:0 1px #ffc184}
+.felt{padding:0 18px 12px;border-radius:13px;background:radial-gradient(#f9ffb90c .7px,transparent .95px) center/4px 4px,radial-gradient(ellipse at 42% 33%,#247e60,#105342 71%,#113c35);border:3px solid #351c16;box-shadow:inset 0 0 10px #081119a6,0 1px #f5bb60}
+.cpu{min-height:55px;gap:15px;justify-content:center}
+#backs{display:flex;gap:4px;align-items:center}
+#backs i{display:block;width:20px;height:35px;border:2px solid #ffeca9;border-radius:4px;background:repeating-linear-gradient(45deg,#ffc69966 1px,transparent 1px 4px),#b24828;box-shadow:0 2px #12231e}
+#backs i:first-child{transform:rotate(-8deg)}
+#backs i:last-child{transform:rotate(8deg)}
+#backs svg{width:34px}
+#chain{display:block;width:100%;height:100%;overflow:visible}
+.cloth{height:clamp(211px,18vw,256px);border-block:1px dashed #ffe8b450;margin-bottom:10px}
+#yard .ends button{min-height:44px;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:.5rem;width:48%;background:#09392f;color:#e5f7d2;font-size:.9rem}
+#yard .ends button b{font:900 1.6rem Block;color:#ffda66}
+#yard .ends button:enabled,#yard #action{background:#ffda61;color:#173337;box-shadow:0 3px #af621e}
+#yard .ends button:enabled b{color:#173337}
+#mat{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:80px;line-height:1.25;margin-top:6px;font-size:.92rem;text-wrap:balance}
+#turn{font:900 2rem/1.06 Block,sans-serif;text-transform:uppercase;color:#ffda63}
+#yard #action{margin:0 auto 8px;min-height:46px;display:block;border-radius:5px;padding:0 27px}
+#yard #action[hidden]{display:none}
+#yard #action:hover,#yard .ends button:enabled:hover{background:#ffedb5}
+.rack{padding:10px 8px 16px}
+.rule{margin-bottom:10px}
+#tiles{display:flex;justify-content:center;gap:clamp(5px,1vw,12px);align-items:center;min-height:84px}
+#yard #tiles button{width:min(14.5%,54px);padding:0;background:transparent;border-radius:8px;position:relative;box-shadow:0 3px 2px #421909a6}
+#tiles svg{display:block;overflow:visible;width:100%}
+#tiles button:disabled{filter:brightness(.71)}
+#tiles button:enabled{outline:2px solid #ffde4c;outline-offset:0}
+#tiles button:enabled:is(:hover,:focus-visible,[aria-pressed=true]){transform:translateY(-7px);outline:3px solid #7afdeb;outline-offset:2px}
+#yard .stamp{transform-box:fill-box;transform-origin:center}
+@keyframes slam{0%{opacity:0;transform:scale(1.46) rotate(-6deg)}70%{opacity:1;transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes drive{from{transform:translateX(505px)}to{transform:translateX(-88px)}}
+@keyframes drift{to{transform:translateX(63px)}}
+@keyframes glow{to{filter:drop-shadow(0 0 5px #fffcab);stroke:#ffc144}}
+@keyframes sway{to{transform:rotate(6deg)}}
+@keyframes lift{to{box-shadow:0 4px 2px #40170480,0 0 13px 4px #ffdb4d9a;outline-color:#ffeff1}}
+html:not(.quiet) #yard .stamp{animation:slam .28s ease-out}
+html:not(.quiet) .taxi{animation:drive 10s linear infinite -4s}
+html:not(.quiet) .mist{animation:drift 9s ease-in-out infinite alternate}
+html:not(.quiet) .bulbs{animation:glow 1.55s ease-in-out infinite alternate}
+html:not(.quiet) #yard .leaf{transform-origin:26px 28px;animation:sway 2s ease-in-out infinite alternate}
+html:not(.quiet) #tiles button:enabled:not(:hover,:focus-visible,[aria-pressed=true]){animation:lift 1.2s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){html:not(:has(.an-motion[aria-pressed=true])) #yard *{animation:none!important}}
+
+/* Keep the tile rack still while the status changes. Passing and replay use
+   the same space as choosing an end, also when Val reveals her hand. */
+@media(max-width:900px),(orientation:landscape) and (max-height:565px){
+ #yard{--safe:max(0px,env(safe-area-inset-bottom));width:min(97%,625px);display:flex;flex-direction:column;align-items:center;min-height:0;padding:12px 0 30px;gap:0}
+ .flyer{display:contents}
+ .issue{display:none}
+ #yard h1{font-size:clamp(2.8rem,11.6vw,4.9rem);margin:0 0 8px;transform:rotate(-2.5deg)}
+ #yard h1 em{display:inline;padding:0;font-size:1em}
+ .scene{height:clamp(72px,17vw,100px);width:auto;margin:-8px 0 -6px;border:0;box-shadow:none;overflow:hidden}
+ .table{width:100%;padding:0 8px;border-radius:16px;position:relative}
+ .score{height:48px;padding:0;font-size:.87rem}
+ .score strong{font-size:.65rem}
+ .score b{font-size:1.35rem;width:28px;height:32px}
+ .felt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"cpu" "cloth" "ends" "mat";padding:0 8px 6px}
+ .cpu{grid-area:cpu;min-height:44px;gap:9px}
+ .cpu>span{white-space:nowrap}
+ #backs{gap:2px}
+ #backs i{width:15px;height:27px}
+ #backs svg{width:min(6vw,22px)}
+ .cloth{grid-area:cloth;height:clamp(121px,min(44vw,100svh - 610px - var(--safe)),244px);margin:0 0 7px}
+ #ends,#yard #action{grid-area:ends;min-height:46px}
+ #yard .ends button{min-height:46px}
+ #yard #action{margin:0}
+ .felt:has(#action:not([hidden])) #ends{display:none}
+ #mat{grid-area:mat;font-size:.85rem;min-height:66px;margin-top:4px}
+ #turn{font-size:1.55rem}
+ .rack{padding:8px 0 12px}
+ #tiles{container-type:inline-size;gap:6px;min-height:70px;--size:min(15cqw,(100cqw - 30px)/6,51px)}
+ #tiles:empty:before{content:"";height:calc(var(--size) * 1.84)}
+ #yard #tiles button{width:var(--size);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ #yard #tiles button:before{content:"";position:absolute;inset:-4px -3px}
+ #tiles button svg{pointer-events:none}
+ #yard h2,#yard .flyer p,#yard details{order:2;width:92%}
+ #yard h2{margin-top:1em}
+ #yard details p{width:100%}
+ #network{margin-top:.8em}
+}
+@media(max-width:900px) and (max-height:775px){
+ #yard{--intro:clamp(50px,11svh,80px);position:relative;padding-top:var(--intro)}
+ #yard h1{position:absolute;left:2%;top:calc(var(--intro) * .5);margin:0;font-size:min(11vw,6.5svh);transform:translateY(-50%) rotate(-3deg)}
+ .scene{position:absolute;right:2%;height:min(16vw,var(--intro) - 7px);margin:0;top:calc(var(--intro) - min(16vw,var(--intro) - 7px));border:2px solid #153334;border-bottom:none}
+ .cloth{height:clamp(104px,min(45vw,100svh - 440px - var(--intro) - var(--safe)),242px)}
+ #mat{min-height:61px}
+}
+@media(max-width:900px) and (max-height:675px){
+ #yard{--intro:clamp(48px,10svh,62px)}
+ .table{padding-inline:6px}
+ .score{height:40px}
+ .score b{height:28px}
+ .cpu{min-height:36px}
+ .cpu>span{font-size:.68rem}
+ #backs svg{width:18px}
+ .felt{padding:0 6px 4px}
+ .cloth{height:clamp(84px,min(45vw,100svh - 393px - var(--intro) - var(--safe)),190px);margin:0 0 5px}
+ #mat{font-size:.78rem;min-height:58px;line-height:1.22;margin-top:4px}
+ #turn{font-size:1.32rem}
+ .rack{padding:6px 0 8px}
+ .rule{font-size:.67rem;margin-bottom:8px}
+ #tiles{--size:min(15cqw,(100cqw - 30px)/6,44px)}
+}
+/* In landscape the play area and rack sit side by side. */
+@media(orientation:landscape) and (max-height:565px){
+ #yard{--rim:clamp(5px,1vw,11px);--banner:clamp(39px,12svh,56px);--nav:44px;--side:48%;width:min(98%,960px);padding:3px 0 24px;position:relative}
+ .table{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:var(--banner) 1fr 46px auto;grid-template-areas:"score brand" "felt mat" "felt ends" "felt rack";padding:0 var(--rim) 5px;gap:0 var(--rim);width:100%;height:calc(100svh - var(--nav) - 18px - var(--safe));min-height:248px}
+ #yard h1{position:absolute;margin:0;color:#fff0c4;font-size:clamp(23px,4.65vw,40px);text-shadow:1px 2px #241832;top:calc(7px + var(--banner) / 2);left:calc(100% - var(--side));transform:translateY(-50%) rotate(-3deg);white-space:nowrap}
+ #yard h1 em{color:#ffcd39;text-shadow:1px 2px #201729;-webkit-text-stroke:.5px #1d2424}
+ .scene{position:absolute;margin:0;height:auto;width:15%;right:calc(4px + var(--rim));top:calc(7px + var(--banner) / 2);transform:translateY(-50%);z-index:1;max-height:calc(var(--banner) - 3px);border:0;box-shadow:none}
+ .score{grid-area:score;height:auto}
+ .score span{font-size:.86rem;gap:5px}
+ .score b{height:26px;width:26px}
+ .score strong{font-size:.63rem}
+ .felt{display:contents}
+ .table:before{content:"";grid-area:felt;min-width:0;border-radius:11px;background:radial-gradient(#f9ffb90c .7px,transparent .95px) center/4px 4px,radial-gradient(ellipse at 42% 33%,#247e60,#105342 71%,#113c35);border:3px solid #351c16;box-shadow:inset 0 0 10px #081119a6}
+ .cpu{grid-column:1;grid-row:2;align-self:start;min-height:38px;position:relative}
+ #backs svg{width:18px}
+ .cloth{grid-area:felt;height:auto;min-height:0;margin:39px 8px 6px;border-bottom:none;position:relative}
+ #chain{position:absolute;inset:0}
+ #mat{grid-area:mat;align-self:stretch;font-size:clamp(.75rem,1.77vw,.95rem);line-height:1.19;padding:2px 6px;min-height:55px;margin:0 0 4px;background:#174a3c;border-radius:8px}
+ #turn{font-size:clamp(1.15rem,3.8vw,1.62rem)}
+ .rack{grid-area:rack;align-self:center;padding:9px 0 5px}
+ .rule{font-size:.63rem;margin-bottom:8px}
+ #tiles{gap:5px;min-height:0;--size:min((100cqw - 25px)/6,13.8svh,55px)}
+ #yard #tiles button:before{inset:-4px -2.5px}
+ #yard .ends button{padding:0;font-size:.82rem}
+ #yard .ends button b{font-size:1.35rem}
+}
+@supports not (width:1cqw){
+ @media(max-width:900px){#yard #tiles button{width:min(15%,51px)}}
+ @media(max-width:900px) and (max-height:675px){#yard #tiles button{max-width:44px}}
+ @media(orientation:landscape) and (max-height:565px){
+  #yard #tiles button{width:calc((100% - 25px)/6);max-width:min(13.8svh,55px)}
+ }
+}
+@media(orientation:portrait) and (max-height:520px){
+ #yard{--intro:32px}
+ #yard h1{font-size:23px}
+ .scene{max-height:27px}
+ .rack{padding-top:4px}
+ .cloth{height:clamp(74px,100svh - 421px,94px)}
+}
+@media(orientation:landscape) and (max-height:305px){
+ #yard{--banner:33px}
+ #yard .table{min-height:217px}
+ .rack{padding:5px 0 0}
+ #mat{min-height:45px;margin-bottom:1px;font-size:.72rem}
+ #turn{font-size:1rem}
+ #tiles{--size:min((100cqw - 25px)/6,12.5svh)}
+ .rule{margin-bottom:5px}
+}

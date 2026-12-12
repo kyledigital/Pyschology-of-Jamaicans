@@ -1,0 +1,50 @@
+#street-open,.street-story b,#to-map,#closeup{font-weight:800;background:#ffce56;color:#143831;padding:11px 17px;box-shadow:0 3px #183936;border:1.5px solid #163834}
+#street-open{margin-top:.58rem;pointer-events:auto;font-size:.94rem}
+.street-story{position:relative;display:block;width:100%}.street-story b{position:absolute;bottom:9px;left:10px;font-size:.82rem}
+.street-mode :is(#scene,#routes,#layers,.jump){display:none!important}
+#streets{display:flex;flex-direction:column;flex:1}
+.street-top,#city-menu,#stops-list,#city-record,.street-top label{display:flex;align-items:center;gap:18px}
+.street-top{padding:9px 3vw;border-bottom:2px solid}
+.street-top label{font:var(--fine);text-transform:uppercase;gap:10px;margin-right:auto}
+.street-top select{font:750 1rem Desk;background:#fff8df;border:1px solid var(--ink);border-radius:0;color:inherit;padding:9px;max-width:42vw}
+.street-top a{font-weight:750}
+#blocks{position:relative;isolation:isolate;flex:1;min-height:480px;overflow:hidden;background:#bcd365}
+#streetscape{position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+#streetscape:active{cursor:grabbing}#streetscape:focus-visible{outline-offset:-5px}
+.place-stamp{position:absolute;top:19px;left:2.2%;transform:rotate(-2deg);padding:10px 18px;background:var(--paper);box-shadow:4px 4px #173835bf;border:2px solid;pointer-events:none}
+.place-stamp strong{display:block;font:900 clamp(1.9rem,3.8vw,4rem)/.96 Ink;text-transform:uppercase}
+.place-stamp span,.stage-note,#city-menu>span{font:var(--fine);text-transform:uppercase;letter-spacing:.045em}
+#stops button{position:absolute;transform:translate(-50%,-100%);border:2px solid var(--ink);background:#fff9e0;border-radius:50%;box-shadow:1px 3px 0 #183936,1px 9px 10px #18393658;width:46px;height:46px;display:grid;place-items:center}
+#stops img{width:34px;height:32px}
+#stops button:after{content:"";position:absolute;bottom:-12px;border:solid transparent 6px;border-top:9px solid var(--ink);border-bottom:0}
+#stops button:is(:hover,[aria-pressed=true]){background:#ffcf45;scale:1.07}
+#closeup{position:absolute;right:16px;bottom:14px;background:var(--cream);font-size:.82rem}
+#city-menu{border-top:2px solid;justify-content:center;padding:8px 0}
+#stops-list{gap:6px}
+#stops-list button{min-height:44px;padding:7px 17px;border:1px solid var(--rule)}
+#stops-list button:is([aria-pressed=true],:hover){background:#153934;color:#fff8de}
+#city-record{border-top:1px solid var(--rule);padding:12px 4vw;justify-content:center}
+#city-record p{max-width:54ch;margin:0;font-size:.93rem}
+#city-record small{display:block}#city-record a{max-width:33ch;font-size:.78rem}
+#put-away{font-size:1.5rem;padding:5px 13px}.stage-note{text-align:center;margin:2px 12px 11px;font-size:.65rem}
+@media(max-width:760px){
+ #street-open{font-size:.78rem;padding:7px 11px}
+ .street-mode .mast{display:flex;min-height:55px;justify-content:space-between}
+ .street-top{gap:6px;padding:6px 8px;justify-content:space-between}
+ .street-top label{font-size:0;gap:0}.street-top a,.street-top select,#to-map{font-size:.76rem;padding:6px 5px;min-height:42px}
+ .street-top a{display:grid;place-items:center}.street-top a:last-child,.street-mode .jump,#city-menu>span{display:none}
+ .place-stamp{top:10px;left:10px;padding:7px 10px}.place-stamp strong{font-size:1.62rem}.place-stamp span{font-size:.57rem}
+ #blocks{min-height:385px}#stops-list{flex-wrap:wrap;justify-content:center;gap:4px}
+ #stops-list button{padding:4px 7px;font-size:clamp(.68rem,3vw,.9rem)}
+ #city-record{position:relative;display:block;padding:9px 45px 10px 14px}
+ #city-record p{font-size:.85rem;margin-top:6px}#put-away{position:absolute;right:0;top:0}
+ .stage-note{font-size:.54rem}
+}
+@media(max-height:770px) and (max-width:760px){#blocks{min-height:318px}}
+
+@media(max-width:760px){
+ #cover-title:has(#street-open) #hint{display:none}
+ #street-open{margin-top:4px;padding:6px 10px}
+ .street-top label{min-width:0}.street-top select{width:100%;min-width:0}
+ .street-top a,#to-map{line-height:1.04;text-align:center}
+}

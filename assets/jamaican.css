@@ -175,3 +175,29 @@
  @keyframes unpack{from{margin-right:10%;rotate:-155deg}to{margin-right:0;rotate:0deg}}
  @keyframes shimmer{from{opacity:.25;transform:scale(.5)}55%{opacity:1;transform:scale(1.15)}to{transform:scale(1)}}
 }
+
+/* Keep the sleeve and picks in view together on short, wide phones. */
+@media(max-width:950px) and (orientation:landscape) and (max-height:565px){
+ #main{width:96%}
+ .title{display:flex;padding:10px 0;align-items:center}
+ .title h1{font-size:5.1vw}
+ .title p{font-size:.79rem;max-width:40%}
+ .set{grid-template-columns:38% 62%}
+ .set .sleeve,.final:has(.recap[open]) .sleeve{align-self:stretch;min-height:0;padding:10px 12% 10px 5%}
+ .cover strong{font-size:1.25rem}
+ .sleeve #track{font-size:10px}
+ #round{padding:12px;min-height:0;gap:10px}
+ #play{gap:8px}
+ #play h2{font-size:clamp(20px,3.6vw,28px)}
+ #play .pick,#play .primary{font-size:1rem;min-height:44px;padding:.38rem .58rem}
+ .choices{gap:8px}
+}
+@media(max-height:740px) and (orientation:portrait) and (max-width:480px){
+ .title{padding:12px 0;gap:5px}
+ .set:not(.final) .sleeve{padding:8px 27% 8px 16%}
+ #round{padding:12px;gap:8px}
+ #play h2{font-size:clamp(21px,6.5vw,26px)}
+ #play .pick{min-height:44px;font-size:1rem;padding:5px 9px}
+ .choices{gap:8px}
+}
+#play button{touch-action:manipulation}

@@ -1,0 +1,41 @@
+@font-face{font-family:ANHead;src:url(fonts/barlow-condensed-latin-900-normal.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:ANInk;src:url(fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+#arcade-nav,#arcade-nav *{box-sizing:border-box}
+#arcade-nav{background:#221633;color:#ffefca;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 3.5%;height:54px;position:relative;z-index:100;font:780 14px/1 ANInk,sans-serif;text-align:left}
+#arcade-nav :is(a,button){display:inline-flex;align-items:center;justify-content:center;padding:0;gap:9px;border:0;min-height:44px;background:none;color:inherit;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:none;cursor:pointer;font:inherit;white-space:nowrap}
+#arcade-nav .an-home{font:900 clamp(20px,2.02vw,28px)/.9 ANHead,sans-serif;text-transform:uppercase;letter-spacing:-.015em}
+#arcade-nav .an-home i{color:#ffd25b}
+#arcade-nav #an-links{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,38px)}
+#arcade-nav a[aria-current]{color:#ffd25b;text-decoration:underline;text-underline-offset:6px}
+#arcade-nav .an-menu{display:none}
+#arcade-nav :is(a,button):hover{color:#93f4de}
+#arcade-nav :focus-visible{outline:2px solid #95f3e9;outline-offset:1px}
+#arcade-nav .an-motion{font-size:13px;min-width:92px}
+#arcade-nav .an-motion:before{content:"";width:9px;height:9px;border-radius:100%;background:#8a788e}
+#arcade-nav .an-motion[aria-pressed=true]:before{background:#83ebbd;box-shadow:0 0 9px #68e7af89}
+@media(max-width:1090px){
+ #arcade-nav{gap:12px;padding-inline:3%}
+ #arcade-nav .an-menu{display:inline-flex;margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+ #arcade-nav #an-links{display:none;position:absolute;right:8px;top:100%;padding:8px 28px 16px;gap:0;min-width:190px;background:#221633;box-shadow:0 6px 8px #19082139}
+ #arcade-nav .an-menu[aria-expanded=true]+#an-links{display:grid;justify-items:start;justify-content:stretch}
+ #arcade-nav #an-links a{justify-content:start;width:100%}
+}
+@media(max-width:470px){
+ #arcade-nav{font-size:13px;gap:10px}
+ #arcade-nav .an-home{gap:6px;font-size:18px}
+ #arcade-nav .an-home svg{width:24px}
+ #arcade-nav .an-motion{font-size:12px;gap:6px;min-width:78px}
+}
+@media(max-width:362px){#arcade-nav .an-home i{display:block}}
+
+/* Keep controls clear of a phone's display cutout. */
+body:has(#arcade-nav){padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);-webkit-text-size-adjust:100%}
+#arcade-nav :is(a,button){touch-action:manipulation}
+#arcade-nav .an-menu{min-width:45px}
+@media(max-width:1090px){
+ #arcade-nav #an-links{max-height:calc(100svh - 54px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;touch-action:pan-y}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #arcade-nav{height:44px}
+ #arcade-nav #an-links{max-height:calc(100svh - 44px);grid-template-columns:1fr 1fr;padding:6px 20px 10px;column-gap:20px}
+}

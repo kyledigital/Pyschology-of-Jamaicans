@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-JM">
+<head><script defer src="/assets/motion.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173337">
+<title>Domino Yard · Jamaica Pulse Arcade</title>
+<link rel="stylesheet" href="/assets/domino.css">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script defer src="/assets/domino.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main id="yard">
+ <section class="flyer">
+  <div class="issue"><span>Kingston, Jamaica</span><span>Two players</span></div>
+  <h1>Domino <em>Yard</em></h1>
+  <svg class="scene" viewBox="0 0 500 209" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ee623d"/><stop offset="1" stop-color="#fddb4a"/></linearGradient>
+    <g id="palm">
+     <path fill="#163e3e" d="M0 175Q44 112 27 23Q53 96 11 175Z"/>
+     <path class="leaf" fill="#163e3e" d="M28 31Q-11-22-63 16Q-52 11-38 17L-35 11L-33 18L-17 18L-14 13L-13 20L20 29Q-39 17-55 74L-35 57L-37 50L-30 54L-19 46L-20 40L-15 45L24 31Q-7 46-4 95L7 76L7 68L10 72L25 36Q47 41 55 84Q68 54 37 33Q67 36 99 64Q94 26 41 26L62 18L63 13L67 17L98 12Q69-11 30 22Q29 4 16 1Z"/>
+    </g>
+    <g id="home">
+     <rect width="66" height="36" fill="currentColor"/>
+     <path fill="#712d32" d="M-6 1L9-13H52L72 1Z"/>
+     <path fill="#123439" d="M8 7H24V22H8ZM35 8H53V36H35Z"/><path class="lamp" fill="#ffdc53" d="M10 9H15V20H10ZM17 9H22V20H17Z"/>
+    </g>
+    <g id="cab">
+     <path fill="#ffe289" stroke="#1b2432" stroke-width="2" d="M1 3L4-11L17-14L27-26H53L65-14L80-10L82 3Z"/>
+     <path fill="#113643" d="M22-14L30-23H39V-14ZM42-23H51L60-14H42Z"/>
+     <path stroke="#163838" stroke-dasharray="4 3" stroke-width="3" d="M6-7H79"/>
+     <path fill="#dd3733" d="M34-30H44V-26H34Z"/><circle cx="19" cy="2" r="7"/><circle cx="63" cy="2" r="7"/>
+     <circle fill="#ffcb73" cx="19" cy="2" r="3"/><circle fill="#ffcb73" cx="63" cy="2" r="3"/>
+    </g>
+   </defs>
+   <path fill="url(#sky)" d="M0 0H500V209H0Z"/>
+   <circle cx="265" cy="91" r="74" fill="#ffed89"/>
+   <path class="mist" fill="#fff2ae" d="M50 81Q55 76 63 76Q68 62 80 70Q98 69 112 81ZM290 41Q300 35 318 35Q332 12 351 30Q372 29 371 36L396 41Z"/>
+   <path fill="#985252" d="M0 50L47 84L75 75L166 123L211 101L224 107L255 82L284 99L366 54L413 68L486 36L500 41V180H0Z"/>
+   <path fill="#355453" d="M0 51L63 115L95 106L186 136L271 111L311 121L378 86L404 95L500 69V183H0Z"/>
+   <path fill="#0f3432" d="M0 138Q18 89 67 129Q97 91 141 134Q196 115 271 134Q288 97 323 123Q357 98 365 127Q409 94 426 122Q477 78 500 119V185H0Z"/>
+   <use href="#home" x="6" y="141" color="#fab45c"/><use href="#home" x="74" y="129" color="#88c4af"/>
+   <use href="#home" x="127" y="139" color="#ffda60"/><use href="#home" x="198" y="144" color="#ed6a51"/>
+   <use href="#home" x="245" y="131" color="#f9a94b"/><use href="#home" x="311" y="135" color="#e46e4a"/>
+   <use href="#home" x="380" y="130" color="#97ccb5"/><use href="#home" x="439" y="142" color="#f9cb47"/>
+   <path fill="#182e34" d="M0 165H500V209H0Z"/>
+   <path stroke="#e7c072" stroke-width="2" stroke-dasharray="32 27" d="M0 196H500"/>
+   <g class="taxi"><use href="#cab" x="0" y="180"/></g>
+   <use href="#palm" x="17" y="7"/><use href="#palm" transform="translate(468 24) scale(-.9 .93)"/>
+   <use href="#palm" transform="translate(420 78) scale(.67 .61)"/>
+   <path fill="none" stroke="#173337" stroke-width="3" d="M0 0Q230 160 500 1"/>
+   <path class="bulbs" stroke="#fffbb5" stroke-width="10" stroke-dasharray=".1 39" stroke-linecap="round" fill="none" d="M0 4Q230 164 500 5"/>
+  </svg>
+  <h2>Six tiles. First to two wins.</h2>
+  <p>It's you against Miss Val. Clear your hand before she does.</p>
+  <details id="rules"><summary>House rules</summary>
+   <p>Double six starts on the table. You get six tiles, with a six in your opening hand. Miss Val gets six too. The others sit out.</p>
+   <p>Match either open number. A blank is zero. If a tile fits both sides, choose an end. No match? Knock to pass.</p>
+   <p>If neither player can move, the fewest dots left wins. A tie scores nothing. First to win two hands takes the match.</p>
+   <p>Use Tab and Enter, or keys 1 to 6 to pick a tile. Press L or R for an end, Escape to cancel.</p>
+  </details>
+  <p id="network" role="status"></p>
+ </section>
+ <section class="table" aria-label="Domino table">
+  <div class="score">
+   <span>You <b id="mine">0</b></span>
+   <strong id="hand"></strong>
+   <span><b id="hers">0</b> Miss Val</span>
+  </div>
+  <div class="felt">
+   <div class="cpu"><span id="opp"></span><div id="backs"></div></div>
+   <div class="cloth">
+    <svg role="img" aria-label="Domino chain" id="chain" viewBox="0 0 512 258"></svg>
+   </div>
+   <div class="ends" id="ends"><button data-end="0"></button><button data-end="1"></button></div>
+   <div id="mat" aria-live="polite" aria-atomic="true">
+    <strong id="turn"></strong>
+    <span id="note"></span>
+   </div>
+   <button id="action" hidden></button>
+  </div>
+  <div class="rack"><div class="rule"><span>Your tiles</span><span id="count"></span></div>
+   <div id="tiles"></div>
+  </div>
+ </section>
+</main>
+</body>
+</html>
