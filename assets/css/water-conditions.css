@@ -1,0 +1,111 @@
+.wc-picker { display:flex; gap:0; border-bottom:2px solid var(--water-deep); }
+.wc-picker button {
+  color:var(--water-deep); font:700 1rem/1.15 var(--print-body); min-height:3rem; padding:.75rem 1.1rem;
+  background:none; border:0; cursor:pointer;
+}
+.wc-picker button:hover { background:#dfe8dc; }
+.wc-picker button[aria-pressed=true] { background:var(--water-deep); color:var(--water-stock); }
+.wc-picker button:focus-visible { z-index:1; }
+.wc-profiles {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  column-gap: clamp(1.2rem, 4vw, 4rem);
+  border-bottom:1px solid var(--water-ink);
+}
+.wc-profiles[data-view=both] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.wc-profile {
+  min-width:0; padding:clamp(1rem,2.1vw,2rem) 0; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(16rem,.65fr);
+  align-items:center; gap:clamp(1rem,3vw,3rem);
+}
+.wc-profile[hidden] { display:none; }
+.wc-illustration { order:-1; }
+.wc-profiles[data-view=both] .wc-profile { grid-template-columns:1fr; gap:1rem; align-content:start; }
+.wc-profile h3, .wc-climate h3 {
+  color:var(--water-ink); text-transform:uppercase;
+  font:800 clamp(1.8rem,3vw,2.85rem)/1 var(--print-display);
+  margin: 0;
+}
+/* The clipped water layer rises to its measured share. Outlines stay fixed.
+   Restart on each view change, including compare, without a timer. */
+@keyframes wc-fill { from { transform:translateY(var(--rise)); } }
+@keyframes wc-twin-fill { from { transform:translateY(var(--rise)); } }
+@keyframes wc-drift { from { transform:translateX(-31px); } }
+@keyframes wc-arrive { from { transform:translateY(.65rem); opacity:.25; } }
+@keyframes wc-rain { from { transform:scaleX(0); } }
+@media(prefers-reduced-motion:no-preference) {
+  .on-paper .wc-level { animation:wc-fill 940ms cubic-bezier(.35,0,.15,1) backwards; }
+  .on-paper [data-view=both] .wc-level { animation-name:wc-twin-fill; }
+  [data-view=both] .wc-profile:last-child .wc-level { animation-delay:90ms; }
+  .on-paper .wc-ripples { animation:wc-drift 1.6s ease-out; }
+  .on-paper .wc-rain-bar { transform-origin:left; animation:wc-rain 850ms cubic-bezier(.2,.72,.28,1) backwards; }
+  .on-paper .wc-reading, .wn-entry[open] .wn-body, .water-project-place-note:not([hidden]) { animation:wc-arrive 320ms ease-out; }
+  .water-project-pin span { transition:transform 360ms cubic-bezier(.2,.9,.25,1.45); }
+  .water-project-pin[aria-expanded=true] span { transform:scale(1.3); }
+}
+.wc-illustration { background:radial-gradient(#20503e2d .7px,transparent .8px) 0 0 / 4px 4px; }
+.wc-illustration svg { display: block; width: 100%; height: auto; }
+.wc-value { margin:.15rem 0; font-size:.95rem; color:var(--water-deep); }
+.wc-value strong { font:900 clamp(3.8rem,7.2vw,7rem)/.98 var(--print-display); letter-spacing:-.018em; }
+.wc-volume { font: 500 1rem/1.45 var(--print-body); margin: .35rem 0 .2rem; }
+.wc-meta { font: 500 .77rem/1.5 var(--print-mono); margin: .3rem 0; color:#46483e; }
+.wc-caption { margin-block: .65rem .25rem; }
+.water-main .wc-scale {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(1.2rem,4vw,4rem); align-items:center;
+  border-block:1px solid var(--water-rule); margin-top:1.1rem; padding:1rem 0 1.3rem;
+}
+.wc-scale figcaption p {
+  max-width:36ch; margin:.35rem 0 0; text-wrap:pretty;
+  font:550 clamp(1.1rem,1.65vw,1.55rem)/1.3 var(--print-body);
+}
+.wc-scale strong { background:linear-gradient(transparent 64%,var(--water-yellow) 64%); white-space:nowrap; }
+.wc-scale dl { margin:.8rem 0 0; }
+.wc-scale dl div {
+  display:grid; grid-template-columns:5.7rem 1fr auto; align-items:center;
+  gap:.7rem; margin-top:.55rem; font:650 .94rem/1.35 var(--print-body);
+}
+.wc-scale dd { margin:0; font:600 .88rem/1.35 var(--print-mono); font-variant-numeric:tabular-nums; }
+.wc-scale-capacity, .wc-scale-water { display:block; height:1.28rem; color:var(--water-deep); }
+.wc-scale-capacity {
+  background:repeating-linear-gradient(-55deg,transparent 0 4px,currentColor 4px 5px);
+  outline:1px solid; outline-offset:-1px;
+}
+.wc-scale-water { background:currentColor; }
+@media (prefers-reduced-motion:no-preference) {
+  .on-paper .wc-scale-water { transform-origin:left; animation:wc-rain .8s .12s cubic-bezier(.2,.72,.28,1) backwards; }
+}
+@media (max-width:800px) {
+  .water-main .wc-scale { grid-template-columns:1fr; gap:.6rem; }
+  .wc-scale dl div { grid-template-columns:5rem 1fr auto; gap:.45rem; font-size:.84rem; }
+  .wc-scale dd, .wc-scale .wc-meta { font-size:.72rem; }
+}
+.wc-change { font:650 .9rem/1.4 var(--print-body); margin:.8rem 0 0; }
+.wc-profile[data-reading-state="stale"] .wc-meta, .wc-unavailable { color: #77442d; }
+.wc-unavailable { font: 700 1.3rem/1.15 var(--print-display); margin: .5rem 0; }
+.wc-method { margin-block:.65rem 0; font:400 .94rem/1.55 var(--print-body); }
+.wc-method p { max-width: 72ch; margin: .35rem 0 .7rem; }
+.wc-sources a, .water-main .wn-body a, .water-main .wn-directory { color:var(--water-deep); text-decoration:underline; text-underline-offset:.17em; }
+.wc-climate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 4rem); }
+.wc-observed, .wc-outlook { border-top: 1px solid #83907e; padding-top: 1.1rem; }
+.wc-climate h3 { margin-bottom: .6rem; }
+.wc-rain-bars { margin: 1rem 0 .75rem; }
+.wc-rain-bars div { margin-block: .7rem; display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline; }
+.wc-rain-bars dt { font: 500 .82rem/1.3 var(--print-mono); color: #344a40; padding-right: .35rem; }
+.wc-rain-bars dd { margin: 0; }
+.wc-rain-bars strong { color:var(--water-deep); font:800 1.2rem/1.2 var(--print-body); }
+.wc-rain-bar { display:block; min-height:1.2rem; margin-top:.25rem; background:var(--water-deep); }
+.wc-rain-bars div:nth-child(2) .wc-rain-bar {
+  background: repeating-linear-gradient(120deg,transparent 0px 4px,var(--water-deep) 4px 5px);
+  border:1px solid var(--water-deep);
+}
+.wc-climate p:not(.wc-meta):not(.wc-forecast):not(.wc-unavailable) { font: 400 1rem/1.5 var(--print-body); }
+.wc-forecast { margin:.8rem 0; color:var(--water-deep); font:italic 400 clamp(1.8rem,3vw,2.65rem)/1.05 var(--print-serif); }
+
+@media (max-width: 680px) {
+  .wc-picker button { flex:auto; font-size:clamp(.8rem,3.8vw,1rem); padding-inline:.3rem; }
+  .wc-profiles[data-view=both], .wc-profile, .wc-climate { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .wc-profiles[data-view=both] .wc-profile + .wc-profile { border-top:1px solid var(--water-rule); }
+  .wc-value strong { font-size:4.6rem; }
+  .wc-rain-bars div { grid-template-columns: 7.4rem minmax(0, 1fr); }
+}

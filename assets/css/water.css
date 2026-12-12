@@ -1,0 +1,114 @@
+.water-watch {
+  --water-deep: #133e3b;
+  --water-ink: #183c35;
+  --water-rule: #968f73;
+  --water-yellow: #f2cb62;
+  --water-stock: #f9f1da;
+  --print-paper: #eee6ce;
+}
+.water-main { padding-bottom: 2.4rem; }
+.water-main a { color: inherit; text-underline-offset: .2em; }
+.water-main figure, .water-main h1, .water-main h2 { margin: 0; }
+.water-folio, .water-end {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem;
+  padding: .72rem 0; font: 600 .75rem/1.4 var(--print-mono);
+}
+.water-folio { color: var(--water-ink); text-transform: uppercase; border-bottom: 1px solid var(--water-ink); }
+.water-folio a { text-decoration-thickness: 1px; }
+.water-cover {
+  display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+  background: var(--water-deep); color: var(--water-stock);
+}
+.water-cover-copy {
+  padding: clamp(1.6rem, 3.5vw, 3.65rem);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+}
+.water-cover h1 {
+  font: 900 clamp(5.5rem, 8.8vw, 8.6rem)/.76 var(--print-display);
+  letter-spacing: -.035em; text-transform: uppercase;
+}
+.water-cover h1 em {
+  display: block; color: #f6d376; text-transform: none;
+  font: italic 400 1em/.95 var(--print-serif); letter-spacing: -.055em;
+}
+.water-cover-copy > p { margin: .9rem 0 1.25rem; max-width: 23ch; font: 400 clamp(1.4rem,2.1vw,2.05rem)/1.1 var(--print-serif); }
+.water-main .water-action {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
+  padding: .55rem 1.05rem; font: 700 .97rem/1.2 var(--print-body);
+  text-decoration: none; background: var(--water-yellow); color: #172e28; border: 1px solid var(--water-yellow);
+}
+.water-main .water-action:hover { background: #ffe3a2; }
+.water-cover .water-action:focus-visible, .water-city :focus-visible { outline-color: #fff5d7; }
+.water-cover-photo { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+.water-cover-photo img { display: block; width: 100%; height: 100%; min-height: 0; max-height: 27.3rem; object-fit: cover; object-position: 50% 28%; }
+.water-cover-photo figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .6rem;
+  padding: .44rem .9rem; color: #f5efd9; background: #1b2f2a; font: 400 .71rem/1.4 var(--print-mono);
+}
+.water-route {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); position: relative;
+  border-bottom: 3px double var(--water-ink); color: var(--water-ink); padding: .95rem 0 .75rem;
+}
+.water-route-plate { grid-column: 1/-1; width: 100%; height: clamp(3.3rem,6.5vw,6.3rem); display: block; pointer-events: none; }
+.water-route a {
+  display: block; padding: .32rem clamp(.45rem,2vw,2rem) .45rem;
+  text-decoration: none; text-align: center; text-wrap: balance;
+}
+.water-route a + a { border-left: 1px solid var(--water-rule); }
+.water-route strong { display: block; font: 800 clamp(1.35rem,2vw,1.9rem)/1.15 var(--print-display); }
+.water-route a:hover strong, .water-route a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.water-route a span { display: block; margin-top: .27rem; font: 500 clamp(.75rem,1.1vw,.91rem)/1.35 var(--print-body); }
+.water-section { padding-top: clamp(1.65rem,4.5vw,4.7rem); scroll-margin-top: 1rem; }
+.water-section + .water-section { margin-top: clamp(1.75rem,3.5vw,3.5rem); border-top: 1px solid var(--water-rule); }
+.water-section-head {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: .6rem 1.2rem; margin-bottom: clamp(1rem,2.25vw,2rem);
+}
+.water-section-head h2, .water-city h2 {
+  color: var(--water-ink); text-transform: uppercase; letter-spacing: -.035em;
+  font: 900 clamp(3.15rem,5.2vw,5.45rem)/.92 var(--print-display);
+}
+.water-section-head h2 em, .water-city h2 em {
+  text-transform: none; font: italic 400 1.03em/1 var(--print-serif); letter-spacing: -.05em;
+}
+.water-section-head > p { max-width: 33ch; margin: 0; font: 400 clamp(1.15rem,1.65vw,1.6rem)/1.18 var(--print-serif); }
+.water-label { display: block; margin-bottom: .55rem; font: 600 .74rem/1.4 var(--print-mono); text-transform: uppercase; letter-spacing: .065em; }
+.water-main .water-city {
+  display: grid; grid-template-columns: minmax(0,1.26fr) minmax(0,.74fr);
+  background: var(--water-deep); color: var(--water-stock);
+  margin-top: clamp(2rem,4.8vw,5rem);
+}
+.water-city > img { width: 100%; height: 100%; max-height: 30rem; object-fit: cover; object-position: center 54%; }
+.water-city figcaption { padding: clamp(1.3rem,3.5vw,3.3rem); align-self: center; }
+.water-city .water-label { color: #cfdec9; }
+.water-city h2 { max-width: 10ch; color: var(--water-stock); }
+.water-city h2 em { color: #f6d376; }
+.water-city figcaption > p:not(.water-credit) { max-width: 33ch; font: 400 clamp(1.25rem,1.75vw,1.6rem)/1.2 var(--print-serif); }
+.water-credit { font: 400 .76rem/1.6 var(--print-mono); }
+.water-method { font: 400 .9rem/1.55 var(--print-body); }
+.water-method summary { width: fit-content; cursor: pointer; padding-block: .5rem; text-decoration: underline; text-underline-offset: .2em; }
+.water-method p { margin: .4rem 0 0; }
+.water-end { margin-top: clamp(2rem,4vw,4rem); border-block: 3px double var(--water-ink); }
+.water-end a { display: inline-flex; align-items: center; min-height: 2.4rem; }
+@media(max-width: 680px) {
+  .water-main.print-wrap { width: calc(100% - 1.5rem); }
+  .water-folio { font-size: .64rem; padding-block: .6rem; }
+  .water-cover, .water-main .water-city { grid-template-columns: minmax(0,1fr); }
+  .water-cover-copy { padding: 1.35rem 1rem 1.05rem; }
+  .water-cover h1 { font-size: clamp(3.65rem,14.1vw,5.8rem); line-height: .95; }
+  .water-cover h1 em { display: inline; }
+  .water-cover-copy > p { max-width: none; margin: .35rem 0 .85rem; font-size: 1.42rem; }
+  .water-cover-photo img { height: auto; aspect-ratio: 1.96; object-position: 50% 24%; }
+  .water-cover-photo figcaption { font-size: .62rem; padding: .38rem .52rem; }
+  .water-route { padding-top: .65rem; padding-bottom: .5rem; }
+  .water-route a { padding: .4rem .32rem; }
+  .water-section-head { display: block; }
+  .water-section-head > p { margin: .5rem 0 0; max-width: 39ch; }
+  .water-city > img { display: block; height: auto; aspect-ratio: 1.65; }
+  .water-city h2 { max-width: none; }
+  .water-city figcaption { padding: 1.2rem; }
+}
+@media (max-width: 355px) {
+  .water-folio { font-size: .59rem; }
+  .water-route a span { font-size: .71rem; }
+}

@@ -1,0 +1,105 @@
+[data-water-project] {
+  --project-green: #16574e;
+  --project-rule: #969c88;
+  color: var(--print-ink, #272d26);
+}
+.water-project-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+.water-project-locator { margin: 0; border-block: 1px solid var(--project-rule); }
+.water-project-map { position: relative; isolation: isolate; background: #eee8d8; }
+.water-project-map svg { display: block; width: 100%; height: auto; }
+.water-project-parish { fill: #515b4d; font: 600 12px var(--print-mono); letter-spacing: 1px; }
+.water-project-place { fill: #272d26; font: 600 16px var(--print-body); }
+.water-project-ocean { fill: #35554b; font: italic 23px var(--print-serif); }
+.water-project-river { fill: #285e56; font: italic 18px var(--print-serif); }
+.water-project-pin {
+  position: absolute;
+  top: 28.57%;
+  left: 30%;
+  transform: translate(-1.4rem, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.8rem;
+  padding: 0 .6rem 0 .77rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #113c35;
+  cursor: pointer;
+  font: 800 clamp(1.25rem, 2.1vw, 1.7rem)/1 var(--print-display);
+}
+.water-project-pin span {
+  position: relative;
+  width: 1.17rem;
+  height: 1.17rem;
+  border: 2px solid #fff9e7;
+  outline: 1px solid #164a43;
+  border-radius: 50%;
+  background: var(--project-green);
+}
+.water-project-pin span::before, .water-project-pin span::after {
+  content: "";
+  position: absolute;
+  background: #fff9e7;
+  inset: 45% 19% auto;
+  height: 2px;
+}
+.water-project-pin span::after { transform: rotate(90deg); }
+.water-project-pin[aria-expanded="true"] span::after { display: none; }
+.water-project-pin[aria-expanded="true"], .water-project-pin:hover { background: #fcf7e9; border-color: var(--project-green); }
+.water-project-pin:focus-visible, .water-project-method :focus-visible { outline: 3px solid var(--project-green); outline-offset: 3px; }
+.water-project-locator figcaption {
+  padding: .5rem .1rem;
+  font: 600 .73rem/1.5 var(--print-mono);
+  color: #475649;
+}
+.water-project-place-note { border-top: 1px solid var(--project-rule); padding: .75rem .15rem; }
+.water-project-place-note p, .water-project-timeline p, .water-project-method p { font: 400 .95rem/1.5 var(--print-body); margin: .25rem 0 .5rem; }
+.water-project-brief .water-project-dateline, .water-project-timeline time {
+  margin: 0;
+  color: #445749;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  font: 600 .74rem/1.5 var(--print-mono);
+}
+.water-project-brief h3 {
+  margin: .4rem 0 .85rem;
+  border-block: 1px solid var(--project-rule);
+  padding: .3rem 0 .5rem;
+  color: var(--project-green);
+  font: 400 clamp(2.4rem, 4.4vw, 4.4rem)/1.02 var(--print-serif);
+}
+.water-project-brief p { max-width: 44ch; margin: .6rem 0; font: 400 1.04rem/1.5 var(--print-body); }
+.water-project-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 1rem;
+  padding: 0;
+}
+.water-project-timeline li { border-top: 1px solid var(--project-green); position: relative; padding: .8rem 1.2rem 0 0; }
+.water-project-timeline li::before { content: ""; position: absolute; left: 0; top: -.29rem; width: .52rem; height: .52rem; border-radius: 50%; background: var(--project-green); }
+.water-project-timeline h4, .water-project-method h4 { margin: .24rem 0 .22rem; font: 800 1.55rem/1.03 var(--print-display); }
+.water-project-method { border-block: 1px solid var(--project-rule); }
+.water-project-method summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: .68rem 0; cursor: pointer; min-height: 2.75rem; font: 600 .8rem/1.5 var(--print-mono); }
+.water-project-method summary::-webkit-details-marker { display: none; }
+.water-project-method summary::after { content: "+"; font-size: 1.15rem; line-height: 1; }
+.water-project-method[open] summary::after { content: "−"; }
+.water-project-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; padding: .1rem 0 1rem; }
+.water-project-method p { max-width: 65ch; }
+.water-project-method h4:not(:first-child) { margin-top: 1rem; }
+.water-project-method a { color: var(--project-green); text-underline-offset: .16em; }
+@media (max-width: 48rem) {
+  .water-project-spread { grid-template-columns: 1fr; gap: 1.15rem; }
+  .water-project-brief h3 { border-top: 0; margin-top: .1rem; }
+  .water-project-timeline { display: block; margin: 1.4rem 0 1rem .28rem; }
+  .water-project-timeline li { border: 0; border-left: 1px solid var(--project-green); padding: 0 0 1rem 1.05rem; }
+  .water-project-timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .water-project-timeline li::before { left: -.295rem; top: .42rem; }
+  .water-project-evidence { display: block; padding-bottom: .7rem; }
+  .water-project-evidence > div + div { margin-top: 1rem; }
+}
