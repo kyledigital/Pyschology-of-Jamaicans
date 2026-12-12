@@ -24,6 +24,7 @@
 <script defer src="island.js"></script>
 <script defer src="alive.js"></script>
 <link rel="stylesheet" href="street.css">
+<link rel="stylesheet" href="field-guide.css">
 <script defer src="street-art.js"></script>
 <script defer src="street.js"></script>
 <script defer src="/assets/offline.js"></script></head>
@@ -84,13 +85,13 @@
     <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <span class="sea-name" aria-hidden="true">Caribbean Sea</span>
     <div class="sailer" aria-hidden="true"><svg viewBox="0 0 62 65"><path fill="#fbefd6" d="M9 58L0 64l26-3z" opacity=".6"/><path fill="#172e39" d="M6 48h51l-12 9H14z"/><path fill="#ce5d43" d="M9 52h43l-6 3H12z"/><path stroke="#233a41" stroke-width="2" d="M32 49V2"/><path fill="#fff4db" d="M30 5Q14 19 6 44h24zM35 14v30h20Z"/><path fill="#efab42" d="M10 35l20-13v6L7 41zM32 1l13 4-13 4z"/></svg></div>
-    <div id="cover-title"><div class="kicker"><span></span> Interactive atlas · Pilot</div><h1 id="title">Jamaica <em>Alive</em></h1>
-      <p id="hint">Choose a landmark or explore a parish.</p><button id="street-open" data-street>Explore town life</button>
+    <div id="cover-title"><div class="kicker"><span></span> Tap a pin or pick a place</div><h1 id="title">Jamaica <em>Alive</em></h1>
+      <p id="hint">Choose a landmark or explore a parish.</p><div class="first-op"><a href="#places" id="browse-map">See places</a><button id="street-open" data-street>Town life</button><a href="arcade.html">Arcade</a></div>
     </div>
     <div class="compass" aria-hidden="true">N<svg viewBox="-40 -40 80 80"><circle r="26" fill="none" stroke="currentColor" stroke-width="1"/><path d="M-28 0H28M0 28V-28M-17-17L17 17M-17 17L17-17" stroke="currentColor"/><path fill="currentColor" d="M0-39L6-6 33 0 6 6 0 39 -6 6 -33 0 -6 -6Z"/><path fill="#c65634" d="M0 0L0 -39 6-6Z"/><path fill="#1c4b51" d="M0 0L0 39 -6 6ZM0 0L33 0 6 6ZM0 0L-33 0 -6 -6Z"/></svg></div>
     <button id="bird-pin" data-special="bird" hidden><img alt="" src="assets/doctor-bird.svg"><span>Doctor bird</span></button>
     <div id="field-label" hidden></div><div id="map-key"></div>
-    <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Whole island" title="Whole island"><svg viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6M6 13l3-4 9 4-3 2-4-1-3 1Z"/></svg></button></div>
+    <div id="zoom"><button type="button" id="move-map" aria-pressed="false" aria-controls="camera">Move map</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Whole island" title="Whole island"><svg viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6M6 13l3-4 9 4-3 2-4-1-3 1Z"/></svg></button></div>
     <span id="locator" hidden></span>
   </div>
   <aside id="detail" aria-label="Selected story" hidden><button id="close-story" aria-label="Close story">×</button><div id="content"></div></aside>
@@ -103,6 +104,24 @@
    <button data-layer="change" aria-pressed="false"><img src="assets/build.svg" alt=""><span>What’s Changing</span></button>
  </nav>
 </main>
+<section id="places" aria-labelledby="list-name">
+ <div class="atlas-index">
+  <div>
+   <div class="stamp">The field guide · Selected places</div>
+   <h2 id="list-name" tabindex="-1">Pick a place</h2>
+   <label for="browse-parish">Start in a parish</label>
+   <div class="parish-pick"><select id="browse-parish"></select><button id="open-parish">Explore</button></div>
+   <button class="hill-run" data-tour="0"><img alt="" src="assets/blue-hills.svg"><span>Mountain to coast<small>Six stops · Follow the landscape</small></span></button>
+  </div>
+  <div>
+   <div class="index-filter" role="group" aria-label="Filter the place list">
+    <button aria-pressed="true" data-topic="all">All</button><button aria-pressed="false" data-topic="beach">Beaches</button><button aria-pressed="false" data-topic="protect">Nature</button><button aria-pressed="false" data-topic="live">Town life</button>
+   </div>
+   <div id="index-rows"></div>
+  </div>
+ </div>
+ <nav aria-label="More in Jamaica Pulse" class="atlas-more"><a href="../">Home</a><a href="../culture.html">Culture</a><a href="../pulse.html">Jamaica Pulse</a><a href="../water.html">Water Watch</a><a href="../opportunities.html">Opportunities</a><a href="arcade.html">Island Arcade</a></nav>
+</section>
 <footer><span>Jamaica time · <time id="jamaica"></time> · Illustrative sky &amp; motion</span><span>22 town guides · Partial coverage</span><button data-open="info">Sources &amp; map credits</button><span class="geocredits"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
 <dialog id="sheet" aria-labelledby="sheet-name">
  <header><h2 id="sheet-name"></h2><button id="dismiss" aria-label="Close">×</button></header>

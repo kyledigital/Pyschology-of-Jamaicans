@@ -205,7 +205,7 @@ document.addEventListener('click',e=>{
 $('controls').addEventListener('change',e=>{if(e.target.id==='selection'){if(mode==='people')region=Number(e.target.value);else index=Number(e.target.value);paint()}});
 route();
 daily.bind((action,at=0)=>{
- if(action==='refresh'&&(mode!=='mood'||!['headlines','voices'].includes(panel)))return;
+ if(action==='refresh'&&($('existing-reader').hidden||mode!=='mood'||!['headlines','voices'].includes(panel)))return;
  if(action==='voices'){
    panel='voices';mode='mood';
    history.replaceState(null,'','#voices');

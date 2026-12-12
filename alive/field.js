@@ -131,8 +131,9 @@ $('content').addEventListener('pointerdown',e=>{if(e.target.closest('article.sto
 
 
 const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-function beachPanel(){
- $('sheet-content').innerHTML='<div class="overline">Montego Bay · St. James · Checked 11 Dec 2026</div>'+
+function beachPanel(id){
+ const start=beaches.findIndex(v=>v.id===id);if(start!==-1)selectedBeach=start;
+ $('sheet-content').innerHTML='<div class="overline">Four coastal stops · Selected visiting terms</div>'+
  '<div class="choose" role="group" aria-label="Choose a beach">'+beaches.map((s,i)=>button(s.place,'data-bay="'+i+'"')).join('')+
  '</div><section id="bay"></section>';
  all('[data-bay]').forEach((b,i)=>b.onclick=()=>{selectedBeach=i;renderBay()});
@@ -142,15 +143,15 @@ function renderBay(){
  const beach=beaches[selectedBeach];
  all('[data-bay]').forEach((b,i)=>b.setAttribute('aria-pressed',i===selectedBeach));
  $('bay').innerHTML='<div><div class="bay-art"><img alt="" src="assets/'+beach.art+'.svg"></div>'+
- stamp('01 · Entrance')+'<h3>'+beach.road+'</h3><p>'+beach.entrance+'</p>'+
+ stamp(beach.place+' · '+beach.town+' · '+beach.asOf)+stamp('01 · Entrance')+'<h3>'+beach.road+'</h3><p>'+beach.entrance+'</p>'+
  '<p class="caption">Illustrated view. Exact gate position and access today are unverified.</p></div>'+
  '<div>'+stamp('02 · Usual admission')+'<h3>'+beach.fee+'</h3><p>'+beach.terms+'</p>'+
- '<div class="week" role="group" aria-label="Check the normal schedule">'+weekdays.map((d,i)=>button(d.slice(0,3),'data-day="'+i+'" aria-label="'+d+'"')).join('')+'</div>'+
- '<div class="times" id="hours" role="status"></div>'+
- stamp('03 · Documented right of access')+'<p><b>Public right of way not verified.</b> Visiting hours tell you when the operator admits visitors. They do not establish a right to cross other land.</p></div>'+
+ (beach.days?'<div class="week" role="group" aria-label="Check the normal schedule">'+weekdays.map((d,i)=>button(d.slice(0,3),'data-day="'+i+'" aria-label="'+d+'"')).join('')+'</div>'+
+ '<div class="times" id="hours" role="status"></div>':'')+
+ stamp('03 · Ownership')+'<p>'+beach.owner+'</p>'+stamp('04 · Documented access')+'<p>'+beach.right+'</p></div>'+
  '<div class="bay-end"><p class="caption">Check with the operator before setting out. Weather, swimming conditions and temporary closures are outside this guide.</p>'+
- refs(beach.sources)+'</div>';
- all('[data-day]').forEach((b,i)=>b.onclick=()=>{weekday=i;hours()});hours();
+ (beach.id!=='cave'?button('See this place on the map','class="action" data-place="'+(beach.id==='park'?'harmony':beach.id)+'"'):'')+refs(beach.sources)+'</div>';
+ all('[data-day]').forEach((b,i)=>b.onclick=()=>{weekday=i;hours()});if(beach.days)hours();
 }
 function hours(){
  const beach=beaches[selectedBeach];
@@ -184,7 +185,7 @@ function lensPanel(){
  '<h3>World Development Indicators</h3>'+dataSources+'<h3>Country outlines</h3><p>Equal-area projection with a standard parallel at 16° N. Each scale bar marks 50 km at that parallel. Coastlines simplified for display.</p>'+mapSources+'</details>';
  function compare(j){
   const measure=indicators[j],maximum=[12000,100,700][j];
-  all('[data-series]').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
+  all('#sheet [data-series]').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));
   $('comparison').innerHTML='<div class="values">'+countries.map(c=>{
     const v=measure.values[c.code];
     return '<div><span>'+c.name+'</span><strong>'+format(measure,c.code)+(j===1?'%':'')+'</strong><div class="bar"><i style="--value:'+(Number.isFinite(v)?100*v/maximum:0)+'%"></i></div></div>';
@@ -192,7 +193,7 @@ function lensPanel(){
   (j===1?'<p class="caption">The 47.9% in the island guide is Jamaica’s separate 2023 mainland assessment. Its definition and year differ. The two estimates cannot show a trend.</p>':'')+
   '<div class="citation">'+sourceLine('World Bank · '+measure.name,measure.source)+'<span>Bars from 0 to '+maximum.toLocaleString('en-US')+' '+measure.unit+'</span></div>';
  }
- all('[data-series]').forEach((b,i)=>b.onclick=()=>compare(i));compare(1);
+ all('#sheet [data-series]').forEach((b,i)=>b.onclick=()=>compare(i));compare(1);
 }
 function housing(){
  return '<div class="housing">'+stamp('Spanish Town · Housing')+'<h3>Cherry Gardens</h3><b class="tag">'+lots.status+'</b><p><strong>'+lots.value+' people</strong> received serviced lots on 15 April 2026.</p><p class="caption">This records prepared land. '+lots.limits+'</p>'+sourceLine(lots.source[0]+' · '+lots.source[2],lots.source[1])+'</div>';
@@ -202,5 +203,5 @@ if(location.pathname.startsWith('/alive/')){
  document.querySelector('footer').insertAdjacentHTML('afterbegin','<div class="atlas-links"><a href="../">The book</a><a href="../life-costs.html">What Life Costs</a></div>');
  $('routes').insertAdjacentHTML('beforeend','<div class="return"><a href="../">The book</a><a href="../life-costs.html">What Life Costs</a></div>');
 }
-return {stop,leave,control,beachPanel,lensPanel,housing};
+return {stop,leave,control,beachPanel,lensPanel,housing,tour};
 };

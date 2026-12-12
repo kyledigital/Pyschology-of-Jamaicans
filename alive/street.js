@@ -6,8 +6,8 @@
  for(const place of towns.slice().sort((a,b)=>a.name.localeCompare(b.name)))picker.add(new Option(place.name,place.id));
  const get=(id)=>towns.find(t=>t.id===id)||towns[0];
  const updateURL=()=>{
-  const url=new URL(location.href);url.search='';
-  if(ui.active()){url.searchParams.set('view','street');url.searchParams.set('town',ui.place.id)}
+  const url=new URL(location.href);url.search='';url.hash='';
+  if(ui.active()){url.searchParams.set('view','street');url.searchParams.set('town',ui.place.id);if(selected)url.searchParams.set('stop',selected);if($('closeup').getAttribute('aria-pressed')==='true')url.searchParams.set('zoom','in')}
   history.replaceState(null,'',url)
  };
  function choose(key){
@@ -17,7 +17,7 @@
   if(p)rec.innerHTML=`<div><strong>${p.name}</strong><small>${p.address}</small></div><p>${p.note}</p><a target="_blank" rel="noopener" href="${p.source}">${p.publisher} · ${p.date}</a><button id="put-away" aria-label="Close service">×</button>`;
   else rec.replaceChildren();
   el.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.stop)));
-  scene.focus(key)
+  scene.focus(key);updateURL()
  }
  function show(id,focus=true){
   if(!ui.active())prior=document.activeElement;
@@ -29,6 +29,10 @@
   const keys=Object.keys(names).filter(k=>p.places.some(r=>r.kind===k));
   $('stops').innerHTML=keys.map(k=>`<button data-stop="${k}" tabindex="-1" aria-label="${names[k]}"><img src="assets/town-${k}.svg" alt=""></button>`).join('');
   $('stops-list').innerHTML=keys.map(k=>`<button data-stop="${k}">${names[k]}</button>`).join('');
+  if(p.id==='mandeville'){
+    $('stops').insertAdjacentHTML('beforeend','<a class="rank" href="taxi.html" aria-label="Taxi stand · play One and Ready!" data-stop="taxi"><b>TAXI</b><span>Play</span></a>');
+    $('stops-list').insertAdjacentHTML('beforeend','<a href="taxi.html" class="rank-list">Taxi game</a>');
+  }
   scene||=window.paintTown($('streetscape'),ui);
   scene.start();scene.zoom(1);choose('');$('closeup').setAttribute('aria-pressed','false');$('closeup').textContent='Zoom in';
   updateURL();if(focus)picker.focus({preventScroll:true});window.scrollTo(0,0)
@@ -40,11 +44,11 @@
  picker.onchange=()=>show(picker.value,false);
  $('to-map').onclick=back;
  $('closeup').onclick=e=>{
-  const b=e.currentTarget,z=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(z));b.textContent=z?'Zoom out':'Zoom in';scene.zoom(z?1.38:1)
+  const b=e.currentTarget,z=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(z));b.textContent=z?'Zoom out':'Zoom in';scene.zoom(z?1.38:1);updateURL()
  };
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-street],[data-stop],#put-away');
-  if(!b)return;
+  if(!b||b.matches('a'))return;
   if(b.hasAttribute('data-street'))show(b.dataset.street);
   else {
    const k=b.dataset.stop;
@@ -60,5 +64,10 @@
  },true);
  new MutationObserver(()=>scene?.start()).observe(body,{attributes:true,attributeFilter:['class']});
  const url=new URL(location.href);
- if(url.searchParams.get('view')==='street')show(url.searchParams.get('town'),false)
+ if(url.searchParams.get('view')==='street'){
+  show(url.searchParams.get('town'),false);
+  const stop=url.searchParams.get('stop');
+  if(ui.place.places.some(r=>r.kind===stop))choose(stop);
+  if(url.searchParams.get('zoom')==='in')$('closeup').click()
+ }
 })();

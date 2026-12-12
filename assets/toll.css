@@ -1,0 +1,100 @@
+#stage{min-height:500px}
+#stage[data-state=ready] #poster{height:62%;gap:clamp(9px,1.5svh,19px)}
+#poster #series{font-size:clamp(14px,1.95svh,21px)}
+#poster h1{font-size:min(16.7vw,14.1svh,178px);margin-bottom:.08em}
+#choose{pointer-events:auto;width:min(94vw,510px);filter:drop-shadow(3px 4px 0 #1c112c);background:#1c112c;border:3px solid #1c112c;transform:skew(-3deg)}
+#routes{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#routes button{background:#fff0bf;color:#20172d;padding:6px 2px;font:900 clamp(16px,min(4.9vw,2.8svh),26px)/1 ANHead,sans-serif;text-transform:uppercase;min-height:48px}
+#routes small{display:block;font:900 clamp(9px,min(2.55vw,1.55svh),13px)/1.45 ANInk,sans-serif;letter-spacing:.025em}
+#routes button[aria-pressed=true]{background:var(--gold);box-shadow:inset 0 -4px #f05a31}
+#routes button:focus-visible{position:relative;outline-color:white;outline-offset:-2px;box-shadow:inset 0 0 0 5px #2259b3}
+#itinerary{display:flex;align-items:center;gap:12px;text-align:left;padding:5px 12px 2px;color:white}
+#itinerary div{display:grid;gap:2px}#via{font:900 clamp(15px,2.5svh,23px)/1 ANHead,sans-serif;text-transform:uppercase}
+#distance{font-size:clamp(11px,1.65svh,15px);color:var(--reef)}
+#track{width:30%;max-height:48px;overflow:visible}
+#poster #summary{font-size:clamp(12px,min(3.55vw,1.96svh),19px);padding:.4em .75em}
+#poster .buttons button{font-size:clamp(23px,3.7svh,38px)}
+#guide{color:white;display:flex;align-items:center;justify-content:center;gap:12px;position:absolute;top:calc(100% + 9px);left:3%;background:#221832e8;padding:6px 12px;transform:skew(-5deg);border-left:4px solid #ffcf39;text-align:left}
+#place{display:flex;flex-direction:column;text-transform:uppercase;font:900 clamp(15px,1.85vw,28px)/1 ANHead,sans-serif}
+#place small{color:var(--reef);font:900 11px/1.6 ANInk,sans-serif;letter-spacing:.06em}
+#trace{width:clamp(80px,9vw,132px)}
+#dash{position:relative}
+#sign{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:clamp(14px,min(2vw,2.45svh),23px);border-width:2px}
+#order{position:absolute;top:calc(100% + 78px);left:50%;transform:translateX(-50%) skew(-4deg);white-space:nowrap;background:#ffe256;color:var(--ink);font:900 clamp(23px,4.2svh,40px)/1 ANHead,sans-serif;padding:.22em .6em;box-shadow:4px 4px 0 #1b1331;text-transform:uppercase}
+#order span{display:block;font:900 clamp(12px,1.75svh,16px)/1.4 ANInk,sans-serif}
+.instruments{border-bottom:2px solid #4c3962}
+#progress{background:#5e415e}
+#progress div{background:var(--reef)}
+#rev{position:absolute;bottom:9px;left:0;height:50%;background:repeating-linear-gradient(108deg,#ffe775 0 6px,transparent 6px 10px);width:calc(12% * var(--power,0));opacity:.75;transform:skew(-4deg)}
+#stage #feedback{max-width:39vw;text-shadow:2px 2px 0 #1a0c2f,-2px 1px #1a0c2f;font-size:clamp(18px,3vw,36px);padding:6px;line-height:1.04}
+#pad{background:linear-gradient(0,#1b1137bd,transparent);bottom:0}
+#pad #right{background:var(--reef)}
+#pad :is(#left,#right).held{background:white}
+#credits{max-width:740px;margin:auto;padding:1em 5%;font-size:14px;line-height:1.5}
+#credits summary{cursor:pointer;text-align:center;text-decoration:underline}
+@media(max-width:1140px){#rev{display:none}#guide{top:calc(100% + 60px)}}
+@media(max-width:760px){
+ #guide{top:calc(100% + 61px);left:50%;transform:translateX(-50%);white-space:nowrap;gap:8px;padding:3px 7px}
+ #guide small{font-size:9px}#guide #place{font-size:16px;flex-direction:row;gap:6px;align-items:center}
+ #sign{padding:.45em .7em;font-size:clamp(14px,4.1vw,19px)}
+ #order{top:calc(100% + 100px)}
+ #stage #feedback{padding:4px 0;font-size:clamp(16px,4.65vw,28px)}
+ #stage #pad{padding-bottom:calc(2svh + env(safe-area-inset-bottom,0px))}
+ #stage #pad button{height:clamp(56px,10svh,98px)}
+ #itinerary{padding-inline:7px;gap:8px}
+}
+@media(max-width:1140px) and (min-width:761px){#guide{top:calc(100% + 10px);left:10px;max-width:25%;padding-inline:7px}#guide #trace{width:70px}}
+@media(max-height:730px) and (orientation:portrait){
+ #poster #series{display:none}
+ #poster h1{font-size:min(14vw,10.5svh)}
+ #stage[data-state=ready] #poster{height:62%;padding-top:34px;gap:9px}
+ #poster #summary{font-size:12px}
+ #itinerary{padding-block:3px}
+ #poster .buttons button{min-height:41px;padding-block:6px}
+ #stage #bottom{font-size:11px}
+ #guide{top:calc(100% + 50px)}#order{top:calc(100% + 85px)}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #stage{min-height:266px}
+ #stage[data-state=ready] #poster{display:grid;grid-template-columns:41% 48%;grid-template-rows:auto auto;align-content:center;justify-content:center;gap:12px 3%;height:61%}
+ #stage[data-state=ready] h1{font-size:min(10.6vw,16svh);grid-row:1;grid-column:1}
+ #stage[data-state=ready] #choose{width:100%;grid-column:2;grid-row:1 / 3}
+ #stage[data-state=ready] #summary{display:none}
+ #stage #poster .buttons button{min-height:38px;font-size:21px}
+ #routes button{font-size:16px}
+ #guide{left:1%;top:calc(100% + 6px);transform:none;max-width:24%;gap:3px}
+ #guide #place{display:block;font-size:13px}#guide #trace{width:45px}
+ #sign{font-size:13px;top:calc(100% + 7px);padding:.26em .44em}
+ #order{top:calc(100% + 40px);font-size:18px}#order span{font-size:11px}
+ #stage #pad{padding-bottom:3svh}#stage #pad button{height:14svh}
+ #stage #feedback{font-size:20px}#stage #audio{top:auto;bottom:34px;right:8px}
+ #stage #bottom{font-size:11px}
+}
+
+@media(max-height:630px) and (orientation:portrait){
+ #stage[data-state=ready] #poster{height:59%;padding-top:21px;gap:6px}
+ #poster #summary{padding-block:3px;font-size:11px}
+ #routes button{min-height:44px;padding-block:3px}
+ #stage #bottom{padding-bottom:1px}
+ #stage #pad button{min-height:46px;height:8.5svh}
+ #poster #itinerary{padding-block:1px}
+ #poster #track{max-height:30px}
+ #stage #bottom b,#stage #bottom a{min-height:34px}
+ #stage #audio{top:3px;min-height:32px;font-size:11px}
+}
+@media(max-width:370px){
+ #dash .instruments b{font-size:18px;white-space:nowrap}
+ #dash .instruments small{font-size:9px;white-space:nowrap}
+ #dash .instruments div{min-width:0}
+ #dash .instruments{gap:3px;padding-inline:6px}
+ #stage #hint{padding-top:2px}
+}
+@media(max-height:565px) and (orientation:landscape) {
+ #dash #order{transform:skew(-3deg);left:auto;right:10px;top:calc(100% + 6px);font-size:16px}
+ #dash #order span{font-size:10px}
+ #dash #guide #place{display:grid;gap:0}
+}
+@media(max-height:565px) and (orientation:landscape) and (max-width:710px){
+ #dash #guide{display:none}
+ #dash #sign{left:10px;transform:none}
+}

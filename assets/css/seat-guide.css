@@ -1,0 +1,73 @@
+.house-thumb{grid-area:strip;display:flex;align-items:center;gap:1.1rem;border-top:1px solid #a49b84;margin-top:.85rem;min-width:0;font:600 .85rem/1.35 var(--print-body)}
+.house-thumb[hidden],#seat-actions [hidden],#photo-directory>div[hidden]{display:none}
+.house-thumb svg{display:block;width:min(47%,11rem);overflow:visible}
+.house-thumb circle{fill:#847f7a;transform-box:fill-box;transform-origin:center}
+.house-thumb [data-team=JLP]{fill:#12784d}
+.house-thumb [data-team=PNP]{fill:#c85c0c}
+.house-thumb .picked{stroke:#1c1e22;stroke-width:4;filter:drop-shadow(0 0 4px #ffce00)}
+.house-thumb .picked{r:9px}
+.house-thumb b,.house-thumb span{display:block}.house-thumb b{font:700 .73rem var(--print-mono);text-transform:uppercase}
+.house-thumb a{display:inline-flex;align-items:center;min-height:35px;color:#31426c}
+#main .take-issue{display:inline-flex;align-items:center;min-height:42px;font:700 .91rem var(--print-body);margin:.8rem .6rem 0 0;color:#fff7e2;background:#304469;padding:.52rem .9rem;text-decoration:none}
+#main .take-issue:hover{background:#20232b}
+.seat-links{grid-column:1/-1;display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;padding:.5rem 0 .1rem;margin:.8rem 0 0;border-top:1px solid #a59c8b}
+#main .seat-links a{display:inline-flex;align-items:center;min-height:36px;font:700 .88rem/1.15 var(--print-body);margin:0;color:#304469}
+#main .seat-links a[hidden]{display:none}
+#main .seat-route{margin:1.35rem auto clamp(2rem,6vw,4rem);padding:clamp(1rem,3.3vw,3.25rem);background-color:#223451;background-image:repeating-linear-gradient(130deg,#fcdf9420 0 .6px,transparent .6px 11px);color:#fffae6}
+#main .seat-route header{display:flex;justify-content:space-between;align-items:center;gap:1.3rem;flex-wrap:wrap}
+#main .seat-route .route-kicker{font:600 .82rem/1.4 var(--print-mono);text-transform:uppercase;color:#ffdc76;letter-spacing:.04em;margin:0 0 .52rem}
+#main .seat-route h2{font:900 clamp(3rem,5.5vw,6rem)/.95 var(--print-display);margin:0;text-transform:uppercase;letter-spacing:-.025em;color:#fffaf0}
+#main .seat-route h2 em{font:italic 400 1.15em/.96 var(--print-serif);text-transform:none;color:#ffdb79}
+.seat-route .choices{display:flex;border:1px solid #fff4ce;align-self:center}
+#main .seat-route button{cursor:pointer;appearance:none;box-shadow:none;background:none;color:inherit;font:700 clamp(.83rem,1.1vw,1.05rem)/1.15 var(--print-body);border:0;min-height:46px;padding:.65rem 1rem;border-radius:0}
+#main .seat-route button:focus-visible,#main .seat-route :is(a,summary,input):focus-visible{outline:3px solid #ffdb79;outline-offset:4px}
+#main .seat-route button:hover{background:#142438}
+#main .seat-route .choices [aria-pressed=true]{color:#211f19;background:#ffdb79}
+#local-route,#house-route{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(20px,4.5vw,65px);margin:1.65rem 0 1.25rem;padding-top:1.6rem;border-top:1px solid #fbf1d987}
+.task-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+#main .task-pick button{display:grid;justify-items:center;align-items:center;padding:.35rem .1rem .8rem;align-content:start;gap:.66rem;border-bottom:4px solid #e3d8bc55}
+#main .task-pick [aria-pressed=true]{border-color:#ffdb79;color:#ffdb79;background:#0d1e38}
+.task-pick svg{width:min(92px,88%)}
+#main .seat-route h3{margin:0;color:#fff8dc;font:800 clamp(1.35rem,2.35vw,2.1rem)/1.05 var(--print-body);letter-spacing:-.028em}
+#main .seat-route :is(#who-answer,#moment,.route-method) p{margin:.64rem 0;line-height:1.5;font:500 clamp(.95rem,1.25vw,1.08rem)/1.46 var(--print-body);max-width:72ch}
+#main .seat-route a{font:700 .96rem/1.4 var(--print-body);color:#ffdf82;padding:.4rem 0;margin-right:1.35rem;display:inline-flex}
+.route-method{padding-top:.8rem;border-top:1px solid #fffbdd7d}
+.route-method summary{font:700 .87rem/1.6 var(--print-body);cursor:pointer}
+.path-nodes{display:flex;justify-content:space-between}
+#main .path-nodes button{padding:.35rem .3rem;border-bottom:3px solid #8894a7}
+#main .path-nodes .reached{border-color:#ffdc76}
+#main .path-nodes [aria-pressed=true]{background:#ffdc76;color:#192f54}
+#story-slider{display:block;width:100%;height:35px;accent-color:#f7c754;cursor:pointer}
+.path-story p,#moment b{display:block;font:600 .76rem/1.3 var(--print-mono);margin:0 0 .6rem;color:#f8de93}
+.roster-label{font:600 .92rem/1.4 var(--print-body);display:inline-grid;margin:1rem 1rem .3rem 0;gap:.4rem;width:min(100%,23rem)}
+.roster-label input{background:#fffbef;border:1px solid #332e25;color:#221f18;font-size:1rem;padding:.65rem}
+#main #photo-directory button{font:900 2rem var(--print-display);display:grid;place-items:center;background:#f4eaca;color:#223451}
+#photo-directory>div{min-width:0;overflow-wrap:anywhere}
+#photo-directory>div[data-affiliation=PNP]{border-left:4px solid #d96c1e}
+#photo-directory>div[data-affiliation=JLP]{border-left:4px solid #157851}
+#main .voting-index{display:flex;align-items:center;flex-wrap:wrap;border-block:2px solid var(--ink);gap:0 1.7rem;padding:.8rem 0;margin-block:2rem}
+.voting-index b{font:900 2rem/1 var(--print-display);text-transform:uppercase}
+#main .voting-index a{font:700 .93rem/1.35 var(--print-body);color:#304469;padding:.55rem 0}
+#main .policy-read{margin-top:1rem}
+.policy-read summary{cursor:pointer;font:700 1.04rem/1.35 var(--print-body);color:#334a7d;padding:.9rem 0;border-block:1px solid currentColor}
+@media(max-width:64rem){
+ .house-thumb{gap:.55rem;font-size:.79rem}
+ #main .atlas-quick{display:none}
+ .house-thumb svg{width:43%}
+}
+@media(max-width:51rem){
+ .house-thumb{justify-content:center;gap:1.65rem;margin-bottom:1.1rem}
+ .house-thumb svg{max-width:9rem}
+ #house-route,#local-route{grid-template-columns:1fr;gap:1.15rem;margin-top:1rem;padding-top:1rem}
+ #main .seat-route .choices{width:100%}
+ #main .seat-route .choices button{padding:.45rem .3rem;flex:auto;font-size:.85rem}
+ #main .task-pick button,#main .path-nodes button{font-size:clamp(.74rem,2.89vw,.95rem)}
+ #main .seat-route header{gap:1rem}
+ #main .seat-route .route-kicker{font-size:.7rem}
+ #main .seat-route h2{font-size:clamp(2rem,10.9vw,4.2rem)}
+ .task-pick svg{width:3.7rem}
+ #main .voting-index{gap:.42rem 1.23rem}
+ #main .voting-index b{width:100%}
+ .seat-links{margin-top:0;gap:.1rem .95rem}
+}
+@media(max-width:370px){.print-politics #main{--edge:14px}}

@@ -1,0 +1,22 @@
+#poll-shift{background:#f6e4af;color:#182337;border:1px solid;padding:0 clamp(1rem,2.5vw,2.2rem);margin:0}
+#poll-shift summary{font:800 1.1rem/1.22 var(--sans);cursor:pointer;padding:1rem 0;display:list-item;list-style:revert}
+#poll-shift summary span,#poll-shift .sh-tag{font:600 .77rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+#poll-shift summary span{margin-left:.8rem}
+#poll-shift .sh-body{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+#poll-shift h4{font:800 clamp(1.54rem,2.4vw,2.5rem)/1 var(--display);margin:.55rem 0 .9rem}
+#poll-shift p{line-height:1.45;font-size:1rem;margin:0}
+#poll-shift label{display:block;font-weight:750;margin-top:1.2rem}
+#poll-shift input{display:block;width:100%;margin:0;min-height:44px;accent-color:#243657;cursor:pointer}
+#poll-shift .sh-ends,#poll-shift .sh-line{display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-weight:700;font-size:.88rem}
+#poll-shift .sh-presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+#poll-shift button{cursor:pointer;font:700 .92rem var(--sans);border:1px solid;background:#fff8dd;color:#182337;padding:.5rem .75rem;min-height:44px}
+#poll-shift button:hover{background:#182337;color:#fff8dd}
+#poll-shift #sh-output{background:var(--nm-ink);color:var(--nm-paper);padding:1.35rem}
+#poll-shift .sh-line span{margin-left:auto;font-weight:500}
+#poll-shift .sh-line b{font-size:1.24rem;min-width:4.3rem;text-align:right}
+#poll-shift .sh-rail{position:relative;background:#394660;height:14px;margin:.25rem 0 1.1rem}
+#poll-shift .sh-rail i{display:block;height:100%;background:var(--jlp-on-dark)}
+#poll-shift .sh-rail~.sh-rail i{background:var(--pnp-on-dark)}
+#poll-shift .sh-rail em{position:absolute;top:-4px;bottom:-4px;width:2px;background:white;box-shadow:0 0 0 1px #172138}
+#poll-shift .sh-note{padding:1rem 0;font-size:.9rem}
+@media(max-width:50rem){#poll-shift .sh-body{grid-template-columns:minmax(0,1fr);gap:1rem}#poll-shift summary span{display:block;margin:.25rem 0 0 1.4rem}}

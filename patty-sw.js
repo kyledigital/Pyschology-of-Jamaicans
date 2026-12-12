@@ -1,8 +1,11 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v14-probox';
+const version = 'patty-dash-v18-toll-guide';
 const game = '/patty.html';
-const pages=['patty','arcade','domino','riddim','lunch','taxi'];
+const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank'];
 const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
+ '/alive/toll.html','/alive/potholes.html','/assets/rally.css','/assets/rally.js',
+ '/assets/toll-drive.js','/assets/toll-scene.js','/assets/toll-officer.js','/assets/toll.css',
+ '/assets/rally-cars.js','/assets/rally-scene.js','/assets/arcade-streets.js',
  '/assets/taxi-engine.js','/assets/taxi-input.js','/assets/taxi-scene.js','/assets/taxi-shops.js','/assets/taxi-motors.js',
  '/assets/taxi-routes.js','/assets/taxi-routes.css','/assets/taxi-garage.js','/assets/taxi-garage.css',
  '/assets/motion.js','/assets/arcade-nav.js','/assets/arcade-nav.css','/assets/offline.js',

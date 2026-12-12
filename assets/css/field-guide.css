@@ -1,0 +1,53 @@
+/* Four printed signposts share a continuous rail. */
+.masthead-inner .guide-nav { gap:clamp(12px,2.25vw,36px) }
+.guide-nav a {white-space:nowrap}
+.fg-home{width:min(91%,1320px);margin:2rem auto 0}
+.fg-index{display:flex;align-items:stretch;flex-wrap:wrap;border-block:2px solid var(--print-ink);margin:1rem auto 0;color:#201e19;background:#f5eaca var(--print-grain);isolation:isolate}
+.fg-index a{display:flex;gap:clamp(.42rem,.9vw,1.35rem);padding:clamp(10px,1.45vw,22px) .7vw;flex:1 0 24%;color:inherit;align-items:center;justify-content:center;text-decoration:none}
+.fg-index a+a{border-left:1px dashed #7e7156}
+.fg-index a:focus-visible,.fg-opens a:focus-visible{outline:3px solid #bc4027;outline-offset:-4px}
+.fg-index a:is(:hover,:focus-visible){background:#ffe08c}
+.fg-index b,.fg-opens div a{display:block;text-transform:uppercase;font:900 clamp(1.4rem,2.36vw,2.55rem)/.98 var(--print-display);letter-spacing:-.015em}
+.fg-index svg{width:clamp(48px,6.6vw,105px);flex-shrink:0;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+.fg-index small{font:600 clamp(.72rem,1vw,.95rem)/1.15 var(--print-body);margin-top:.35em;display:block}
+.fg-opens{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:2.2rem;padding:1.6rem;background:#1c4544;color:#fff5da}
+.fg-opens div{flex:1 0 13rem}
+.fg-opens span{font:600 .76rem var(--print-mono);text-transform:uppercase;color:#ffc858}
+.fg-opens a{color:inherit;font-weight:700;text-underline-offset:.24em}
+.fg-opens div a{text-decoration:none;margin-top:.3em}
+.fg-opens a:hover{color:#ffc858}
+@media(prefers-reduced-motion:no-preference){
+ .looping .fg-index svg,.looping .fg-index g{transition:transform .35s ease-out}
+ .looping .fg-index a:is(:hover,:focus-visible) .spin-disc{transform:rotate(110deg)}
+ .looping .fg-index a:is(:hover,:focus-visible) .ticket{transform:translate(-3px,-4px) rotate(4deg)}
+ .looping .fg-index a:is(:hover,:focus-visible) svg{transform:translateY(-3px)}
+}
+@media(max-width:980px){
+ .masthead-inner:has(.guide-nav){position:relative;flex-wrap:wrap;gap:7px;padding:9px 0 1px}
+ .print-masthead .masthead-inner nav.guide-nav{order:3;flex-basis:100%;border-top:1px solid #eee3c669;justify-content:space-between;gap:3px}
+ .guide-nav .loop-control{position:absolute;left:51%;top:11px;transform:translateX(-50%)}
+ .fg-index a{flex-basis:49%;justify-content:start;padding-left:4vw}
+ .fg-index a:nth-child(3){border-left:0}
+ .fg-index a:nth-child(n+3){border-top:1px dashed #7e7156}
+ .fg-index b{font-size:clamp(1.25rem,4.1vw,2rem)}
+ .fg-index svg{width:clamp(40px,10vw,76px)}
+}
+@media(max-width:510px){
+ .fg-long{display:none}
+ .fg-index a{padding:12px 6px;gap:6px}
+ .fg-home{width:94%}
+ .fg-index small{font-size:.70rem}
+ .fg-index b{font-size:clamp(1.02rem,5vw,1.36rem)}
+ .masthead-inner .guide-nav .loop-control{font-size:11px}
+ .print-masthead .masthead-inner nav.guide-nav a{font-size:clamp(.67rem,2.86vw,.79rem)}
+ .masthead-inner:has(.guide-nav) .masthead-buy{padding-inline:.61rem}
+ .fg-opens{padding:1.1rem;font-size:.94rem;gap:.6rem 1.2rem}
+ .fg-opens div{flex-basis:100%}
+ .fg-opens div a{font-size:2rem}
+}
+@media(max-width:365px){
+ .masthead-inner:has(.guide-nav) .masthead-buy{font-size:.66rem;padding-inline:6px}
+ .masthead-inner:has(.guide-nav) .print-wordmark strong{font-size:1.54rem}
+ .masthead-inner:has(.guide-nav) .print-wordmark span{font-size:.68rem}
+ .fg-index svg{width:32px}
+}

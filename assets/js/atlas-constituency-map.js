@@ -36,7 +36,7 @@
   const zoomIn = byId('map-zoom-in');
   const zoomOut = byId('map-zoom-out');
   const stackedView = window.matchMedia('(max-width: 51rem)');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = {get matches(){return !window.islandMotion.current()}};
   const preview = byId('map-preview');
   const replay = byId('seat-replay');
   const modeButtons = [...document.querySelectorAll('[data-map-mode]')];
@@ -194,7 +194,7 @@
       container.removeAttribute('aria-label');
       container.replaceChildren(image);
       credit.href = portrait.source;
-      credit.textContent = portrait.credit + ' · ' + portrait.license;
+      credit.textContent = 'Archive · ' + portrait.credit + ' · ' + portrait.license;
       credit.hidden = false;
       image.src = portrait.src;
     }
@@ -291,6 +291,13 @@
       ['Constituency area', areaFormat.format(selected.area) + ' km²'],
       ['Voter density', number.format(selected.density) + ' electors/km²'],
     ]);
+    const url=new URL(location.href);
+    if(announce || byId('seat-house').dataset.ready){
+      url.searchParams.set('seat',selected.name);
+      if(url.hash && !['#map-district','#seat-actions','#constituency-map'].includes(url.hash))url.hash='';
+      history.replaceState(null,'',url);
+    }
+    window.dispatchEvent(new CustomEvent('civicseat',{detail:{name:selected.name,index:selected.index,announce}}));
     if (announce) {
       byId('map-status').textContent = selected.name + '. ' + byId('member-name').textContent + '. ' + winner.textContent;
       const record = byId('map-district');
@@ -416,7 +423,14 @@
 
   renderMapMode('party');
   byId('map-layout').hidden = false;
-  selectRegion(pilot?.index ?? 0, false);
+  const requested=new URLSearchParams(location.search).get('seat');
+  const requestedRegion=regions.find(r=>r.name===requested);
+  selectRegion(requestedRegion?.index ?? pilot?.index ?? 0, false);
+  byId('seat-house').dataset.ready='yes';
+  if(requested && !requestedRegion){
+    const error=byId('map-error');error.hidden=false;
+    error.prepend('We could not match that seat. The map shows an example. ');
+  }
   if ('ResizeObserver' in window) new ResizeObserver(() => renderView()).observe(map);
   document.fonts?.ready.then(() => renderView());
   const pm = members?.bySeat['St. Andrew West Central'];

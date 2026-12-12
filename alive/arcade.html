@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/assets/arcade-nav.css">
 <script src="/assets/arcade-nav.js" defer></script>
 <script src="/assets/arcade.js" defer></script>
+<script src="/assets/arcade-streets.js" defer></script>
 <script src="/assets/offline.js" defer></script></head>
 <body>
 <div id="arcade-nav"></div>
@@ -14,9 +15,18 @@
  <div class="scenery" aria-hidden="true"></div>
  <div class="title">
  <h1>Island <em>Arcade</em></h1>
- <p>Pick a spot to play</p>
+ <div class="which" role="group" aria-label="Choose a street">
+  <button data-street="rush" aria-controls="rush" aria-pressed="true">Rush Hour <small>4 new</small></button>
+  <button data-street="square" aria-controls="square" aria-pressed="false">Town Square</button>
  </div>
- <nav class="strip" aria-label="Choose your game">
+ </div>
+ <nav class="strip" id="rush" aria-label="Rush Hour games">
+ <a href="/alive/toll.html" id="toll"><span>Toll Patrol</span><b>Beat the clock</b></a>
+ <a href="/alive/potholes.html" id="potholes"><span>Rim Rescue</span><b>Dodge potholes</b></a>
+ <a href="/alive/tax.html" id="tax"><span>One More Copy</span><b>File your papers</b></a>
+ <a href="/alive/bank.html" id="bank"><span>Next in Line</span><b>Pick a queue</b></a>
+ </nav>
+ <nav class="strip" id="square" hidden aria-label="Town Square games">
  <a href="/patty.html" id="patty"><span>Patty Dash</span><b>Catch patties</b></a>
  <a href="/alive/riddim.html" id="riddim"><span>Riddim Recall</span><b>Repeat the beat</b></a>
  <a href="/alive/domino.html" id="domino"><span>Domino Yard</span><b>Play dominoes</b></a>

@@ -57,7 +57,7 @@ function showTown(id,filter='all',item,focus=''){
  const menu=sorted.map(t=>[t.id,t.name+(valid.includes(t)?'':' · No listing')]);
  const found=place.places.filter(matches);
  const selected=item!=null?place.places[item]:found[0];
- const rows=found.map(p=>`<details class="service" ${selected===p?'open':''}><summary><img src="assets/${p.kind==='other'?'town':'town-'+p.kind}.svg" alt=""><span>${p.name}<small>${p.address}</small></span></summary><div><p>${p.note}</p><small>${source(p)}</small></div></details>`).join('');
+ const rows=found.map(p=>`<details data-service="${place.places.indexOf(p)}" class="service" ${selected===p?'open':''}><summary><img src="assets/${p.kind==='other'?'town':'town-'+p.kind}.svg" alt=""><span>${p.name}<small>${p.address}</small></span></summary><div><p>${p.note}</p><small>${source(p)}</small></div></details>`).join('');
  present('towns','Town guide',`<div class="g-title"><h2>${place.name}</h2><button class="crumb" data-parish="${parishName}">${parishName}</button></div>
  <button class="street-story" data-street="${place.id}">${picture('around-town')}<b>See ${place.name} in motion</b></button>
  <div class="town-outings"><a href="../market.html?town=${place.id}#eat">${['mandeville','kingston','harmony','ocho-rios','negril','port-antonio'].includes(place.id)?'Food in '+place.name:'Jamaican food stops'}</a><a href="../events.html${['kingston','negril','harmony','portmore'].includes(place.id)?'?town='+encodeURIComponent(place.name):''}">What’s on</a></div><div class="g-pair">${select('town-picker','Town',menu,place.id)}${select('service-picker','Find',Object.entries(kinds),kind)}</div>
@@ -125,7 +125,7 @@ function wildlife(id,focus=''){
  <h3>${h.question}</h3><p>${h.answer}</p>
  <div class="habitat-web">${h.web.map(([x,y])=>`<div><b>${x}</b><span>${y}</span></div>`).join('')}</div>
  <p class="caption">Illustrative scene. No animal sightings or nest locations are shown. ${h.asOf}.</p>
- ${refs(h.sources)}
+ ${refs(h.sources)}${habitat==='wetland'?'<button class="action" data-place="morass">Explore the Lower Morass</button>':''}
  ${habitat==='forest'?'<button class="action" data-tour="0">Follow the mountain to the coast</button><button class="crumb" data-special="bird">The national bird</button>':button('Town guide · '+town(h.town).name,'towns','data-town="'+h.town+'"','action')}`,overlay,'',focus);
 }
 function ask(){
@@ -153,6 +153,10 @@ function parish(name){
  return `<div class="g-stamp">Town guide · selected services</div>${inParish(name).map(t=>row(t)).join('')}${button('Road work','roads','data-area="'+name+'"')} ${button('Population density','density','data-area="'+name+'"')}`;
 }
 function connect(id){
+ if(id==='morass')return button('Meet the crocodile','wild','data-view="wetland"','action')+button('Explore Black River','towns','data-town="black-river"');
+ if(id==='winnifred')return button('Explore Port Antonio','towns','data-town="port-antonio"');
+ if(id==='bob')return '<a class="crumb" href="../culture.html">Explore music and culture</a>';
+
  return id==='holywell'?button('Visit the forest habitat','wild','data-view="forest"','action'):button('Explore '+town(id).name,'towns','data-town="'+id+'"','action');
 }
 document.addEventListener('click',e=>{
@@ -171,9 +175,16 @@ document.addEventListener('click',e=>{
 function start(){
  const params=new URLSearchParams(location.search),v=params.get('view'),name=params.get('parish');
  if(parishPaths.has(name))parishName=name;
- if(v==='towns')showTown(params.get('town'),params.get('service'));
+ if(v==='towns')showTown(params.get('town'),params.get('service'),params.has('item')?Number(params.get('item')):null);
+ if(v==='safety'&&params.has('series'))measure=params.get('series');
  if(Object.hasOwn(tabs,v))civic(v);
  if(v==='wild')wildlife(params.get('habitat'));
 }
-return {clear,ask,parish,pick,search,start,connect};
+function state(){
+ if(mode==='wild')return {view:mode,habitat};
+ if(mode==='towns')return {view:mode,town:place.id,service:kind,item:$('content').querySelector('.service[open]')?.dataset.service};
+ if(mode==='safety')return {view:mode,series:$('series-picker')?.value};
+ return {view:mode,parish:parishName};
+}
+return {clear,ask,parish,pick,search,start,connect,state};
 };

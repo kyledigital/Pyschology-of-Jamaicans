@@ -22,16 +22,18 @@
   <script defer src="assets/js/market.js"></script>
   <link rel="stylesheet" href="assets/css/island-guide.css?water">
   <script src="assets/js/island-guide.js" defer></script>
-<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script></head>
+<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script><link rel="stylesheet" href="/assets/css/field-guide.css">
+<script defer src="assets/js/guide-paths.js"></script></head>
 <body class="print-site print-pulse">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead">
     <div class="print-wrap masthead-inner">
       <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html#inside">The Book</a>
-        <a href="pulse.html" aria-current="page">Jamaica Pulse</a>
-        <a href="index.html#jamaica-pulse">Culture</a>
+      <nav aria-label="Main navigation" class="guide-nav">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html" aria-current="page"><span class="fg-long">Jamaica&nbsp;</span>Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
         <a href="politics.html">Politics</a>
       </nav>
       <a class="masthead-buy" href="index.html#buy">Get the book</a>
@@ -39,7 +41,24 @@
   </header>
   <main id="main" class="wrap pulse-hub">
     <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">12 December 2026</p></header>
-    <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a><a href="/alive/arcade.html"><svg viewBox="0 0 38 24" aria-hidden="true"><path d="M12 4H26Q31 4 33 10L36 19Q36 24 31 21L25 16H13L7 21Q2 24 2 19L5 10Q7 4 12 4ZM9 10H17M13 6V14M24 11h3M28 8h3"/></svg>Island Arcade</a></nav><section class="jump-guide" id="guide" aria-label="Explore Jamaica">
+    <nav class="fg-index" aria-label="Explore Jamaica">
+ <a href="culture.html"><svg viewBox="0 0 100 90" aria-hidden="true">
+ <path d="M4 21 69 5 87 72 21 85Z" fill="#e75b3d"/><path d="M13 25 65 12 79 64 26 77Z" fill="#ffd456"/>
+ <g class="spin-disc" transform-origin="59 43"><circle cx="59" cy="43" r="36" fill="#201e19"/><path d="M29 40A30 30 0 0 1 56 13M34 40A25 25 0 0 1 56 18M84 46A25 25 0 0 1 62 68M89 46A30 30 0 0 1 62 73" stroke="#f7df9c" fill="none"/><circle cx="59" cy="43" r="13" fill="#f3be45"/><path d="M48 46Q61 56 70 46" fill="#e65134"/><circle cx="59" cy="43" r="2.6" fill="#201e19"/></g></svg>
+ <span><b>Culture</b><small>Hear the 2010s</small></span></a>
+ <a href="/alive/"><svg viewBox="0 0 100 90" aria-hidden="true">
+ <circle cx="54" cy="42" r="36" fill="#ecac36"/><circle cx="64" cy="26" r="12" fill="#fff3c2"/>
+ <path d="M4 67 23 34 31 44 47 21 68 55 76 42 96 67Z" fill="#2f7060"/><path d="M4 67 23 34 19 57 44 42 47 21 60 67 73 54 76 42 96 67Z" fill="#163c42"/>
+ <path d="M5 68 Q17 60 28 68 T51 68T74 68T96 68 M12 77 Q23 70 34 77T57 77T80 77" fill="none" stroke="#148590" stroke-width="4"/></svg>
+ <span><b>Jamaica Alive</b><small>Explore the island</small></span></a>
+ <a href="opportunities.html"><svg viewBox="0 0 100 90" aria-hidden="true">
+ <path d="M6 19H42L51 27H92V76H6Z" fill="#224b52"/><g class="ticket"><path d="M20 20 73 5 88 65 35 79Z" fill="#f9e6a3"/><path d="M33 29 65 20 M36 39 69 30 M39 49 71 40" stroke="#224b52" stroke-width="4"/></g><path d="M6 76 16 42 98 41 88 76Z" fill="#dda03a"/><path d="M38 48H69V60H38Z" fill="#fff6cf"/></svg>
+ <span><b>Opportunities</b><small>Jobs, farms &amp; funding</small></span></a>
+ <a href="/alive/arcade.html"><svg viewBox="0 0 100 90" aria-hidden="true">
+ <circle cx="50" cy="45" r="36" fill="#3e587f"/><path d="M14 33Q18 19 31 24L71 24Q83 22 86 34L96 67Q96 81 80 75L64 59H35L19 75Q5 81 4 67Z" fill="#ffa452"/><path d="M15 41H37M26 30V52" stroke="#231f1b" stroke-width="7"/><circle cx="66" cy="46" r="6" fill="#f9e5a9"/><circle cx="78" cy="35" r="6" fill="#ca4331"/></svg>
+ <span><b>Arcade</b><small>Play nine games</small></span></a>
+ </nav>
+    <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a></nav><section class="jump-guide" id="guide" aria-label="Explore Jamaica">
       <div class="week-bar" role="group" aria-label="Start with">
         <button aria-pressed="true" data-spread="visit">First visit</button>
         <button aria-pressed="false" data-spread="local">Everyday life</button>
@@ -117,7 +136,7 @@
     </section>
     <div class="hub-directory">
       <section aria-labelledby="directory-title"><h2 id="directory-title">Politics &amp; <em>culture.</em></h2>
-        <nav aria-label="Pulse tools"><a href="politics.html">Who represents me?</a><a href="politics.html#leadership">Government &amp; opposition</a><a href="politics.html#election-clock">Election Clock</a><a href="politics.html#election-replay">Election Night Replay</a><a href="politics.html#why-here">Why it matters here</a><a href="index.html#jamaica-pulse">Culture tools</a></nav>
+        <nav aria-label="Pulse tools"><a href="politics.html">Who represents me?</a><a href="politics.html#leadership">Government &amp; opposition</a><a href="politics.html#election-clock">Election Clock</a><a href="politics.html#election-replay">Election Night Replay</a><a href="politics.html#why-here">Why it matters here</a><a href="culture.html">Culture tools</a></nav>
       </section>
       <section id="culture-notes" aria-labelledby="notes-title"><p class="kicker">Culture notes / <time id="pulse-date" datetime="2026-12-09">9 December 2026</time></p><h2 id="notes-title">Work, prices &amp; borrowing.</h2>
         <dl class="pulse-metrics" id="pulse-metrics" hidden></dl>
@@ -128,6 +147,9 @@
         </details>
       </section>
     </div>
+    <nav class="fg-opens" aria-label="Work and enterprise"><div><span>Work &amp; enterprise</span><a href="opportunities.html">Find an opportunity</a></div>
+      <a href="opportunities.html#jobs">Jobs &amp; training</a><a href="opportunities.html#farm-prices">Farm prices</a><a href="opportunities.html#agriculture">Help for farmers</a><a href="opportunities.html#watch-list">Under the radar</a>
+    </nav>
     <section class="hub-enterprise" id="first-customer" aria-labelledby="first-customer-title">
       <p class="kicker">Small business / Practice exercise</p>
       <h2 id="first-customer-title">Find your first <em>customer.</em></h2>
@@ -150,9 +172,10 @@
       <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
       <p>An independent project by Kyle Hector</p>
       <nav aria-label="Footer navigation">
-        <a href="index.html#inside">The Book</a>
+        <a href="book.html">The Book</a>
         <a href="pulse.html">Jamaica Pulse</a>
-        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
         <a href="politics.html">Politics</a>
       </nav>
     </div>

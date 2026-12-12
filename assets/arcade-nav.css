@@ -5,7 +5,7 @@
 #arcade-nav :is(a,button){display:inline-flex;align-items:center;justify-content:center;padding:0;gap:9px;border:0;min-height:44px;background:none;color:inherit;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:none;cursor:pointer;font:inherit;white-space:nowrap}
 #arcade-nav .an-home{font:900 clamp(20px,2.02vw,28px)/.9 ANHead,sans-serif;text-transform:uppercase;letter-spacing:-.015em}
 #arcade-nav .an-home i{color:#ffd25b}
-#arcade-nav #an-links{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,38px)}
+#arcade-nav #an-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.22vw,30px)}
 #arcade-nav a[aria-current]{color:#ffd25b;text-decoration:underline;text-underline-offset:6px}
 #arcade-nav .an-menu{display:none}
 #arcade-nav :is(a,button):hover{color:#93f4de}
@@ -13,7 +13,7 @@
 #arcade-nav .an-motion{font-size:13px;min-width:92px}
 #arcade-nav .an-motion:before{content:"";width:9px;height:9px;border-radius:100%;background:#8a788e}
 #arcade-nav .an-motion[aria-pressed=true]:before{background:#83ebbd;box-shadow:0 0 9px #68e7af89}
-@media(max-width:1090px){
+@media(max-width:1490px){
  #arcade-nav{gap:12px;padding-inline:3%}
  #arcade-nav .an-menu{display:inline-flex;margin-left:auto;text-decoration:underline;text-underline-offset:4px}
  #arcade-nav #an-links{display:none;position:absolute;right:8px;top:100%;padding:8px 28px 16px;gap:0;min-width:190px;background:#221633;box-shadow:0 6px 8px #19082139}
@@ -32,10 +32,23 @@
 body:has(#arcade-nav){padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);-webkit-text-size-adjust:100%}
 #arcade-nav :is(a,button){touch-action:manipulation}
 #arcade-nav .an-menu{min-width:45px}
-@media(max-width:1090px){
+@media(max-width:1490px){
  #arcade-nav #an-links{max-height:calc(100svh - 54px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;touch-action:pan-y}
 }
 @media(max-height:565px) and (orientation:landscape){
  #arcade-nav{height:44px}
  #arcade-nav #an-links{max-height:calc(100svh - 44px);grid-template-columns:1fr 1fr;padding:6px 20px 10px;column-gap:20px}
+}
+
+#arcade-nav .an-leave{display:flex;align-items:center;gap:clamp(12px,2.6vw,38px);margin-left:auto;margin-right:1.4vw}
+#arcade-nav .an-leave a{text-decoration:underline;text-underline-offset:.32em}
+@media(max-width:440px){
+ #arcade-nav{gap:5px}
+ #arcade-nav .an-leave{gap:12px}
+ #arcade-nav .an-home i{display:inline}
+}
+@media(max-width:360px){
+ #arcade-nav .an-home svg{display:none}
+ #arcade-nav .an-home{font-size:16px}
+ #arcade-nav .an-leave{margin:0;gap:8px}
 }

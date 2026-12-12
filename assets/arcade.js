@@ -57,7 +57,58 @@ const lunch=plank(29,115,260,164,'#f45d40')+rect(48,135,220,95,ink)+rect(53,155,
 rect(15,102,285,23,deep,4)+shade(16,118,14,sky,paper)+g('translate(155 85) rotate(2)',rect(-130,-37,260,69,tom,4,5)+rect(-125,-31,250,57,'#fd673e',1)+text(0,17,53,'LUNCH RUSH',paper,4))+
 pot(155,14)+steam(135,4)+star(75,27,1,paper)+streaks(95,27,gold)+star(226,21,1.6,paper)+
 at(277,217,line('M-18 29L-24 63M18 29L24 63',ink,6)+rect(-31,-10,62,60,deep,4,16)+rect(-35,-7,70,8,ink,2)+rect(-29,29,58,6,gold)+text(0,22,16,'JERK',paper)+steam(-16,-12))+potPlant(34,250);
-for(const [id,asset] of Object.entries({patty:cart,riddim:sound,domino:yard,lunch})){
+// Rush Hour. Each attraction uses the same ink, timber and moving parts as the first street.
+const blue='#34519b',sea='#70f5d6',asphalt='#56405d';
+const stripe=(x,y,count,c)=>at(x,y,rep(count,i=>at(i*22,0,path('M0 0H11L18 13H7Z',c))));
+const rim=o(0,0,23,ink)+o(0,0,14,paper,1)+o(0,0,12,asphalt)+rep(5,i=>g('rotate('+i*72+')',path('M-2 0L-3-12H3L2 0Z',gold)))+o(0,0,4,paper,2);
+const fastCar=patrol=>path('M4 18L21 15L53-9H131L165 13L203 21L211 34V51H3Z',patrol?paper:sky,4)+
+path('M33 14L58-4H86V14ZM93-4H128L154 14H93Z',deep,3)+line('M61 0L50 10M115 0L103 10M124 0L113 10',sky,4)+
+path('M4 23H202L208 39H4Z',patrol?blue:tom)+rect(4,43,205,6,ink)+rect(3,20,10,12,tom,2)+rect(195,23,15,9,gold,2)+
+(patrol?text(105,37,18,'POLICE',paper)+rect(66,-17,46,8,ink)+at(68,-21,rect(0,0,20,10,tom,2),'beat')+at(90,-21,rect(0,0,20,10,'#5ad3fb',2),'beat',-.42):
+path('M2 18V10L-5 0H37V7H19V18Z',ink)+path('M76 23H97L81 39H60ZM104 23H114L98 39H88Z',gold)+text(130,40,25,'876',paper,2))+
+at(43,49,rim,'spin')+at(166,49,rim,'spin');
+const cone=(x,y)=>at(x,y,path('M-17 0L-4-46H4L17 0Z','#ff6b35',3)+path('M-9-22H9L12-11H-12Z',paper)+rect(-22,-3,44,7,ink,2,2));
+const toll=rect(50,125,24,147,ink)+rect(255,128,20,144,ink)+
+plank(24,144,94,131,sky)+rect(30,149,82,54,ink,3)+rect(35,154,72,42,deep)+line('M55 161L42 176M73 161L46 190',sky,5)+
+rect(18,199,106,10,paper,3)+rect(33,214,76,33,deep,2,3)+text(71,238,24,'CASH',paper)+
+g('translate(117 213) rotate(-14)',rect(0,0,181,14,paper,3)+stripe(3,1,8,tom),'rock')+
+rect(98,207,27,67,gold,4)+o(111,218,7,tom,2)+rect(19,263,116,15,paper,3,3)+
+path('M8 121L36 55H288L319 121Z',blue,4)+rect(6,130,314,17,gold,4)+stripe(12,132,14,ink)+
+rect(15,58,297,73,blue,4,6)+rect(21,64,285,60,ink)+text(163,113,50,'TOLL PATROL',paper)+
+rect(105,46,115,13,ink,3,4)+rect(114,18,98,29,ink,3,6)+
+at(116,22,rect(0,0,44,22,tom,1,5)+line('M9 6H33',paper,5),'wink',-1.65)+at(166,22,rect(0,0,44,22,'#59bfff',1,5)+line('M9 6H33',paper,5),'wink',-.25)+
+streaks(95,34,ink)+g('translate(230 34) scale(-1 1)',streaks(0,0,ink))+star(68,43,1,paper)+star(271,37,1.5,paper)+
+at(193,147,rect(-44,0,90,22,ink,3,4)+text(0,18,19,'OPEN',sea),'wink')+at(98,218,fastCar(true),'rock')+cone(28,282);
+const spanner=path('M-7-22Q-24-38-9-52L-7-36L6-36L9-53Q25-37 7-22L8 25Q24 39 8 53L5 36H-5L-8 53Q-24 39-8 25Z',paper,3)+line('M0-17V21',asphalt,3);
+const potholes=plank(31,115,262,152,gold)+rect(48,141,228,123,ink,4)+rect(56,154,212,97,asphalt)+
+rep(5,i=>rect(57,152+i*7,210,4,'#846177'))+
+rep(3,i=>at(245,252-i*19,rect(-35,0,70,18,asphalt,3,4)+rect(-29,4,57,3,ink)+rect(-29,10,57,3,ink)))+
+path('M14 261L315 256L326 286H4Z',asphalt,3)+path('M20 280L42 269L106 262L130 267L178 263L205 269L274 273L299 283L202 291L95 287Z',ink,2)+line('M173 279L206 277L243 281M36 278L65 272L89 274',sky,3)+
+path('M15 135L166 38L313 135Z',deep,4)+g('translate(161 104) rotate(-3)',rect(-145,-31,290,71,tom,4,4)+rect(-139,-25,278,59,gold,2)+text(0,23,51,'RIM RESCUE',ink))+
+g('translate(163 43) rotate(-58)',spanner,'rock')+g('translate(163 43) rotate(58)',spanner,'rock')+g('translate(163 42) scale(1.64)',rim,'spin')+streaks(96,49,ink)+star(80,66,1,paper)+star(239,33,1.6,paper)+
+g('translate(44 204) rotate(-7)',fastCar(false),'float')+cone(290,281)+line('M28 232L7 234M29 244L18 245',gold,4);
+const sheet=rect(-21,-26,42,53,paper,3,2)+rect(-14,-18,20,6,tom)+rep(4,i=>rect(-14,-7+i*7,i===3?16:28,3,asphalt));
+const stamp=path('M-7 19V4Q-36-25 0-25Q36-25 7 4V19Z',tom,4)+line('M-10-13Q-9-18 4-18',paper,4)+
+rect(-26,13,52,14,gold,3,4)+rect(-28,24,56,7,ink,2,2);
+const tax=plank(32,109,262,166,'#ee8056')+rect(65,151,197,120,ink,4)+rect(72,155,181,83,brown)+
+rep(6,i=>rect(77+i*16,170-i%3*4,13,54,[gold,pink,sky][i%3],2))+rep(6,i=>o(84+i*16,210,3,ink))+
+rect(27,223,276,19,gold,3)+rect(28,243,274,34,brown,4)+text(165,268,25,'TAX OFFICE',paper)+
+rep(6,i=>rect(44+i%3*4,217-i*6,80,7,paper,2))+
+rect(132,211,90,11,ink,3,4)+g('translate(177 177) scale(1.06)',stamp,'clack')+
+g('translate(258 202) rotate(13)',sheet,'float')+rect(15,124,296,15,ink,4)+shade(20,127,14,tom,paper)+
+g('translate(164 90) rotate(2)',rect(-149,-32,298,71,'#de4754',4,5)+text(0,22,44,'ONE MORE COPY',paper,3))+
+g('translate(142 29) rotate(-23)',sheet,'rock')+g('translate(179 32) rotate(17)',sheet,'float')+streaks(98,40,gold)+star(225,30,1.4,paper)+g('translate(43 254) scale(.78)',potPlant(0,0));
+const visitor=(x,y,i)=>at(x,y,rect(-9,9,16,26,ink,3)+path('M-15 13V-6Q-12-13 0-13Q12-13 15-6V13Z',[sky,tom,gold,pink][i],3)+
+at(0,-22,o(0,0,12,i%2?'#95513b':'#da8453',3)+path('M-13-1Q-15-16 0-16Q12-15 14-7L-4-9L-9-1Z',ink)+o(6,-1,1.7,ink)+(i%2?o(-10,-11,8,ink):''),'rock',-.73*i));
+const dial=o(0,0,38,gold,4)+o(0,0,31,paper,3)+rep(12,i=>g('rotate('+i*30+')',rect(-1.5,-28,3,6,ink)))+at(0,0,line('M0 21V-21','#fff2c100',1)+line('M0 0V-21',ink,4),'spin')+line('M0 0L13 2',tom,5)+o(0,0,4,ink);
+const bank=plank(26,120,273,145,sky)+rect(48,142,230,121,deep,4)+rep(4,i=>rect(53+i*55,151,49,57,ink,2)+rect(58+i*55,155,39,48,blue)+line('M'+(73+i*55)+' 160l-9 11',sky,4))+
+rect(67,199,194,60,brown,4)+rect(60,197,202,9,gold,3)+rep(2,i=>at(i?271:25,137,rect(0,0,30,124,paper,3)+rect(20,8,8,108,'#e7ae5b')+rect(-6,0,42,15,gold,3)+rect(-6,114,42,15,gold,3)))+
+path('M13 92L162 19L314 92Z',sky,4)+rect(8,78,310,65,ink,4,3)+rect(14,83,298,55,deep)+text(163,129,50,'NEXT IN LINE',paper)+
+at(161,42,dial)+streaks(101,43,ink)+star(229,29,1.5,paper)+rect(103,151,117,34,ink,3,3)+at(161,175,text(0,0,25,'BANK',gold),'wink')+
+rect(13,259,300,13,gold,3)+rect(6,272,314,12,paper,3)+rep(4,i=>visitor(95+i*44,238,i))+
+rep(4,i=>at(65+i*65,239,i<3?line('M0 0Q31 22 65 0',tom,5):'')+at(65+i*65,239,rect(-3,0,6,34,ink)+o(0,0,6,gold,2)+rect(-10,32,20,5,ink)));
+
+for(const [id,asset] of Object.entries({patty:cart,riddim:sound,domino:yard,lunch,toll,potholes,tax,bank})){
  const a=document.getElementById(id);
  a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 -4 330 320" aria-hidden="true" focusable="false"><ellipse cx="164" cy="281" rx="156" ry="13" fill="#641c304d"/>${asset}</svg>`)
 }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#251833">
+<title>Next in Line! · Jamaica Pulse Arcade</title>
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/bank.css">
+<script defer src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script defer src="/assets/bank.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+  <header>
+    <h1>Next <i>in Line!</i></h1>
+    <div class="meters"><div>Closes in<b id="time">36s</b></div><div>Done<b id="done">0 / 3</b></div><div>Best<b id="best">0</b></div></div>
+  </header>
+  <section class="cabinet" aria-label="Bank lobby">
+    <div class="mission">
+      <div id="task">Cash a cheque</div>
+      <button id="audio" type="button" aria-pressed="true" aria-label="Sound">Sound on</button>
+      <button id="pause" type="button" disabled>Pause</button>
+    </div>
+    <div class="timer"><div id="bar"></div></div>
+    <div id="game">
+      <div id="lobby" aria-hidden="true"></div>
+      <div id="choices" role="group" aria-label="Pick a queue"></div>
+    </div>
+    <div id="tip" role="status">Pick a line to start.</div>
+  </section>
+  <footer>
+    <p>Finish all three errands before closing. Tap a line or press <strong>1, 2, 3</strong>. Switching costs <strong>2 seconds</strong>.</p>
+    <small id="network"></small>
+  </footer>
+</main>
+<dialog aria-labelledby="result">
+  <form method="dialog">
+    <span>Bank of Soon Come</span>
+    <h2 id="result"></h2>
+    <p id="summary"></p>
+    <button id="continue" type="button">Play again</button>
+    <a href="/alive/arcade.html">Island Arcade</a>
+  </form>
+</dialog>
+</body></html>

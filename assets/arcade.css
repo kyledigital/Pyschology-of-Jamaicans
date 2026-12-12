@@ -149,3 +149,22 @@ footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
  .strip{width:min(96%,max(378px,290svh - 422px))}
  .strip b{font-size:13px;padding-inline:3px;white-space:nowrap;letter-spacing:0}
 }
+
+.strip[hidden]{display:none}
+.which{background:var(--ink);display:inline-flex;transform:rotate(3deg);pointer-events:auto;margin-top:clamp(14px,2.5vw,36px);box-shadow:4px 5px #d44632;padding:3px;position:relative;z-index:2}
+.which button{color:#fff1c8;background:var(--ink);padding:7px clamp(13px,1.7vw,40px);border:0;font:900 clamp(18px,1.58vw,28px)/1 ANHead,sans-serif;text-transform:uppercase;cursor:pointer;min-height:42px;display:flex;gap:.52em;align-items:center}
+.which small{font:900 .6em ANInk,sans-serif;background:#ab2433;color:#fff4c5;padding:3px 6px;transform:rotate(-4deg)}
+.which [aria-pressed=true]{background:#ffcf37;color:var(--ink)}
+.which button:hover{background:#92ebd5;color:var(--ink)}
+.which button:focus-visible{outline:3px solid white;outline-offset:2px;z-index:2}
+html:not(.quiet) .strip:not([hidden]) a{animation:pop-in .32s ease-out backwards}
+html:not(.quiet) .strip a:nth-child(2){animation-delay:.04s}
+html:not(.quiet) .strip a:nth-child(3){animation-delay:.08s}
+html:not(.quiet) .strip a:nth-child(4){animation-delay:.12s}
+@keyframes pop-in{from{opacity:.25;transform:translateY(14px)}}
+@media(max-height:565px) and (orientation:landscape){
+ .title{display:flex;align-items:center;justify-content:center;gap:5vw;transform:none}
+ .title h1{transform:rotate(-4deg) skewX(-8deg)}
+ .which{margin-top:0;transform:rotate(-1deg)}
+ .which button{font-size:16px;padding-inline:10px;min-height:36px}
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#221633">
+<title>Toll Patrol · Island Arcade</title>
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/rally.css">
+<script defer src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/rally-cars.js"></script>
+<script defer src="/assets/toll-officer.js"></script>
+<script defer src="/assets/toll-scene.js"></script>
+<link rel="stylesheet" href="/assets/toll.css">
+<script defer src="/assets/toll-drive.js"></script>
+<script defer src="/assets/offline.js"></script>
+</head>
+<body data-game="toll">
+<div id="arcade-nav"></div>
+<main id="stage" data-state="ready">
+ <canvas aria-hidden="true"></canvas>
+ <button id="audio" aria-pressed="true" aria-label="Game sound">Sound on</button>
+ <div id="dash" hidden>
+   <div class="instruments">
+    <div><small>Speed</small><b id="gauge"></b></div>
+    <div><small>Limit</small><b id="target"></b></div>
+    <div><small>Wallet</small><b id="money"></b></div>
+    <div><small>Time left</small><b id="remaining"></b></div>
+    <button id="pause">Pause</button>
+   </div>
+   <div id="progress"><div></div></div>
+   <div id="guide"><span id="place"></span><svg id="trace" viewBox="0 0 144 44" aria-hidden="true"></svg></div>
+   <div id="sign"></div><div id="order" hidden>Hold brake to stop <span>Pass the officer · −J$650</span></div>
+   <div id="rev" aria-hidden="true"></div>
+ </div>
+ <section id="poster" aria-labelledby="title">
+   <div id="series">Island Arcade &nbsp; / &nbsp; Jamaica</div>
+   <h1 id="title">Toll <em>Patrol</em></h1>
+   <div id="choose">
+    <div id="routes" role="group" aria-label="Choose your highway">
+     <button data-course="north"><small>North–South</small>Mammee Bay</button>
+     <button data-course="t1"><small>T1 · West</small>May Pen</button>
+     <button data-course="t2"><small>T2 · Harbour</small>Portmore</button>
+    </div>
+    <div id="itinerary" aria-live="polite">
+     <svg id="track" viewBox="0 0 144 44" aria-hidden="true"></svg>
+     <div><b id="via"></b><span id="distance"></span></div>
+    </div>
+   </div>
+   <p id="summary">Beat the clock. Brake if you’re flagged down.<br>Drive past and pay a bigger fine.</p>
+   <div class="buttons"><button id="go">Start engine</button><button id="again" hidden>Restart</button></div>
+ </section>
+ <div id="bottom">
+   <b id="best"></b><span id="hint">Hold A to brake, D for gas. Release to coast.</span><a href="/alive/potholes.html">Try Rim Rescue</a>
+ </div>
+ <div id="pad" hidden>
+  <button id="left">Brake<kbd>A</kbd></button>
+  <span id="feedback" role="status"></span>
+  <button id="right">Gas<kbd>D</kbd></button>
+ </div>
+ <p id="announce" class="sr" aria-live="polite"></p>
+</main>
+<details id="credits">
+ <summary>About the three routes</summary>
+ <p>We borrowed place names from the <a href="https://tollauthority.gov.jm/stakeholders-of-highway-2000/">Toll Authority</a>, <a href="https://jis.gov.jm/kingston-to-bushy-park-toll-road-opens-today/">JIS</a> and <a href="https://www.transjamhighways.com/faq/">the highway operator</a>. Each map is a compressed arcade course. The distances, prices, speed rules and patrols are fictional. Follow posted signs and police instructions on real roads.</p>
+</details>
+</body></html>

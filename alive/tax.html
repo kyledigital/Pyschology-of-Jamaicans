@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#14333e">
+ <title>One More Copy! · Jamaica Pulse Arcade</title>
+ <link rel="stylesheet" href="/assets/tax.css">
+ <link rel="stylesheet" href="/assets/arcade-nav.css">
+ <script defer src="/assets/motion.js"></script>
+ <script defer src="/assets/arcade-nav.js"></script>
+ <script defer src="/assets/offline.js"></script>
+ <script defer src="/assets/tax.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main id="game" data-mode="ready">
+ <header>
+   <h1>One more <em>copy!</em></h1>
+   <div class="controls">
+    <button type="button" id="sound" aria-label="Sound" aria-pressed="true">Sound on</button>
+    <button type="button" id="pause" disabled>Pause</button>
+   </div>
+ </header>
+ <div class="office">
+  <div class="board">
+   <div class="time"><span>Lunch in</span><strong id="clock">35s</strong><div aria-hidden="true"><i id="bar"></i></div></div>
+   <div><span>Windows</span><strong id="windows">0 / 6</strong></div>
+   <div><span>Score</span><strong id="score">0</strong></div>
+   <div><span>Best</span><strong id="best">0</strong></div>
+  </div>
+  <div class="service">
+   <div id="scene">
+   <svg viewBox="0 0 640 346" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    <defs>
+     <pattern id="wall" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e65f32" opacity=".26"/></pattern>
+     <pattern id="paper" width="18" height="7" patternUnits="userSpaceOnUse"><path d="M0 6h18" stroke="#b27f52" stroke-width="1.7"/></pattern>
+     <pattern id="spots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#5a2435" opacity=".3"/></pattern>
+     <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#46bdd2"/><stop offset="1" stop-color="#ffe79c"/></linearGradient>
+     <g id="file" stroke="#282337" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 8h6V0h29l5 8h67v24H0Z" fill="#f5af44"/>
+      <path d="M0 10h108v20H0Z" fill="#fff5c6"/><path d="M3 10h102v20H3Z" stroke="none" fill="url(#paper)"/>
+      <path d="M-3 6h38l4 3h72l-3 6H-3Z" fill="#ffce5b"/>
+      <path d="M70 18h24v16H70Z" fill="#ed6d43"/>
+     </g>
+     <g id="palm" fill="#0f6063">
+      <path d="M0 0Q-1 44 12 99H2Q-6 44-4 0"/>
+      <path d="M0 1Q-33-43-70 3l24-9 2-5 2 4 18 1 2-7 1 8zM-2 0Q-51 4-43 53l11-19v-9l4 5 11-16-4-3 7 1zM-2 0Q23-39 61-7L39-10l-2-6-2 6-14 3-5-5 1 6zM-3 0Q12-44-33-45l12 12 5-1-2 4zM-4 0Q31-7 35 35L21 19l-1-8-2 6z"/>
+     </g>
+    </defs>
+    <path fill="#f9bc59" d="M0 0H640V346H0Z"/><path fill="url(#wall)" d="M0 0H640V346H0Z"/>
+    <path fill="#ffde8c" opacity=".75" d="M79 0h160L0 260V90ZM245 0h35L0 306v-37ZM493 0h94L270 340h-93Z"/>
+    <path fill="#327476" d="M0 194h640v150H0Z"/><path stroke="#192837" stroke-width="5" d="M0 194h640"/>
+    <!-- A louvred window with hills and a breadfruit-green skyline. -->
+    <g stroke="#213042" stroke-width="5">
+     <path fill="#703b36" d="M-8-8h183v193H-8Z"/>
+     <path fill="url(#sky)" d="M-5-8h169v179H-5Z"/>
+    </g>
+    <circle fill="#ffec8d" cx="122" cy="59" r="25"/>
+    <path fill="#fcf6ce" d="M84 57q9-9 23-6 8-17 21-2 22-4 26 8ZM0 20q5-8 12-6 16-16 28 1 20 0 22 5Z"/>
+    <path fill="#568e91" d="M0 97l86-33 27 25 51-23v103H0Z"/>
+    <path fill="#158881" d="M0 102l43-18 42 18 33-11 46 11v66H0Z"/>
+    <path fill="#ffdc80" d="M32 137V119l33-12 28 11v14h15v-18h49v50H32Z"/>
+    <path d="M37 117l26-13 32 13M107 113h53" fill="none" stroke="#d95335" stroke-width="7"/>
+    <path d="M113 126h8m6 0h8m7 0h8m-80 0h7" stroke="#28435a" stroke-width="8"/>
+    <use href="#palm" x="27" y="58"/><use href="#palm" transform="translate(105 113) scale(.62)"/>
+    <path stroke="#ffedc4" opacity=".45" stroke-width="6" d="M0 31h162M0 69h162M0 107h162M0 145h162"/>
+    <path fill="#213042" d="M0 31h165v3H0Zm0 38h165v3H0Zm0 38h165v3H0Zm0 38h165v3H0ZM66 0h8v172h-8Z"/>
+    <path d="M-2 168h187v15H-2" fill="#fff3bf" stroke="#272638" stroke-width="5"/>
+    <!-- Ticket display and wall fan -->
+    <g transform="translate(483 14)">
+     <path d="M4 5h139v91H4Z" fill="#ab623b"/>
+     <rect width="141" height="90" rx="6" fill="#24213c" stroke="#fff2bd" stroke-width="3"/>
+     <text x="71" y="24" text-anchor="middle" fill="#fff0be" letter-spacing="2" font-size="16" font-weight="900">SERVING</text>
+     <text id="serving" x="71" y="77" text-anchor="middle" fill="#ff8c54" font-family="ANHead,sans-serif" font-size="56" font-weight="900">042</text>
+    </g>
+    <g transform="translate(548 176)" stroke="#26314a" stroke-width="4">
+     <path d="M-7 33v41h14V33Z" fill="#7cd2bf"/>
+     <circle r="56" fill="#fff1bc"/>
+     <g id="blades" fill="#16837d" stroke-width="2">
+      <path id="blade" d="M-9 0q-35-34-4-43Q10-50 7-37L3-5Z"/>
+      <use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+     </g>
+     <path d="M-54 0H54M0-54V54M-38-38 38 38M-38 38 38-38" stroke-width="2"/>
+     <circle r="33" fill="none" stroke-width="2"/><circle r="48" fill="none" stroke-width="2"/>
+     <circle r="12" fill="#ff8151"/>
+    </g>
+    <!-- Clerk, collared uniform, jewellery and desk -->
+    <g stroke="#251f37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+     <path fill="#19263a" d="M212 295v-71q0-29 30-32h156q30 3 30 32v71Z"/>
+     <path fill="#42c1b8" d="M181 303l24-70q6-21 29-28l57-17h58l58 17q22 7 28 28l24 70Z"/>
+     <path fill="#0f737b" stroke="none" d="M244 239l-16 59h22ZM399 234l-8 64h26ZM303 218l18 78h10l8-78Z"/>
+     <path d="M286 150v42l-11 9 45 47 45-47-11-9v-42Z" fill="#a65137"/>
+     <path stroke="none" fill="#74322a" d="M289 160v32q15 20 49 11l12-13v-33Z"/>
+     <path fill="#fff1c0" d="M283 184l37 64-41-25-21 4 6-28ZM357 184l-37 64 41-25 21 4-6-28Z"/>
+     <path d="M299 210q21 13 42 0M320 217v9" stroke="#ffd04b" stroke-width="3" fill="none"/>
+     <path d="M316 251v50" fill="none"/><circle r="4" cx="327" cy="261" stroke-width="2" fill="#fff3c0"/>
+     <g transform="rotate(-5 320 173)" id="head">
+      <path fill="#281e33" d="M255 124Q221 73 268 47Q254 22 279 17Q284 2 303 10Q322-4 338 10Q366 7 367 33Q387 36 377 56Q404 76 384 127Z"/>
+      <path stroke="#584059" d="M276 34q1-9 8-9m9-6q7-3 11 0m14 2q5-8 13-3m8 7q5-3 12 4" fill="none"/>
+      <path d="M267 54q42-34 103-3l-3 12q-44-29-96 3Z" fill="#f47849"/>
+      <path fill="#ffca44" d="M277 50l8 6 5-12 10 7 5-12 11 8 6-9 12 10 8-7 6 12 11-5" stroke="none"/>
+      <g fill="#b95e3e">
+       <path d="M276 120q-24-21-24 0 0 18 22 23ZM364 120q24-21 24 0 0 18-22 23Z"/>
+       <path d="M268 87q4-39 52-39t52 39v42q-2 50-52 56-50-6-52-56Z"/>
+      </g>
+      <path fill="#813b30" stroke="none" d="M362 100q5 68-51 80 46 7 58-46v-25Z"/>
+      <path fill="#d8794d" stroke="none" d="M278 103q6-47 55-34l-6 35Z"/>
+      <path fill="#2b2034" d="M261 111q-26-50 30-63 43-22 79 16 11 12 6 41-8-24-34-42-23 22-60 19Z"/>
+      <path fill="none" stroke="#513951" d="M274 73q17-13 39-16m1 5q7-6 15-7m24 9q6 1 11 10"/>
+      <path fill="none" stroke="#ffcf51" d="M259 134q-15 24 5 26 17 0 5-24m112-2q15 24-5 26-17 0-5-24"/>
+      <path fill="none" d="M282 97q10-7 21-2m32-2q11-6 22 1"/>
+      <path fill="#ffd49d" d="M266 107q20-6 48 0 4 29-22 29-26 0-26-29ZM326 107q21-7 48 0 0 29-26 29-26 0-22-29Z"/>
+      <path d="M314 110q5-6 12 0" fill="none"/>
+      <g id="eyes" fill="#251f37" stroke="none">
+       <ellipse cx="295" cy="118" rx="6" ry="8"/><ellipse cx="343" cy="118" rx="6" ry="8"/>
+       <circle cx="297" cy="115" r="2" fill="#fff"/><circle cx="345" cy="115" r="2" fill="#fff"/>
+      </g>
+      <path fill="none" stroke="#fff8cd" stroke-width="3" d="M275 116l5-5m-2 13 11-13m65 15 11-14"/>
+      <path d="M319 127l-5 10 8 2" stroke="#71332f" stroke-width="3" fill="none"/>
+      <path d="M302 150q15 5 36-1-4 15-18 15t-18-14Z" fill="#fff1bd" stroke-width="3"/>
+     </g>
+     <path d="M0 282h640v65H0Z" fill="#744039"/>
+     <path d="M0 283h640v17H0Z" fill="#d57b43"/>
+     <path d="M0 310h640v36H0Z" fill="url(#spots)" stroke="none"/>
+     <path d="M164 311h313l11 28H152Z" fill="#ffe49a"/>
+     <text x="320" y="332" font-family="ANHead,sans-serif" font-size="22" font-weight="900" fill="#2a2038" stroke="none" text-anchor="middle" letter-spacing="1.5">TAX OFFICE  •  HALF WAY TREE</text>
+     <path d="M238 272l34-17h114l35 36H231Z" fill="#fff6d0"/>
+     <path d="M299 266h54m-64 9h50m-52 7h59" stroke="#827768" stroke-width="2"/>
+     <path fill="#bb5c38" d="M209 271q25 15 45-7l13-11q12-9 27 5l-4 16q-7 8-26 8l-21 12-40-8Z"/>
+     <path d="M277 278l5-12m3 10 3-9" stroke-width="2"/>
+     <g id="arm">
+      <path fill="#b55a3d" d="M436 261q-19 17-34 0l-16-8q-24-5-28 11-7 21 29 19l19 11 36-7Z"/>
+      <path fill="#242239" d="M355 275v-24q-12-19 6-21 21 1 9 21v24Z"/>
+      <path fill="#ad4232" d="M340 271h45v11h-45Z"/><path d="M340 281h45v3h-45Z" fill="#261c38"/>
+      <path d="M383 257q-26-15-32-6-4 14 15 13l9 13" fill="#c56d44"/>
+     </g>
+    </g>
+    <g id="stack"><use href="#file" x="40" y="254"/><use href="#file" x="29" y="226"/><use href="#file" x="38" y="198"/><use href="#file" x="21" y="170"/><use href="#file" x="32" y="142"/></g>
+    <g transform="translate(479 221)" stroke="#282138" stroke-width="4" stroke-linejoin="round">
+     <path fill="#679a9a" d="M11 26V-4h104l15 13v17Z"/>
+     <path d="M0 22l9-15h116l15 16v43H0Z" fill="#fff2c0"/>
+     <path fill="#396370" d="M20 44h100v22H20Z"/>
+     <path d="M1 23h138"/><circle cx="20" cy="15" r="3" fill="#63c7a5" stroke-width="2"/>
+     <path d="M30 14h22" stroke-width="3"/>
+     <path id="feed" fill="#fff8df" d="M33 49h77l10 21H22Z"/>
+    </g>
+   </svg>
+   </div>
+   <section id="ticket" aria-labelledby="ticket-title">
+    <div class="stub"><span id="ticket-title">Your number</span><strong>042</strong></div>
+    <div class="copy">
+     <h2 id="request">Six windows before lunch.</h2>
+     <p id="hint">Two hours in line. Tap the items in order.</p>
+     <ol id="slip" aria-label="Items in order"></ol>
+     <button type="button" id="again" hidden>Try again</button>
+    </div>
+    <span id="status" role="status" aria-atomic="true">Tap ID to start</span>
+   </section>
+  </div>
+  <div id="tools" role="group" aria-label="Your paperwork"></div>
+ </div>
+ <footer><p>Keys 1–4 to play · P to pause</p><a href="/alive/arcade.html">More games</a></footer>
+</main>
+</body></html>

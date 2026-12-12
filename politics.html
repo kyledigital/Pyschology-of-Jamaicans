@@ -33,16 +33,24 @@
   <script src="assets/js/atlas-constituency-map.js" defer></script>
   <script src="assets/js/house.js" defer></script>
   <script src="assets/js/atlas-listen.js" defer></script>
-<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script></head>
+<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script><link rel="stylesheet" href="/assets/css/field-guide.css">
+<link rel="stylesheet" href="assets/css/seat-guide.css">
+<script defer src="assets/js/seat-guide.js"></script>
+<link rel="stylesheet" href="assets/css/poll-snapshot.css">
+<script defer src="assets/js/poll-snapshot.js"></script>
+<link rel="stylesheet" href="assets/shift.css">
+<script defer src="assets/shift.js"></script>
+</head>
 <body class="print-site print-politics">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead">
     <div class="print-wrap masthead-inner">
       <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html#inside">The Book</a>
-        <a href="pulse.html">Jamaica Pulse</a>
-        <a href="index.html#jamaica-pulse">Culture</a>
+      <nav aria-label="Main navigation" class="guide-nav">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html"><span class="fg-long">Jamaica&nbsp;</span>Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
         <a href="politics.html" aria-current="page">Politics</a>
       </nav>
       <a class="masthead-buy" href="index.html#buy">Get the book</a>
@@ -52,13 +60,11 @@
     <section class="wrap atlas-lead" id="constituency-map" aria-labelledby="map-title">
       <nav class="atlas-folio" aria-label="Political atlas sections">
         <span><a href="pulse.html">Jamaica Pulse</a> / <strong>Political Atlas</strong></span>
-        <div class="atlas-quick"><a href="people.html#polls">Public opinion</a><a href="#leadership">The leaders</a><a href="#why-here">Policy desk</a>
-          <a href="#election-clock">Election Clock</a><a href="#election-replay">Replay</a><a href="#overview">Results</a><a href="#what-if">What if?</a>
-        </div>
+        <div class="atlas-quick"><a href="#seat-actions">Get help</a><a href="#national-mood">National mood</a><a href="#leadership">The leaders</a><a href="#why-here">Policy desk</a><a href="#portrait-book">MP directory</a><a href="#election-clock">Election Clock</a></div>
         <details class="atlas-contents">
           <summary>All sections</summary>
           <div>
-            <a href="#constituency-map">Find your MP</a><a href="#leadership">Government &amp; Opposition</a><a href="/alive/?view=roads">Jamaica Alive · Roads</a>
+            <a href="#constituency-map">Find your MP</a><a href="#seat-actions">Local services &amp; bills</a><a href="#national-mood">National mood</a><a href="people.html#polls">Public opinion</a><a href="#portrait-book">MP directory</a><a href="#leadership">Government &amp; Opposition</a><a href="/alive/?view=roads">Jamaica Alive · Roads</a>
             <a href="#election-clock">Election Clock</a>
             <a href="#election-replay">Election Night Replay</a>
             <a href="#why-here">Why it matters here</a>
@@ -74,7 +80,7 @@
       </nav>
       <div class="atlas-heading">
         <h1 id="map-title"><span>Who</span> represents <em>me?</em></h1>
-        <p>Choose a seat or an MP to see who represents you and how the seat voted in 2025.</p>
+        <p>Pick a place on the map or search by name. See your MP and where to take a local issue.</p>
       </div>
       <p id="map-error" hidden>The interactive map is unavailable. <a href="https://jis.gov.jm/government/members-of-parliament/">Find your MP in the official directory</a>.</p>
       <noscript><p class="no-script">Enable JavaScript to explore the map or <a href="https://jis.gov.jm/government/members-of-parliament/">browse the official MP directory</a>.</p></noscript>
@@ -90,7 +96,10 @@
               </div>
             </div>
           </div>
-        <div class="mp-strip" hidden><div id="quick-faces"></div><div class="strip-key"><span id="face-hint">Choose an MP</span><a href="#leadership">Meet the leaders</a></div></div>
+        <div class="house-thumb" id="seat-house" hidden>
+          <svg id="house-layout" viewBox="0 0 260 141" aria-hidden="true"></svg>
+          <div><b id="house-label"></b><span>One dot per MP</span><a href="#portrait-book">All 63 MPs</a></div>
+        </div>
         <div class="map-view">
           <div class="map-view-header">
             <div class="map-modes" role="group" aria-label="2025 election map layer">
@@ -118,7 +127,7 @@
           <header class="seat-heading">
             <p class="kicker">Constituency record <span id="seat-number"></span></p>
             <h2 id="map-district-name"></h2>
-            <a href="#election-replay" id="seat-replay" hidden>Replay this seat on election night</a>
+            <a class="take-issue" href="#seat-actions">Who can help?</a>
           </header>
           <div class="member-line">
             <figure class="atlas-portrait" id="member-portrait"></figure>
@@ -131,6 +140,7 @@
             <div class="seat-votes" id="seat-votes" aria-label="Votes in the last general election"></div>
             <dl id="map-facts"></dl>
           </div>
+          <div class="seat-links"><a href="#election-replay" id="seat-replay" hidden>Replay this seat</a><a id="compare-this" href="#constituencies">Compare 2020 and 2025</a><a id="link-this" href="#map-district">Link to this seat</a></div>
           <details class="atlas-note" id="seat-methods"><summary>How we know · Votes, area and sources</summary>
             <dl id="map-geography"></dl>
             <p>Density uses the 2025 election register and the area of the ECJ’s 2026 boundary polygons.</p>
@@ -141,6 +151,309 @@
         <p id="map-status" class="sr-only" role="status"></p>
       </div>
     </section>
+    <section class="wrap seat-route" id="seat-actions" aria-labelledby="action-title">
+      <header>
+       <div><p class="route-kicker" id="route-place">From your constituency</p><h2 id="action-title">Who can <em>help?</em></h2></div>
+       <div class="choices" role="group" aria-label="Choose a task">
+        <button type="button" aria-pressed="true" aria-controls="local-route" data-line="local">A local problem</button>
+        <button type="button" aria-pressed="false" aria-controls="house-route" data-line="house">Follow Parliament</button>
+       </div>
+      </header>
+      <div id="local-route">
+       <div class="task-pick" role="group" aria-label="Choose your issue">
+        <button type="button" data-issue="road" aria-pressed="true"><svg viewBox="0 0 76 58" aria-hidden="true"><path d="M29 5H47L69 53H7Z" fill="#f1c65b"/><path d="M38 9V16M38 21V31M38 38V50" stroke="#192738" stroke-width="4"/><path d="M19 36 28 32 33 35 31 39 22 40Z" fill="#25231f"/></svg>Road or drain</button>
+        <button type="button" data-issue="water" aria-pressed="false"><svg viewBox="0 0 76 58" aria-hidden="true"><path d="M6 12H26V7H20V3H41V7H35V12H52Q65 12 65 24V29H52V25Q52 22 49 22H6Z" fill="#f1c65b"/><path d="M58 33Q42 53 58 54Q74 53 58 33Z" fill="#a8e0da"/></svg>Water cut</button>
+        <button type="button" data-issue="safety" aria-pressed="false"><svg viewBox="0 0 76 58" aria-hidden="true"><path d="M38 4 61 13 58 35Q52 48 38 55Q22 48 17 35L14 13Z" fill="#f1c65b"/><path d="M38 14V43M23 28H53" stroke="#192738" stroke-width="6"/></svg>Police help</button>
+       </div>
+       <div id="who-answer" role="status" aria-atomic="true"><h3>Municipal corporation</h3><p>Check which authority manages the road.</p><a href="https://www.localgovjamaica.gov.jm/local-authority-locations/">Find a local authority</a></div>
+      </div>
+      <div id="house-route" hidden>
+        <div class="path-story">
+          <div class="path-nodes" role="group" aria-label="Milestones in this Parliament">
+           <button type="button" data-moment="0">Election</button><button type="button" data-moment="1">First sitting</button><button type="button" data-moment="2">House</button><button type="button" data-moment="3">Senate</button>
+          </div>
+          <input id="story-slider" type="range" aria-label="Step through verified events" min="0" max="3" step="1" value="0">
+          <p>Four events in sequence · spacing does not show elapsed time</p>
+        </div>
+        <div id="moment" role="status" aria-atomic="true"></div>
+      </div>
+      <details class="route-method"><summary>How your MP fits in</summary>
+       <p id="role-note"></p><p>A bill is a proposed law. In the usual process both Houses consider it before the Governor-General gives assent. A listed bill can still be a proposal. Check the dated parliamentary record for its status.</p>
+       <div><a href="https://jis.gov.jm/government/the-legislature/">How a bill becomes law</a>
+       <a href="https://japarliament.gov.jm/index.php?Itemid=46&amp;catid=5&amp;id=337%3Abills-tabled-new&amp;option=com_content&amp;view=article">Read public bills</a>
+       <a href="#civic-guide">See who handles what</a></div>
+       <p>The House graphic uses the membership record checked 10 December 2026. The dots show constituencies in directory order. Actual seating differs. The 2025 map shows historical election results.</p>
+      </details>
+    </section>
+    <section class="wrap" id="national-mood" aria-labelledby="nm-title">
+      <header class="nm-head">
+        <div class="nm-name">
+          <svg viewBox="0 0 108 108" class="nm-seal" aria-hidden="true">
+            <g transform="rotate(-11 54 54)" stroke="#192434" stroke-linejoin="round" stroke-width="3">
+              <path fill="#ffc447" d="M54 3 63 15 77 8 80 24 96 25 92 41 105 49 94 60 102 74 86 78 86 94 70 92 62 105 51 94 37 103 32 87 16 88 18 72 4 65 14 53 4 40 20 34 18 19 34 20 41 6Z"/>
+              <circle cx="54" cy="54" r="34" fill="#fff0b5"/>
+              <path fill="#ff916e" stroke="none" d="M54 21a33 33 0 0 1 0 66l5-18-9-5 7-14-5-11Z"/>
+              <path d="m54 21-2 18 5 11-7 14 9 5-5 18M29 56q6 14 17 13M64 73q4-10 13-12M31 41l10-5m27 6 9 4" fill="none" stroke-linecap="round"/>
+              <g fill="#192434" stroke="none"><ellipse cx="41" cy="49" rx="3.3" ry="6"/><ellipse cx="68" cy="53" rx="3.3" ry="6"/></g>
+            </g>
+          </svg>
+          <div><p class="nm-kicker">Political Atlas &nbsp; / &nbsp; Poll snapshot</p>
+          <h2 id="nm-title">National <em>Mood</em></h2>
+          <p>What Jamaicans in this survey said</p></div>
+        </div>
+        <nav class="nm-tabs" aria-label="Poll questions">
+          <a href="#national-mood" id="nm-tab-direction"><span>01</span> Country direction</a>
+          <a href="#leader-favourability" id="nm-tab-leaders"><span>02</span> Leader ratings</a>
+          <a href="#election-poll" id="nm-tab-vote"><span>03</span> Election question</a>
+        </nav>
+      </header>
+
+      <div class="nm-page" id="nm-direction" aria-labelledby="nm-tab-direction">
+        <div class="nm-meta">
+          <a href="https://nationwideradiojm.com/nnn-bluedot-poll-47-of-jamaicans-believe-the-country-is-heading-in-the-wrong-direction/">Nationwide / Bluedot</a>
+          <b>5–28 September 2026</b>
+          <span>1,568 registered voters</span>
+          <span>Margin ±2.5 points</span>
+        </div>
+        <div class="nm-board">
+          <div class="nm-figure">
+            <h3>“Is the country headed in the right or wrong direction?”</h3>
+            <div class="nm-chart"></div>
+          </div>
+          <div class="nm-reading">
+            <h4>Same question, two polls</h4>
+            <table class="nm-compare">
+              <caption class="sr-only">Country direction, share of registered voters surveyed</caption>
+              <thead><tr><th scope="col">Fieldwork</th><th scope="col">Right</th><th scope="col">Wrong</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Feb 2025</th><td>32%</td><td>42%</td></tr>
+                <tr><th scope="row">Sep 2026</th><td>28%</td><td>47%</td></tr>
+              </tbody>
+            </table>
+            <p>“Wrong direction” rose by <strong>5 percentage points</strong>.</p>
+          </div>
+        </div>
+        <details class="nm-method" open>
+          <summary>How we know &amp; data table</summary>
+          <div class="nm-notes">
+            <table class="nm-values">
+              <caption>Direction · September 2026</caption>
+              <thead><tr><th scope="col">Answer</th><th scope="col">Share</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Right direction</th><td>28%</td></tr>
+                <tr><th scope="row">Wrong direction</th><td>47%</td></tr>
+                <tr><th scope="row">Unspecified</th><td>25%</td></tr>
+              </tbody>
+            </table>
+            <div><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-47-of-jamaicans-believe-the-country-is-heading-in-the-wrong-direction/">Nationwide, 6 October 2026</a> gives the same question and both sets of figures. It gives only the month for the earlier fieldwork. We show the two observations without estimating the months between them.</p>
+            <p>The two published September shares total 75%. The report leaves the other 25 points unexplained. Its “unsure” figure covers only a subgroup.</p><p>Nationwide reports a national sample of registered voters and a margin of error of ±2.5 percentage points. The article does not detail recruitment, interview mode or weighting. These results describe the surveyed voters at the time of fieldwork.</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="nm-page" id="leader-favourability" aria-labelledby="nm-tab-leaders">
+        <div class="nm-meta">
+          <a href="https://nationwideradiojm.com/nnn-bluedot-poll-holness-jlp-ahead-in-public-favourability/">Nationwide / Bluedot</a>
+          <b>19–27 August 2025</b>
+          <span>1,511 registered voters</span>
+          <span>Margin ±2.5 points</span>
+        </div>
+        <div class="nm-board">
+          <div class="nm-figure">
+            <h3>How favourably did voters view each leader?</h3>
+            <div class="nm-chart"></div>
+          </div>
+          <div class="nm-reading">
+            <h4>Archive · August 2025</h4>
+            <p class="nm-emphasis">No recent comparable favourability poll verified.</p>
+            <p>Both leaders faced the same question. Trust and job performance measure something different.</p>
+          </div>
+        </div>
+        <details class="nm-method" open>
+          <summary>How we know &amp; data table</summary>
+          <div class="nm-notes">
+            <table class="nm-values">
+              <caption>Favourability · August 2025</caption>
+              <thead><tr><th scope="col">View</th><th scope="col">Andrew Holness</th><th scope="col">Mark Golding</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Positive</th><td>47%</td><td>30%</td></tr>
+                <tr><th scope="row">No opinion</th><td>31%</td><td>44%</td></tr>
+                <tr><th scope="row">Negative</th><td>22%</td><td>26%</td></tr>
+              </tbody>
+            </table>
+            <div><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-holness-jlp-ahead-in-public-favourability/">Nationwide, 29 August 2025</a> describes the choices as positive, neutral or negative. The results call the middle group “no opinion”. We use the results label. There is no separate undecided figure.</p>
+            <p>The heading paraphrases the question. Each bar shows all responses for one leader. Last checked for a comparable pair on 12 December 2026.</p><p>Nationwide reports a national sample of registered voters and a margin of error of ±2.5 percentage points. The article does not detail recruitment, interview mode or weighting. These results describe the surveyed voters at the time of fieldwork.</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="nm-page" id="election-poll" aria-labelledby="nm-tab-vote">
+        <div class="nm-meta">
+          <a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">Nationwide / Bluedot</a>
+          <b>5–28 September 2026</b>
+          <span>1,568 registered voters</span>
+          <span>Margin ±2.5 points</span>
+        </div>
+        <div class="nm-board">
+          <div class="nm-figure">
+            <h3>If they voted that day, which party’s candidate would they choose?</h3>
+            <div class="nm-chart"></div>
+          </div>
+          <div class="nm-reading">
+            <h4>September 2026 · Vote choice</h4>
+            <p class="nm-emphasis">No clear leader in this poll.</p>
+            <p>The one-point gap was smaller than the reported margin of ±2.5 points. National vote share alone cannot tell us who wins the seats.</p>
+            <p><strong>No forecast for today.</strong></p>
+          </div>
+        </div>
+        <details id="poll-shift" hidden>
+        <summary>Change the assumptions <span>Hypothetical</span></summary>
+        <div class="sh-body">
+          <div><h4>How easily could the lead change?</h4>
+            <p>Start with the <a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">5–28 September 2026 survey</a>. Move a share of all respondents from one party to the other. A half-point shift can close a one-point gap.</p>
+            <label for="sh-slider">Support switched · percentage points</label>
+            <input id="sh-slider" type="range" step="0.5" min="-4" max="4" value="0">
+            <div class="sh-ends"><span>Towards JLP</span><span>Towards PNP</span></div>
+            <div class="sh-presets"><button data-shift="0.5">Try a tie</button><button data-shift="1">Switch 1 point</button><button data-shift="0">Reset poll</button></div>
+          </div>
+          <div id="sh-output" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <p class="sh-note">Illustration only. The combined 41% undecided or unwilling to vote and 4% unspecified stay fixed. No turnout adjustment, news or comment data, seats or win probabilities enter this example. The separate What if? tool uses election results.</p>
+      </details>
+
+<details class="nm-method" open>
+          <summary>How we know &amp; data table</summary>
+          <div class="nm-notes">
+            <table class="nm-values">
+              <caption>Vote choice · September 2026</caption>
+              <thead><tr><th scope="col">Answer</th><th scope="col">Share</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">JLP</th><td>28%</td></tr>
+                <tr><th scope="row">PNP</th><td>27%</td></tr>
+                <tr><th scope="row">Undecided or would rather not vote</th><td>41%</td></tr>
+                <tr><th scope="row">Unspecified</th><td>4%</td></tr>
+              </tbody>
+            </table>
+            <div><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">Nationwide, 7 October 2026</a> reports the question in summary. “Today” meant the day of each interview. JLP stands for Jamaica Labour Party and PNP for People’s National Party.</p>
+            <p>The report combines undecided and unwilling voters. It leaves four percentage points unclassified. A forecast would need fresh evidence and a tested constituency model. The <a href="#what-if">What if? simulation</a> uses historical results and your assumptions.</p><p>Nationwide reports a national sample of registered voters and a margin of error of ±2.5 percentage points. The article does not detail recruitment, interview mode or weighting. These results describe the surveyed voters at the time of fieldwork.</p></div>
+          </div>
+        </details>
+      </div>
+      <div class="nm-footer"><a href="people.html#country">Country dashboard</a><a href="people.html#reactions">Civic reactions</a>
+        <a href="people.html#polls">Mood Reader · More polls</a>
+        <a href="people.html#voices">Individual voices</a>
+        <a href="#what-if">What if? · Simulation</a>
+      </div>
+    </section>
+
+    <section class="wrap bench" id="leadership" aria-labelledby="bench-title">
+  <header class="bench-title">
+    <p class="kicker">Parliament · 27 November 2026</p>
+    <h2 id="bench-title">Both sides <em>of the House.</em></h2>
+  </header>
+  <div class="bench-spread">
+    <article>
+      <div class="bench-person"><div data-face="St. Andrew West Central">AH</div>
+        <div><p class="kicker">Prime Minister</p><h3>Andrew Holness</h3><p>Jamaica Labour Party</p>
+          <a href="https://opm.gov.jm/minister-prime/andrew-michael-holness/">Official profile</a></div>
+      </div>
+      <p><b>Government.</b> Finance Minister Fayval Williams asked Parliament for another year of flexibility on the fiscal rules to support recovery after Hurricane Melissa.</p>
+      <button type="button" data-locate="St. Andrew West Central">See St. Andrew West Central</button>
+    </article>
+    <article>
+      <div class="bench-person"><div data-face="St. Andrew Southern">MG</div>
+        <div><p class="kicker">Leader of the Opposition</p><h3>Mark Golding</h3><p>People’s National Party</p>
+          <a href="https://jis.gov.jm/goj-leadership/mark-golding/">Official profile</a></div>
+      </div>
+      <p><b>Opposition.</b> Golding and finance spokesman Julian Robinson questioned the handling of the economy. The Opposition backed the extension but asked why MPs had to decide before seeing an independent fiscal report.</p>
+      <button type="button" data-locate="St. Andrew Southern">See St. Andrew Southern</button>
+    </article>
+    <aside class="bench-verdict"><span>In the House · Recovery spending</span>
+      <h3>More time to meet the fiscal targets</h3>
+      <div class="bill-strip"><b>17 Nov<small>House approved</small></b><b>27 Nov<small>Senate approved</small></b></div>
+      <p>The extension runs to <strong>31 March 2028</strong>. It changes the deadline for meeting fiscal rules. Actual recovery spending is a separate question.</p>
+    </aside>
+  </div>
+  <div class="bench-source"><span>Read the record</span>
+    <a href="https://jis.gov.jm/house-extends-fiscal-rules-suspension-to-2028/">JIS · House</a>
+    <a href="https://www.jamaicaobserver.com/2026/11/18/house-approves-another-suspension-fiscal-rules/">Jamaica Observer · Debate</a>
+    <a href="https://jis.gov.jm/senate-approves-extension-of-fiscal-rules-suspension-to-2028/">JIS · Senate</a>
+  </div>
+  <details id="portrait-book" class="know"><summary>MP photo directory &amp; credits</summary><span id="quick-faces" aria-hidden="true"></span><p id="face-hint">Choose a member to open their constituency. Archive photographs show people at the time the photo was taken. Initials stand in where a verified photograph with reuse rights is unavailable.</p><label class="roster-label">Filter by seat, name or party <input type="search" id="filter-house" autocomplete="off"></label><span id="roster-status" role="status"></span><div id="photo-directory"></div></details>
+</section>
+    <section class="wrap why-here" id="why-here" aria-labelledby="why-here-title">
+      <header class="dossier-heading" id="politics-brief">
+        <p class="kicker">Policy desk / <time datetime="2026-12-10">10 December 2026</time></p>
+        <h2 id="why-here-title">Why it matters <em>here.</em></h2>
+      </header>
+      <article class="policy-story" aria-labelledby="local-policy-title">
+        <header><p class="kicker">Jamaica · Procurement investigation</p><h3 id="local-policy-title">A surgical drill for Bustamante Hospital</h3><figure class="report-photo"><img src="assets/images/surgical-drill.jpg" width="864" height="576" loading="lazy" alt="Illustrative photograph of a pneumatic surgical drill resting on a sterile drape">
+<figcaption>Illustration · A different drill, photographed in 2012. <a href="https://commons.wikimedia.org/wiki/File:Pneumatic_surgical_drill.jpg">Phalinn Ooi</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized</figcaption></figure></header><div class="invoice">
+  <div class="invoice-total"><span>Contract value</span><strong>J$31.47<span>m</span></strong></div>
+  <div><div class="bill-bars" aria-hidden="true"><i></i><i></i></div><div class="bill-values"><span>Equipment <b>J$27.27m</b></span><span>Maintenance <b>J$4.20m</b></span></div></div>
+</div>
+        <details class="policy-read"><summary>What happened and what to watch</summary><dl class="policy-steps">
+          <div><dt>What happened</dt><dd><b>8 Dec 2026</b>The Integrity Commission’s investigator concluded that the purchase fell short on value for money. He found no evidence the drill was unsuitable for surgery.</dd></div>
+          <div><dt>What it could mean <small>Analysis</small></dt><dd><b>Before bids</b>If adopted, a proposed price check would give buyers a benchmark for comparing offers.</dd></div>
+          <div><dt>What to watch next</dt><dd><b>90 days</b>The health authority and ministry were asked to respond within 90 days of receiving the report.</dd></div>
+        </dl></details>
+        <details class="know"><summary>How we know · Investigation and recommendations</summary><p>The report concerns a drill for Bustamante Hospital for Children. The figures above are rounded contract amounts. By 23 December 2025, the report records two payments totalling J$16.36m towards the equipment. The investigator left the conflict-of-interest question open pending further enquiries. The investigator recommended recording a market price before tender and checking delivery before payment.</p>
+        <p class="source-links"><a href="https://integrity.gov.jm/concerning-allegations-impropriety-and-procurement-irregularities-procurement-neurosurgical-drill-south-east-regional-health-authority-serha-bustamante-hospital-children">Integrity Commission publication</a> · <a href="https://integrity.gov.jm/sites/default/files/Investigation_Report_Neurosurgical_Drill_SERHA_FINAL_December_2026%20Final_0.pdf#page=69">Investigation report, chapter 7</a> · <a href="https://integrity.gov.jm/sites/default/files/Investigation_Report_Neurosurgical_Drill_SERHA_FINAL_December_2026%20Final_0.pdf#page=63">Findings and payments, chapter 6</a></p>
+        </details>
+      </article>
+      <article class="policy-story" aria-labelledby="international-policy-title">
+        <header><p class="kicker">United States and Jamaica · Law in force</p><h3 id="international-policy-title">Sending cash home from the U.S.</h3><figure class="wire" aria-label="Illustration of a remittance from the United States to Jamaica">
+<svg viewBox="0 0 400 190" role="img" aria-label="A transfer travelling between the U.S. and Jamaica">
+<defs><pattern id="paperdots" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="3" cy="3" r="1.14" fill="#fff7dc" opacity=".45"/></pattern></defs>
+<path fill="url(#paperdots)" d="M0 7H220L195 23L177 20L147 42L159 67L150 81L135 56L110 59L103 52L93 63L73 65L71 82L33 68L19 51L0 52Z M165 91L190 82L232 98L244 92L276 107L230 111L204 100Z M278 115L290 109L314 114L337 110L350 124L371 131L331 133L315 126L282 130Z"/>
+<g font-family="monospace" font-size="14" fill="#fff9e9"><text x="39" y="125">UNITED STATES</text><text x="290" y="176">JAMAICA</text></g>
+<g stroke="#f9c44f" fill="none" stroke-width="1.5"><circle r="11" cx="86" cy="54"/><circle r="10" cx="293" cy="145"/><path stroke-dasharray="4 5" d="M86 54Q258 -22 293 145"/></g>
+<g fill="#f9c44f"><circle cx="86" cy="54" r="5"/><circle cx="293" cy="145" r="5"/><circle class="wire-dot" r="6"/></g></svg>
+<figcaption>Illustration · U.S. remittances</figcaption></figure></header><div class="cash-widget"><div><label for="amount">If you send cash</label><strong id="cash-sent">US$200</strong></div><div><input id="amount" type="range" min="50" max="1000" step="50" value="200" aria-describedby="cash-foot"><small id="cash-foot">Compare with a U.S.-issued debit or credit card, where this tax is US$0. Fees and exchange costs are separate.</small></div><div><span>Tax on cash</span><output for="amount" id="cash-tax">US$2.00</output></div></div>
+        <details class="policy-read"><summary>What happened and what to watch</summary><dl class="policy-steps">
+          <div><dt>What happened</dt><dd><b>1% tax</b>A U.S. tax on qualifying cash-funded overseas transfers took effect on 1 January 2026.</dd></div>
+          <div><dt>What it could mean <small>Analysis</small></dt><dd><b>How you pay</b>A U.S.-issued debit or credit card is exempt from this tax. The provider’s fees can still vary.</dd></div>
+          <div><dt>What to watch next</dt><dd><b>Payment method</b>Bank of Jamaica reports inflows by country. Measuring the tax’s effect would also require knowing how people paid.</dd></div>
+        </dl></details>
+        <details class="know"><summary>How we know · Tax rules and remittance figures</summary><p>The law covers transfers funded with cash, money orders or cashier’s cheques, among other similar instruments. U.S.-issued debit and credit cards are exempt. The U.S. accounted for 68.6% of Jamaica’s September 2026 remittance inflows across payment methods.</p>
+        <p class="source-links"><a href="https://uscode.house.gov/us/usc/t26/subtitleD-chapter36-subchapterC.html">U.S. Code, section 4475</a> · <a href="https://e2gobqetsqs.exactdn.com/wp-content/uploads/2026/11/Remittance-Bulletin-September-2026_final.pdf">Bank of Jamaica’s September bulletin</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="wrap civic-guide atlas-civic" id="civic-guide" aria-labelledby="civic-title">
+      <div class="civic-guide-intro">
+        <p class="kicker">Civic guide</p>
+        <h2 id="civic-title">From your constituency<br><em>to Parliament.</em></h2>
+        <p>Your MP raises national issues in the House. Your councillor represents a local division.</p>
+        <div class="service-lines">
+          <h3>Who handles what?</h3>
+          <p><strong>Jamaica Constabulary Force</strong>Call <a href="tel:119">119</a> for a crime in progress or a police emergency.</p>
+          <div class="civic-links"><a href="https://jcf.gov.jm/">Jamaica Constabulary Force</a><a href="https://jcf.gov.jm/contact/">Police contacts</a></div>
+          <p><strong>Local government</strong>For parochial roads, drains, public markets or a building application, start with your municipal corporation.</p>
+          <div class="civic-links"><a href="https://www.localgovjamaica.gov.jm/">Ministry of Local Government</a><a href="https://www.localgovjamaica.gov.jm/roles-and-functions/">Council responsibilities</a>
+            <a href="/alive/?view=roads">Explore roads in Jamaica Alive</a></div>
+        </div>
+      </div>
+      <div class="civic-index atlas-offices">
+        <article><figure class="atlas-portrait" id="pm-portrait"><span aria-hidden="true">AH</span></figure><div>
+          <h3>Prime Minister</h3><p>Andrew Holness chairs Cabinet and leads the government. The Governor-General appoints the MP who can command majority support in the House.</p>
+          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://opm.gov.jm/">Office of the Prime Minister</a><a href="https://jis.gov.jm/government/the-executive/">JIS executive guide</a><a id="pm-credit" hidden>Portrait credit</a></div></details>
+        </div></article>
+        <article><span class="office-mark" aria-hidden="true">63</span><div>
+          <h3>House of Representatives</h3><p>Voters elect one MP per constituency. The House debates laws and votes on how public money is raised and spent.</p>
+          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="#constituency-map">Find a constituency</a><a href="https://jis.gov.jm/government/members-of-parliament/">Official MP directory</a></div></details>
+        </div></article>
+        <article><span class="office-mark" aria-hidden="true">21</span><div>
+          <h3>Senate</h3><p>Senators review bills. The Governor-General appoints 13 on the Prime Minister’s advice and eight on the Opposition Leader’s advice.</p>
+          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://japarliament.gov.jm/">Jamaica Parliament</a><a href="https://jis.gov.jm/government/the-legislature/">JIS legislature guide</a></div></details>
+        </div></article>
+        <article><span class="office-mark office-local" aria-hidden="true">Local</span><div>
+          <h3>Local councils</h3><p>Voters elect councillors by division. Councillors set local policy and represent their communities in the municipal corporation.</p>
+          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://www.localgovjamaica.gov.jm/roles-and-functions/">How councils work</a><a href="#local-elections">Council by-election results</a></div></details>
+        </div></article>
+      </div>
+    </section>
+    <nav class="wrap voting-index" aria-label="Election tools"><b>Election desk</b><a href="#election-clock">Term clock</a><a href="#election-replay">2025 replay</a><a href="#overview">Official results</a><a href="#constituencies">Compare seats</a><a href="#register">Register</a><a href="#what-if">What if? · Simulation</a></nav>
     <section class="wrap election-clock" id="election-clock" aria-labelledby="clock-title">
       <header class="clock-heading">
         <p class="kicker">Parliamentary term · Jamaica</p>
@@ -175,41 +488,6 @@
       <p class="map-source">Sources · <a href="https://www.ecj.com.jm/elections/election-results/parliamentary-elections/">ECJ election record</a> · <a href="https://jis.gov.jm/members-of-parliament-sworn-in-2/">JIS opening of Parliament</a> · <a href="https://laws.moj.gov.jm/library/statute/the-jamaica-constitution-order-in-council-1962/download#page=96">Constitution, sections 64–65</a></p>
       </details>
     </section>
-    <section class="wrap bench" id="leadership" aria-labelledby="bench-title">
-  <header class="bench-title">
-    <p class="kicker">Parliament · 27 November 2026</p>
-    <h2 id="bench-title">Both sides <em>of the House.</em></h2>
-  </header>
-  <div class="bench-spread">
-    <article>
-      <div class="bench-person"><div data-face="St. Andrew West Central">AH</div>
-        <div><p class="kicker">Prime Minister</p><h3>Andrew Holness</h3><p>Jamaica Labour Party</p>
-          <a href="https://opm.gov.jm/minister-prime/andrew-michael-holness/">Official profile</a></div>
-      </div>
-      <p><b>Government.</b> Finance Minister Fayval Williams asked Parliament for another year of flexibility on the fiscal rules to support recovery after Hurricane Melissa.</p>
-      <button type="button" data-locate="St. Andrew West Central">See St. Andrew West Central</button>
-    </article>
-    <article>
-      <div class="bench-person"><div data-face="St. Andrew Southern">MG</div>
-        <div><p class="kicker">Leader of the Opposition</p><h3>Mark Golding</h3><p>People’s National Party</p>
-          <a href="https://jis.gov.jm/goj-leadership/mark-golding/">Official profile</a></div>
-      </div>
-      <p><b>Opposition.</b> Golding and finance spokesman Julian Robinson questioned the handling of the economy. The Opposition backed the extension but asked why MPs had to decide before seeing an independent fiscal report.</p>
-      <button type="button" data-locate="St. Andrew Southern">See St. Andrew Southern</button>
-    </article>
-    <aside class="bench-verdict"><span>In the House · Recovery spending</span>
-      <h3>More time to meet the fiscal targets</h3>
-      <div class="bill-strip"><b>17 Nov<small>House approved</small></b><b>27 Nov<small>Senate approved</small></b></div>
-      <p>The extension runs to <strong>31 March 2028</strong>. It changes the deadline for meeting fiscal rules. Actual recovery spending is a separate question.</p>
-    </aside>
-  </div>
-  <div class="bench-source"><span>Read the record</span>
-    <a href="https://jis.gov.jm/house-extends-fiscal-rules-suspension-to-2028/">JIS · House</a>
-    <a href="https://www.jamaicaobserver.com/2026/11/18/house-approves-another-suspension-fiscal-rules/">Jamaica Observer · Debate</a>
-    <a href="https://jis.gov.jm/senate-approves-extension-of-fiscal-rules-suspension-to-2028/">JIS · Senate</a>
-  </div>
-  <details id="portrait-book" class="know"><summary>MP photo directory &amp; credits</summary><p>Choose a portrait to open that constituency. Archive photographs show people at the time the photo was taken. Initials stand in where a verified photograph with reuse rights is unavailable.</p><div id="photo-directory"></div></details>
-</section>
     <section class="wrap election-replay" id="election-replay" aria-labelledby="replay-title">
       <header class="replay-heading">
         <p class="kicker">General election / 2025</p>
@@ -259,78 +537,6 @@
           <a href="https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/ELECTORAL_BOUNDARY_2026_view/FeatureServer/3">ECJ boundaries</a>
         </div>
       </details>
-    </section>
-    <section class="wrap why-here" id="why-here" aria-labelledby="why-here-title">
-      <header class="dossier-heading" id="politics-brief">
-        <p class="kicker">Policy desk / <time datetime="2026-12-10">10 December 2026</time></p>
-        <h2 id="why-here-title">Why it matters <em>here.</em></h2>
-      </header>
-      <article class="policy-story" aria-labelledby="local-policy-title">
-        <header><p class="kicker">Jamaica · Procurement investigation</p><h3 id="local-policy-title">A surgical drill for Bustamante Hospital</h3><figure class="report-photo"><img src="assets/images/surgical-drill.jpg" width="864" height="576" loading="lazy" alt="Illustrative photograph of a pneumatic surgical drill resting on a sterile drape">
-<figcaption>Illustration · A different drill, photographed in 2012. <a href="https://commons.wikimedia.org/wiki/File:Pneumatic_surgical_drill.jpg">Phalinn Ooi</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · resized</figcaption></figure></header><div class="invoice">
-  <div class="invoice-total"><span>Contract value</span><strong>J$31.47<span>m</span></strong></div>
-  <div><div class="bill-bars" aria-hidden="true"><i></i><i></i></div><div class="bill-values"><span>Equipment <b>J$27.27m</b></span><span>Maintenance <b>J$4.20m</b></span></div></div>
-</div>
-        <dl class="policy-steps">
-          <div><dt>What happened</dt><dd><b>8 Dec 2026</b>The Integrity Commission’s investigator concluded that the purchase fell short on value for money. He found no evidence the drill was unsuitable for surgery.</dd></div>
-          <div><dt>What it could mean <small>Analysis</small></dt><dd><b>Before bids</b>If adopted, a proposed price check would give buyers a benchmark for comparing offers.</dd></div>
-          <div><dt>What to watch next</dt><dd><b>90 days</b>The health authority and ministry were asked to respond within 90 days of receiving the report.</dd></div>
-        </dl>
-        <details class="know"><summary>How we know · Investigation and recommendations</summary><p>The report concerns a drill for Bustamante Hospital for Children. The figures above are rounded contract amounts. By 23 December 2025, the report records two payments totalling J$16.36m towards the equipment. The investigator left the conflict-of-interest question open pending further enquiries. The investigator recommended recording a market price before tender and checking delivery before payment.</p>
-        <p class="source-links"><a href="https://integrity.gov.jm/concerning-allegations-impropriety-and-procurement-irregularities-procurement-neurosurgical-drill-south-east-regional-health-authority-serha-bustamante-hospital-children">Integrity Commission publication</a> · <a href="https://integrity.gov.jm/sites/default/files/Investigation_Report_Neurosurgical_Drill_SERHA_FINAL_December_2026%20Final_0.pdf#page=69">Investigation report, chapter 7</a> · <a href="https://integrity.gov.jm/sites/default/files/Investigation_Report_Neurosurgical_Drill_SERHA_FINAL_December_2026%20Final_0.pdf#page=63">Findings and payments, chapter 6</a></p>
-        </details>
-      </article>
-      <article class="policy-story" aria-labelledby="international-policy-title">
-        <header><p class="kicker">United States and Jamaica · Law in force</p><h3 id="international-policy-title">Sending cash home from the U.S.</h3><figure class="wire" aria-label="Illustration of a remittance from the United States to Jamaica">
-<svg viewBox="0 0 400 190" role="img" aria-label="A transfer travelling between the U.S. and Jamaica">
-<defs><pattern id="paperdots" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="3" cy="3" r="1.14" fill="#fff7dc" opacity=".45"/></pattern></defs>
-<path fill="url(#paperdots)" d="M0 7H220L195 23L177 20L147 42L159 67L150 81L135 56L110 59L103 52L93 63L73 65L71 82L33 68L19 51L0 52Z M165 91L190 82L232 98L244 92L276 107L230 111L204 100Z M278 115L290 109L314 114L337 110L350 124L371 131L331 133L315 126L282 130Z"/>
-<g font-family="monospace" font-size="14" fill="#fff9e9"><text x="39" y="125">UNITED STATES</text><text x="290" y="176">JAMAICA</text></g>
-<g stroke="#f9c44f" fill="none" stroke-width="1.5"><circle r="11" cx="86" cy="54"/><circle r="10" cx="293" cy="145"/><path stroke-dasharray="4 5" d="M86 54Q258 -22 293 145"/></g>
-<g fill="#f9c44f"><circle cx="86" cy="54" r="5"/><circle cx="293" cy="145" r="5"/><circle class="wire-dot" r="6"/></g></svg>
-<figcaption>Illustration · U.S. remittances</figcaption></figure></header><div class="cash-widget"><div><label for="amount">If you send cash</label><strong id="cash-sent">US$200</strong></div><div><input id="amount" type="range" min="50" max="1000" step="50" value="200" aria-describedby="cash-foot"><small id="cash-foot">Compare with a U.S.-issued debit or credit card, where this tax is US$0. Fees and exchange costs are separate.</small></div><div><span>Tax on cash</span><output for="amount" id="cash-tax">US$2.00</output></div></div>
-        <dl class="policy-steps">
-          <div><dt>What happened</dt><dd><b>1% tax</b>A U.S. tax on qualifying cash-funded overseas transfers took effect on 1 January 2026.</dd></div>
-          <div><dt>What it could mean <small>Analysis</small></dt><dd><b>How you pay</b>A U.S.-issued debit or credit card is exempt from this tax. The provider’s fees can still vary.</dd></div>
-          <div><dt>What to watch next</dt><dd><b>Payment method</b>Bank of Jamaica reports inflows by country. Measuring the tax’s effect would also require knowing how people paid.</dd></div>
-        </dl>
-        <details class="know"><summary>How we know · Tax rules and remittance figures</summary><p>The law covers transfers funded with cash, money orders or cashier’s cheques, among other similar instruments. U.S.-issued debit and credit cards are exempt. The U.S. accounted for 68.6% of Jamaica’s September 2026 remittance inflows across payment methods.</p>
-        <p class="source-links"><a href="https://uscode.house.gov/us/usc/t26/subtitleD-chapter36-subchapterC.html">U.S. Code, section 4475</a> · <a href="https://e2gobqetsqs.exactdn.com/wp-content/uploads/2026/11/Remittance-Bulletin-September-2026_final.pdf">Bank of Jamaica’s September bulletin</a></p>
-        </details>
-      </article>
-    </section>
-    <section class="wrap civic-guide atlas-civic" id="civic-guide" aria-labelledby="civic-title">
-      <div class="civic-guide-intro">
-        <p class="kicker">Civic guide</p>
-        <h2 id="civic-title">From your constituency<br><em>to Parliament.</em></h2>
-        <p>Your MP raises national issues in the House. Your councillor represents a local division.</p>
-        <div class="service-lines">
-          <h3>Who handles what?</h3>
-          <p><strong>Jamaica Constabulary Force</strong>Call <a href="tel:119">119</a> for a crime in progress or a police emergency.</p>
-          <div class="civic-links"><a href="https://jcf.gov.jm/">Jamaica Constabulary Force</a><a href="https://jcf.gov.jm/contact/">Police contacts</a></div>
-          <p><strong>Local government</strong>For parochial roads, drains, public markets or a building application, start with your municipal corporation.</p>
-          <div class="civic-links"><a href="https://www.localgovjamaica.gov.jm/">Ministry of Local Government</a><a href="https://www.localgovjamaica.gov.jm/roles-and-functions/">Council responsibilities</a>
-            <a href="/alive/?view=roads">Explore roads in Jamaica Alive</a></div>
-        </div>
-      </div>
-      <div class="civic-index atlas-offices">
-        <article><figure class="atlas-portrait" id="pm-portrait"><span aria-hidden="true">AH</span></figure><div>
-          <h3>Prime Minister</h3><p>Andrew Holness chairs Cabinet and leads the government. The Governor-General appoints the MP who can command majority support in the House.</p>
-          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://opm.gov.jm/">Office of the Prime Minister</a><a href="https://jis.gov.jm/government/the-executive/">JIS executive guide</a><a id="pm-credit" hidden>Portrait credit</a></div></details>
-        </div></article>
-        <article><span class="office-mark" aria-hidden="true">63</span><div>
-          <h3>House of Representatives</h3><p>Voters elect one MP per constituency. The House debates laws and votes on how public money is raised and spent.</p>
-          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="#constituency-map">Find a constituency</a><a href="https://jis.gov.jm/government/members-of-parliament/">Official MP directory</a></div></details>
-        </div></article>
-        <article><span class="office-mark" aria-hidden="true">21</span><div>
-          <h3>Senate</h3><p>Senators review bills. The Governor-General appoints 13 on the Prime Minister’s advice and eight on the Opposition Leader’s advice.</p>
-          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://japarliament.gov.jm/">Jamaica Parliament</a><a href="https://jis.gov.jm/government/the-legislature/">JIS legislature guide</a></div></details>
-        </div></article>
-        <article><span class="office-mark office-local" aria-hidden="true">Local</span><div>
-          <h3>Local councils</h3><p>Voters elect councillors by division. Councillors set local policy and represent their communities in the municipal corporation.</p>
-          <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://www.localgovjamaica.gov.jm/roles-and-functions/">How councils work</a><a href="#local-elections">Council by-election results</a></div></details>
-        </div></article>
-      </div>
     </section>
     <section class="wrap register-section" id="register" aria-labelledby="register-title">
       <div class="register-panel">
@@ -556,9 +762,10 @@
       <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
       <p>An independent project by Kyle Hector</p>
       <nav aria-label="Footer navigation">
-        <a href="index.html#inside">The Book</a>
+        <a href="book.html">The Book</a>
         <a href="pulse.html">Jamaica Pulse</a>
-        <a href="index.html#jamaica-pulse">Culture</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
         <a href="politics.html">Politics</a>
       </nav>
     </div>

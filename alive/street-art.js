@@ -305,7 +305,7 @@ window.paintTown=function(stage,ui) {
    poly('#fff2df',[-34,9],[22,-18],[38,-11],[-12,12]);poly('#f59632',[0,-9],[0,-51],[-25,0]);stroke(ink,2,[0,0],[0,-55]);c.restore()
   }
  }
- const pins={health:[-315,-117],library:[-352,2],post:[115,-215],park:[0,6],market:[304,-126]};
+ const pins={taxi:[105,107],health:[-315,-117],library:[-352,2],post:[115,-215],park:[0,6],market:[304,-126]};
  let last=0,frame=0;
  function render(){
   if(!w||!h)return;
