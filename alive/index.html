@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcf5df">
+<link rel="canonical" href="https://jamaicanpsychology.kylehector.com/alive/">
+<meta name="description" content="Explore Jamaica from mountain to coast. Find a parish, check beach entrances and compare three Caribbean islands at one scale.">
+<title>Jamaica Alive · An illustrated island atlas | Jamaica Pulse</title>
+<link rel="icon" href="assets/blue-hills.svg">
+<link rel="preload" as="image" href="assets/land.webp">
+<link rel="stylesheet" href="alive.css">
+<link rel="stylesheet" href="field.css">
+<script defer src="data/map.js"></script>
+<script defer src="data/records.js"></script>
+<script defer src="data/section.js"></script>
+<script defer src="data/lens.js"></script>
+<script defer src="data/guide.js"></script>
+<script defer src="field.js"></script>
+<script defer src="alive.js"></script>
+</head>
+<body>
+<a href="#layers" class="skip">Jump to map layers</a>
+<header class="mast">
+ <a class="brand" href="https://jamaicanpsychology.kylehector.com/pulse.html" aria-label="Return to Jamaica Pulse">
+ <svg aria-hidden="true" viewBox="0 0 64 54"><path fill="#e6972a" d="M2 30a30 30 0 0160 0Z"/><g stroke="currentColor" stroke-width="4.7" fill="none"><path d="M1 36q8 -4 16 0t16 0t16 0t14 0"/><path d="M1 43q8 -4 16 0t16 0t16 0t14 0"/><path d="M1 50q8 -4 16 0t16 0t16 0t14 0"/></g></svg>
+ <span>Jamaica<br>Pulse</span></a>
+ <div class="jump">
+ <button id="find" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><span>Find a place <i>or parish</i></span><kbd>/</kbd></button>
+ <button id="ask" aria-haspopup="dialog"><b>?</b>Ask the island</button>
+ </div>
+ <div class="tools">
+ <button id="time" aria-haspopup="dialog" aria-label="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></svg><span>Day</span></button>
+ <button id="motion" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path id="motion-mark" d="M9 8v8m6-8v8"/></svg><span>Motion on</span></button>
+ <button id="info" aria-label="Map sources and credits" title="Map sources and credits" aria-haspopup="dialog">i</button>
+ </div>
+</header>
+<main>
+ <nav id="routes" aria-label="Explore the atlas">
+   <button id="journey" data-tour="0"><svg viewBox="0 0 34 23"><circle cx="24" cy="6" r="5" fill="#ea9c22" stroke="none"/><path d="M1 18 11 3 22 18ZM17 11l3-3 6 9m-19-7 4 1 3-3M1 21h14q5-3 10 0t8 0"/></svg>Mountain to coast</button>
+   <button data-open="beach" aria-haspopup="dialog"><svg viewBox="0 0 30 24"><path d="m15 10-3 10M3 9Q12-5 26 15Z" fill="#f7b869"/><path d="M1 22q6-4 14-1t13 0M9 10q3-6 9-7-1 7 1 10"/></svg>Beach access</button>
+   <button data-open="lens" aria-haspopup="dialog"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="11" fill="#98d0bd"/><ellipse cx="12.5" cy="12.5" rx="5" ry="11"/><path d="M2 12.5h21M4 6q9 4 17 0M4 19q9-4 17 0"/></svg>Caribbean Lens</button>
+ </nav>
+ <section id="scene" aria-labelledby="title">
+  <div id="waters">
+    <svg class="wake" width="100%" height="100%" aria-hidden="true"><defs><pattern id="ripple" width="219" height="115" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 22q6-4 14-1t14 0m30 61q5-3 11-1t10 0m86-24q6 2 13 0m-70-43h7m6 89h18M27 66h3m48-32h4M189 9h5m6 77h3"/><path d="M14 27h7M169 62h6"/></g></pattern></defs><path fill="url(#ripple)" d="M0 0H5000V3000H0Z"/></svg>
+    <div id="camera">
+     <div id="world">
+      <div id="terrain">
+       <img width="3072" height="1408" src="assets/land.webp" alt="" id="land">
+       <img width="3072" height="1408" alt="" id="cover" hidden>
+      </div>
+      <svg class="geo" aria-label="Map of Jamaican parishes. Use Find a place for the keyboard list." viewBox="0 0 1536 704">
+        <g id="outlines"></g><path id="park" fill-rule="evenodd"></path>
+      </svg>
+      <div id="survey" aria-hidden="true"><i></i><b>Holywell</b><b>South coast</b><span></span></div>
+      <canvas width="2304" height="1056" id="lights" aria-hidden="true"></canvas>
+      <div id="cut" hidden></div><div id="marks"></div>
+     </div>
+    </div>
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="sea-name" aria-hidden="true">Caribbean Sea</span>
+    <div class="sailer" aria-hidden="true"><svg viewBox="0 0 62 65"><path fill="#fbefd6" d="M9 58L0 64l26-3z" opacity=".6"/><path fill="#172e39" d="M6 48h51l-12 9H14z"/><path fill="#ce5d43" d="M9 52h43l-6 3H12z"/><path stroke="#233a41" stroke-width="2" d="M32 49V2"/><path fill="#fff4db" d="M30 5Q14 19 6 44h24zM35 14v30h20Z"/><path fill="#efab42" d="M10 35l20-13v6L7 41zM32 1l13 4-13 4z"/></svg></div>
+    <div id="cover-title"><div class="kicker"><span></span> Interactive atlas · Pilot</div><h1 id="title">Jamaica <em>Alive</em></h1>
+      <p id="hint">Choose a landmark or explore a parish.</p>
+    </div>
+    <div class="compass" aria-hidden="true">N<svg viewBox="-40 -40 80 80"><circle r="26" fill="none" stroke="currentColor" stroke-width="1"/><path d="M-28 0H28M0 28V-28M-17-17L17 17M-17 17L17-17" stroke="currentColor"/><path fill="currentColor" d="M0-39L6-6 33 0 6 6 0 39 -6 6 -33 0 -6 -6Z"/><path fill="#c65634" d="M0 0L0 -39 6-6Z"/><path fill="#1c4b51" d="M0 0L0 39 -6 6ZM0 0L33 0 6 6ZM0 0L-33 0 -6 -6Z"/></svg></div>
+    <button id="bird-pin" data-special="bird" hidden><img alt="" src="assets/doctor-bird.svg"><span>Doctor bird</span></button>
+    <div id="field-label" hidden></div><div id="map-key"></div>
+    <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Whole island" title="Whole island"><svg viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6M2 15v6h6m8 0h6v-6M6 13l3-4 9 4-3 2-4-1-3 1Z"/></svg></button></div>
+    <span id="locator" hidden></span>
+  </div>
+  <aside id="detail" aria-label="Selected story" hidden><button id="close-story" aria-label="Close story">×</button><div id="content"></div></aside>
+ </section>
+ <nav id="layers" aria-label="Map layers">
+   <button data-layer="land" aria-pressed="true"><img src="assets/blue-hills.svg" alt=""><span>Land &amp; Water</span></button>
+   <button data-layer="living" aria-pressed="false"><img src="assets/doctor-bird.svg" alt=""><span>Living Jamaica</span></button>
+   <button data-layer="protect" aria-pressed="false"><img src="assets/beach.svg" alt=""><span>Places We Protect</span></button>
+   <button data-layer="live" aria-pressed="false"><img src="assets/hospital.svg" alt=""><span>How We Live</span></button>
+   <button data-layer="change" aria-pressed="false"><img src="assets/build.svg" alt=""><span>What’s Changing</span></button>
+ </nav>
+</main>
+<footer><span>Jamaica time · <time id="jamaica"></time> · Illustrative sky &amp; motion</span><span>3 place stories · Partial coverage</span><button data-open="info">Sources &amp; map credits</button><span class="geocredits"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
+<dialog id="sheet" aria-labelledby="sheet-name">
+ <header><h2 id="sheet-name"></h2><button id="dismiss" aria-label="Close">×</button></header>
+ <div id="sheet-content"></div>
+</dialog>
+<div id="status" role="status" class="sr"></div>
+<noscript>Turn on JavaScript to use this map. <a href="https://jamaicanpsychology.kylehector.com/pulse.html">Read Jamaica Pulse</a></noscript>
+</body>
+</html>

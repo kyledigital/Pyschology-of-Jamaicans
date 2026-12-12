@@ -42,6 +42,9 @@
     const readout = root.querySelector('[data-number]');
     const select = root.querySelector('[data-month]');
     const buttons = [...root.querySelectorAll('[data-measure]')];
+    const scrub=root.querySelector('[data-scrub]') || document.createElement('input');
+    scrub.max=points.length-1;
+    let previousMeasure='';
     const table = root.querySelector('[data-price-rows]');
     let measure = 'index';
     let selected = points.length - 1;
@@ -81,6 +84,9 @@
       readout.classList.toggle('unavailable-reading', !Number.isFinite(value));
       root.querySelector('[data-unit]').textContent = isIndex ? 'Index points · ' + data.base : 'Change from the previous month';
       select.value = selected;
+      scrub.value=selected;
+      scrub.setAttribute('aria-valuetext',announcement);
+      scrub.style.setProperty('--progress',selected/Math.max(points.length-1,1)*100+'%');
       for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.measure === measure));
       const width = svg.clientWidth || 600;
       const height = svg.clientHeight || 230;
@@ -114,6 +120,7 @@
         const tickLabel = shortMonth.format(date) + ' ’' + String(date.getUTCFullYear()).slice(2);
         nodes.push(svgNode('text', {x:x(i), y:height-7, 'text-anchor':'middle', class:'chart-axis'}, tickLabel));
       }
+      nodes.push(svgNode('line',{x1:x(selected),x2:x(selected),y1:top,y2:bottom,class:'scrub-line'}));
       if (isIndex) {
         let path = '';
         let startsSegment = true;
@@ -133,6 +140,18 @@
         });
       }
       svg.replaceChildren(...nodes);
+      if(previousMeasure!==measure && svg.clientWidth && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+        const line=svg.querySelector('.chart-line');
+        if(line){
+          const length=line.getTotalLength();
+          line.animate([{strokeDasharray:length+'px',strokeDashoffset:length},{strokeDasharray:length+'px',strokeDashoffset:0}],{duration:800,easing:'ease-out'});
+        }
+        svg.querySelectorAll('.chart-bar').forEach((bar,i)=>{
+          bar.style.transformOrigin='center '+y(0)+'px';
+          bar.animate([{transform:'scaleY(.02)'},{transform:'scaleY(1)'}],{duration:340,delay:i*24,fill:'backwards',easing:'ease-out'});
+        });
+        previousMeasure=measure;
+      }
     }
     root.querySelector('[data-plot-area]').hidden = false;
     root.querySelector('[data-measures]').hidden = false;
@@ -140,15 +159,23 @@
     fallback.hidden = true;
     select.addEventListener('change', () => { selected = Number(select.value); render(); });
     for (const button of buttons) button.addEventListener('click', () => { measure = button.dataset.measure; render(); });
-    svg.addEventListener('click', event => {
+    const setPosition=event=>{
       if (!plotWidth) return;
-      const distance = event.clientX - svg.getBoundingClientRect().left - plotLeft;
-      selected = Math.max(0, Math.min(points.length - 1, Math.round(distance / plotWidth * (points.length - 1))));
-      render();
-    });
-    if ('ResizeObserver' in window) new ResizeObserver(render).observe(svg);
+      const distance=event.clientX-svg.getBoundingClientRect().left-plotLeft;
+      const n=Math.max(0,Math.min(points.length-1, Math.round(distance/plotWidth*(points.length-1))));
+      if(n!==selected){selected=n;render()}
+    };
+    scrub.addEventListener('input',()=>{selected=Number(scrub.value);render()});
+    svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;svg.setPointerCapture(e.pointerId);setPosition(e)});
+    svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))setPosition(e)});
+    svg.addEventListener('click',setPosition);
+    let size='';
+    if ('ResizeObserver' in window) new ResizeObserver(()=>{
+      const current=svg.clientWidth+','+svg.clientHeight;
+      if(size!==current){size=current;render()}
+    }).observe(svg);
     else window.addEventListener('resize', render);
-    render();
+    size=svg.clientWidth+','+svg.clientHeight;render();
   }
 
   const tabs = document.getElementById('evidence-switch');

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 368" role="img" aria-labelledby="birdTitle birdNote">
+<title id="birdTitle">The doctor bird</title>
+<desc id="birdNote">An illustrated male red-billed streamertail, its two long, dark tail feathers trailing behind a green body.</desc>
+<defs>
+ <linearGradient id="mantle" x1="0" x2="1" y1=".45" y2=".7"><stop stop-color="#114847"/><stop offset=".43" stop-color="#267965"/><stop offset=".79" stop-color="#85af39"/><stop offset="1" stop-color="#e6cd4d"/></linearGradient>
+ <linearGradient id="wing" x1="1" x2=".2" y1=".3" y2=".7"><stop stop-color="#17383b"/><stop offset=".63" stop-color="#3f5452"/><stop offset="1" stop-color="#947947"/></linearGradient>
+ <linearGradient id="lapis" x1=".4" x2="1" y1="0" y2=".65"><stop stop-color="#141f28"/><stop offset=".58" stop-color="#1c3839"/><stop offset="1" stop-color="#142832"/></linearGradient>
+ <pattern id="ink" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 4L4-1M0 8L8 0" stroke="#121f23" stroke-width=".95"/></pattern>
+ <pattern id="throat" width="14" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0Q7 11 14 0M-7 6Q0 17 7 6M7 6Q14 17 21 6" stroke="#163c32" fill="none" stroke-width="2.1"/></pattern>
+</defs>
+<path fill="#ffedbe" stroke="#ffedbe" stroke-width="7" stroke-linejoin="round" opacity=".96" d="M495 99Q449 87 384 92Q363 45 319 71Q308 82 285 82L296 87L274 90Q256 27 229 4L231 25L227 22L232 43L227 40L248 95Q191 36 48 9Q67 33 89 47L78 47Q95 66 117 78L110 79Q125 92 152 105L144 107Q164 126 190 131L184 135Q201 147 225 149L221 155L234 158Q219 181 204 193C164 206 87 180 29 252Q8 277 5 314C44 278 54 212 159 217L130 238L142 237L126 247L143 246L136 253L155 248L150 250L119 262C76 279 28 303 15 346Q14 354 20 354C52 342 62 310 81 294C127 255 190 264 233 224L239 225L263 210L284 206L299 198Q353 183 358 146Q376 128 379 105Q439 96 495 99Z"/>
+<g stroke="#14272d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<!-- Far wing -->
+<path fill="url(#wing)" d="M282 141Q246 97 227 40L232 43L227 22L231 25L229 4C252 16 287 57 302 92Q307 112 282 141Z"/>
+<path fill="none" stroke="#d7ae63" stroke-width="1.7" d="M234 12L289 92M235 35L277 99M237 55L267 99"/>
+<!-- Long tail feathers -->
+<path fill="url(#lapis)" d="M238 184C203 264 127 255 81 294C62 310 52 342 20 354Q14 354 15 346C28 303 76 279 119 262C157 248 171 223 205 194Z"/>
+<path d="M223 200C168 264 116 252 62 299Q35 323 22 344" stroke="#61968e" fill="none" stroke-width="2.5"/>
+<path fill="url(#lapis)" d="M227 179C168 222 94 173 29 252Q8 277 5 314C44 278 57 214 147 218Q202 216 226 202Z"/>
+<path fill="none" stroke="#77b9aa" stroke-width="2.5" d="M198 201C145 215 65 184 13 299"/>
+<path fill="none" stroke="#dcbd62" stroke-width="1.3" d="M69 224Q101 203 146 210M107 275Q154 262 180 239M22 335L43 313"/>
+<!-- Shorter tail and rump -->
+<path fill="#183636" d="M253 188Q183 196 130 238L142 237L126 247L143 246L136 253L167 245L160 253Q205 248 241 212Z"/>
+<path stroke="#54766d" fill="none" stroke-width="2" d="M214 207L144 233M216 210L149 241M220 212L159 244M225 214L171 249"/>
+<path fill="#234e40" d="M213 190Q180 199 154 217L169 216L164 221L190 220L179 228L213 220L241 197Z"/>
+<!-- Body -->
+<path fill="url(#mantle)" d="M188 210Q198 203 214 184Q245 136 287 118Q299 115 302 101L322 88L378 106Q375 131 358 146Q353 183 300 198Q263 210 239 225L228 223L213 228L219 219L196 223L204 216Z"/>
+<path fill="#15846b" stroke="none" d="M209 210Q264 125 312 123Q304 152 302 174Q266 182 209 210Z"/>
+<path fill="#0d4942" stroke="none" d="M198 216Q232 197 257 180L294 136Q265 197 239 205L247 195Z"/>
+<path fill="url(#throat)" stroke="none" opacity=".69" d="M310 105L371 106Q371 124 352 146Q351 180 293 195L241 219Q282 174 310 105Z"/>
+<g fill="none" stroke="#f0de70" stroke-width="2">
+<path d="M311 151l1 6 6-2M322 145l2 6 7-2M316 164l2 5 6-2M303 163l1 4 6-1M334 152l1 5 6-2M296 176l2 4 6-1M333 135l1 6 6-1M290 187l1 2 4-1"/>
+</g>
+<path fill="#f4dfae" stroke="none" d="M244 219L251 210L253 213L260 205L262 208L275 203Q256 211 247 219Z"/>
+<!-- Head and swept black crest -->
+<path fill="url(#mantle)" d="M299 106Q295 80 327 66Q361 49 384 93L379 104Q379 122 360 135L340 132L333 139L313 133L306 139L300 130L289 133L293 121L281 119Z"/>
+<path fill="#14252b" d="M384 96L363 95Q340 108 317 101Q311 107 291 110L302 103Q279 107 264 100L282 97L267 90L296 87L285 82Q309 82 315 73Q352 43 377 77Z"/>
+<path fill="none" stroke="#4f7470" stroke-width="2" d="M303 94Q321 91 337 76M292 101L310 98M325 74Q343 61 358 69M363 73Q372 78 375 87"/>
+<path fill="#10282a" stroke="none" d="M318 106L338 97L359 101L335 115L341 108L316 114Z"/>
+<path d="M327 108L342 101" fill="none" stroke="#ffe7ae" stroke-width="3"/>
+<path d="M353 109Q364 110 375 104M349 116L365 113M347 123L356 122M309 111L299 117" fill="none" stroke="#e7d958" stroke-width="2"/>
+<circle fill="#e4ba63" stroke="#111d22" stroke-width="3.5" cx="350" cy="91" r="10.6"/>
+<circle fill="#0c1b23" stroke="none" cx="350" cy="91" r="8.9"/>
+<circle fill="#fff8e5" stroke="none" cx="353" cy="87.5" r="3.3"/>
+<!-- Scarlet bill, black tip -->
+<path fill="#ef523a" d="M369 91Q449 87 495 99Q439 96 372 105L377 99Z"/>
+<path d="M471 95L495 99L472 98Z" fill="#13282f"/>
+<path fill="none" stroke-width="1.7" d="M378 99Q434 93 480 97"/>
+<path fill="none" stroke="#ffc479" stroke-width="1.6" d="M383 93Q411 91 437 93"/>
+<!-- Near wing with overlapping flight feathers -->
+<path fill="url(#wing)" d="M287 136Q267 106 226 75Q178 34 48 9Q67 33 89 47L78 47Q95 66 117 78L110 79Q125 92 152 105L144 107Q164 126 190 131L184 135Q201 147 225 149L221 155Q252 165 287 136Z"/>
+<path fill="url(#ink)" stroke="none" opacity=".48" d="M49 9Q237 50 277 131Q110 63 49 9"/>
+<g fill="none" stroke-width="3">
+<path d="M244 109Q144 51 88 46M238 117Q156 97 114 77M235 123Q172 114 149 104M236 133L188 131M247 140L223 150M252 116Q169 45 54 13"/>
+</g>
+<g fill="none" stroke="#e4bd78" stroke-width="2.1">
+<path d="M70 22Q151 39 191 68M94 48Q153 57 206 92M103 63Q151 79 191 96M131 84Q169 98 199 108M153 109L207 121M194 135L217 140M131 35Q178 45 212 71"/>
+</g>
+<path fill="#265650" d="M283 127L230 81L233 90L181 65Q193 83 217 95L193 91Q205 105 228 113L209 114L235 128L221 131Q244 135 261 151Q280 152 289 141Z"/>
+<path fill="#338964" stroke-width="2" d="M293 137Q272 111 221 90L246 110L223 102Q245 124 259 127L241 124Q254 135 276 148L268 147Q283 158 295 148Z"/>
+<path fill="none" stroke="#cee171" stroke-width="2" d="M269 118l11 9M258 119l14 9M264 129l10 7M276 132l10 8M244 110l8 5M235 133l14 4M218 111L241 121"/>
+<path fill="none" stroke="#87d49e" stroke-width="2" d="M296 124L289 119M300 123l9 6M312 115l9 3M318 122l8 4M280 155l-15 6M275 166l-21 10M253 184l-13 9M239 200l-19 11"/>
+<!-- Feet tucked against the belly -->
+<path fill="#16292b" d="M262 209L275 201L273 205L286 201L284 205L274 209Q269 213 262 209Z"/>
+</g>
+</svg>

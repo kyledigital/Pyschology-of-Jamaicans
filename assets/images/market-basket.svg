@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#10142a" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#10142a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ink" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <circle cx="1.5" cy="1.5" r=".9" fill="#341e29"/>
+    </pattern>
+    <pattern id="scrape" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M1 0v6" stroke="#301e2b" stroke-width="1.6"/>
+    </pattern>
+    <path id="leaf" d="M0 0Q-23-14-26-37L-20-34Q-32-51-26-67L-20-63Q-28-79-14-97L-10-93L0-111Q16-102 19-89L15-88Q27-80 27-64L21-66Q28-53 22-38L17-43Q18-21 0 0Z"/>
+    <g id="callaloo">
+      <use href="#leaf" fill="currentColor" stroke="#182634" stroke-width="3"/>
+      <path d="M0-2Q-23-14-26-36L-20-34Q-30-51-26-66L-20-62Q-27-79-14-96L-10-92L0-110Q-8-64 0-2" fill="#c6d959" opacity=".67"/>
+      <use href="#leaf" fill="url(#ink)" opacity=".45"/>
+      <path d="M2 7Q-7-55 0-98M-2-29L-19-50M-3-57L-18-77M-2-72L10-88M-2-44L17-66M0-24L11-39" stroke="#eff19e" stroke-width="2.7"/>
+    </g>
+    <clipPath id="shell">
+      <path d="M21 126Q28 180 68 220Q154 251 232 217Q262 178 278 124Q150 157 21 126Z"/>
+    </clipPath>
+    <path id="cane" d="M20 138Q148 176 280 136" pathLength="22"/>
+    <g id="weave">
+      <use href="#cane" stroke="#703518" stroke-width="11"/>
+      <use href="#cane" stroke="#df8d36" stroke-width="9" stroke-dasharray=".83 1.17"/>
+      <use href="#cane" y="-2" stroke="#ffda77" stroke-width="3" stroke-dasharray=".82 1.18"/>
+      <use href="#cane" y="12" stroke="#703518" stroke-width="11"/>
+      <use href="#cane" y="12" stroke="#f4ab46" stroke-width="9" stroke-dasharray=".83 1.17" stroke-dashoffset="1"/>
+      <use href="#cane" y="10" stroke="#ffe092" stroke-width="3" stroke-dasharray=".81 1.19" stroke-dashoffset="1"/>
+    </g>
+  </defs>
+  <ellipse cx="156" cy="227" rx="134" ry="23" fill="url(#shade)"/>
+  <ellipse cx="150" cy="123" rx="132" ry="27" fill="#54291e" stroke="#eba748" stroke-width="9"/>
+  <use href="#callaloo" transform="translate(124 115) rotate(-20) scale(1.08)" color="#448a55"/>
+  <use href="#callaloo" transform="translate(129 113) rotate(19) scale(.94)" color="#73ae43"/>
+  <use href="#callaloo" transform="translate(177 134) rotate(-3) scale(.7 .88)" color="#337656"/>
+  <!-- Carrot and its green crown -->
+  <path fill="#a9cf51" stroke="#1e3440" stroke-width="2.3" d="M225 69Q203 35 215 10L224 19L227 7L233 16L231 37L246 13L247 21L271 5L269 17L281 16L267 32L255 33L238 52L269 38L265 46L294 39L286 52L290 56L266 65L253 60L232 71Z"/>
+  <path stroke="#327351" stroke-width="3" d="M229 68L224 31M230 65L255 29M232 64L270 52"/>
+  <path d="M153 151Q162 108 206 55Q217 45 236 58Q255 71 245 83Q223 108 164 154Z" fill="#ff8736" stroke="#301f29" stroke-width="3.5"/>
+  <path d="M243 65Q250 75 243 83L166 151L225 76Z" fill="#d44225"/>
+  <path d="M214 56Q188 77 165 131Q185 95 225 57Z" fill="#ffca61"/>
+  <path d="M203 62L213 70M210 72L202 66M237 90L218 79M207 110L197 104M182 90L193 98" stroke="#8c391f" stroke-width="2.6"/>
+  <!-- A hand of ripe bananas -->
+  <path d="M132 118C100 118 83 92 76 54L73 28L64 26L57 44Q43 116 105 132L132 131Z" fill="#f4ad20" stroke="#2b252a" stroke-width="3"/>
+  <path d="M66 48Q61 101 113 125Q78 95 73 52Z" fill="#ffe865"/>
+  <path d="M124 132Q36 142 27 51L30 34L39 33L47 54Q70 110 125 111Z" fill="#fed233" stroke="#34222a" stroke-width="3"/>
+  <path d="M34 52Q58 108 109 117Q50 113 34 52Z" fill="#fff28f"/>
+  <path d="M107 124Q34 104 33 67Q37 112 81 129Z" fill="url(#ink)" opacity=".8"/>
+  <path d="M116 129Q51 128 19 78L12 64L4 68L7 89Q33 154 114 148Z" fill="#ffc72d" stroke="#352227" stroke-width="3"/>
+  <path d="M16 84Q54 130 101 130Q48 135 16 84Z" fill="#ffef93"/>
+  <path d="M18 97Q52 141 106 139L102 147L55 140Z" fill="#d58320"/>
+  <path stroke="#493129" stroke-width="4" d="M5 74L14 70M30 45L41 42M62 36L74 39M40 109l1 1M54 93l1 1M72 79v1"/>
+  <!-- Cut pear -->
+  <g transform="rotate(22 233 113)">
+    <path d="M217 84Q218 61 240 61Q262 60 260 85C259 104 279 110 279 132C278 179 194 173 197 126Q198 114 207 103Q216 94 217 84Z" fill="#619240" stroke="#172833" stroke-width="3.6"/>
+    <path d="M224 85Q226 65 240 68Q256 68 253 88C250 105 272 114 271 130C269 166 200 161 204 127C207 110 221 111 224 85Z" fill="#dfeb85"/>
+    <path d="M233 73Q227 99 217 114Q233 103 239 73Z" fill="#fff5ae"/>
+    <ellipse cx="238" cy="126" rx="19" ry="20" fill="#712915" stroke="#fbcd58" stroke-width="4"/>
+    <path d="M220 128Q221 105 241 108Q250 114 238 121Z" fill="#c56532"/>
+    <path d="M224 119L231 112" stroke="#ffe0a2" stroke-width="3"/>
+  </g>
+  <!-- Ruffled Scotch bonnet, partly behind the rim -->
+  <path d="M87 143Q66 134 76 117Q71 96 96 91Q104 69 128 76Q153 69 167 92Q193 93 190 117Q205 140 177 151L102 157Z" fill="#fc492c" stroke="#382029" stroke-width="3.6"/>
+  <path d="M77 119Q83 131 98 130Q95 116 112 98Q94 130 125 139Q134 144 146 138Q156 125 152 108Q162 121 157 136Q181 138 189 114Q201 143 175 150L102 154L80 144Z" fill="#a92226"/>
+  <path d="M85 118Q82 98 100 98L94 111ZM109 91Q116 80 129 86L114 96ZM159 96Q172 95 176 107L163 104Z" fill="#ffac67"/>
+  <path d="M107 120Q115 138 152 130L179 118L187 138L102 150Z" fill="url(#ink)" opacity=".65"/>
+  <path d="M136 87Q133 68 114 55L117 50Q139 58 140 83L154 79L148 88Q158 91 160 97L139 93L123 102L126 94L111 96L123 87Z" fill="#75ad36" stroke="#25302b" stroke-width="2.4"/>
+  <!-- Plaited cane -->
+  <g clip-path="url(#shell)">
+    <path d="M12 120H290V240H12Z" fill="#c97c36"/>
+    <use href="#weave"/>
+    <use href="#weave" y="24"/>
+    <use href="#weave" y="48"/>
+    <use href="#weave" y="72"/>
+    <path d="M13 130L55 123Q59 190 115 235H26ZM223 239Q256 193 260 121L294 108L286 241Z" fill="#68261c" opacity=".39"/>
+    <path d="M8 130L70 142Q62 185 131 239H39ZM203 247Q241 203 244 123L294 108L286 241Z" fill="url(#scrape)" opacity=".51"/>
+    <path d="M19 124Q160 164 280 121" stroke="#5c281e" stroke-width="27" opacity=".61"/>
+  </g>
+  <path d="M21 126Q28 180 68 220Q154 251 232 217Q262 178 278 124" stroke="#322029" stroke-width="4"/>
+  <path d="M68 218Q157 246 232 215" stroke="#9c4c22" stroke-width="8"/>
+  <path d="M70 216Q155 242 228 214" stroke="#f3bb5f" stroke-width="3.4"/>
+  <path d="M20 122Q148 160 278 120" stroke="#34232b" stroke-width="20"/>
+  <path d="M20 122Q148 160 278 120" stroke="#eba042" stroke-width="14"/>
+  <path d="M20 119Q148 157 278 117" stroke="#ffe091" stroke-width="6"/>
+  <path d="M20 122Q148 160 278 120" stroke="url(#scrape)" stroke-width="14" opacity=".75"/>
+  <path d="M36 120L31 131M60 126L56 138M88 131L85 143M116 133L114 146M146 134L145 147M176 134L178 146M207 130L210 143M235 125L239 138M259 119L263 132" stroke="#7d401e" stroke-width="4"/>
+</svg>
