@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-11T21:17:49-05:00",
+   "at": "2026-12-11T21:19:08-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 20
+   "added": 0
   }
  ],
  "letters": [
