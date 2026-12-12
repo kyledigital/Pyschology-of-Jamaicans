@@ -8,7 +8,7 @@ button:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{
 .frame{border:6px solid var(--ink);background:var(--ink);box-shadow:6px 7px 0 #d95231}
 #street{height:clamp(440px,min(48vw,100svh - 246px),755px);position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;background:#55bede}
 #race,.poster,#raceInfo,#panel{position:absolute;inset:0;width:100%;height:100%}
-#race{display:block;touch-action:pan-y}
+#race{display:block;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #race:focus-visible{outline-offset:-3px}
 .poster,#raceInfo{pointer-events:none}
 .poster button,#raceInfo button{pointer-events:auto}
@@ -51,7 +51,7 @@ h1 em{color:var(--yellow);font-style:normal}
 #left{border-left:1px solid #866e8c;padding-left:.6em}
 #guide{float:right;background:var(--yellow);color:var(--ink);padding:7px 12px;font-size:.95rem}
 #guide b{color:inherit}
-#payout{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%) rotate(-3deg);font:900 clamp(26px,4cqw,52px)/1 ANHead,sans-serif;text-transform:uppercase;color:#ffe43e;text-shadow:2px 3px var(--ink);-webkit-text-stroke:.11em var(--ink);paint-order:stroke fill;white-space:nowrap}
+
 #panel{display:grid;place-items:center;background:#261733a6;overflow-y:auto;padding:12px}
 .receipt{width:min(435px,100%);padding:clamp(15px,2.6cqw,38px);background:var(--cream);color:var(--ink);box-shadow:6px 6px var(--ink);text-align:center;border-top:8px solid var(--yellow)}
 #head{font-size:clamp(40px,6cqw,70px);margin:6px 0 14px}
@@ -62,6 +62,50 @@ h1 em{color:var(--yellow);font-style:normal}
 #back{font-size:.9rem;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .radio{display:flex;align-items:center;gap:16px;color:var(--cream);padding:0 12px;min-height:51px}
 .radio #name{color:var(--yellow)}
+#message,#checkpoint{display:flex;align-items:center;gap:.75rem;flex:1;min-width:0}
+#checkpoint{font-size:15px;font-weight:900;color:var(--sky)}
+#call{min-width:0;text-wrap:pretty}
+.drive-choice{display:flex;align-items:center;gap:2px;flex:none}
+.drive-choice button{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--cream);text-transform:uppercase;font:900 18px/1 ANHead,sans-serif;letter-spacing:.03em;padding:0 11px;min-width:48px;min-height:44px;background:linear-gradient(#483958,#483958) center/100% 80% no-repeat}
+.drive-choice button[aria-pressed="true"]{color:var(--ink);background-image:linear-gradient(var(--sky),#48d8c1)}
+.drive-choice button:focus-visible{outline-color:var(--yellow);outline-offset:0}
+#raceInfo:has(.hot) .odometer{color:#ffad94}
+#controls.using-stick #stick{grid-column:1/3;position:relative;align-self:stretch;isolation:isolate;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:repeating-linear-gradient(-48deg,#fbdfab0b 0 1px,transparent 1px 5px),#3b2d4d;box-shadow:0 4px #100a21;display:flex;align-items:center;justify-content:center}
+#stick:before{content:"";position:absolute;inset:3px;border:1px solid #847599;pointer-events:none}
+#stick .stick-rail{width:min(72%,162px);height:14px;border-radius:10px;box-shadow:inset 0 3px 2px #090418,0 1px #fcdc9e66;background:#211831}
+#controls #stick button{position:absolute;top:0;left:0;bottom:0;width:50%;justify-content:flex-start;align-items:center;padding:0 clamp(7px,2.7cqw,22px);font:900 1.25rem/1 ANHead,sans-serif;color:var(--cream);background:none;box-shadow:none;flex-direction:row;transform:none;min-height:0}
+#controls #stick [data-pad=right]{right:0;left:auto;justify-content:flex-end}
+#knob{pointer-events:none;position:absolute;z-index:1;width:42px;height:42px;background:radial-gradient(ellipse at 36% 24%,#fff7c9 0 5%,#ff9873 7%,#ff5c39 23%,#e63228 55%,#8d1625 79%);box-shadow:inset 1px 1px #ffd09c,inset -1px -3px #771f2d,0 3px 0 2px var(--ink),0 3px 0 4px #8d7d95,0 5px 7px 5px #12081f7d;border-radius:50%;transition:transform .16s cubic-bezier(.14,.7,.26,1.45)}
+#stick.moving{cursor:grabbing}
+#stick.moving #knob,html.quiet #knob{transition:none}
+#controls.using-stick [data-key=brake]{border-left:1px solid var(--ink)}
+#controls.using-stick{grid-template-columns:repeat(5,1fr)}
+#controls button[data-key].active{filter:brightness(.84)}
+#controls button[data-key=boost].active{background:#ffed80}
+@media(max-width:850px),(max-height:565px){
+ #cab .radio{gap:6px;padding-inline:6px;padding-block:0}
+ #message #name{display:none}
+ #message,#checkpoint{font-size:clamp(12px,3.4vw,14px);gap:6px}
+ .drive-choice button{font-size:16px;padding-inline:6px;min-width:44px}
+ .drive-choice svg{width:15px}
+ #cab .radio #sound{min-width:40px;width:40px;padding:0;position:relative;display:grid;place-items:center}
+ #sound span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #sound:before{content:"";background:var(--sky);width:13px;height:19px;clip-path:polygon(0 32%,35% 32%,100% 0,100% 100%,35% 68%,0 68%);transform:translateX(-5px)}
+ #sound:after{content:"";position:absolute;left:53%;width:7px;height:12px;border:solid var(--sky);border-width:0 2px 0 0;border-radius:50%;box-shadow:4px 0 var(--ink),6px 0 var(--sky)}
+ #sound[aria-pressed=false]:after{width:2px;height:23px;box-shadow:0 0 0 2px var(--ink);background:#ff937b;border:0;border-radius:0;transform:rotate(40deg)}
+ #limit{font-size:17px;flex:none}
+}
+@media(max-height:565px) and (orientation:landscape){
+ .drive-choice button{min-height:38px}
+ #knob{width:35px;height:35px}
+ #limit{font-size:15px}
+}
+@media(max-width:360px){
+ #cab .radio{gap:4px}
+ .drive-choice svg{display:none}
+ #controls #stick button{padding-inline:7px}
+}
+
 #call{font-weight:680}
 #sound{color:var(--sky);margin-left:auto;white-space:nowrap;font-size:13px;min-height:44px}
 #controls{display:grid;grid-template-columns:1fr 1fr .83fr 1fr 1fr;gap:8px;padding-bottom:4px}
@@ -115,7 +159,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-betw
  .launch button{min-height:33px;font-size:.85rem;padding:4px 9px}
  .dash{min-height:37px;padding:2px 12px}.dash strong{font-size:1.1rem}.dash small{font-size:.55rem}
  #pause{height:33px}#seats{height:15px}.speed,#guide{margin:4px;padding:3px 6px}
- #payout{top:40%;font-size:23px}
+
  .radio{min-height:36px;padding-block:0;font-size:.83rem}#sound{min-height:34px}
  #controls button{min-height:38px;flex-direction:row}#controls b{font-size:1.1rem}
  .receipt{padding:10px}#head{font-size:1.55rem;margin:2px 0}#summary{font-size:.75rem}
@@ -142,10 +186,10 @@ footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-betw
 #runStats{position:absolute;top:57px;right:0;background:var(--ink);color:var(--cream);font:700 11px/1.15 monospace;padding:6px 8px;letter-spacing:.035em}
 #speed.hot{color:#ff7856}
 .odometer{min-width:52px}
-#checkpoint{position:absolute;inset:auto auto 16px 16px;display:flex;align-items:center;gap:.52em;padding:5px 11px 5px 6px;background:var(--ink);color:var(--sky);font-size:15px;font-weight:900}
+
 #checkpoint.slow{color:#ffae88}
 #limit{background:white;border:.16em solid #e53932;border-radius:50%;color:var(--ink);display:grid;place-items:center;font:900 1.45em/1 ANHead;width:2em;height:2em}
-#payout.fine{color:#ff8760}
+
 body .receipt{padding:16px clamp(12px,3cqw,30px);align-self:safe center}
 .receipt #head{font-size:clamp(35px,5cqw,50px);margin:3px 0 12px}
 .receipt .primary{font-size:1.35rem;padding-inline:12px;margin-right:0}
@@ -168,7 +212,7 @@ body .receipt{padding:16px clamp(12px,3cqw,30px);align-self:safe center}
  .dash small{font-size:.59rem}
  .odometer{min-width:31px}
  .tank{width:19%}
- #checkpoint{inset:auto auto auto 7px;top:107px;font-size:12px}
+
  #guide{font-size:11px}
  #summary{font-size:.84rem}
 }
@@ -179,12 +223,12 @@ body .receipt{padding:16px clamp(12px,3cqw,30px);align-self:safe center}
  .dash strong{font-size:1.24rem}
  .brand{top:65px}
  #guide b{font-size:14px}
- #checkpoint{top:99px}
- #payout{top:41%}
+
+
 }
 @media(max-height:565px) and (orientation:landscape){
  .brand{top:3%}
- #checkpoint{top:auto;bottom:8px;left:8px;font-size:11px}
+
  .receipt #head{font-size:28px}
  #summary>div{padding:1px 0}
 }
@@ -249,7 +293,7 @@ body .receipt{padding:16px clamp(12px,3cqw,30px);align-self:safe center}
  .brand h1{font-size:11.5svh}.route{padding:.18em .65em}
  .launch button{min-height:34px}
  .launch{bottom:3%}
- #payout{font-size:19px;top:36%}
+
  #guide,.speed{font-size:10px}#rank,#guide b{font-size:15px}
  #dispatch button{min-width:90px;padding:2px 4px}
 }
@@ -282,4 +326,9 @@ body .receipt{padding:16px clamp(12px,3cqw,30px);align-self:safe center}
  .brand{top:2%}
  .brand h1{font-size:9.6svh}
  .dash{padding-block:0}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #seats i{height:7px;width:13px}
+ #seats i:before{top:-8px;width:7px;height:7px}
+ #seats{height:15px}
 }

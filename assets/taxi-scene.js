@@ -375,17 +375,77 @@ window.TaxiScene=function(canvas){
    })
   }
  }
- function marker(r,t){
-  const e=r.event;
-  if(!e||e.z-r.z>132)return;
-  const p=section(e.z)((e.lane||0)*laneWidth,2.66);
-  const text={pick:'+'+e.n+' RIDER'+(e.n===1?'':'S'),gas:'GAS · J$210',link:'LINK ROAD',stop:'ONE STOP',finish:'FINISH'}[e.type];
-  const size=clamp(p.s*.6,compact?14:17,compact?22:30);
-  const w=(1.25+text.length*.49)*size;
-  const x=clamp(p.x,w*.5+5,W-w*.5-5),y=max(H<240?88:H<340?94:155,p.y-6+sin(t*2)*2);
-  c.save();c.translate(x,y);
-  shape(ink,-w*.5,-size*1.5,w*.5,-size*1.5,w*.5,0,9,0,0,9,-9,0,-w*.5,0);
-  box(signs[e.type],3-w/2,3-size*1.5,w-6,size*1.5-6);label(text,0,-size*.4,size,ink);
+ // Paint warnings on the road itself. The broken ring, cracks and rumble
+ // strips use the road camera and vanish behind traffic and hill crests.
+ const rim=[[-.97,.4],[-.7,.89],[-.3,.79],[.08,1],[.76,.76],[.81,.39],
+  [1,.11],[.88,-.65],[.52,-.8],[.27,-1],[-.46,-.94],[-.86,-.55],[-.75,-.28],[-1,-.06]];
+ function potholes(r,add){
+  for(const h of r.holes||[]){
+   const d=h.z-r.z;
+   if(d< -2||d>120)continue;
+   const m=h.lane*laneWidth;
+   for(let j=0;j<4;j++){
+    const z=h.z-6-j*5;
+    if(z<r.z-2)break;
+    add(max(r.z-1.3,z-.95),()=>{
+     const back=section(z-.95),front=section(z+.95);
+     for(const side of [-1,1]){
+      const x=m+side*1.1;
+      poly(ink,back(x-.36),back(x+.36),front(x+.36),front(x-.36));
+      poly(j%2?'#ff9235':gold,back(x-.3),back(x+.3),front(x+.3),front(x-.3))
+     }
+    })
+   }
+   // The lip of the hole must be under the player's wheels at contact.
+   const p=section(h.z)(m);
+   add(max(r.z-1.3,h.z-1.07),()=>{
+    const far=section(h.z+1.65)(m),lateral=section(h.z)(m+1);
+    c.save();c.translate(p.x,p.y);
+    c.transform(lateral.x-p.x,lateral.y-p.y,far.x-p.x,min(-1.75,far.y-p.y),0,0);
+    c.lineCap='butt';
+    c.beginPath();c.ellipse(0,0,1.26,1.26,0,0,2*PI);
+    c.fillStyle=ink;c.fill();
+    c.lineWidth=.29;
+    for(let j=0;j<10;j++){
+     c.beginPath();c.arc(0,0,1.26,j*PI/5,(j+.79)*PI/5);
+     c.strokeStyle=j%2?'#ff9637':'#ffe052';c.stroke()
+    }
+    for(let j=0;j<5;j++){
+     c.save();c.rotate(j*2*PI/5+.2);
+     shape('#241c2c',.74,-.12,1.39,.08,1.52,-.11,1.74,-.1,1.54,-.04,1.4,.21,.73,.11);
+     c.restore()
+    }
+    const layer=(x,y,size,color)=>{
+     c.beginPath();
+     for(const [a,b] of rim)c.lineTo(a*size+x,b*size+y);
+     c.fillStyle=color;c.fill()
+    };
+    layer(0,0,1.08,'#9a795e');layer(.03,-.06,.99,'#49333d');layer(.05,-.16,.85,'#100e1d');
+    shape('#665354',-.56,-.39,-.06,-.51,.65,-.25,.08,-.68);
+    c.restore()
+   })
+  }
+ }
+ function gravel(r,add,amount){
+  const p=section(r.z-.95)(r.x*laneWidth),u=1-amount;
+  add(r.z-1.6,()=>{
+   c.save();c.translate(p.x,p.y);c.scale(p.s,p.s);c.globalAlpha=amount;
+   for(const side of [-1,1])for(let j=0;j<5;j++){
+    const a=u*(1+j*.19),x=side*(.69+a*.9),y=.02+a*(a-.61-j*.26);
+    dot(j%2?'#fcd083':'#bb8559',x,y,.07+j*.022,.07+j*.015)
+   }
+   c.restore()
+  })
+ }
+ function rushLines(t,speed){
+  const strength=clamp((speed-16)/13,0,1);
+  c.save();c.globalAlpha=.62*strength;
+  for(let side of [-1,1])for(let i=0;i<10;i++){
+   const f=(i*.381+t*2.2)%1;
+   const dx=side*W*.5,dy=H*(.04+.58*((i*.723)%1));
+   const x=W/2+dx*(.74+.41*f),y=V+dy*(.74+.41*f);
+   shape(i%4?'#fff7cc':gold,x,y,x+dx*.18,y+dy*.18,x+dx*.18,y+dy*.18+1.85+f*3.7)
+  }
   c.restore()
  }
  function car(r,add,type,z,lateral,t,options={},yaw=0,tilt=0,roll=0){
@@ -400,14 +460,43 @@ window.TaxiScene=function(canvas){
   }
   add(z-1.35,()=>TaxiMotors.draw(c,type,locate,{w:width,time:t,distance:z,...options}))
  }
- // A forward-facing orange cab in the mirror follows the actual race gap.
- function mirror(r,t,gap){
-  if(gap>=0||gap< -120||H<382)return;
-  const small=W<840;
-  const w=small?min(176,W*.37):min(272,W*.205);
-  const y=small?min(H*.32,139):104;
-  c.save();c.translate(W/2,y);c.scale(w/240,w/240);
-  c.globalAlpha=min(1,-gap/6,(120+gap)/22);
+ function patrol(t,quiet,chase){
+  const close=clamp(1-chase.left/chase.duration,0,1);
+  const k=quiet?.84:.52+.44*close;
+  c.translate(quiet?0:(1-close)*31+sin(t*3)*3,26*k-2);c.scale(k,k);
+  box(ink,-39,-9,13,15);box(ink,26,-9,13,15);
+  shape(ink,-44,0,-44,-28,-32,-48,32,-48,44,-28,44,0);
+  shape('#fffceb',-41,-4,-41,-27,-30,-45,30,-45,41,-27,41,-4);
+  shape('#23425b',-36,-28,-27,-43,27,-43,36,-28);
+  shape('#7dc6dc',-32,-30,-26,-41,-5,-41,-21,-30);
+  box(ink,-39,-21,78,14);box('#264178',-39,-6,78,5);
+  box('#e0faff',-10,-7,20,4);
+  box(ink,-31,-57,62,10);
+  for(const side of [-1,1]){
+   box(ink,side*44-6,-31,12,7);
+   const blue=side===1,lit=quiet||sin(t*12)*side>0;
+   const paint=blue?'#1770ff':'#ff2d2a';
+   box(paint,side*15-13,-55,26,7);
+   if(lit){
+    dot(blue?'#1290ff80':'#ff3c3490',side*15,-52,30,16);
+    box(blue?'#a1f5ff':'#ffdac2',side*15-10,-54,20,5);
+    box(paint,side*10-7,-18,14,7);
+    box(cream,side*10-4,-17,8,3)
+   }
+   dot('#fff4b55c',side*30,-15,15);
+   box('#fffed1',side*30-8,-19,16,8)
+  }
+ }
+ // A patrol car takes precedence over the rival in the same rear-view mirror.
+ function mirror(r,t,gap,quiet){
+  const chase=r.pursuit;
+  if(!chase&&(gap>=0||gap< -120||H<382))return;
+  const small=W<840,short=H<300&&!compact;
+  const w=short?min(116,W*.19):small?min(176,W*.37):min(272,W*.205);
+  const side=small&&!short&&H<400;
+  const y=short?65:side?108+w*.13:small?min(H*.32,139):112;
+  c.save();c.translate(side?W-8-w/2:W/2,y);c.scale(w/240,w/240);
+  c.globalAlpha=chase?1:min(1,-gap/6,(120+gap)/22);
   const edge=()=>shape(ink,-121,-25,-113,-32,113,-32,121,-25,114,26,107,32,-107,32,-114,26);
   if(!small)box(ink,-8,-37,16,12);
   edge();c.scale(.95,.84);edge();c.clip();
@@ -426,6 +515,7 @@ window.TaxiScene=function(canvas){
     dot(dusk?'#77417a':'#67ab49',x-5,-20,8+q*9)
    }
   }
+  if(chase){patrol(t,quiet,chase);c.restore();return}
   const k=1/(1-gap/32);
   c.translate((r.x-r.flashX)*k*28,26*k-2);c.scale(k,k);
   box(ink,-38,-6,13,13);box(ink,25,-6,13,13);
@@ -442,7 +532,7 @@ window.TaxiScene=function(canvas){
   c.restore()
  }
 
- function render(r,phase,t,quiet,sending){
+ function render(r,phase,t,quiet){
   if(!W||!H)return;
   const intro=phase==='ready';
   if(!sky||dusk!==r.rush||theme!==r.route.id){
@@ -467,19 +557,25 @@ window.TaxiScene=function(canvas){
    const z=r.z+gap;
    car(r,add,'rival',z,r.flashX*laneWidth,t,{passengers:2,speed:intro?0:16},(r.flashLane-r.flashX)*.13);
    const p=section(z)(r.flashX*laneWidth,2);
-   if(gap<68)add(z-1.4,()=>label('FLASH',p.x,p.y-3,compact?14:19,'#ffb330',4))
+   if(intro&&gap<68)add(z-1.4,()=>label('FLASH',p.x,p.y-3,compact?14:19,'#ffb330',4))
   }
   if(intro){
    for(let i=0;i<2;i++){
     const z=compact?13+i*2:7+i*1.5,p=section(z)(-5.96-i*1.51);
     add(z,()=>person(p.x,p.y,p.s*1.09,i,t))
    }
-  }else facilities(r,add,t,quiet);
+  }else{
+   facilities(r,add,t,quiet);
+   potholes(r,add)
+  }
+  const impact=!quiet&&r.impact>0?clamp(r.impact/.42,0,1):0;
+  const rebound=sin((1-impact)*PI*3)*impact;
+  if(impact)gravel(r,add,impact);
   car(r,add,'player',r.z,r.x*laneWidth,t,{
    ...r.taxi,passengers:r.seats-(quiet?0:Math.floor(r.boarding*r.hold/.74+.4)),
    speed:r.speed,steer:quiet?0:clamp((r.lane-r.x)*1.42,-1,1),
    brake:r.braking||r.hold>0,boosting:!quiet&&r.boosting&&!r.hold&&!r.done
-  },intro?.285:clamp(Math.atan2(r.vx*laneWidth,max(r.speed,9)),-.28,.28),quiet?0:r.pitch,quiet?0:r.roll);
+  },intro?.285:clamp(Math.atan2(r.vx*laneWidth,max(r.speed,9)),-.28,.28),quiet?0:r.pitch-.045*rebound,quiet?0:r.roll+.088*rebound);
   list.sort((a,b)=>b.z-a.z);
   // Painter order interleaves props and moving cars with terrain at hill crests.
   let index=0,farZ=floor((r.z+186)/3)*3,far=section(farZ);
@@ -489,9 +585,9 @@ window.TaxiScene=function(canvas){
    while(index<list.length&&list[index].z>=z)list[index++].draw();
    far=near
   }
-  if(!intro)marker(r,t);
+  if(!intro&&!quiet&&r.boosting&&!r.hold&&!r.done&&r.speed>16)rushLines(t,r.speed);
   if(dusk)box('#fe602516',0,0,W,H);
-  if(!intro&&!r.done&&!sending&&!(W<840&&r.check&&r.check.z-r.z<125))mirror(r,t,gap)
+  if(!intro&&!r.done)mirror(r,t,gap,quiet)
  }
  return {render,resize,reset:()=>{store.clear();sky=null}}
 };

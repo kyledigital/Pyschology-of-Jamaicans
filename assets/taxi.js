@@ -4,10 +4,10 @@
  const {min,max,ceil,round}=Math;
  const keys=[...document.querySelectorAll('[data-key]')],shifts=[...document.querySelectorAll('[data-shift]')];
  const quiet=()=>document.documentElement.classList.contains('quiet');
- let run,mode='ready',shift='day',timer=0,last=0,acc=0,t=0,drag=null,fxTime=0,audio,sound=true;
+ let run,mode='ready',shift='day',timer=0,last=0,acc=0,t=0,audio,sound=true;
  let route=TaxiRoutes.all[0],runID;
  try{route=TaxiRoutes.all.find(r=>r.id===localStorage.getItem('taxi-route'))||route}catch{}
- const pressed=new Set();
+ const pressed=new Set(),lit=new Map();
  const money=value=>(value<0?'−':'')+'J$'+Math.abs(value).toLocaleString('en-US');
  function write(el,v){if(el.textContent!==String(v))el.textContent=v}
  function enableAudio(){
@@ -23,7 +23,9 @@
  }
  function fx(kind){
   if(kind==='ticket'){note(680,0,.23,.065,'triangle',435);note(560,.22,.28,.065,'triangle',285)}
-  if(kind==='warning'){note(440,0,.11);note(440,.16,.11)}
+  if(kind==='siren'){note(490,0,.24,.046,'triangle',820);note(820,.23,.23,.04,'triangle',490)}
+  if(kind==='bump'){note(108,0,.13,.12,'triangle',38);note(96,.095,.12,.085,'triangle',40)}
+  if(kind==='combo')for(const [i,n] of [660,830,990].entries())note(n,i*.075,.18,.048)
   if(kind==='clear'){note(550,0,.16);note(740,.12,.21)}
   if(kind==='horn')for(let d of [0,.175])for(let f of [390,490])note(f,d,.19,.044,'square',f*.98);
   if(kind==='pump')for(let i=0;i<4;i++)note(250+i*76,i*.115,.135,.05,'triangle');
@@ -36,10 +38,24 @@
  function call(who,msg){
   write($('name'),who);write($('call'),msg)
  }
+ let messageUntil=0;
  function signal({who,msg,tip,fx:s}){
-  if(msg)call(who,msg);
-  if(tip){fxTime=run.elapsed+(s==='ticket'?2.4:1.22);$('payout').classList.toggle('fine',s==='ticket');write($('payout'),tip)}
-  if(s)fx(s)
+  if(s)fx(s);
+  // One fixed line for the radio. Keep routine traffic chatter out of the way.
+  if(!msg||s==='warning'||s==='slow'&&who==='Traffic'||!s&&who!=='Traffic')return;
+  const brief={
+   ticket:tip+' · '+run.tickets.at(-1)?.speed+' km/h',
+   clear:'Clear · No ticket',
+   on:run.bill?'J$1,000 · Get change at pump':tip,
+   horn:'Make way!',coin:tip+(msg.includes('credit')?' · 1 on credit':' · Fares'),
+   link:'Link road · Free boost',pump:'Fuel + change · −J$210',slow:'Low fuel · Right for gas'
+  };
+  if(run.elapsed<messageUntil&&(!s||s==='horn'))return;
+  call(who,brief[s]||(who==='Traffic'?'Lane blocked':msg));
+  messageUntil=run.elapsed+(s==='ticket'?3:1.8)
+ }
+ function tip(stick){
+  call('Steer',stick?'Drag the stick · Centre brakes':'Tap sides to steer · Centre brakes')
  }
  const names={pick:'Left · Pick up',gas:'Right · Gas',stop:'One stop',link:'Right · Link',finish:'Finish'};
  const colors={pick:'#ffd039',gas:'#69e4df',link:'#8de893',stop:'#ffeece',finish:'#ffd039'};
@@ -56,11 +72,12 @@
   $('fuel').style.background=r.gas<18?'#ff7853':r.gas<35?'#ffcd37':'#69e4df';
   write($('speed'),r.kph);
   const ch=r.check;
-  const near=!!ch&&ch.z-r.z<125;
+  const near=mode==='race'&&!!ch&&ch.z-r.z<125;
   $('checkpoint').hidden=!near;
+  $('message').hidden=near;
   if(near){
    write($('limit'),ch.limit);
-   write($('patrol'),(r.limiter?'Limiter on':r.kph>ch.limit?'Brake':'Police')+' · '+ceil(ch.z-r.z)+' m');
+   write($('patrol'),(r.limiter?'Limiter on':r.kph>ch.limit?'Police · Brake':'Police')+' · '+ceil(ch.z-r.z)+' m');
    $('checkpoint').classList.toggle('slow',r.kph>ch.limit)
   }
   $('speed').classList.toggle('hot',near&&r.kph>ch.limit);
@@ -77,10 +94,18 @@
    write(info.firstElementChild,e.type==='gas'&&r.bill?'Right · Gas + change':names[e.type]);
    write(info.lastElementChild,ceil(e.z-r.z)+' m')
   }
-  if(r.elapsed>=fxTime)write($('payout'),'');
-  keys.forEach(b=>b.classList.toggle('active',pressed.has(b.dataset.key)));
+  if(!near&&r.elapsed>=messageUntil){
+   const hazard=r.holes[r.holeIndex];
+   if(hazard&&hazard.z-r.z<54&&hazard.lane===r.lane)call('Road','Pothole ahead · Switch lanes');
+   else if(r.gas<=15)call('Fuel','Low fuel · Right for gas');
+   else if(r.bill)call('Rider','J$1,000 · Get change at pump');
+   else if(r.stuck>1)call('Traffic','Horn for a gap');
+   else if(r.holeIndex===0)call('Driver','Dodge 3 potholes for J$150');
+   else call('Dodge',r.streak+'/3 dodged · Win J$150')
+  }
+  keys.forEach(b=>b.classList.toggle('active',pressed.has(b.dataset.key)||lit.get(b.dataset.key)>r.elapsed));
  }
- function render(){scene.render(run,mode,t,quiet(),run.elapsed<fxTime)}
+ function render(){scene.render(run,mode,t,quiet())}
  function frame(time){
   timer=0;
   const dt=last?min(.1,(time-last)/1000):0;
@@ -100,13 +125,15 @@
   if(!timer&&!document.hidden&&!document.querySelector('dialog[open]')&&(mode==='race'||(mode==='ready'&&!quiet())))timer=requestAnimationFrame(frame)
  }
  function release(){
-  pressed.clear();run?.release();drag=null;keys.forEach(b=>b.classList.remove('active'))
+  inputs.reset();pressed.clear();lit.clear();run?.release();keys.forEach(b=>b.classList.remove('active'))
  }
  function show(state){
   mode=state;release();last=0;acc=0;
   $('intro').hidden=mode!=='ready';$('raceInfo').hidden=mode!=='race';$('panel').hidden=mode==='race'||mode==='ready';
   $('pause').disabled=mode!=='race';
-  for(const b of keys)b.disabled=mode==='pause'||mode==='over';
+  for(const b of [...keys,...document.querySelectorAll('[data-pad]')])b.disabled=mode==='pause'||mode==='over';
+  $('stick').inert=mode==='pause'||mode==='over';
+  if(mode!=='race'){$('checkpoint').hidden=true;$('message').hidden=false}
   if(mode==='race'){
    status();field.focus({preventScroll:true})
   }
@@ -126,13 +153,13 @@
   write($('ruleFare'),'On this run, each rider pays '+money(route.fare)+' by day or '+money(route.fare+50)+' in rush hour.');
   write($('routeName'),route.from+'  /  '+route.to);
   wallet();
-  call('Loader',run.rush?'“'+route.to+'!” Heavier traffic. '+money(run.fare)+' a head.':'“One and ready!” Left for the last rider. '+money(run.fare)+' a head.');
-  fxTime=0;write($('hornKey'),'Space');show('ready')
+  tip(inputs.stick());
+  write($('hornKey'),'Space');show('ready')
  }
  function start(){
   runID=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
-  enableAudio();fx('start');run=new TaxiRun(shift,signal,Date.now(),route,TaxiGarage.active());fxTime=0;write($('payout'),'');
-  call('Stand','“One and ready!” Left lane for your fourth rider.');
+  enableAudio();fx('start');run=new TaxiRun(shift,signal,Date.now(),route,TaxiGarage.active());messageUntil=4;
+  call('Stand','“One and ready!” Left for fares.');
   show('race')
  }
  function panel(title,top,html,action){
@@ -162,7 +189,7 @@
   }catch{}
   const row=(key,val)=>`<div><span>${key}</span><b>${val}</b></div>`;
   const content=row('Paid riders × '+(r.dropped-r.owed)+(r.owed?' · '+r.owed+' on credit':''),money(r.fares))+
-    row('Full loads × '+r.loads,money(r.loads*100))+row('Fuel stops × '+r.pumps,money(-r.paid))+
+    row('Full loads × '+r.loads,money(r.loads*100))+(r.dodgePay?row('Dodge bonus × '+r.dodgePay/150,money(r.dodgePay)):'')+row('Fuel stops × '+r.pumps,money(-r.paid))+
     (r.tickets.length?r.tickets.map(t=>row('Ticket · '+t.speed+' in a '+t.limit,money(-t.amount))).join(''):row('Clean shift',money(r.clean)))+
     row('Race bonus',money(r.bonus))+
     (settlement&&settlement.fleet?row('Other drivers',money(settlement.fleet)):'')+
@@ -177,21 +204,19 @@
   if(!down){pressed.delete(key);if(key==='boost'||key==='brake')run[key]=false;return}
   if(mode==='ready')start();
   if(mode!=='race'||pressed.has(key))return;
-  pressed.add(key);
+  pressed.add(key);lit.set(key,run.elapsed+.135);
   if(key==='brake'||key==='boost'){
    run[key]=true;
    if(key==='boost')fx('start');
-   else if(run.check&&run.check.z-run.z<125)run.limiter=true
+   else run.pedal()
   }
   else if(key==='horn')run.horn();
   else run.turn(key==='left'?-1:1)
  }
- for(const b of keys){
-  const k=b.dataset.key;
-  b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);command(k,true)};
-  b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>command(k,false);
-  b.onclick=e=>{if(!e.detail){command(k,true);command(k,false)}}
- }
+ const inputs=TaxiInput({field,keys,command,driving:()=>mode==='race',begin:()=>{if(mode==='ready')start()},hint:use=>{
+   if(mode==='race')messageUntil=run.elapsed+2.5;
+   if(mode==='race'||mode==='ready')tip(use)
+ }});
  const map={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowdown:'brake',s:'brake',arrowup:'boost',w:'boost',' ':'horn',h:'horn'};
  document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.defaultPrevented)return;
@@ -204,15 +229,9 @@
   if(mode==='pause'||mode==='over')return;
   if(key===' '&&e.target.closest?.('button,a'))return;
   if(!map[key])return;
-  e.preventDefault();if(!e.repeat)command(map[key],true)
+  e.preventDefault();if(!e.repeat)inputs.press(key,map[key])
  });
- document.addEventListener('keyup',e=>{const k=map[e.key.toLowerCase()];if(k)command(k,false)});
- field.onpointerdown=e=>{if(mode!=='race')return;drag=e.clientX;field.setPointerCapture(e.pointerId)};
- field.onpointermove=e=>{
-  if(drag===null)return;
-  if(Math.abs(e.clientX-drag)>field.clientWidth*.15){run.turn(Math.sign(e.clientX-drag));drag=e.clientX}
- };
- field.onlostpointercapture=()=>{drag=null};
+ document.addEventListener('keyup',e=>inputs.release(e.key.toLowerCase()));
  function openGarage(){
   enableAudio();fx('on');TaxiGarage.open()
  }
@@ -234,7 +253,7 @@
  $('pause').onclick=pause;
  $('back').onclick=()=>{ready(shift);$('start').focus({preventScroll:true})};
  $('sound').onclick=()=>{
-  sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));write($('sound'),sound?'Sound on':'Sound off');
+  sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));write($('sound').firstElementChild,sound?'Sound on':'Sound off');
   if(sound){enableAudio();fx('coin')}else audio?.suspend().catch(()=>{});
   if(mode==='race')field.focus({preventScroll:true})
  };
@@ -250,5 +269,5 @@
   if(why!=='settle'&&why!=='sync')fx('coin');
   wallet()
  });
- scene.resize();ready(shift)
+ inputs.init();scene.resize();ready(shift)
 })();
