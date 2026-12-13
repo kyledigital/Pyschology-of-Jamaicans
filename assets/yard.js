@@ -73,10 +73,20 @@
   function deal(sample=false){
     const hand=[];
     if(mode==='yardie'){
-      const groups=topics.map(t=>yardie.filter(q=>q.category===t));
-      if(groups[2]?.length>2)[groups[2][1],groups[2][2]]=[groups[2][2],groups[2][1]];
-      if(!sample&&states.has(mode))groups.forEach((group,i)=>{groups[i]=shuffled(group)});
-      for(let i=0;i<2;i++)for(const group of groups)hand.push(group[i]);
+
+      let seen=[];
+      try{const v=JSON.parse(localStorage.getItem('yardie-dealt-v1')||'[]');if(Array.isArray(v))seen=v.filter(x=>typeof x==='string').slice(-150)}catch{}
+      const older=new Map(seen.map((id,i)=>[id,i]));
+      const groups=topics.map(t=>{
+        const group=yardie.filter(q=>q.category===t);
+        if(sample)return group.slice(0,2);
+        return shuffled(group).sort((a,b)=>(older.get(a.id)??-1)-(older.get(b.id)??-1)).slice(0,2);
+      });
+      for(let i=0;i<2;i++)for(const group of sample?groups:shuffled(groups))hand.push(group[i]);
+      if(!sample){
+        const ids=hand.map(q=>q.id),used=new Set(ids);
+        try{localStorage.setItem('yardie-dealt-v1',JSON.stringify(seen.filter(id=>!used.has(id)).concat(ids).slice(-150)))}catch{}
+      }
     }else if(mode==='mix'){
       // Keep one of each of the six topics in the original culture quiz.
       for(const category of shuffled(Object.keys(scenes))){
@@ -251,6 +261,12 @@ function yardType(hits,counts){
  const a=types[best[0]+1];
  return ['Yard Crossover',a[1],'Your strongest lanes tied: '+best.map(i=>topics[i]).join(' / ')+'.',a[3]];
 }
+function resultMark(rank){
+ const hue=['#f7a862','#ed8463','#91c9ad','#ffe07e','#acc4ec','#ffe07e','#eeb0b4'][rank]||'#ffe07e';
+ const stamps=['EXPLORE','LISTEN','REMEMBER','TASTE','PLAY','CONNECT','STORY'];
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560"><rect width="560" height="560" rx="32" fill="#14221a"/><g stroke="'+hue+'" fill="none" opacity=".65"><circle cx="280" cy="280" r="218" stroke-width="2"/><circle cx="280" cy="280" r="190" stroke-width="5" stroke-dasharray="2 10"/><circle cx="280" cy="280" r="152" stroke-width="2"/><path d="M280 75V485M75 280H485" stroke-width="1"/></g><path d="m280 114 45 121 121 45-121 45-45 121-45-121-121-45 121-45z" fill="'+hue+'"/><path d="m280 190 18 72 72 18-72 18-18 72-18-72-72-18 72-18z" fill="#14221a"/><circle cx="280" cy="280" r="11" fill="'+hue+'"/><text x="280" y="530" text-anchor="middle" fill="'+hue+'" font-family="monospace" font-weight="bold" font-size="18" letter-spacing="6">'+stamps[rank]+'</text></svg>';
+ return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
 function yardRecap(badge,counts,hits,story){
  const wrap=make('section',null,'yard-story'),slide=make('div',null,'yard-slide'),nav=make('div',null,'yard-nav');
  wrap.setAttribute('aria-label','Your Yard recap');slide.setAttribute('aria-live','polite');
@@ -263,8 +279,12 @@ function yardRecap(badge,counts,hits,story){
   void slide.offsetWidth;slide.classList.add('yard-in');
   [...nav.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
  };
- ['The score','Your lanes','The reveal'].forEach((label,i)=>nav.append(button(label,'secondary',()=>paint(i))));
- wrap.append(slide,nav);paint(0);return wrap;
+ const animate=(window.islandMotion?.current()??true) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const timers=[]; const stop=()=>timers.forEach(id=>clearTimeout(id));
+ ['The score','Your lanes','The reveal'].forEach((label,i)=>nav.append(button(label,'secondary',()=>{stop();paint(i)})));
+ wrap.append(slide,nav);paint(animate?0:2);
+ if(animate){timers.push(setTimeout(()=>{if(wrap.isConnected)paint(1)},850),setTimeout(()=>{if(wrap.isConnected)paint(2)},1900));}
+ return wrap;
 }
 
   $('lineup').onclick=()=>{
@@ -275,18 +295,18 @@ function yardRecap(badge,counts,hits,story){
   async function saveCard(file,hits,pct,name,badge,pack,size,counts){
     const img=new Image();img.src=file;
     await Promise.all([img.decode(),document.fonts.ready]);
-    const sheet=document.createElement('canvas');sheet.width=1080;sheet.height=1350;
+    const sheet=document.createElement('canvas');sheet.width=1080;sheet.height=1920;
     const c=sheet.getContext('2d'),ink='#101b16',gold='#ffca35',cream='#fff4d6';
     const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
     const type=(s,y,size,col,mono=false)=>{
       c.font=mono?'600 '+size+'px "IBM Plex Mono",monospace':'900 '+size+'px "Barlow Condensed",sans-serif';
       c.textAlign='center';c.fillStyle=col;c.fillText(s,540,y,958);
     };
-    rect(0,0,1080,1350,cream);rect(20,20,1040,1310,ink);
+    rect(0,0,1080,1920,cream);rect(20,20,1040,1880,ink);c.translate(0,220);
     type('JAMAICA PULSE   /   YARD CARDS   •   0'+(Math.round(6*hits/size)+1),83,32,cream,true);
     if(size===10){
       rect(273,107,534,534,gold);c.drawImage(img,280,114,520,520);
-      type(name.toUpperCase()+'  /  '+badge.toUpperCase(),699,40,cream,true);
+      type(badge.toUpperCase(),719,76,cream);
       type(hits+' / '+size,835,150,gold);
       type('HOW YARDIE ARE YOU?   ·   '+hits+' OF 10 CORRECT',897,33,cream,true);
       topics.forEach((topic,i)=>{
@@ -297,14 +317,14 @@ function yardRecap(badge,counts,hits,story){
       });
     }else{
       rect(143,116,794,794,gold);c.drawImage(img,150,123,780,780);
-      type(name.toUpperCase()+'  /  '+badge.toUpperCase(),974,42,cream,true);
+      type(badge.toUpperCase(),974,64,cream);
       type(hits+' / '+size,1140,182,gold);
       type(pack.toUpperCase()+'   ·   '+hits+' OF '+size+' CORRECT',1216,38,cream,true);
     }
     type('A CULTURE QUIZ   /   JUST FOR FUN',1286,27,cream,true);
-    const blob=await new Promise(done=>sheet.toBlob(done,'image/png'));
-    const a=make('a','');a.href=URL.createObjectURL(blob);a.download='Yard-card-'+name.replaceAll(' ','-')+'.png';
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    type('CAN YOU BEAT MY ROUND?',1420,54,gold);
+    type('jamaicanpsychology.kylehector.com/jamaican.html',1480,29,cream,true);
+    return new Promise(done=>sheet.toBlob(done,'image/png'));
   }
   function finish(move){
     const hits=score(),pct=Math.round(hits*100/size);
@@ -315,28 +335,51 @@ function yardRecap(badge,counts,hits,story){
     const [badge,name,story,rank]=size===10?yardType(hits,counts):
       [hits<=2?'Culture Tourist':mode==='film'?'Yard Film Buff':mode==='who'?'Face Finder':'Yard Mix Explorer',players[oldRank][1],
        hits<=2?'Every card gives you another story to take home.':'That’s your result for '+pack.trim()+'; try the main round to see your five lanes.',oldRank];
-    const file='assets/images/crew/'+rank+'.jpg';
+    const file=resultMark(rank);
     stage.className='set final';$('progress').hidden=true;
-    const img=$('scene');img.alt='Your illustrated Yard character, '+name+' the '+badge;img.hidden=false;img.src=file;
-    $('side').textContent=badge;$('track').textContent=number(rank+1);$('caption').textContent='AI illustration · '+name;
+    const img=$('scene');img.alt='';img.hidden=false;img.src=file;
+    $('side').textContent=badge;$('track').textContent=number(rank+1);$('caption').textContent='Yard result mark';
     $('badge').hidden=false;$('score').textContent=hits+' / '+size;$('raw').textContent='Correct answers · '+pack;
     $('badge').firstElementChild.textContent=state.sample?'Sample result · Just for fun':'Your culture quiz score';
     const title=make('h2',badge),line=make('p',story,'note');
     const extra=make('p','Just for fun. Your score measures what you knew this round. You can’t grade belonging.'+(state.assists.size?' 50/50 used '+state.assists.size+'×.':''),'fine');
     const actions=make('div',null,'actions'),copied=make('p','','copied');
     copied.setAttribute('role','status');
-    const message='I got '+$('score').textContent+' on the Jamaica Pulse culture quiz! '+name+' · '+badge+' · '+hits+'/'+size+' on '+pack+'. Play for fun.';
-    const copy=button('Copy my result','secondary',async()=>{
-      try{await navigator.clipboard.writeText(message);copied.textContent='Result copied.'}
-      catch{copied.textContent=message}
-    });
 
-    const save=button('Save my card','secondary',async()=>{
-      try{await saveCard(file,hits,pct,name,badge,pack,size,counts);copied.textContent='PNG card ready.'}
-      catch{copied.textContent='Couldn’t save the picture. Try copying the result.'}
+    const storyLink='https://jamaicanpsychology.kylehector.com/jamaican.html#yardie';
+    const message='I got '+badge+' ('+hits+'/'+size+') on How Yardie Are You? Try your round: '+storyLink;
+    async function copyText(value){
+      try{await navigator.clipboard.writeText(value);return true}catch{
+        const field=make('textarea',value);field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';
+        document.body.append(field);field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}field.remove();return ok;
+      }
+    }
+    const copy=button('Copy challenge link','secondary',async()=>{
+      if(await copyText(storyLink))copied.textContent='Link copied. Paste it into your Story’s link sticker.';
+      else {copied.replaceChildren(make('span','Copy this link: '),link(storyLink,storyLink));}
     });
-    if(state.sample)actions.append(button(states.has(mode)?'Back to my round':'Try the quiz','primary',()=>{history.pushState(null,'','#yardie');select(true)}));
-    else actions.append(button('Play again','primary',()=>{deal();render()}),save,copy);
+    let resultFile;
+    const save=button('Save Story card','secondary',()=>{
+      if(!resultFile)return;
+      const a=make('a','');a.href=URL.createObjectURL(resultFile);a.download=resultFile.name;
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      copied.textContent='Card ready. For a tappable Instagram Story link, add a link sticker.';
+    });
+    const share=button('Share result','secondary',async()=>{
+      try{
+        const files=resultFile&&navigator.canShare?.({files:[resultFile]})?[resultFile]:undefined;
+        if(navigator.share){await navigator.share(files?{files,text:message}:{title:'How Yardie Are You?',text:message});return}
+      }catch(e){if(e.name==='AbortError')return}
+      if(await copyText(message))copied.textContent='Result and link copied. You can save the picture separately.';
+      else copied.textContent=message;
+    });
+    if(state.sample)actions.append(button('Try the quiz','primary',()=>{history.pushState(null,'','#yardie');select(true)}));
+    else{
+      save.disabled=true;actions.append(button('Play again','primary',()=>{deal();render()}),share,save,copy);
+      saveCard(file,hits,pct,name,badge,pack,size,counts).then(blob=>{
+        if(blob){resultFile=new File([blob],'yardie-'+badge.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png',{type:'image/png'});save.disabled=false;}
+      }).catch(()=>{if(save.isConnected)copied.textContent='Picture export unavailable. You can still share or copy the challenge link.'});
+    }
     panel.replaceChildren(title,line,extra,actions,copied);
     const summary=make('details',null,'recap');summary.append(make('summary','Revisit all six answers'));
     const groups=new Map();
@@ -356,7 +399,9 @@ function yardRecap(badge,counts,hits,story){
         $('subject').value=weak;study();$('subject').focus({preventScroll:true});
         $('lessons').scrollIntoView({block:'start',behavior:'instant'});
       });
-      panel.replaceChildren(title,yardRecap(badge,counts,hits,story),box,extra,actions,studyLink,copied);
+      const recap=yardRecap(badge,counts,hits,story);
+      panel.replaceChildren(title,recap,actions,copied,box,extra,studyLink);
+      if(move&&!state.sample)requestAnimationFrame(()=>{if(recap.isConnected)recap.scrollIntoView({block:'start',behavior:'instant'})});
     }
     state.hand.forEach((q,i)=>{
       const row=make('div',null,'review');
@@ -365,7 +410,7 @@ function yardRecap(badge,counts,hits,story){
       (groups.get(q.category)||summary).append(row);
     });
     if(size===6)panel.append(summary);
-    if(move){focusTitle(title,['score','raw']);pop($('badge'));stage.scrollIntoView({block:'start',behavior:'instant'})}
+    if(move){focusTitle(title,['score','raw']);pop($('badge'));if(size!==10)stage.scrollIntoView({block:'start',behavior:'instant'})}
   }
   document.addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;

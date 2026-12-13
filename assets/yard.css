@@ -228,3 +228,5 @@ body.looping .hand:after{right:116%;top:76%;animation-delay:-1.45s;width:7%}
 #main .yard-lanes{display:flex;gap:.35rem;flex-wrap:wrap;list-style:none;padding:0;margin:.15rem 0}#main .yard-lanes li{border:1px solid #8fa58e;border-radius:99px;padding:.25rem .5rem;font-size:.78rem}
 #main .yard-nav{padding:.6rem;display:flex;flex-wrap:wrap;gap:.4rem}#main .yard-nav button[aria-pressed=true]{background:#ffca35;color:#14221a}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion=off]) #main .yard-in .yard-hero,html:not([data-motion=off]) #main .yard-in p,html:not([data-motion=off]) #main .yard-in .yard-lanes{animation:yard-flip-in 360ms cubic-bezier(.2,.8,.2,1) both}@keyframes yard-flip-in{from{opacity:.3;transform:perspective(450px) rotateX(-12deg) translateY(10px)}to{opacity:1;transform:none}}}
+
+#main .yard-story{scroll-margin-top:5rem} #main #scene[src^="data:image/svg+xml"]{object-fit:contain;background:#14221a}
