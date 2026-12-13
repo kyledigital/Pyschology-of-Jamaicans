@@ -19,7 +19,10 @@
 .cr-menu label,.cr-flag,.cr-stamp,.cr-unit,.cr-step span {font:600 .8rem/1.35 Dial,monospace;text-transform:uppercase;letter-spacing:.07em}
 .cr-menu label {color:var(--sun)}
 .cr-menu select {background:#ffcb56;color:#08232e;font-weight:800;width:auto;max-width:100%;border:none;height:50px;cursor:pointer}
-.cr-menu nav {margin-left:auto;gap:clamp(.9rem,2.4vw,2.8rem)}
+.cr-menu nav {margin-left:auto;gap:clamp(.9rem,1.75vw,1.9rem);flex-wrap:wrap}
+.cr-menu nav a[href="family.html"]{color:var(--sun);font-weight:800}
+@media(min-width:761px) and (max-width:1090px){.cr-menu{flex-wrap:wrap}.cr-menu nav{width:100%;margin-left:0}}
+@media(max-width:570px){#country-view .cr-menu nav{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}}
 .cr-menu nav a,.cr-foot a{display:inline-flex;min-height:44px;align-items:center;font-size:.97rem}
 #lens-panel{outline:none}
 .cr-deck {display:grid;grid-template-columns:1fr 1.08fr;background:#fbf1d4 var(--dots) 0 0/4px 4px;color:#0d2e39;isolation:isolate;border-top:4px solid var(--sun)}

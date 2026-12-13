@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122f35">
+  <meta name="referrer" content="no-referrer">
+  <title>Where to live? Compare rents, schools &amp; buses | Jamaica Pulse</title>
+  <meta name="description" content="Compare two Jamaican communities with real two-bedroom asking rents, public school examples and weekday bus fares. See the trade-off in money and time.">
+  <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/family.html">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/window.css">
+  <link rel="stylesheet" href="assets/family.css">
+  <script defer src="assets/motion.js"></script>
+  <script defer src="assets/js/window.js"></script>
+  <script defer src="assets/family-data.js"></script>
+  <script defer src="assets/family-model.js"></script>
+  <script defer src="assets/family.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header>
+  <div class="masthead-inner frame">
+    <a id="logo" href="pulse.html" aria-label="Jamaica Pulse">
+      <svg viewBox="0 0 66 55" aria-hidden="true"><path fill="#ffbe43" d="M3 30a30 30 0 0 1 60 0Z"/><path fill="none" stroke="#9ee1d2" stroke-width="4" d="M1 36q8-4 16 0t16 0t16 0t16 0M1 44q8-4 16 0t16 0t16 0t16 0M1 52q8-4 16 0t16 0t16 0t16 0"/></svg>
+      <span>Jamaica<br>Pulse</span>
+    </a>
+    <nav aria-label="Explore Jamaica Pulse">
+      <a href="./">Home</a><a href="pulse.html">Pulse</a><a href="life-costs.html">What life costs</a><a href="people.html#lens-education">Study &amp; aid</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero frame">
+    <div class="heading">
+      <p class="eyebrow edition">The family guide</p>
+      <h1>Where to <em>live?</em></h1>
+      <p>Compare rents, schools and your daily bus ride.</p>
+    </div>
+    <div class="village" aria-hidden="true"><img src="assets/images/family-street.svg" width="800" height="260" alt=""><img class="coach" src="assets/images/family-bus.svg" width="200" height="82" alt=""></div>
+  </div>
+  <div class="frame">
+    <div id="unavailable">
+      <h2>Compare the costs</h2>
+      <p>The calculator needs JavaScript and its local data. If it doesn’t load, refresh or check the sources below.</p>
+      <p><a href="https://jutc.gov.jm/bus-routes-guide/">JUTC routes &amp; fares</a> · <a href="https://moey.gov.jm/quick_resources/schools-directory/">Ministry school directory</a> · <a href="people.html#household">Household calculator</a></p>
+    </div>
+    <div id="guide" hidden>
+      <section id="compare" aria-label="Compare two areas" tabindex="-1">
+        <div class="choose">
+          <label class="area a"><span><i>A</i>First area</span><select id="area-a"></select></label>
+          <label class="area b"><span><i>B</i>Second area</span><select id="area-b"></select></label>
+          <label class="destination"><span>Travelling to</span><select id="destination"></select></label>
+          <button class="link reset" id="reset">Reset</button>
+        </div>
+        <div id="coverage" hidden></div>
+        <div class="priorities">
+          <div id="priority" role="group" aria-label="Compare by">
+            <button type="button" data-view="cost" aria-pressed="true">Monthly cost</button>
+            <button type="button" data-view="time" aria-pressed="false">Travel time</button>
+            <button type="button" data-view="arrival" aria-pressed="false">Arrive by</button>
+          </div>
+          <span class="mini" id="priority-caption">Two-bedroom examples · J$</span>
+        </div>
+        <div id="arrival-settings" hidden>
+          <label>Arrive by<input type="time" id="target" value="08:00" required autocomplete="off"></label>
+          <label>Minutes after the stop<input id="walk" type="number" min="0" max="240" step="1" value="10" required inputmode="numeric" autocomplete="off"></label>
+          <p>Test the morning buses to your destination. Allow for the walk from the stop. These minutes only affect this check.</p>
+        </div>
+        <div class="sheet">
+          <div class="totals pair" id="totals"></div>
+          <div id="takeaway"></div>
+        </div>
+        <div class="key">
+          <p id="scope"></p>
+          <button class="link" id="copy">Copy area link</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <input id="copy-box" aria-label="Copy this area link" readonly hidden>
+        <div class="sr" id="announce" role="status" aria-atomic="true"></div>
+      </section>
+      <nav class="chapters" aria-label="Jump to details">
+        <a href="#homes">Rents</a><a href="#buses">Bus routes</a><a href="#schools">Schools</a><a href="#budget">My budget</a><a href="#sources">Sources</a>
+      </nav>
+      <div id="summary" aria-hidden="true"></div>
+      <section class="chapter" id="homes" aria-labelledby="homes-h">
+        <div class="chapter-head">
+          <h2 id="homes-h"><span>01</span> The rent</h2>
+          <p>Pick a two-bedroom ad or type your own quote. These are individual asking prices. Availability and today’s rent may differ.</p>
+        </div>
+        <div id="rental-options" class="pair split"></div>
+        <p class="footnote" id="rent-date"></p>
+      </section>
+      <section class="chapter" id="buses" aria-labelledby="buses-h">
+        <div class="chapter-head">
+          <h2 id="buses-h"><span>02</span> The bus ride</h2>
+          <p id="date-note"></p>
+        </div>
+        <div class="fare-controls">
+          <label>Travel days per month<input id="days" type="number" min="0" max="31" autocomplete="off" inputmode="numeric" step="1" required value="20"></label>
+          <label>Adults riding<select id="riders"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label>Pay by<select id="payment"><option value="smart">SmartFare card</option><option value="cash">Cash</option></select></label>
+          <label>Travelling to<select id="route-destination"></select></label>
+        </div>
+        <div id="routes" class="pair split"></div>
+        <p class="footnote">One weekday round trip per adult. Times run from stop to stop. Add your walk, taxi or connecting ride below. Check <a href="https://jutc.gov.jm/bus-routes-guide/" target="_blank" rel="noopener">JUTC fares and schedules</a> before travelling.</p>
+      </section>
+      <section class="chapter" id="schools" aria-labelledby="schools-h">
+        <div class="chapter-head">
+          <h2 id="schools-h"><span>03</span> The school run</h2>
+          <p>Public schools in or around each area. Check placement, shift times and transport with the school. The adult commute above is a separate trip.</p>
+        </div>
+        <div class="stage-row">
+          <label>School level<select id="stage"><option value="infant">Infant</option><option value="primary" selected>Primary</option><option value="high">High school</option></select></label>
+          <a href="https://goj.maps.arcgis.com/apps/dashboards/89c081e4357f4f0b9cea6077e0f37025" target="_blank" rel="noopener">Ministry school map</a>
+        </div>
+        <div id="school-list" class="pair split"></div>
+        <details id="school-buses">
+          <summary>School buses <span>J$50 per trip with a student card</span></summary>
+          <p>These routes run between communities. Check eligibility, the actual stop and school times first. The schedules have no term dates and don’t confirm service to the schools above.</p>
+          <div id="pupil-options" class="pair split"></div>
+          <p class="mini" id="pupil-source"></p>
+        </details>
+        <div class="school-spend">
+          <div><h3>Add the school run</h3><p>Enter both ways for all children and anyone travelling with them. Count each trip once. Leave blank to exclude it.</p></div>
+          <label>School days per month<input type="number" id="school-days" autocomplete="off" value="20" min="0" max="31" step="1" inputmode="numeric" required></label>
+          <div id="school-costs" class="pair"></div>
+        </div>
+        <p class="footnote">Considering university or training? <a href="people.html#lens-education">Explore programmes and scholarships</a> or <a href="people.html#lens-transport">check campus travel</a>.</p>
+      </section>
+      <section id="budget" class="chapter" aria-labelledby="budget-h">
+        <div class="chapter-head">
+          <h2 id="budget-h"><span>04</span> My budget</h2>
+          <p>Use monthly Jamaican dollars. Blank costs stay out of the total. Your figures stay in this tab and are left out of shared links.</p>
+        </div>
+        <div class="household">
+          <div class="common">
+            <h3>Same for both homes</h3>
+            <label>Monthly take-home pay<input id="income" type="number" placeholder="Optional" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"></label>
+            <label>Food, bills and other expenses<input id="basics" type="number" placeholder="Optional" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"></label>
+            <p>Include shared expenses once. Put any difference in utilities, school fees or other local costs under each area.</p>
+          </div>
+          <div class="pair" id="budget-inputs"></div>
+        </div>
+        <div id="ledger"></div>
+        <div class="next"><a href="#compare">Back to comparison</a><a href="people.html#household">Compare renting and buying</a></div>
+      </section>
+      <details id="sources">
+        <summary>How we know</summary>
+        <div class="notes">
+          <div><h3>Asking rents</h3><p>We checked the linked ads on <time datetime="2026-12-13">13 December 2026</time>. Each price is for one two-bedroom home per month. We don’t know what the tenant eventually paid. Older asking prices appear as past examples.</p>
+          <p>Check the listing date, deposit, furnishings and included bills before comparing. Ads can expire. No deposit or moving cost is built into the monthly total.</p></div>
+          <div><h3>Weekday buses</h3><p>We read adult fares from the <a href="https://jutc.gov.jm/bus-routes-guide/" target="_blank" rel="noopener">JUTC route guide</a> on 13 December 2026. We use the posted route fare for each boarding, twice a day, for the adults and days you choose. No concession or transfer discount is assumed.</p>
+          <p>The PDF links by each trip show the timetable used. The operator may replace them. We count the minutes between departure and arrival each way, including a scheduled gap when changing buses. Times exclude delays, getting to the stop and the walk at the far end.</p></div>
+          <div><h3>Schools &amp; budget</h3><p>Names, codes, streets and shifts come from the <a href="https://moey.gov.jm/quick_resources/schools-directory/" target="_blank" rel="noopener">Ministry directory</a> and its <a href="https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Updated_Online_Map_WFL1/FeatureServer/7" target="_blank" rel="noopener">2025/26 public school layer</a>, checked 13 December 2026. Only a selection is shown. Map searches may be approximate.</p>
+          <p>School travel equals your daily family cost times school days. We add it, rent, adult travel and any monthly costs you enter. The balance only covers the choices shown. No national or parish ranking is implied.</p></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+<footer><div class="frame"><a href="./">The Psychology of Jamaicans</a><a href="pulse.html">Jamaica Pulse</a><a href="opportunities.html">Find an opportunity</a></div></footer>
+</body>
+</html>

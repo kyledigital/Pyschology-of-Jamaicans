@@ -90,6 +90,7 @@
  });
  function route(){
    const hash=location.hash.slice(1);
+   if(hash==='compare-places'){ location.replace('family.html'); return; }
    const key=hash.startsWith('lens-')?hash.slice(5):'';
    const isLens=Object.hasOwn(lenses,key)||window.studyGuide?.accepts(key);
    const active=isLens||['','country','household','reactions'].includes(hash);

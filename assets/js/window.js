@@ -21,6 +21,7 @@
   ['Explore','Jamaica Alive','alive/','wetland','parishes places map town hospitals post office wildlife beach access villages forest land'],
   ['People','Find my MP','politics.html#portrait-book','populated','member parliament constituency representative politician parties politics government faces jlp pnp'],
   ['Daily','What life costs','life-costs.html','market-basket','basket price index inflation food cost of living bills'],
+  ['Daily','Family guide','family.html','assets/images/family-street.svg','compare places areas where to live schools rent rentals commute bus buses routes fare travel childcare household housing budget greater portmore old harbour spanish town mona mandeville half way tree st catherine manchester'],
   ['Play','Island Arcade','alive/arcade.html#playday','scene-baton-dash','games sports all games'],
   ['Culture','Who ran the year?','culture.html#decade','assets/images/years/2010.jpg','music culture dancehall reggae artists 2010 2025 songs vybz kartel spice popcaan shenseea koffee'],
   ['Culture','Jamaica’s Top 10','culture.html#music','jamaican-sound','music culture dancehall reggae artists eras spotify pop music songs chart'],

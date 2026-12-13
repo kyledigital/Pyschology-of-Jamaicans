@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 82" fill="none">
+  <defs>
+    <pattern id="glass" width="16" height="20" patternUnits="userSpaceOnUse" x="11" y="16"><path fill="#193d42" d="M0 0h15v20H0z"/><path fill="#50827f" d="M1 1h13v7H1z"/><path fill="#d9f0dc" opacity=".43" d="M1 19 11 1h3L4 19z"/><path fill="#102a32" d="M1 20v-6l3-3q5-2 4 4l3 1 1 4"/></pattern>
+    <g id="wheel"><circle r="10" fill="#132a32"/><circle r="6" fill="#f9e7be"/><circle r="4" fill="#395a5d"/><circle r="1.8" fill="#ebb357"/></g>
+  </defs>
+  <ellipse cx="100" cy="74" rx="96" ry="4" fill="#0f2d32" opacity=".5"/>
+  <path fill="#15313a" d="M5 22Q4 7 19 7h149q16-1 21 11l6 25v24l-5 3H4Z"/>
+  <path fill="#ffcb44" d="M7 17q2-9 14-8h148q11 0 16 8l8 27v21H6Z"/>
+  <path fill="#fff1c5" d="M19 9h149q11 0 15 6H8q2-6 11-6M38 8l3-4h60l3 4m9 0 1-4h31l2 4"/>
+  <path fill="#12313c" d="M7 15h177l9 29-187-1Z"/>
+  <path fill="url(#glass)" d="M11 18h122v19H11z"/>
+  <path fill="#568984" d="M166 22h17l6 19-22-1z"/>
+  <path fill="#ade4cb" d="m169 22 8 1-10 17h-1zm12 1 2 1-10 16h-4z"/>
+  <path fill="#eb9538" d="M6 48h187v17H6z"/>
+  <path fill="#9a3e30" d="M6 51h187v3H6z"/>
+  <path fill="#14313b" d="M6 55h187v4H6zM5 64h188v4H5zM43 15h22v51H43zm98 2h21v49h-21z"/>
+  <path fill="#548183" d="M45 19h7v42h-7zm10 0h7v42h-7zm89 0h6v42h-6zm9 0h6v42h-6z"/>
+  <path fill="#ffc95c" d="M166 15h14v4h-14z"/><path fill="#fffada" d="M184 55h9v5h-9zM75 45h50v3H75z"/>
+  <path fill="#d75439" d="M6 49h4v11H6z"/>
+  <path stroke="#15313a" stroke-width="3" d="M186 19h11v9h-3"/>
+  <use href="#wheel" x="30" y="65"/><use href="#wheel" x="131" y="65"/><use href="#wheel" x="174" y="65"/>
+</svg>
