@@ -3,17 +3,21 @@
 <head><script defer src="/assets/motion.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#301e33">
+  <meta name="theme-color" content="#0b2119">
   <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/jamaican.html">
-  <meta name="description" content="Play a six-question Jamaican culture quiz. Discover a story behind every answer and collect your own record badge.">
-  <title>How Jamaican are you? | Jamaica Pulse</title>
+  <meta name="description" content="How Jamaican are you? Try ten illustrated questions across five parts of Jamaican culture, or play a six-card pack.">
+  <title>How Yardie are you? | Jamaica Pulse</title>
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/images/jamaican-sound.svg">
   <link rel="stylesheet" href="assets/css/print.css">
-  <link rel="stylesheet" href="assets/jamaican.css">
+  <link rel="stylesheet" href="assets/yard.css">
   <script defer src="assets/jamaican-bank.js"></script>
-  <script defer src="assets/jamaican.js"></script>
-<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script></head>
+  <script defer src="assets/yard-clues.js"></script>
+  <script defer src="assets/yard-more.js"></script>
+  <script defer src="assets/schoolyard.js"></script>
+  <script defer src="assets/yard.js"></script>
+<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script>
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+</head>
 <body class="print-site quiz">
   <a class="print-skip" href="#round">Skip to the question</a>
   <header class="print-masthead">
@@ -24,32 +28,39 @@
         <a href="alive/">Jamaica Alive</a>
         <a href="culture.html">Culture</a>
       </nav>
-      <a class="masthead-buy" href="play.html">Island Passport</a>
+      <a class="masthead-buy" href="play.html" aria-label="Island Passport"><span class="iw-long">Island&nbsp;</span>Passport</a>
     </div>
   </header>
   <main id="main">
     <header class="title">
-      <h1>How <em>Jamaican</em> are you?</h1>
-      <p>Six questions. One record badge. <br>Play for fun. Everyone belongs.</p>
+      <h1>How <em>Yardie</em> are you?</h1>
+      <nav id="packs" aria-label="Choose a quiz pack">
+        <button type="button" data-mode="yardie" aria-pressed="true">Yardie</button>
+        <button type="button" data-mode="who" aria-pressed="false">Guess who?</button>
+        <button type="button" data-mode="film" aria-pressed="false">Film night</button>
+        <button type="button" data-mode="mix" aria-pressed="false">Yard mix</button>
+      </nav>
     </header>
+    <div class="yard-intro"><span id="length">10 questions · 5 topics</span><a href="#sample" id="sample">Sample result</a><button type="button" id="lineup" aria-haspopup="dialog">Meet the 7 characters</button><span id="stock"></span></div>
+    <dialog id="characters" aria-labelledby="cast-title">
+      <header><h2 id="cast-title">The Yard crew</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></header>
+      <p>Each correct answer adds one point. All seven characters are fictional. Your percentage is just for fun.</p>
+      <ol id="cast"></ol>
+      <small>Jamaica Pulse · AI illustrations</small>
+    </dialog>
     <div class="set" id="game">
-      <figure class="sleeve">
-        <div class="vinyl" aria-hidden="true"><span class="label"><b>45</b></span></div>
-        <div class="cover">
-          <div class="art">
-            <img id="scene" src="assets/images/jamaican-sound.svg" width="720" height="450" alt="An outdoor sound system at dusk">
-            <div class="badge" id="badge" hidden>
-              <span>Culture quiz</span>
-              <b id="score"></b>
-              <small id="raw"></small>
+      <figure class="felt">
+        <div class="hand">
+          <div class="back" aria-hidden="true"></div><div class="back" aria-hidden="true"></div>
+          <div class="face">
+            <div class="serial" aria-hidden="true"><b id="track">01</b><span>Yard cards</span><i>JA</i></div>
+            <div class="art">
+              <img id="scene" width="410" height="410" alt="">
             </div>
+            <div class="ribbon"><span id="side">Who am I?</span></div>
           </div>
-          <figcaption>
-            <span class="waves" aria-hidden="true"></span>
-            <strong id="side">Music</strong>
-            <span class="cut" id="track">01 / 06</span>
-          </figcaption>
         </div>
+        <figcaption id="caption">AI illustration</figcaption>
       </figure>
       <section id="round" tabindex="-1" aria-label="Jamaican culture quiz">
         <div id="progress" hidden>
@@ -59,13 +70,23 @@
           </div>
           <div id="grooves" aria-hidden="true"></div>
         </div>
+        <div id="badge" hidden><span>How Jamaican are you?</span><b id="score"></b><small id="raw"></small></div>
         <div id="play"></div>
         <noscript><p>Turn on JavaScript to play, or explore <a href="culture.html">the Culture stories</a>.</p></noscript>
       </section>
     </div>
+    <section id="lessons" aria-labelledby="lesson-title" hidden>
+      <h2 id="lesson-title">Learn the stories</h2>
+      <label>Explore a topic <select id="subject"></select></label>
+      <div id="study"></div>
+    </section>
+    <section id="album" hidden aria-label="Cards collected in this session">
+      <button type="button" id="peek" aria-expanded="false" aria-controls="collection">My cards <span></span></button>
+      <div id="collection" hidden></div>
+    </section>
     <footer>
-      <p>Every answer comes with a source. Your picks stay on this page.</p>
-      <a href="play.html">Collect stamps in Island Passport</a> <a href="/alive/arcade.html">Island Arcade</a>
+      <p>Yardie has ten cards. Other packs have six. Your picks stay on this page.</p>
+      <a href="culture.html">Culture</a><a href="events.html">What’s on · Events</a><a href="/alive/last-bus.html">Play Last Bus</a> <a href="/alive/arcade.html#playday">Island Arcade</a>
     </footer>
   </main>
 </body>

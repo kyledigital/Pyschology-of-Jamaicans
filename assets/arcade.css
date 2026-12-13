@@ -168,3 +168,36 @@ html:not(.quiet) .strip a:nth-child(4){animation-delay:.12s}
  .which{margin-top:0;transform:rotate(-1deg)}
  .which button{font-size:16px;padding-inline:10px;min-height:36px}
 }
+#coast-games{grid-template-columns:1fr 1fr;gap:2%;width:min(94%,145vh,1320px)}
+#playday-games{width:min(97%,1810px);gap:0 .55vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+#playday-games .wipa{animation:shine-glass 3.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes shine-glass{0%,100%,70%{transform:rotate(18deg)}30%{transform:rotate(-26deg)}}
+@media(max-width:800px) and (min-height:566px),(max-width:600px) and (orientation:portrait){
+ #playday-games{width:min(96%,570px);grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.6vh}
+ #playday-games:before{height:69%}
+}
+:is(#coast-games,#playday-games) svg{width:100%}
+:is(#coast-games,#playday-games) b{margin-top:-8px}
+:is(#coast-games,#playday-games):before{height:33%}
+:is(#coast-games,#playday-games) .swell{animation:tide 3s ease-in-out alternate infinite;transform-origin:50% 72%}
+@keyframes tide{from{transform:translateY(3px) rotate(-1deg)}to{transform:translateY(-4px) rotate(2deg)}}
+@media(max-width:480px){
+ .which small{display:none}
+ .which button{font-size:clamp(15px,4.5vw,18px);padding:6px 2.8vw;min-height:44px}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #coast-games{grid-template-columns:1fr;width:min(96%,max(300px,76svh - 280px));gap:6px}
+ :is(#coast-games,#playday-games):before{height:60%}
+ #coast-games b{font-size:19px}
+ #playday-games b{font-size:clamp(15px,4.3vw,19px);white-space:nowrap}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #coast-games{width:min(96%,max(440px,294svh - 522px))}
+ #playday-games{width:min(96%,max(480px,360svh - 470px))}
+ .which small{display:none}
+ .which button{padding-inline:1.3vw}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not(.quiet) :is(#coast-games,#playday-games):not([hidden]) a,:is(#coast-games,#playday-games) *{animation:none;transition:none}
+}
+@media(max-width:610px){.which button{font-size:clamp(13px,3.95vw,18px);padding-inline:1.96vw}.which small{display:none}}@media(orientation:landscape) and (max-height:565px) and (max-width:740px){.which button{font-size:2.25vw;padding-inline:1vw}.title{gap:3vw}.title h1{font-size:min(10svh,7vw)}}

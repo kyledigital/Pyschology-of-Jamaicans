@@ -21,7 +21,9 @@
   <script defer src="assets/js/fuel.js"></script>
   <link rel="stylesheet" href="assets/grocers.css">
   <script defer src="assets/grocers.js"></script>
-<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script></head>
+<script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script>
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+</head>
 <body class="print-site costs-page">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead"><div class="print-wrap masthead-inner">
@@ -43,7 +45,7 @@
         <a href="#fuel">Gas prices</a>
         <a href="#price-title">Food history</a>
         <a href="market.html">Market estimate</a>
-        <a href="#specialty-grocers">International foods</a>
+        <a href="#specialty-grocers">Global foods</a>
       </nav>
       <section class="grocery-example" aria-labelledby="grocery-title" hidden>
         <p id="grocery-title" class="costs-tag">J$1,000 example · Food and non-alcoholic drinks</p>
@@ -91,7 +93,7 @@
           <div class="food-heading">
             <div><p class="costs-tag">18 shops · 3–4 August 2026</p>
             <h3 id="food-title">What could <em>J$1,000</em> buy?</h3></div>
-            <p>Start with bread, milk powder and crackers. Add or take away items with + and −. <a href="#food-ranking">Compare the bill across 18 shops.</a></p>
+            <p>Use + and − to change your basket. <a href="#food-ranking">Compare the bill across 18 shops.</a></p>
           </div>
           <div class="food-stage" hidden>
             <div class="food-switch" role="group" aria-label="Choose the shop for these groceries">
@@ -122,7 +124,7 @@
                 </div>
               </div>
               <p id="food-scope" role="status" aria-atomic="true"></p>
-              <p id="food-guide">Choose a shop to see its receipt beside the shelf. Switch between this shop and your previous one above.</p>
+              <p id="food-guide">Choose a shop. Switch between receipts to compare.</p>
               <div id="food-rows" role="group" aria-label="Compare the same basket" aria-describedby="food-guide"></div>
               <div class="food-extra">
                 <button type="button" id="food-expand" aria-controls="food-rows" aria-expanded="false">See all quotes</button>
@@ -145,7 +147,7 @@
         <header>
           <div><p class="costs-tag">Four stations · Week ending 9 December 2026</p>
             <h2 id="fuel-title">At the <em>pump</em></h2></div>
-          <p>Pick a fuel and slide to set your litres. Compare the same fill-up at each station. These are reported prices from that week. Today’s prices may differ.</p>
+          <p>Set your fuel and litres. Compare that week’s prices. Today’s may differ.</p>
         </header>
         <div class="fuel-panel" hidden>
           <div class="fuel-grades" role="group" aria-label="Choose a fuel">
@@ -235,7 +237,7 @@
           <div><span>Sep ’26</span><span class="slow-track"><i style="--bar:96.67%"></i></span><b>+2.9%</b></div>
           <div><span>Oct ’26</span><span class="slow-track"><i style="--bar:6.67%"></i></span><b>+0.2%</b></div>
         </figure>
-        <p class="slow-takeaway">Both increases added to the price level. October’s smaller rise took the index from 178.2 to 178.5.</p>
+        <p class="slow-takeaway">Prices still rose in October. The index went from 178.2 to 178.5.</p>
         <details class="cost-method"><summary>How we know</summary><p>The bars compare each month with the month before it. A rate below zero would mean the basket got cheaper, as it did in February 2026. <a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20September%202026.pdf_STATINJa.pdf">September bulletin</a> · <a href="https://wups.statinja.gov.jm/WUP/2026Monthly%20Publications_CPI%20Bulletin%20October%202026.pdf_STATINJa.pdf">October bulletin</a></p></details></div>
       </section>
     </section>
@@ -266,13 +268,13 @@
       </div>
       <section class="coverage-strip"><p class="costs-tag">What’s getting attention · 4 December 2026</p><h3>Two peppers, two directions</h3><p>The <cite>Jamaica Observer</cite> found higher Scotch bonnet prices and lower sweet pepper prices than the week before at Coronation Market.</p><details class="cost-method"><summary>How we know</summary><p>This comparison records one newsroom’s market visit in Kingston. It measures neither national opinion nor islandwide prices. <a href="https://www.jamaicaobserver.com/2026/12/04/market-bag-living-good-curry-ministry-national-security-peace/">The Observer’s market report</a></p></details></section>
     </section>
-    <aside class="basket-action"><div><p class="costs-tag">For your next shop</p><h2>Compare a grocery basket.</h2><p>Choose items and outlets in the Consumer Affairs Commission’s survey, then check when each price was collected.</p></div><a href="https://www.cac.gov.jm/dev/SurveyEnquiry/GroceryBasket.php">Compare surveyed prices</a></aside>
+    <aside class="basket-action"><div><p class="costs-tag">For your next shop</p><h2>Compare a grocery basket.</h2><p>Compare shops in the Consumer Affairs Commission survey. Check each price date.</p></div><a href="https://www.cac.gov.jm/dev/SurveyEnquiry/GroceryBasket.php">Compare surveyed prices</a></aside>
     <section id="jamaica-alive" class="isle-atlas" aria-labelledby="isle-alive-title">
  <a class="atlas-link" href="/alive/" aria-labelledby="isle-alive-title isle-alive-label isle-alive-open">
   <div class="atlas-copy">
    <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>Find town services, follow road repairs and meet Jamaica’s wildlife. Choose from 22 town guides.</p>
+   <p>Explore 22 towns, local services, roadworks and wildlife.</p>
    <span id="isle-alive-open">Explore the island</span>
   </div>
   <div class="atlas-view" aria-hidden="true">

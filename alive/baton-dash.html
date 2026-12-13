@@ -1,0 +1,32 @@
+<!doctype html><html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#221633"><title>Baton Dash · Island Arcade</title>
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/playday.css">
+<link rel="stylesheet" href="/assets/baton-dash.css">
+<script defer src="/assets/motion.js"></script><script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/playday.js"></script>
+<script defer src="/assets/relay-track.js"></script><script defer src="/assets/baton-dash.js"></script><script defer src="/assets/offline.js"></script>
+</head><body>
+<div id="arcade-nav"></div>
+<main><div class="board"><h1>Baton <em>Dash</em></h1>
+<div class="scores"><div><small id="label0">Leg</small><b id="value0">1 / 4</b></div><div><small id="label1">Time</small><b id="value1">0.0s</b></div><div><small id="label2">Rank</small><b id="value2">–</b></div></div></div>
+
+<div class="stage">
+<div class="course" aria-hidden="true"><span id="pink"></span><span id="aqua"></span><span id="ours"></span></div>
+<canvas id="track" role="img" aria-label="Side view of a four-leg sprint relay in a Jamaican stadium. You run in yellow."></canvas>
+<div class="row" id="trackside"><div class="board-sign"><small id="event">4 × 60 m · Yellow team</small><b id="call" role="status">Tap left to start</b></div><div id="distance"></div></div>
+<div class="row" id="judge"><strong id="advice">Alternate left and right. Tap on gold.</strong><span id="streak">0 in a row</span></div>
+<div id="meter"><div id="zone"></div><div id="pulse"></div></div>
+<div class="actions"><button class="runner" id="left">Left <small>A</small></button>
+<button class="runner" id="pass">Pass <small>Space</small></button>
+<button class="runner" id="right">Right <small>D</small></button></div>
+</div>
+<div class="controls"><div class="options"><button id="auto" aria-pressed="false">Auto off</button>
+<button id="audio" aria-pressed="false">Sound off</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button><button id="help">Rules</button></div>
+<div id="footnote">Go for gold · Practice relay</div></div></main>
+<dialog id="panel" aria-labelledby="title"><div class="tag" id="kicker"></div><h2 id="title"></h2>
+<div id="copy"></div><div class="again"><button id="resume">Continue</button><button id="restart">Restart</button></div></dialog>
+<template id="instructions"><p>You’re in yellow. Alternate <b>Left</b> and <b>Right</b> with your thumbs or the A and D keys. Tap when the white marker crosses gold. Rushing costs speed.</p>
+<p>Each runner has 60 metres. In the last 12 metres of legs 1 to 3, switch to <b>Pass</b> or Space. Hit the gold centre for a boost. Missing the exchange costs time.</p>
+<p>Switch on <b>Auto</b> before starting to let your runners find a steady pace. You still handle the baton. Pause with Escape.</p>
+<p>This is a fictional short relay with arcade rules.</p></template></body></html>

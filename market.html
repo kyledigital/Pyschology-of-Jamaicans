@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-JM">
-<head>
+<head><script src="/assets/motion.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Market day &amp; Jamaican food stops | Jamaica Pulse</title>
@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="assets/css/food-guide.css">
   <script defer src="assets/js/produce-data.js"></script>
   <script defer src="assets/js/food-guide.js"></script>
-<script defer src="/assets/offline.js"></script></head>
+<script defer src="/assets/offline.js"></script>
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+</head>
 <body class="print-site market-page">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead">
@@ -31,10 +33,10 @@
     </div>
   </header>
 <main id="main" class="food-guide">
- <nav aria-label="Food guide" class="food-nav"><a href="#estimate">Market estimate</a><a href="#season">Fruit calendar</a><a href="#eat">Where to eat</a><a href="life-costs.html#food-shop">Supermarkets</a><a href="events.html">What’s on</a></nav>
+ <nav aria-label="Food guide" class="food-nav"><a href="#estimate">Market estimate</a><a href="#season">Fruit calendar</a><a href="#eat">Where to eat</a><a href="life-costs.html#food-shop">Grocery shops</a><a href="events.html">What’s on</a></nav>
  <section id="estimate" class="market-intro">
   <div><p class="fg-note">Jamaica Pulse / At the stall</p><h1>Market <em>day.</em></h1>
-  <p>How much to carry for the market? Choose your produce and compare the same weights at three Kingston markets.</p><a href="#list">Change the shopping list</a></div>
+  <p>Pick your produce. Compare the bill at three Kingston markets.</p><a href="#list">Change the shopping list</a></div>
   <img alt="An illustrated produce stall under a striped awning" src="alive/assets/stall.svg" width="700" height="330">
  </section>
  <div class="basket-date">Ministry survey · Week ending 7 November 2026 <a href="#market-notes">How we know</a></div>
@@ -49,7 +51,7 @@
   <div class="ticket">
    <span class="fg-note">Estimated spend · J$</span><h2>Same bag, three markets</h2>
    <div id="market-totals" role="status" aria-atomic="true"></div>
-   <p class="fine">The band runs from the lowest to highest prices recorded. Each seller can charge differently. These are historical estimates.</p>
+   <p class="fine">The band shows past low and high prices. Sellers may charge differently.</p>
   </div>
  </section>
  <details id="market-notes"><summary>How we know · Check each price</summary>
@@ -63,19 +65,19 @@
    <p class="fg-note">Seasonal guide / Six fruits</p>
    <h2>What’s <em>in season?</em></h2><p>Pick a month to see which trees usually bear fruit in Jamaica.</p>
    <label class="fg-select">Month<select id="month"></select></label>
-   <p class="fine">These are typical fruiting periods. Weather and location can shift them. Ask a vendor what came in today.</p>
+   <p class="fine">Seasons vary by weather and place. Ask what came in today.</p>
   </div>
   <div><div id="fruit-art" aria-live="polite"></div><div id="fruit-grid"></div><p class="fine">Follow a fruit name for its source. Checked 11 Dec 2026.</p></div>
  </section>
  <section id="eat">
   <div class="eater-intro"><div><p class="fg-note">Jamaica on a plate</p><h2>Where to <em>eat.</em></h2>
-   <p>Start with a dish you love or a town you’re passing through. Try a roadside stop, a local café or a sit-down meal.</p>
+   <p>Pick a dish or a town to find a food stop.</p>
    <label class="fg-select">Choose a dish or area<select id="flavour"></select></label>
    <p id="restaurant-count" role="status"></p></div>
    <figure><img src="assets/images/jamaica-plate.svg" width="620" height="410" loading="lazy" alt="Illustration of jerk with rice and peas, plantain and sorrel"><figcaption>Illustrated serving · Individual menus vary</figcaption></figure>
   </div>
   <div id="restaurants"></div>
-  <p class="fine">A selection from Jamaica Tourist Board guides checked 11 Dec 2026. The links explain each pick. Confirm opening hours, prices, accessibility and today’s menu before you go.</p>
+  <p class="fine">Jamaica Tourist Board picks checked 11 Dec 2026. Confirm hours, access, prices and menu first.</p>
  </section>
  <footer class="fg-foot"><b>Keep exploring</b><a href="events.html">What’s on in Jamaica</a><a href="alive/?view=towns">Town guide</a><a href="life-costs.html#fuel">Fuel calculator</a><a href="index.html#preview">From chapter 24</a></footer>
  <noscript>Turn on JavaScript to compare markets and browse the calendar. <a href="https://www.visitjamaica.com/discover-jamaica/cuisine/iconic-meals/">Visit Jamaica’s food guide</a></noscript>

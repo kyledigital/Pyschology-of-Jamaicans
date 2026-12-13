@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#221633">
+<title>Red Light Shine · Island Arcade</title>
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/playday.css">
+<link rel="stylesheet" href="assets/shine.css">
+<script defer src="/assets/motion.js"></script><script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/playday.js"></script><script defer src="assets/shine-art.js"></script>
+<script defer src="assets/shine.js"></script><script defer src="/assets/offline.js"></script>
+</head><body>
+<div id="arcade-nav"></div>
+<main>
+ <div class="board">
+  <h1>Red Light <em>Shine</em></h1>
+  <div class="scores"><div><small>Stop</small><b id="stop">1 / 3</b></div><div><small>Tips</small><b id="tips">J$0</b></div><div><small id="timer-label">Red light</small><b id="clock">20s</b></div></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="sky" aria-hidden="true" id="sky"></div>
+  <div class="location"><small id="time"></small><strong id="junction"></strong><span id="corner"></span></div>
+  <div id="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="timer"></div>
+  <div id="car">
+   <div id="frame" aria-hidden="true"></div>
+   <canvas id="glass" width="920" height="428" role="application" tabindex="0" aria-label="Windscreen. Drag to wipe. Use arrow keys to steer, or hold Space to sweep." aria-describedby="tip"></canvas>
+   <div id="tool" aria-hidden="true">
+   <svg viewBox="-100 -20 200 192">
+    <path d="M-94 -6 H94 V7 H-94Z" fill="#1c162f"/><path d="M-86 0H86V14H-86Z" fill="#ffd558" stroke="#281739" stroke-width="5"/>
+    <path d="M-84 2H84V5H-84Z" fill="#fff6ce"/>
+    <path d="M-37 12 L-12 45V146H12V45L37 12Z" fill="#ef5f37" stroke="#241a37" stroke-width="6"/>
+    <path d="M-14 12H12L6 32H-6Z" fill="#ffcc44"/>
+    <rect x="-16" y="54" width="32" height="109" rx="10" fill="#1f3041" stroke="#1a1833" stroke-width="6"/>
+    <path d="M-10 66H10M-10 76H10M-10 86H10M-10 96H10M-10 106H10M-10 116H10M-10 126H10M-10 136H10" stroke="#639790" stroke-width="5"/>
+    <circle r="5" cy="150" fill="#ffbc31"/>
+   </svg></div>
+  </div>
+  <div id="meter"><span id="clean">0%</span> <div class="track"><div id="fill"></div><i id="mark"></i></div><span id="goal">80% goal</span></div>
+ </div>
+ <section class="ticket" aria-label="Current driver">
+  <div class="instructions" role="status" aria-live="polite" aria-atomic="true">
+   <small id="name"></small>
+   <h2 id="driver"></h2>
+   <p id="tip"></p>
+  </div>
+  <div class="actions">
+   <button id="secondary" hidden></button><button class="serve" id="primary"></button>
+  </div>
+ </section>
+ <div class="controls">
+  <div class="options">
+   <button id="practice" aria-pressed="false">Practice</button><button id="audio" aria-pressed="false">Sound off</button>
+   <button id="pause" disabled>Pause</button><button id="reset">Reset</button><button id="help">Rules</button>
+  </div>
+  <div id="footnote">Drag · Arrow keys · Hold Space to sweep</div>
+ </div>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="tag" id="kicker"></div><h2 id="title"></h2>
+<div id="copy"></div><div class="again"><button id="resume">Continue</button><button id="restart">Restart</button></div></dialog>
+<template id="instructions">
+ <p>Three stops in Kingston. Wait for a yes. Let drivers who decline go on their way. You can skip any job.</p>
+ <p><b>Wash</b> starts the clock. Drag across the dusty glass or use the arrow keys. Hold Space for a guided sweep. Tap <b>Soap</b> or press S to widen your blade for the next two passes.</p>
+ <p>Reach the target and press <b>Finish</b> or F before green. Each extra percent adds J$2 to your tip. A full clean banks automatically and adds J$20. Green ends the job and you step back.</p>
+ <p>Choose <b>Practice</b> before the first job for unlimited time. Escape pauses the game.</p>
+ <p>Fictional scenes, drivers, payments and light timings. Play here, stay out of traffic.</p>
+ <p class="places">Read about the locations<br>
+ <a href="https://past.jamaica-gleaner.com/article/lead-stories/20181007/migrant-wipers-devon-house-intersection-first-choice-hustlers-forced" target="_blank" rel="noopener">Devon House</a> ·
+ <a href="https://www.nwa.gov.jm/news/new-traffic-signals-dunrobin-dukharan-avenues" target="_blank" rel="noopener">Dunrobin</a> ·
+ <a href="https://nljdigital.nlj.gov.jm/items/show/4141" target="_blank" rel="noopener">Half-Way Tree</a></p>
+</template></body></html>

@@ -1,0 +1,46 @@
+
+#track{width:100%;height:clamp(318px,min(56vw,100svh - 402px),522px);display:block;background:#43b6c9}
+.course{background:#160e21;height:14px;position:relative;background-image:repeating-linear-gradient(to right,transparent 0 calc(25% - 3px),#b1929f calc(25% - 3px) 25%)}
+.course span{height:4px;position:absolute;top:0;left:0}
+#pink{background:#ff85aa}#aqua{background:#73e3e6;top:4px}#ours{background:#ffce31;top:8px;height:6px}
+#trackside{position:absolute;inset:26px 1.3% auto;justify-content:space-between;align-items:flex-start;gap:3px;color:var(--paper)}
+.board-sign{background:var(--ink);transform:rotate(-1deg);padding:9px 17px;box-shadow:3px 4px #b1373d}
+.board-sign small{color:var(--mint)}
+.board-sign b{display:block;font:900 clamp(1.7rem,3vw,2.75rem)/1 ANHead,sans-serif;text-transform:uppercase}
+#distance{font:900 1.75rem/1 ANHead;background:var(--sun);color:var(--ink);padding:9px 12px;transform:rotate(2deg);box-shadow:3px 3px var(--ink);white-space:nowrap}
+#judge{padding:.64rem 2%;justify-content:space-between;background:#291d39;min-height:47px;gap:.5rem}
+#streak{color:var(--mint);font-weight:770;white-space:nowrap}
+#meter{position:relative;height:20px;background:repeating-linear-gradient(105deg,#5a3e57 0 11px,#66485e 11px 12px)}
+#zone{position:absolute;inset:0 36% 0 28%;background:var(--sun)}
+#pulse{position:absolute;top:-4px;height:28px;width:7px;background:white;border:2px solid var(--ink);transform:translateX(-50%)}
+.actions{background:#291d39;padding:11px;gap:8px}
+.runner{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:16px;min-height:65px;box-shadow:inset 0 -6px #160e2144;padding:.28em;background:#664865;color:#fff4d2;touch-action:manipulation}
+.runner small{border:1px solid;padding:.2em .4em}
+#pass{background:#197165}
+#pass:disabled{opacity:.64}
+.runner.next,#pass.next{color:var(--ink);background:var(--sun)}
+.runner:focus-visible{outline-color:var(--mint)}
+.runner.next:focus-visible{outline-color:#1c5963}
+@media(max-width:760px){
+ #track{height:clamp(270px,min(114vw,100svh - 405px),520px)}
+ #trackside{top:24px;inset-inline:3%}
+ .board-sign{padding:7px 11px}
+ .board-sign small{font-size:.64rem}
+ .board-sign b{font-size:1.6rem}
+ #distance{font-size:1.27rem;padding:8px 9px}
+ #judge{font-size:.85rem;min-height:53px;padding-inline:3%}
+ .actions{gap:5px;padding:9px}
+ .runner{min-height:75px;font-size:1.7rem}
+ .runner small{display:none}
+ #streak{font-size:.75rem}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #track{height:clamp(144px,100svh - 256px,310px)}
+ #trackside{top:16px}
+ .board-sign{padding:3px 8px}.board-sign small{display:none}
+ .board-sign b,#distance{font-size:1.1rem}#distance{padding:.3em}
+ #judge{min-height:24px;padding:4px 2%;font-size:.8rem}
+ #meter{height:12px}#pulse{height:18px}
+ .actions{padding:5px}
+ .runner{min-height:43px;font-size:1.4rem}
+}

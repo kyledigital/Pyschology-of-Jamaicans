@@ -28,8 +28,40 @@ const caption=key=>plates.includes(key)?'AI illustration':'Sleeve illustration';
 const ext=(url,txt,cls='')=>`<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${url}">${txt}</a>`;
 const spotify=svg('<circle cx="150" cy="150" r="137" fill="currentColor"/><path d="M68 111Q148 82 237 127M78 153Q154 133 219 168M87 193Q148 180 209 207" stroke="var(--badge)" stroke-width="18"/>');
 const youtube=svg('<rect x="3" y="50" width="294" height="200" rx="52" fill="currentColor"/><path d="M123 100V200L207 150Z" fill="var(--badge)"/>');
+let closePlayer;
 function listen(id,spot,video,title,track=false){
- $(id).innerHTML=`<p><span>Our pick</span> ${title}</p>${ext('https://open.spotify.com/'+(track?'track/':'artist/')+spot,spotify+'Spotify'+(track?'':' artist'),'play-spot')}${ext('https://www.youtube.com/watch?v='+video,youtube+'YouTube','play-yt')}`;
+ const area=$(id);
+ if(area.querySelector('iframe'))closePlayer();
+ const row=document.createElement('div'),slot=document.createElement('div');
+ slot.id=id+'-player';slot.className='slot';slot.hidden=true;
+ row.className='play-here';
+ function control(service,logo,url){
+   const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',slot.id);
+   b.innerHTML=logo+'<span>'+service+'</span>';
+   b.setAttribute('aria-label','Listen here with '+service+' · '+title);
+   b.addEventListener('click',()=>{
+     const wasOpen=b.getAttribute('aria-expanded')==='true';
+     closePlayer?.();
+     if(wasOpen)return;
+     const frame=document.createElement('iframe'),bar=document.createElement('div'),exit=document.createElement('button');
+     frame.title=service+' player · '+title;frame.referrerPolicy='strict-origin-when-cross-origin';
+     frame.allow='encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+     frame.className=service==='Spotify'?'sp-frame':'yt-frame';frame.src=url;
+     exit.type='button';exit.textContent='Close player';exit.onclick=()=>{closePlayer();b.focus({preventScroll:true})};
+       bar.textContent=service==='Spotify'?'Spotify may limit playback to a preview.':'Unavailable? Use the direct link below.';bar.append(exit);slot.append(bar,frame);slot.hidden=false;
+     b.setAttribute('aria-expanded','true');
+     closePlayer=()=>{slot.replaceChildren();slot.hidden=true;b.setAttribute('aria-expanded','false');closePlayer=null};
+     if(slot.getBoundingClientRect().bottom>innerHeight-10)row.scrollIntoView({block:'start',behavior:'instant'})
+   });
+   row.append(b)
+ }
+ row.textContent='Play here';
+ if(track)control('Spotify',spotify,'https://open.spotify.com/embed/track/'+spot+'?theme=0');
+ control('YouTube',youtube,'https://www.youtube-nocookie.com/embed/'+video+'?playsinline=1&autoplay=0');
+ area.innerHTML='<p><span>Our pick</span> '+title+'</p>';
+ const direct=document.createElement('div');direct.className='open-music';
+ direct.innerHTML='Open in '+ext('https://open.spotify.com/'+(track?'track/':'artist/')+spot,'Spotify'+(track?'':' artist'))+' · '+ext('https://www.youtube.com/watch?v='+video,'YouTube');
+ area.append(row,slot,direct);
 }
 window.soundShelf={showCut:y=>{if(cuts[y])listen('cut-listen',...cuts[y],true)}};
 const digit=n=>String(n).padStart(2,'0');

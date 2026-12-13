@@ -136,3 +136,22 @@ h3{margin:.16rem 0 .35rem;font:800 clamp(1.7rem,2.6vw,2.45rem)/1.02 var(--print-
 }
 @media(max-width:22rem){.story summary{font-size:.78rem}.subhead h2{font-size:1.6rem}.date-line{font-size:.62rem}}
 @media(prefers-reduced-motion:no-preference){.mark{transition:transform .23s ease-out}.listing:is(:hover,:focus-within) .mark{transform:rotate(0) scale(1.04)}}
+#filters [hidden]{display:none}
+#type-picks:not([hidden]){display:flex;flex-wrap:wrap;gap:.44rem;margin-top:1rem}
+#type-picks button{font:700 1rem var(--print-body);padding:.45rem .85rem;min-height:44px;text-transform:none;letter-spacing:normal}
+#type-picks button:is([aria-pressed=true],:hover){background:var(--night);color:var(--warm)}
+.listing .mark{padding:0;max-width:none;border:1px solid var(--night);box-shadow:2px 2px var(--night);overflow:hidden}
+.mark img{width:100%;display:block;height:auto;aspect-ratio:1;object-fit:cover}
+#list .cluster{font:900 clamp(1.7rem,3.2vw,2.6rem)/1 var(--print-display);text-transform:uppercase;letter-spacing:0;background:var(--night);color:var(--warm);padding:.22em .39em;margin:0}
+.listing .story summary{cursor:pointer;min-height:44px}
+@media(max-width:43rem){body:has(.programme) .iw-up{left:10px;right:auto}}
+@media(min-width:64.01rem){.listing{grid-template-columns:6.8rem 8.3rem minmax(0,1.45fr) minmax(0,.75fr) 6rem}}
+@media(max-width:43rem){
+ .times button:nth-child(n){flex-basis:33.333%;min-height:44px}
+ .listing{grid-template-columns:clamp(4.8rem,23vw,7rem) minmax(0,1fr);column-gap:.8rem}
+ .listing .date{padding:0;border-right:none}
+ .listing .mark{width:96%;justify-self:center}
+ .listing .story summary{width:fit-content}
+ #type-picks button{font-size:.9rem;padding:.45rem .62rem}
+ .repeat{overflow-wrap:anywhere}
+}

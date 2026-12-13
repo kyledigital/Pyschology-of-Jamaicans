@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta name="theme-color" content="#211c18">
-  <title>Culture · Jamaica’s Top 10 and the sound of the decades | Jamaica Pulse</title>
+  <title>Culture · Who ran the year? Dancehall and reggae | Jamaica Pulse</title>
   <meta name="description" content="Explore the Jamaica artist chart and travel through reggae and dancehall, test a phrase, find a dish and join the Kingston Road March.">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/print.css">
@@ -17,7 +17,11 @@
   <link rel="stylesheet" href="assets/css/sound.css">
   <script src="assets/js/sound-data.js" defer></script>
   <script src="assets/js/sound.js" defer></script>
+  <script defer src="assets/js/annual.js"></script>
   <script src="assets/js/culture-hub.js" defer></script>
+
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+<link rel="stylesheet" href="assets/css/annual.css">
 </head>
 <body class="print-site culture-hub">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -33,13 +37,64 @@
   <main id="main" class="print-wrap">
     <div class="section-mast">
       <a class="rubric" href="#main">Culture<span>.</span></a>
-      <nav aria-label="Browse Culture"><a href="#music">Music</a><a href="#language">Language</a><a href="#food">Food</a><a href="#traditions">Traditions</a></nav>
+      <nav aria-label="Browse Culture"><a href="#decade">Music</a><a href="#language">Language</a><a href="#food">Food</a><a href="#traditions">Traditions</a><a class="eventtab" href="events.html">What’s on · Events</a><a class="quiztab" href="jamaican.html">How Jamaican are you?</a></nav>
       <button class="motion" type="button" aria-pressed="false" hidden>Motion off</button>
     </div>
 
+    <article id="decade" aria-labelledby="cover-title">
+      <div class="year-front">
+        <header class="year-type">
+          <div class="yr-kicker">Dancehall &amp; reggae <span>2010–2025</span></div>
+          <h1 id="cover-title">Who ran<br><em>the year?</em></h1>
+          <p>From Clarks on the dance floor to the night of Freedom Street. Our pick for each year in Jamaican music.</p>
+          <div class="yr-prompt">Pick a portrait. Find the record.</div>
+        </header>
+        <nav id="years" aria-label="Choose an artist by year"></nav>
+      </div>
+      <nav class="year-sub" aria-label="More music"><span>Editorial picks · AI portraits</span><a href="#music">Jamaica’s Top 10</a><a href="#eras">By era</a><a href="#worldwide">Worldwide listeners</a></nav>
+      <div class="pressing" id="pick" tabindex="-1">
+        <figure class="studio">
+          <div class="vinyl" aria-hidden="true"><div class="sticker"></div></div>
+          <div class="sleeve" aria-hidden="true">
+            <div class="cat"><span>Jamaica Pulse</span><span id="catalogue">JP / 01</span></div>
+            <img id="year-portrait" src="assets/images/years/2010.jpg" alt=""><div hidden id="art"></div>
+            <span id="sleeve-name">Clarks</span>
+          </div>
+          <figcaption id="caption">2010 · Dancehall</figcaption>
+          <span id="series" aria-hidden="true">01 / 16</span><button id="swap" hidden type="button">See original sleeve</button>
+        </figure>
+        <div class="deck">
+          <div class="controls" hidden>
+            <label for="groove" class="folio"><span>Scrub the years</span><b id="read-year">2010</b></label>
+            <input id="groove" type="range" min="0" max="15" value="0" step="1" aria-valuetext="2010, Vybz Kartel">
+            <div class="year-steps"><button id="earlier" type="button">Earlier</button><a href="#decade">All 16 years</a><button id="later" type="button">Later</button></div>
+          </div>
+          <section id="profile" aria-labelledby="artist">
+            <h2 id="artist" tabindex="-1">Vybz Kartel</h2>
+            <p id="record">Clarks · with Popcaan &amp; Gaza Slim</p>
+            <div class="take"><b>Our take</b> <span id="opinion">One question about a pair of shoes turns a dance into a fashion show. Listen for how the voices trade places. Everybody gets a look at the shoes.</span></div>
+            <div id="cut-listen" class="music-links"></div><a id="listen" class="apple-side" href="https://music.apple.com/jm/song/clarks-feat-popcaan-gaza-slim/376863266">Listen on Apple Music</a>
+            <div class="proof">
+              <span id="evidence">Shops in Jamaica reported selling out of the shoes in 2010.</span>
+              <a id="source" href="https://www.theguardian.com/music/2010/jun/24/clarks-originals-vybz-kartel-reggae">The Guardian</a>
+            </div>
+          </section>
+          <span id="selection" role="status" class="sr"></span>
+        </div>
+      </div>
+      <details class="credits">
+       <summary>How we picked each year <span>Sources &amp; music rights</span></summary>
+       <div>
+        <p>For each full year from 2010 through 2025, we chose an artist or collaboration whose record or performance gives us a way into Jamaican life. Listen for a new sound, a dance, a question people argued over, or a moment when the music left the sound system and turned up somewhere unexpected.</p>
+        <p>The choice is editorial. The evidence under each pick dates the release or the moment we chose. OMI’s year marks the US chart milestone, Lila Iké’s marks her EP, and Kartel’s second appearance marks the concert. Tracks can predate those moments. Multiple artists share some records. The chart below uses a separate points system.</p>
+        <p>Portraits are AI illustrations of the artists, sometimes in a later look. They imply no endorsement. The seven original record sleeves remain available. Selecting a player connects to Spotify or YouTube. Playback may be limited to a preview. Direct links are also available. Some tracks contain explicit language and may require sign-in.</p>
+       </div>
+      </details>
+      <div class="after"><strong>Keep listening</strong><a href="#music">Top 10</a><a href="#eras">By era</a><a href="events.html#list">Find an event</a><a href="alive/riddim.html">Play Riddim Recall</a><a href="jamaican.html">Try the culture quiz</a></div>
+    </article>
     <article id="music" aria-labelledby="edition-name" hidden>
       <header class="sound-head">
-        <h1 id="edition-name">Jamaica’s <em>Top 10</em></h1>
+        <h2 id="edition-name">Jamaica’s <em>Top 10</em></h2>
         <nav class="record-nav" aria-label="Music features">
          <a href="#eras">Dancehall &amp; reggae by era</a>
          <a href="#worldwide">Worldwide listeners</a>
@@ -71,13 +126,13 @@
        <div>
         <p>The <a href="https://chingboss.com/charts/jamaica/artists/full/">Ching Boss Jamaica artist chart</a> awards points for song and album placements across Apple Music, iTunes, YouTube and Deezer where available. This dated snapshot records the first ten positions on 12 December 2026. The source changes during the day.</p>
         <p>Each bar compares the published points with the leader’s total. We use reported position changes. Weights and exact comparison times are unconfirmed. Points measure chart presence. “Dancehall picks” highlights artists and producers with dancehall work and keeps the all-genre positions. <span id="genre-proof"></span></p>
-        <p>Listening picks are our introductions to the artists. We cannot attribute a rise to a particular song. Portraits are AI illustrations. Equipment prints are original drawings. No endorsement is implied. Music opens on the provider’s site and may require sign-in. Some tracks contain explicit language.</p>
+        <p>Listening picks are our introductions to the artists. We cannot attribute a rise to a particular song. Portraits are AI illustrations. Equipment prints are original drawings. No endorsement is implied. Use Play here to load an official player or open the service directly. Some tracks contain explicit language.</p>
        </div>
       </details>
     </article>
     <noscript><a href="https://chingboss.com/charts/jamaica/artists/full/">Open the Jamaica artist chart</a></noscript>
     <section id="eras" aria-labelledby="era-title" hidden>
-      <div class="era-line"><div class="paper-label">Our listening guide &nbsp; / &nbsp; 1968–2019</div><a href="#decade">Explore the 2010s</a></div>
+      <div class="era-line"><div class="paper-label">Our listening guide &nbsp; / &nbsp; 1968–2019</div><a href="#decade">Who ran the year?</a></div>
       <h2 id="era-title">Dancehall &amp; reggae <em>by era.</em></h2>
       <div class="era-options" role="group" aria-label="Filter editorial selections">
         <button type="button" data-style="all">All picks</button>
@@ -96,12 +151,12 @@
         </div>
       </div>
       <div class="sound-tools"><span id="era-info" role="status"></span><button type="button" data-era-step="-1">Earlier</button><button type="button" data-era-step="1">Later</button></div>
-      <p class="guide-note">Our picks trace a change in sound, a public conversation or an award. The year marks that moment. Use the original recordings to hear it for yourself.</p>
+      <p class="guide-note">Our picks mark a new sound, a debate or an award. Listen by year.</p>
     </section>
     <aside id="worldwide" aria-labelledby="global-title">
       <div class="globe-print" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.7"><g transform="rotate(-23 60 60)"><circle cx="60" cy="60" r="49"/><ellipse cx="60" cy="60" rx="24" ry="49"/><path d="M11 60H109M60 11V109M18 36Q60 48 102 36M18 84Q60 72 102 84"/><ellipse cx="60" cy="60" rx="58" ry="12" stroke-width="4"/><circle cx="114" cy="64" r="5" fill="currentColor"/></g></svg></div>
       <div><div class="paper-label">Spotify &nbsp; / &nbsp; 28 days</div><h2 id="global-title">Jamaica, <em>worldwide.</em></h2>
-      <p>Each artist’s monthly audience counts unique Spotify listeners around the world over the past 28 days. Someone who plays a song 20 times counts once for that artist.</p></div>
+      <p>Spotify counts each listener once per artist worldwide over 28 days. Repeat plays count once.</p></div>
       <div class="global-links">
        <a href="https://www.soundcharts.com/en/artists/spotify-monthly-listeners/country/jamaica" target="_blank" rel="noopener noreferrer">View worldwide listener rankings</a>
        <a href="https://www.soundcharts.com/en/artists/spotify-monthly-listeners/country/jamaica/genre/reggae" target="_blank" rel="noopener noreferrer">Jamaican reggae on Soundcharts</a>
@@ -109,52 +164,7 @@
        <p>An in-site Top 100 and history need authorised, dated records. This guide does not collect your listening history. <a href="https://support.spotify.com/us/artists/article/audience-segments-on-spotify/">Spotify definitions</a> · <a href="https://soundcharts.com/en/terms">Soundcharts terms</a></p></details>
       </div>
     </aside>
-    <article id="decade" aria-labelledby="cover-title">
-      <header class="cover">
-        <div class="folio"><span>Dancehall &amp; reggae</span><span>2010–2019</span></div>
-        <h2 id="cover-title">The artists who <span>shaped <em>a decade.</em></span></h2>
-      </header>
 
-      <div class="pressing">
-        <figure class="studio">
-          <div class="vinyl" aria-hidden="true"><div class="sticker"></div></div>
-          <div class="sleeve" aria-hidden="true">
-            <div class="cat"><span>Jamaica Pulse</span><span id="catalogue">JP / 01</span></div>
-            <div id="art"></div>
-            <span id="sleeve-name">Clarks</span>
-          </div>
-          <figcaption id="caption">2010 · Dancehall</figcaption>
-          <span id="series" aria-hidden="true">01 / 07</span>
-        </figure>
-        <div class="deck">
-          <div class="controls" hidden>
-            <label for="groove" class="folio"><span>Slide or choose a year</span><b id="read-year">2010</b></label>
-            <input id="groove" type="range" min="0" max="6" value="0" step="1" aria-valuetext="2010, Vybz Kartel">
-            <div id="years" role="group" aria-label="Seven turning points"></div>
-          </div>
-          <section id="profile" aria-labelledby="artist">
-            <h2 id="artist">Vybz Kartel</h2>
-            <p id="record">Clarks · with Popcaan &amp; Gaza Slim</p>
-            <div class="take"><b>Our take</b> <span id="opinion">One question about a pair of shoes turns a dance into a fashion show. Listen for how the voices trade places. Everybody gets a look at the shoes.</span></div>
-            <div id="cut-listen" class="music-links"></div><a id="listen" class="apple-side" href="https://music.apple.com/jm/song/clarks-feat-popcaan-gaza-slim/376863266">Listen on Apple Music</a>
-            <div class="proof">
-              <span id="evidence">Shops in Jamaica reported selling out of the shoes in 2010.</span>
-              <a id="source" href="https://www.theguardian.com/music/2010/jun/24/clarks-originals-vybz-kartel-reggae">The Guardian</a>
-            </div>
-          </section>
-          <span id="selection" role="status" class="sr"></span>
-        </div>
-      </div>
-      <details class="credits">
-        <summary>How we picked these seven <span>Sources &amp; music rights</span></summary>
-        <div>
-          <p>We chose one recording for each of seven moments when a sound crossed into fashion, public debate, another genre or a new audience. The years mark those moments. For OMI, that means the year the remix reached No. 1 in the US. Several years sit between selections.</p>
-          <p>“Our take” gives our reading of each recording. Each source link documents a release, an artist’s account, a report or a chart result. The selection is editorial. Chart positions measure one chart in one market.</p>
-          <p>The sleeves are original illustrations for this feature. We use no artist photographs, album artwork, audio or lyrics. Listen to our selected tracks on Spotify and official YouTube uploads. Apple Music opens the featured release. Full playback may require an account. Sources checked 12 December 2026.</p>
-        </div>
-      </details>
-      <div class="after"><strong>Keep listening</strong><a href="#music">Back to Top 10</a><a href="#eras">By era</a><a href="events.html#list">Find an event</a><a href="alive/riddim.html">Play Riddim Recall</a><a href="jamaican.html">Try the culture quiz</a></div>
-    </article>
 
     <section id="language" class="talk" aria-labelledby="talk-title">
       <header>

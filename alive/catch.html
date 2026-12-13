@@ -1,0 +1,57 @@
+<!doctype html><html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Catch a Living · Island Arcade</title><meta name="theme-color" content="#0c2430">
+<link rel="preload" as="image" href="/assets/almond-bay.jpg">
+<link rel="stylesheet" href="/assets/cove.css"><script defer src="/assets/motion.js"></script><script defer src="/assets/cove-crew.js"></script><script defer src="/assets/cove-life.js"></script><script defer src="/assets/cove-view.js"></script><script defer src="/assets/cove.js"></script></head>
+<body><script defer src="/assets/offline.js"></script>
+<header><a href="arcade.html#coast" id="home">Island Arcade</a>
+<div class="top"><button id="audio" aria-pressed="false">Sound off</button><button id="motion" aria-pressed="true">Motion on</button><button id="guide">Field notes</button><button id="pause" disabled>Pause</button></div></header>
+<main>
+<div class="mast"><h1>Catch <em>a Living</em></h1><div id="place"></div><span id="date">Choose your crew</span></div>
+<div class="machine">
+ <section id="scene" aria-label="Fishing grounds">
+  <canvas id="sea" aria-label="An illustrated Jamaican fishing village above a reef. Use Cast below to aim by power, or tap the water to cast." role="img"></canvas>
+  <div id="meters" hidden><div><span id="metric"></span><b id="earn"></b></div><div><span id="costTag"></span><b id="cost"></b></div><div><span>Reef</span><b id="health"></b></div></div>
+  <div id="tip" hidden></div>
+  <div id="haul" hidden aria-label="Fishing line and fish">
+   <span>Line out<b id="out"></b></span>
+   <span>Tension<b id="tension"></b></span>
+   <span>Fish energy<b id="energy"></b></span>
+  </div>
+  <div id="nameplate"></div>
+ </section>
+ <div id="welcome">
+  <div id="crew" role="group" aria-label="Choose a fishing mode">
+   <button data-mode="0" aria-pressed="true"><canvas width="72" height="68" aria-hidden="true"></canvas><span>Village fisher<small>Earn for home</small></span></button>
+   <button data-mode="1" aria-pressed="false"><canvas width="72" height="68" aria-hidden="true"></canvas><span>Easy casting<small>Rod on the pier</small></span></button>
+   <button data-mode="2" aria-pressed="false"><canvas width="72" height="68" aria-hidden="true"></canvas><span>Marlin club<small>Tag &amp; release</small></span></button>
+  </div>
+  <div class="startline"><div id="story" aria-live="polite"></div><button id="start" class="sun">Start shift</button></div>
+ </div>
+ <section id="helm" hidden aria-label="Boat and rod controls">
+  <div id="chart" role="group" aria-label="Fishing grounds">
+   <button data-site="0">Landing<small>Inshore</small></button>
+   <button data-site="1">Sanctuary<small>No fishing</small></button>
+   <button data-site="2">Blue water<small>Offshore</small></button>
+   <button data-site="3">Far edge<small>High risk</small></button>
+  </div>
+  <div class="console"><div class="instruction"><div id="prompt" role="status"></div><div id="message"></div>
+   <div id="gauge" hidden><div id="bar"></div><span id="mark"></span></div></div>
+   <button class="sun" id="action"></button><button id="land"></button>
+  </div>
+ </section>
+</div>
+<footer><span>Fictional waters · Jamaica</span><span id="help">Use touch or keyboard</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="sheet"><div class="stamp" id="kicker"></div><h2 id="heading"></h2><div id="body"></div><div id="buttons"></div></div></dialog>
+<template id="notes">
+<p>Hold <b>Cast</b> or <b>Space</b>, then release to throw. Tap the water to pick a distance. A cast near a turtle automatically moves clear of it. Tap <b>Level</b> when the bait reaches a fish for an easier fight, or let the line settle on its own.</p>
+<p>When the float dips, strike. Hold to reel in short pulls. Let go as the rod bends and the tension reaches red. Reel again before the line goes slack. A tired fish makes shorter runs. Enter works too.</p>
+<p>Choose a location between casts. Pearl pays ice and fuel out of sales. A round trip to blue water costs J$1,100 and visiting the sanctuary costs J$150. The reef loses 7 points for each inshore sale. Below 50, the shoal thins and the coral fades. Restore up to 14 points per turn in the nursery.</p>
+<h3>Behind the game</h3>
+<p>Almond Bay, its choices, prices, reef meter, weather and offshore conflict are fictional. The AI-illustrated scenery, fish behaviour and tackle readings are for play. Nothing here is a real boundary, route, forecast or fishing licence.</p>
+<p><b>A working beach.</b> At Jacob Taylor Beach in August 2026 the NRCA said access for fishers would continue. Storage and repair facilities were part of a concept plan. The gate in this story imagines a different outcome. <a href="https://beta2.jamaica-gleaner.com/article/news/20260826/nrca-fisherfolk-and-vendors-will-not-be-displaced-jacob-taylor-beach">The Gleaner · 26 Aug 2026</a></p>
+<p><b>Fuel comes out first.</b> Some fishers in Kingston Harbour reported shortening trips as fuel costs rose. <a href="https://past.jamaica-gleaner.com/article/lead-stories/20260417/shorter-trips-higher-prices">The Gleaner · April 2026</a></p>
+<p><b>Let the reef rest.</b> Fish sanctuaries give fish space to reproduce. Restoration work at Oracabessa has included coral and turtle habitat. All Jamaican sea turtles are protected. <a href="https://jis.gov.jm/four-fish-sanctuaries-established/">JIS · sanctuaries</a> · <a href="https://jis.gov.jm/oracabessa-bay-fish-sanctuary-could-get-additional-undp-funding/">Oracabessa</a> · <a href="https://jis.gov.jm/world-turtle-day-is-may-23/">Turtles</a></p>
+<p><b>Release a champion.</b> The winning crew in a 2026 Port Antonio tournament tagged and released six blue marlin. Our club scores releases too. <a href="https://web4.jamaica-gleaner.com/article/sports/20261013/safe-passage-rules-port-antonio-blue-marlin-tourney">The Gleaner · 13 Oct 2026</a></p>
+</template></body></html>

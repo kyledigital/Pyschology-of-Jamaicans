@@ -75,9 +75,23 @@ if(sides?.length){
   const stops=sides.map(({year,artist},i)=>{
     const b=document.createElement('button');
     b.type='button';b.textContent=year;b.setAttribute('aria-label',year+' · '+artist);
-    b.addEventListener('click',()=>select(i,true));years.append(b);return b;
+    const img=new Image(306,306);img.src='assets/images/years/'+year+'.jpg';img.alt='';
+    const badge=document.createElement('span');badge.textContent=year;
+    b.replaceChildren(img,badge);b.title=year+' · '+artist;
+    b.addEventListener('click',()=>{
+      select(i,true);view.focus({preventScroll:true});view.scrollIntoView({block:'start'})
+    });years.append(b);return b;
   });
   let active=-1;
+  const portrait=id('year-portrait'),swap=id('swap'),art=id('art');
+  function sleeve(original){
+    art.hidden=!original;portrait.hidden=original;
+    view.classList.toggle('original',original);
+    swap.textContent=original?'Show portrait':'See original sleeve'
+  }
+  swap.onclick=()=>sleeve(art.hidden);
+  id('earlier').onclick=()=>select((active-1+sides.length)%sides.length,true);
+  id('later').onclick=()=>select((active+1)%sides.length,true);
   function select(index,update){
     const d=sides[index];
     if(!d)return;
@@ -96,7 +110,10 @@ if(sides?.length){
     id('catalogue').textContent='JP / '+label;
     id('art').innerHTML=`<svg viewBox="0 0 300 220"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="2" height="6" fill="${ink}"/></pattern></defs>
       ${disc(150,106,91,spot)}${group('translate(-17 -2)',disc(150,106,89,hatching))}
-      ${disc(150,106,88,spot)}${motifs[index]}</svg>`;
+      ${disc(150,106,88,spot)}${motifs[d.motif]||''}</svg>`;
+    portrait.src='assets/images/years/'+d.year+'.jpg';
+    portrait.alt='AI illustration of '+(d.year===2014?'Protoje':d.artist);
+    swap.hidden=d.motif==null;sleeve(false);
     id('sleeve-name').textContent=d.sleeve;
     id('caption').textContent=d.year+' · '+d.sound;
     id('artist').textContent=d.artist;
@@ -105,16 +122,12 @@ if(sides?.length){
     id('evidence').textContent=d.evidence+' ';
     id('source').textContent=d.outlet;
     id('source').href=d.url;
-    id('listen').href='https://music.apple.com/jm/'+d.apple;
+    id('listen').href='https://music.apple.com/'+(d.motif==null?'us/':'jm/')+d.apple;
     window.soundShelf?.showCut(d.year);
     id('listen').setAttribute('aria-label','Listen on Apple Music · '+d.track);
     if(update){
       id('selection').textContent=d.artist+'. '+d.track;
-      if(animate && view.animate){
-        const sleeve=document.querySelector('.sleeve');
-        sleeve.getAnimations().forEach(a=>a.cancel());
-        sleeve.animate([{transform:'translateX(6%) rotate(1deg)'},{transform:'translateX(0) rotate(-6deg)'}],{duration:275,easing:'cubic-bezier(.2,.75,.3,1)'});
-      }
+      if(animate && view.animate)id('read-year').animate([{background:'#ffcd42'},{background:'transparent'}],{duration:420});
     }
   }
   function fromLink(){

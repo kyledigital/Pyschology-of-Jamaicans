@@ -40,6 +40,8 @@
 <script defer src="assets/js/poll-snapshot.js"></script>
 <link rel="stylesheet" href="assets/shift.css">
 <script defer src="assets/shift.js"></script>
+<link rel="stylesheet" href="/assets/css/faces.css">
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
 </head>
 <body class="print-site print-politics">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -80,13 +82,13 @@
       </nav>
       <div class="atlas-heading">
         <h1 id="map-title"><span>Who</span> represents <em>me?</em></h1>
-        <p>Pick a place on the map or search by name. See your MP and where to take a local issue.</p>
+        <p>Choose a seat or search by name.</p>
       </div>
       <p id="map-error" hidden>The interactive map is unavailable. <a href="https://jis.gov.jm/government/members-of-parliament/">Find your MP in the official directory</a>.</p>
       <noscript><p class="no-script">Enable JavaScript to explore the map or <a href="https://jis.gov.jm/government/members-of-parliament/">browse the official MP directory</a>.</p></noscript>
       <div class="map-layout atlas-spread" id="map-layout" hidden>
           <div class="atlas-find">
-            <label for="map-search">Find your constituency or MP</label>
+            <div class="fw-split"><label for="map-search">Find your MP</label><a href="#portrait-book">See all 63 MPs</a></div>
             <div class="atlas-search-field">
               <input id="map-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="map-matches" placeholder="Parish, seat or MP" autocomplete="off" spellcheck="false">
               <button id="map-browse" type="button" aria-expanded="false" aria-controls="map-matches">Browse all</button>
@@ -131,7 +133,7 @@
           </header>
           <div class="member-line">
             <figure class="atlas-portrait" id="member-portrait"></figure>
-            <div><p class="record-label">Current MP <span class="party-label" id="member-party" hidden></span></p><h3 id="member-name"></h3><a id="member-link" href="https://jis.gov.jm/government/members-of-parliament/">Official MP directory</a></div>
+            <div><p class="record-label">Current MP <span class="party-label" id="member-party" hidden></span></p><h3 id="member-name"></h3><a id="member-link" href="https://jis.gov.jm/government/members-of-parliament/">Official MP directory</a><span id="fw-source"></span></div>
             <p class="record-date" id="member-check"></p>
           </div>
           <div class="result-imprint">
@@ -151,6 +153,17 @@
         <p id="map-status" class="sr-only" role="status"></p>
       </div>
     </section>
+    <section class="wrap gallery-house" aria-label="House of Representatives">
+   <details id="portrait-book"><summary><span class="fw-busts" aria-hidden="true"></span><span class="fw-title">Faces of the House<small>All 63 MPs</small></span><span class="fw-expand"></span></summary>
+   <span id="quick-faces" aria-hidden="true"></span>
+   <div class="fw-filters">
+    <label>Find a seat or MP<input type="search" id="filter-house" placeholder="Name, seat or party" autocomplete="off"></label>
+    <label>Parish<select id="fw-parish"><option value="">All parishes</option></select></label>
+    <label>Photos<select id="fw-kind"><option value="">All MPs</option><option value="photo">Portraits</option><option value="current">2026 links</option></select></label>
+    <button id="fw-clear">Clear</button><span id="roster-status" role="status"></span>
+   </div>
+   <p id="face-hint">Tap a name for the seat, or a photo link for the original. Link dates refer to publication or campaign.</p>
+   <div id="photo-directory"></div></details></section>
     <section class="wrap seat-route" id="seat-actions" aria-labelledby="action-title">
       <header>
        <div><p class="route-kicker" id="route-place">From your constituency</p><h2 id="action-title">Who can <em>help?</em></h2></div>
@@ -266,7 +279,7 @@
           <div class="nm-reading">
             <h4>Archive · August 2025</h4>
             <p class="nm-emphasis">No recent comparable favourability poll verified.</p>
-            <p>Both leaders faced the same question. Trust and job performance measure something different.</p>
+            <p>Same question for both leaders. Trust and performance are separate measures.</p>
           </div>
         </div>
         <details class="nm-method" open>
@@ -302,7 +315,7 @@
           <div class="nm-reading">
             <h4>September 2026 · Vote choice</h4>
             <p class="nm-emphasis">No clear leader in this poll.</p>
-            <p>The one-point gap was smaller than the reported margin of ±2.5 points. National vote share alone cannot tell us who wins the seats.</p>
+            <p>A one-point gap is inside ±2.5 points. National totals can’t tell us who wins each seat.</p>
             <p><strong>No forecast for today.</strong></p>
           </div>
         </div>
@@ -379,7 +392,7 @@
     <a href="https://www.jamaicaobserver.com/2026/11/18/house-approves-another-suspension-fiscal-rules/">Jamaica Observer · Debate</a>
     <a href="https://jis.gov.jm/senate-approves-extension-of-fiscal-rules-suspension-to-2028/">JIS · Senate</a>
   </div>
-  <details id="portrait-book" class="know"><summary>MP photo directory &amp; credits</summary><span id="quick-faces" aria-hidden="true"></span><p id="face-hint">Choose a member to open their constituency. Archive photographs show people at the time the photo was taken. Initials stand in where a verified photograph with reuse rights is unavailable.</p><label class="roster-label">Filter by seat, name or party <input type="search" id="filter-house" autocomplete="off"></label><span id="roster-status" role="status"></span><div id="photo-directory"></div></details>
+
 </section>
     <section class="wrap why-here" id="why-here" aria-labelledby="why-here-title">
       <header class="dossier-heading" id="politics-brief">
@@ -440,7 +453,7 @@
           <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://opm.gov.jm/">Office of the Prime Minister</a><a href="https://jis.gov.jm/government/the-executive/">JIS executive guide</a><a id="pm-credit" hidden>Portrait credit</a></div></details>
         </div></article>
         <article><span class="office-mark" aria-hidden="true">63</span><div>
-          <h3>House of Representatives</h3><p>Voters elect one MP per constituency. The House debates laws and votes on how public money is raised and spent.</p>
+          <h3>House of Representatives</h3><p>One elected MP per seat. The House debates laws and votes on taxes and spending.</p>
           <details class="know"><summary>How we know</summary><div class="civic-links"><a href="#constituency-map">Find a constituency</a><a href="https://jis.gov.jm/government/members-of-parliament/">Official MP directory</a></div></details>
         </div></article>
         <article><span class="office-mark" aria-hidden="true">21</span><div>
@@ -448,7 +461,7 @@
           <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://japarliament.gov.jm/">Jamaica Parliament</a><a href="https://jis.gov.jm/government/the-legislature/">JIS legislature guide</a></div></details>
         </div></article>
         <article><span class="office-mark office-local" aria-hidden="true">Local</span><div>
-          <h3>Local councils</h3><p>Voters elect councillors by division. Councillors set local policy and represent their communities in the municipal corporation.</p>
+          <h3>Local councils</h3><p>Each division elects a councillor to represent it and shape local policy.</p>
           <details class="know"><summary>How we know</summary><div class="civic-links"><a href="https://www.localgovjamaica.gov.jm/roles-and-functions/">How councils work</a><a href="#local-elections">Council by-election results</a></div></details>
         </div></article>
       </div>
@@ -745,8 +758,8 @@
     <section class="wrap sources-section" id="sources" aria-labelledby="sources-title">
       <div>
         <h2 id="sources-title">Sources and methods</h2>
-        <p>These are general election results as published by the Electoral Commission of Jamaica. They describe each election at the time, including seats won, and exclude later by-elections and changes in membership.</p>
-        <p>Turnout divides all ballots cast by registered electors. Vote share uses valid votes. Constituency margin is the difference in votes between the winner and runner-up. Parish filters group constituencies by the parish named in the ECJ reports.</p>
+        <p>ECJ general election results exclude later by-elections and changes in membership.</p>
+        <p>Turnout uses all ballots divided by registered voters. Vote share uses valid votes. Margin is the winner’s lead over second place. Parishes follow ECJ reports.</p>
       </div>
       <div class="source-links">
         <a href="https://www.ecj.com.jm/wp-content/uploads/2025/09/2025-General-Election-Summary-Results-1.pdf">2025 official summary</a>

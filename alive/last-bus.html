@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121c16">
+<title>Last Bus · Island Arcade</title>
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="assets/last-bus.css">
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/arcade-nav.js" defer></script>
+<script src="assets/last-bus-art.js" defer></script>
+<script src="assets/last-bus.js" defer></script>
+<script src="/assets/offline.js" defer></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+ <header class="title">
+   <h1><span id="brand" aria-hidden="true"></span>Last <em>Bus</em></h1>
+   <div class="options"><button id="sound" aria-pressed="false">Sound off</button><button id="rules">Rules</button><button id="reset">New deal</button></div>
+ </header>
+ <div id="felt">
+  <div id="leaves" aria-hidden="true"></div>
+  <div class="route" aria-hidden="true"></div>
+  <div class="board">
+   <section class="rivals" aria-label="Computer players">
+     <div class="rival" id="one"></div>
+     <div class="rival" id="two"></div>
+   </section>
+   <div class="centre">
+    <div class="stack">
+      <button id="deck" class="pile" aria-label="Draw a card"></button>
+      <span id="stock"></span>
+    </div>
+    <div class="stack">
+      <div id="discard" class="pile"></div>
+      <span id="stop"></span>
+    </div>
+   </div>
+   <div class="message" aria-live="polite" aria-atomic="true">
+    <div id="cue"></div>
+    <div id="note"></div>
+   </div>
+   <section aria-label="Your hand" class="player">
+    <div id="hand"></div>
+    <div class="bar">
+      <div class="you">Your hand <span id="size"></span></div>
+      <button id="pass" aria-pressed="false"></button>
+      <button id="draw">Draw one</button>
+    </div>
+   </section>
+  </div>
+ </div>
+ <div class="extras"><button id="collection">Pack · 0/18</button><span id="special">6 · Ride again</span> <button id="record">Trip log</button></div>
+ <noscript>Please enable JavaScript to play Last Bus.</noscript>
+</main>
+<dialog id="paper" aria-labelledby="heading">
+ <div class="stub">Last Bus &nbsp; / &nbsp; Jamaica</div>
+ <h2 id="heading"></h2>
+ <div id="copy"></div>
+ <div class="btns"><button id="close">Back to game</button><button id="deal">Deal again</button></div>
+</dialog>
+<template id="help">
+ <p>Beat Marva and Junior by playing all your cards first. Both are computer players. You go first.</p>
+ <ol>
+  <li>Tap a raised card that matches the <b>colour or number</b> on the table. The icons help you match colours.</li>
+  <li>Play a <b>6</b> for an express ride. You get another turn.</li>
+  <li>Stuck? <b>Draw one</b> and end your turn, or use your <b>transfer</b> to play any card. Tap Transfer again to cancel.</li>
+  <li>Everyone starts with one transfer. Match <b>both</b> colour and number to get a used transfer back.</li>
+ </ol>
+ <p>Use Tab and Enter or keys 1–9 for the first nine cards, T for transfer and D to draw.</p>
+ <p><a href="/assets/Last-Bus.pdf" download style="color:inherit;font-weight:800;text-underline-offset:3px">Print the 36-card pack (PDF)</a></p>
+ <small>Collect each destination you play in the pack. Your collection lasts until you reload. Game routes and numbers are invented.</small>
+</template>
+</body>
+</html>

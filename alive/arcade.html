@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="/assets/arcade.css">
 <link rel="stylesheet" href="/assets/arcade-nav.css">
 <script src="/assets/arcade-nav.js" defer></script>
+<script src="/assets/arcade-fruits.js" defer></script>
+<script src="/alive/assets/last-bus-art.js" defer></script>
 <script src="/assets/arcade.js" defer></script>
 <script src="/assets/arcade-streets.js" defer></script>
 <script src="/assets/offline.js" defer></script></head>
@@ -16,8 +18,10 @@
  <div class="title">
  <h1>Island <em>Arcade</em></h1>
  <div class="which" role="group" aria-label="Choose a street">
-  <button data-street="rush" aria-controls="rush" aria-pressed="true">Rush Hour <small>4 new</small></button>
+  <button data-street="rush" aria-controls="rush" aria-pressed="true">Rush Hour</button>
   <button data-street="square" aria-controls="square" aria-pressed="false">Town Square</button>
+  <button data-street="coast" aria-controls="coast-games" aria-pressed="false">Coast Road</button>
+  <button data-street="playday" aria-controls="playday-games" aria-pressed="false">Play Day <small>2 new</small></button>
  </div>
  </div>
  <nav class="strip" id="rush" aria-label="Rush Hour games">
@@ -32,7 +36,17 @@
  <a href="/alive/domino.html" id="domino"><span>Domino Yard</span><b>Play dominoes</b></a>
  <a href="/alive/lunch.html" id="lunch"><span>Lunch Rush</span><b>Serve lunch</b></a>
  </nav>
+ <nav class="strip" id="coast-games" hidden aria-label="Coast Road games">
+ <a href="/alive/catch.html" id="fishing"><span>Catch a Living</span><b>Cast your line</b></a>
+ <a href="/alive/driving-school.html" id="driving"><span>Road Ready</span><b>Take a driving lesson</b></a>
+ </nav>
+ <nav class="strip" id="playday-games" hidden aria-label="Play Day games">
+ <a href="/alive/shine.html" id="shine"><span>Red Light Shine</span><b>Wash the glass</b></a>
+ <a href="/alive/last-bus.html" id="last-bus"><span>Last Bus</span><b>Play your cards</b></a>
+ <a href="/alive/market-rush.html" id="market-rush"><span>Market Rush</span><b>Weigh the basket</b></a>
+ <a href="/alive/baton-dash.html" id="baton-dash"><span>Baton Dash</span><b>Run the relay</b></a>
+ </nav>
  <a class="road" href="/alive/taxi.html"><b>One and Ready! <em>Race the Probox</em></b></a>
 </main>
-<footer><div><a href="/alive/?view=street">Town life</a><a href="/jamaican.html">How Jamaican are you?</a><a href="/play.html">Island Passport</a><a href="/people.html#people">Population</a></div><small id="network" role="status">Checking offline play…</small></footer>
+<footer><div><a href="/jamaican.html">Guess who? · Culture cards</a><a href="/alive/?view=street">Town life</a><a href="/play.html">Island Passport</a><a href="/people.html#people">Population</a></div><small id="network" role="status">Checking offline play…</small></footer>
 </body></html>

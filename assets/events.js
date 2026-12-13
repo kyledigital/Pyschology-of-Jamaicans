@@ -31,8 +31,10 @@
     if(!e.until && e.start===e.end && e.time && e.start===today && e.time<=time)return 'past';
     return e.start>sunday?'later':'week';
   }
-  const first=now();
-  let tab=events.some(e=>period(e,first)==='week')?'week':events.some(e=>period(e,first)==='later')?'later':'weekly';
+  let tab='all';
+  const types=['Music','Outdoors','Art & film','Family','Stage'];
+  const artwork=[[/dub|satta/i,1],[/golden carpet|soto|euphoria/i,2],[/carnival|Jonkonnu/i,3],[/Holywell/i,4],[/beach|sunset/i,5],[/walkin[g] tall|city run/i,6],[/bus/i,7],[/studio|gallery|murals/i,8],[/wake the town/i,9],[/bookmarked/i,10],[/hallelujah|silk/i,11],[/christmas|winter|lights/i,12],[/mansion/i,13]];
+  const covers={'Art & film':8,Music:0,Outdoors:4,Family:12,Stage:11};
   function make(tag,cls,str){
     const el=document.createElement(tag);
     if(cls)el.className=cls;
@@ -47,6 +49,11 @@
     Stage:'<path d="M10 7v39M42 7v39M4 6h44M6 46h40M10 31Q21 20 20 7M42 31Q31 20 32 7M10 31q10 5 8 15M42 31q-10 5-8 15"/><path fill="currentColor" d="M26 20l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>'
   };
   for (const key of ['town','kind']) for (const name of [...new Set(events.map(e=>e[key]))].sort()) $(key).add(new Option(name,name));
+  const picks=types.map(kind=>{
+    const b=make('button','',kind);
+    b.onclick=()=>{$('kind').value=$('kind').value===kind?'':kind;render()};
+    $('type-picks').append(b);return b;
+  });
   function sync(button,e) {
     const active=saved.has(e.id);
     button.setAttribute('aria-pressed',String(active));
@@ -60,7 +67,10 @@
     const icon=make('div','mark');
     icon.dataset.kind=e.kind;
     icon.setAttribute('aria-hidden','true');
-    icon.innerHTML='<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+icons[e.kind]+'</svg>';
+    const image=new Image(306,306);image.alt='';image.loading='lazy';
+    image.onerror=()=>{icon.innerHTML='<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2">'+icons[e.kind]+'</svg>'};
+    image.src='assets/images/events/'+(artwork.find(([pattern])=>pattern.test(e.title))?.[1]??covers[e.kind])+'.jpg';
+    icon.append(image);
     const date=make('div','date');
     if(weekly)date.append(make('b','repeat',e.time),make('span','','Weekly'));
     else {
@@ -121,13 +131,19 @@
   }
   function render(){
     const clock=now(),{today,sunday}=clock;
-    const filteredList=events.filter(e=>(tab==='saved'?saved.has(e.id):period(e,clock)===tab)
+    const scope=events.filter(e=>(tab==='all'?period(e,clock)!=='past':tab==='saved'?saved.has(e.id):period(e,clock)===tab)
       && (!$('town').value||$('town').value===e.town)
-      && (!$('kind').value||$('kind').value===e.kind)
       && (!$('free').checked||e.cost==='Free'));
+    const filteredList=scope.filter(e=>!$('kind').value||$('kind').value===e.kind);
+    $('type-picks').hidden=tab!=='all';
+    $('kind').parentElement.hidden=tab==='all';
+    picks.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String($('kind').value===types[i]));
+      b.textContent=types[i]+' · '+scope.filter(e=>e.kind===types[i]).length;
+    });
     if(tab==='past')filteredList.reverse();
     const heads={week:today===sunday?'Today · '+format(today):format(today)+' – '+format(sunday),later:'After '+format(sunday),weekly:'Regular outings',saved:'My plans',past:'Past listings'};
-    $('heading').textContent=heads[tab];
+    $('heading').textContent=tab==='all'?'Find your scene':heads[tab];
     $('summary').textContent=filteredList.length+(filteredList.length===1?' listing':' listings')+' · Jamaica time';
     $('clear').hidden=!filtered();$('saved-count').textContent=saved.size;
     tabs.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.tab===tab)));
@@ -136,7 +152,14 @@
       $('caution').hidden=false;
     }
     const list=$('list');
-    list.replaceChildren(...filteredList.map((e,i)=>listing(e,i,clock)));
+    if(tab==='all'){
+      list.replaceChildren();
+      for(const kind of types){
+        const items=filteredList.filter(e=>e.kind===kind);
+        if(!items.length)continue;
+        list.append(make('h3','cluster',kind),...items.map((e,i)=>listing(e,i,clock)));
+      }
+    }else list.replaceChildren(...filteredList.map((e,i)=>listing(e,i,clock)));
     if (!filteredList.length){
       const empty=make('div','empty');
       const msg=filtered()?'No matches for those filters.':tab==='saved'?'Save an event to find it here.':'No listings verified for these dates.';

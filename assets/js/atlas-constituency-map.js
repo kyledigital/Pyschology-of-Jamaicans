@@ -330,7 +330,7 @@
     if (jump) {
       byId('map-district').focus({preventScroll:true});
       byId('map-layout').closest('section').scrollIntoView({block: 'start'});
-      if (stackedView.matches) map.closest('.map-view').scrollIntoView({block:'start'});
+      if (stackedView.matches) byId('map-district').scrollIntoView({block:'center'});
     }
   });
 
@@ -358,6 +358,13 @@
         const label = document.createElement('small');
         label.textContent = mp.name;
         item.append(label);
+        const mini=document.createElement('span');mini.className='fw-mini';mini.setAttribute('aria-hidden','true');
+        mini.textContent = mp.name.split(' ').map(x=>x[0]).slice(0,2).join('');
+        if(mp.portrait){
+          const img=new Image();img.alt='';img.src=mp.portrait.src;
+          img.onerror=()=>img.remove();mini.append(img);
+        }
+        item.prepend(mini);
       }
       item.addEventListener('click', () => {
         selectRegion(region.index);

@@ -108,6 +108,93 @@ at(161,42,dial)+streaks(101,43,ink)+star(229,29,1.5,paper)+rect(103,151,117,34,i
 rect(13,259,300,13,gold,3)+rect(6,272,314,12,paper,3)+rep(4,i=>visitor(95+i*44,238,i))+
 rep(4,i=>at(65+i*65,239,i<3?line('M0 0Q31 22 65 0',tom,5):'')+at(65+i*65,239,rect(-3,0,6,34,ink)+o(0,0,6,gold,2)+rect(-10,32,20,5,ink)));
 
+// The two Coast Road games share a stretch of sea, seen from opposite shores.
+const coastScene=(id,title,art,panel=null)=>{
+ const cove=rect(16,34,448,220,ink,5,32)+rect(16,28,448,220,'#ff9867',6,32)+
+ o(320,124,59,gold)+g('translate(259 98) scale(.66)',cloud)+
+ path('M18 117L60 81 116 114 185 103 226 128 272 134 308 149H18Z','#3c5577')+
+ path('M18 144L65 112 96 129 141 121 221 148H18Z',deep)+
+ g('translate(354 112) scale(.56)',bird)+g('translate(405 102) scale(.4)',bird)+
+ path('M19 146H461V214Q461 245 432 245H47Q19 245 19 215Z','#078092')+
+ path('M19 146H461V165L336 176 119 162 19 167Z','#55e0d3')+
+ line('M21 146H459 M293 152H346M313 158H355M291 164H317M396 170H434M62 169H147',paper,3);
+ const name=g('translate(240 39) rotate(-2)',rect(-176,-29,352,70,ink,4,5)+rect(-176,-35,352,69,id==='fishing'||id==='baton-dash'?sea:gold,5,5)+
+ text(0,title.length>13?16:21,title.length>13?43:55,title,ink)+o(-162,0,4,ink)+o(162,0,4,ink));
+ document.getElementById(id).insertAdjacentHTML('afterbegin','<svg viewBox="0 -8 480 288" aria-hidden="true" focusable="false">'+(panel||cove)+art+name+'</svg>');
+};
+const village=rep(3,i=>at(32+i*38,116+i*4,rect(0,0,40,28,[paper,tom,gold][i],2)+rect(5,7,9,12,ink)+rect(22,6,12,22,deep)+path('M-6 0L19-14L46 0Z',i===1?deep:tom,3)))+
+ path('M19 143L121 148L175 157L19 154Z',gold)+g('translate(45 79) scale(.17)',palm);
+const skipper=path('M127 216L135 158Q155 131 179 157L194 215Z',tom,4)+
+ path('M149 147V120H169V149Q161 163 149 147Z','#97432e',3)+
+ path('M139 104Q177 88 184 117L190 128L182 131Q180 153 153 141L140 125Z','#b8613e',4)+
+ path('M137 105L166 105L153 121L150 136Q126 125 137 105M155 133Q169 142 184 132Q178 159 155 144Z',ink)+
+ o(149,123,6,'#c36641',2)+o(174,120,3,ink)+line('M168 115L178 113',ink,3)+line('M168 134L178 133',paper,2)+
+ path('M128 103L138 82Q151 77 179 85L184 102L205 108Q172 115 116 109Z',gold,4)+line('M134 99L183 102','#cd5a33',5)+
+ path('M152 166L170 164L181 179L219 164L227 178L176 198L151 182Z','#bb603d',4)+
+ path('M137 166Q147 143 162 155L176 169L153 188Z',tom,3)+line('M179 215Q308 18 394 115',ink,5)+line('M392 114L389 169',ink,1.8)+
+ o(201,196,10,gold,3)+o(218,174,10,'#bb603d',3);
+const boat=rect(39,178,43,43,asphalt,4,6)+rect(44,184,32,9,tom)+
+ path('M69 202Q196 222 352 187Q312 244 284 247H95Z','#048682',5)+
+ path('M90 226L311 222L283 244H100Z',deep)+
+ path('M61 196Q190 217 357 181L350 194Q201 226 65 207Z',paper,4)+line('M89 216Q216 235 329 207',gold,5)+
+ text(218,237,15,'ONE LOVE',paper);
+const flyingFish=g('translate(388 174) rotate(-61)',path('M-19 0L-45-16L-39 0L-46 16L-18 5Q16 29 42 0Q17-26-19 0Z',gold,4)+
+ path('M-19 0Q12-24 42 0Q16-6-19 0',tom)+o(25,-3,4,ink)+line('M13 -10Q5 0 13 8',ink,2),'rock');
+coastScene('fishing','CATCH A LIVING',village+at(0,0,skipper+boat+flyingFish,'swell')+
+ path('M5 220Q32 235 65 228L45 214Q103 252 173 238L144 250Q187 236 252 242Q335 245 360 221L355 232Q399 221 409 193Q407 221 400 225L451 209Q421 262 332 257L79 261Q31 259 5 220Z',sea,4)+
+ line('M62 242L98 249M239 251L297 248M362 244L397 233',paper,5)+star(430,136,1.3,paper)+star(97,179,.9,paper));
+const bend=path('M5 253L45 225Q300 157 123 146H155Q362 163 476 244L452 263Z',asphalt,5)+
+ line('M142 149Q290 172 235 253',paper,4)+line('M30 248Q40 247 73 238M312 258L392 256',gold,5)+
+ g('translate(432 105) scale(.27)',palm)+g('translate(391 134) scale(.17)',palm);
+const learner=path('M81 208L94 164L169 127H282L328 178L379 189L400 207V232H78Z',tom,5)+
+ path('M99 177L110 163L172 135H194V177ZM203 135H276L313 177H203Z','#245069',4)+
+ line('M148 169L176 145M165 170L184 153M235 166L260 143','#81dada',6)+
+ path('M90 201H389L401 215H81Z',gold)+rect(76,222,332,14,ink,0,4)+rect(373,203,23,13,paper,2,4)+rect(81,190,21,15,tom,3,3)+
+ rect(181,89,62,39,paper,4,4)+text(212,122,36,'L',tom)+rect(177,196,91,26,paper,3,3)+text(223,217,22,'LEARNER',ink)+
+ rep(2,i=>g('translate('+(i?323:130)+' 230) scale(1.32)',rim,'spin'));
+const signal=rect(62,82,12,149,ink)+rect(40,69,56,103,ink,3,12)+rep(3,i=>o(68,89+i*31,12,['#ad464b','#a67b3e',sea][i]))+streaks(47,143,sea);
+coastScene('driving','ROAD READY',bend+at(-6,17,signal)+learner+cone(50,258)+cone(431,258)+star(348,146,1,paper));
+const dayPanel=rect(16,34,448,220,ink,5,32)+rect(16,28,448,220,'#fb8a63',6,32)+
+ o(357,135,63,gold)+g('translate(270 86) scale(.53)',cloud)+path('M20 145L90 104L154 125L185 111L269 154L330 142L414 94L460 126V191H20Z','#2f7784')+
+ path('M19 162H461V214Q461 245 432 245H47Q19 245 19 215Z',deep);
+const awning=rep(13,i=>at(12+i*35,68,path('M0 0H35L35 28Q20 53 0 28Z',i%2?paper:tom,3)));
+coastScene('market-rush','MARKET RUSH',awning+
+ at(82,145,stallFruit(1,0,-23,95)+stallFruit(0,53,-25,102)+stallFruit(4,119,-29,90)+stallFruit(2,190,3,83)+stallFruit(3,-20,19,78),'swell')+
+ path('M52 194H346L334 251H61Z','#a24932',5)+rep(3,i=>rect(51,193+i*20,298,15,'#eb8b46',3))+
+ at(369,215,o(0,0,51,ink)+o(0,0,46,paper)+rep(11,i=>g('rotate('+(-110+i*22)+')',rect(-2,-41,4,8,ink)))+
+ path('M-6 3L24-27L5 6Z',tom,2)+o(0,0,6,ink)+text(0,29,19,'kg',ink))+
+ path('M301 144H444L421 165H321Z',sky,4)+at(335,90,stallFruit(5,0,-3,64),'float')+star(42,149,2,gold)+star(272,124,1.3,paper),dayPanel);
+const lane=path('M18 174H462V213Q462 245 429 245H46Q18 245 18 215Z','#ce4b37')+line('M19 195H460M22 228H458M40 242L97 175M334 243L390 175',paper,3);
+const fast=path('M108 179L125 159L201 160L219 137L258 146L285 177L274 222L255 220L260 187L219 171L196 183L124 178L116 195Z','#a55339',5)+
+ path('M220 146L194 129L162 155L154 145L190 109L238 123Z','#b35e3b',4)+
+ path('M222 113L275 127L265 163L225 147L196 163L183 142Z',gold,4)+
+ path('M191 144L222 143L241 151L233 184L207 177L179 198L151 186Z',deep,5)+
+ path('M252 121L258 92L290 93L298 110L290 113L286 124L267 118L266 133Z','#a55339',4)+
+ path('M253 88Q274 66 296 94L269 100L257 111L242 101Z',ink)+o(282,103,3,ink)+
+ path('M237 134L268 158L318 118L328 127L278 181Q254 182 223 152Z','#c66c3f',5)+
+ g('translate(324 132) rotate(35)',rect(-6,-57,13,80,gold,4,5))+o(320,125,10,'#c66c3f',3)+
+ path('M108 178L124 177L116 205L93 208ZM255 217L278 213L308 230L256 236Z',sky,4);
+coastScene('baton-dash','BATON DASH',lane+rep(5,i=>line('M'+(32+i%2*26)+' '+(122+i*18)+'h'+(40+i*8),gold,4))+
+ g('translate(394 109) scale(.26)',palm)+at(0,0,fast,'swell')+star(378,119,2,paper)+star(79,156,1.45,gold),dayPanel);
+
+const glass=path('M68 204L90 104Q93 85 115 85H298Q320 85 325 104L350 204Z',gold,6)+
+ path('M83 199L102 109Q104 98 121 98H293Q308 98 311 110L336 199Z','#30647a',6)+
+ path('M91 188L118 106H178L131 189ZM141 190L196 106H211L155 190Z','#75c3ce')+
+ path('M45 240L51 208Q64 190 95 190H327Q357 190 366 210L373 240Z','#fb9037',6)+
+ rect(45,227,326,30,gold,5,9)+rect(124,228,166,24,ink,0,4)+line('M140 235H278M140 244H278','#7eaab5',3)+
+ [84,335].map(x=>o(x,226,24,paper,6)+o(x,226,15,'#ffbe49')).join('')+
+ rep(17,i=>o(173+i*61%127,111+i*29%69,2+i%6,'#ffc275cf',1));
+const blade=g('translate(226 136) rotate(-25)',rect(-10,0,20,111,gold,5,6)+rect(-15,51,30,70,deep,4,6)+rep(5,i=>line('M-8 '+(61+i*11)+'h16',sky,4))+rect(-77,-12,154,27,paper,5,5)+rect(-80,-15,160,9,ink));
+coastScene('shine','RED LIGHT SHINE',glass+at(0,0,blade,'wipa')+rect(374,92,57,135,ink,5,14)+
+ rep(3,i=>o(402,117+42*i,17,[tom,'#6e4b3d','#275f52'][i]))+o(397,111,6,paper)+
+ star(389,80,1.7,gold)+star(67,102,2,paper)+star(155,155,1.8,paper),dayPanel);
+if(typeof BusPrint!=='undefined'){
+ const playingCard=(x,y,r,art)=>g('translate('+x+' '+y+') rotate('+r+')',rect(-65,-85,131,180,ink,5,11)+
+   art.replace('<svg ','<svg x="-63" y="-90" width="126" height="180" '));
+ coastScene('last-bus','LAST BUS',g('translate(40 93) scale(.38)',palm)+g('translate(419 93) scale(.38)',palm)+
+  at(0,0,playingCard(143,179,-15,BusPrint.face({i:0,n:2}))+playingCard(322,174,13,BusPrint.face({i:1,n:4}))+playingCard(236,167,-3,BusPrint.back),'swell')+
+  star(69,141,2,paper)+star(410,194,2,gold),dayPanel);
+}
 for(const [id,asset] of Object.entries({patty:cart,riddim:sound,domino:yard,lunch,toll,potholes,tax,bank})){
  const a=document.getElementById(id);
  a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 -4 330 320" aria-hidden="true" focusable="false"><ellipse cx="164" cy="281" rx="156" ry="13" fill="#641c304d"/>${asset}</svg>`)

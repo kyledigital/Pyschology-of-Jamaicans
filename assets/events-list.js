@@ -7,6 +7,13 @@
  const fee='Price not verified';
  // start date, time, end date/time, category, title, town, venue, listing price, note, publisher, URL
  const source = [
+ ['2026-12-18','20:00','2026-12-19','01:00','Music','De Soto · Dusk Til Dawn','Kingston','Tac Bar, 26 Hope Road',fee,'DJ Vinchi and DJ Zacky play a Friday night set. Check the Ibiza dress theme before you go.','Touchstone Link',tickets+'de-soto-dusk-til-dawn/'],
+ ['2026-12-19','17:00','','22:00','Family','Zoo Lights · Opening night','Kingston','Hope Zoo',fee,'Holiday lights at the zoo. The series runs 19–23 December. This ticket page covers 19 December only.','Touchstone Link',tickets+'zoo-lights-2026-2/'],
+ ['2026-12-19','21:00','2026-12-20','03:00','Music','Golden Carpet','Kingston','D’Lux, Caledonia Avenue',fee,'An evening of retro tunes and soul in Kingston 5. Check the dress code and admission.','Touchstone Link',tickets+'golden-carpet/'],
+ ['2026-12-20','12:00','','18:00','Outdoors','Seychella Beach Society','Boscobel','East Beach, St Mary',fee,'A Sunday afternoon of music on the beach. Check event tickets separately from ordinary beach access.','Touchstone Link',tickets+'seychella-beach-society/'],
+ ['2026-12-24','19:00','2026-12-25','00:00','Music','Seychella Winter Garden','Kingston','Devon House',fee,'Music under the lights on Christmas Eve. This is a separate event from the mansion tours.','Touchstone Link',tickets+'seychella-winter-garden/'],
+ ['weekly','Self-guided','','','Art & film','Walk the murals','Kingston','Water Lane, Art District',fee,'Start on Water Lane. Open Kingston Creative’s map to pick your own route between murals. No organised departure.','Kingston Creative','https://kingstoncreative.org/art-district/','Choose your time'],
+ ['weekly','Daily*','','','Outdoors','Holywell mountain trails','Holywell','Blue and John Crow Mountains',fee,'The recreation guide excludes Christmas Day. Check trail conditions and holiday hours with the park.','Park recreation guide (PDF)','https://www.blueandjohncrowmountains.org/files/images/resources/holywell_recreation_guide_2021.pdf#page=1','9 am – 5 pm · Except Christmas Day'],
  ['2026-12-08','17:00','','','Family','Christmas tree lighting','Portmore','Resilience Park',fee,'A holiday gathering hosted by the UDC and Portmore Municipal Council.','UDC',udc],
  ['2026-12-11','17:00','','','Family','Christmas tree lighting','Montego Bay','Harmony Beach Park',fee,'The last of three tree lightings in public parks. No end time was published.','UDC',udc],
  ['2026-12-12','10:00','','12:00','Outdoors','Walking Tall','Kingston','Emancipation Park, New Kingston','J$1,000','Learn to walk on stilts with Caribbean masquerade artists. The workshop is limited to 25 people. Check for a space first.','Kingston Creative',guide+10],
@@ -33,6 +40,7 @@
  ['weekly','Sundays','','','Music','Kingston Dub Club','Kingston','7B Skyline Drive, Jack’s Hill',fee,'The venue lists roots and reggae on Sundays from 8 pm to 2 am. Check special editions for different times and admission.','Dub Club','https://mbprointernational.wixsite.com/dub-club','8 pm – 2 am'],
  ['weekly','Daily','','','Outdoors','Sunset at Rick’s Café','Negril','Rick’s Café, West End','Free','Watch the sun dip behind the cliffs. Entry is free. Food, drinks and cabana reservations are separate.','Rick’s Café','https://rickscafejamaica.com/faqs.html','Noon – 10 pm']
  ];
+ source.sort((a,b)=>a[0].localeCompare(b[0])||(a[0]==='weekly'?0:a[1].localeCompare(b[1])));
  window.PULSE_EVENTS = source.map(([start,time,end,until,kind,title,town,venue,cost,info,publisher,url,hours])=>({
    id:start+'-'+title,start,time,end:end||start,until,kind,title,town,venue,cost,info,publisher,url,hours
  }));

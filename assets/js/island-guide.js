@@ -1,6 +1,18 @@
 (()=>{
  const pane=document.querySelector('#day-planner'),initial=pane.innerHTML;
  const spreads={
+  civic:['alive/assets/populated.svg','politics.html','Political Atlas · All 63 seats','Your constituency','Who represents <em>me?</em>',[
+   ['politics.html','Find my MP','Search or tap the map'],
+   ['politics.html#portrait-book','Faces of the House','63 photo links'],
+   ['politics.html#seat-actions','Get local help','Find the right office'],
+   ['politics.html#national-mood','Explore the polls','Dated surveys']
+  ]],
+  games:['assets/images/scene-shine.svg','alive/shine.html','Play · Red Light Shine','Island Arcade','Your turn <em>to play.</em>',[
+   ['alive/shine.html','Red Light Shine','Wash at the lights'],
+   ['alive/last-bus.html','Last Bus','Play your cards'],
+   ['jamaican.html','Guess who?','Culture quiz'],
+   ['alive/arcade.html#playday','All arcade games','Pick a game']
+  ]],
   local:['alive/assets/stall.svg','market.html','Market day · Compare 3 markets','Before you leave home','Make the money <em>stretch.</em>',[
    ['life-costs.html#food-ranking','Sort by basket cost','18 shops sampled'],
    ['life-costs.html#specialty-grocers','Find specialty groceries','By food range'],

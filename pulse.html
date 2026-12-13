@@ -23,7 +23,9 @@
   <link rel="stylesheet" href="assets/css/island-guide.css?water">
   <script src="assets/js/island-guide.js" defer></script>
 <script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script><link rel="stylesheet" href="/assets/css/field-guide.css">
-<script defer src="assets/js/guide-paths.js"></script></head>
+<script defer src="assets/js/guide-paths.js"></script>
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+</head>
 <body class="print-site print-pulse">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead">
@@ -41,6 +43,22 @@
   </header>
   <main id="main" class="wrap pulse-hub">
     <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">12 December 2026</p></header>
+
+    <section class="jump-guide" id="guide" aria-label="Explore Jamaica">
+      <div class="week-bar" role="group" aria-label="Start with">
+        <button aria-pressed="true" data-spread="visit">First visit</button>
+        <button aria-pressed="false" data-spread="local">Everyday life</button>
+        <button aria-pressed="false" data-spread="island">Explore the island</button><button aria-pressed="false" data-spread="civic">My MP</button><button aria-pressed="false" data-spread="games">Play</button>
+      </div>
+      <div class="day-planner" id="day-planner" aria-live="polite">
+        <a class="day-cover" href="market.html#eat"><img src="assets/images/jamaica-plate.svg" alt="" width="620" height="410"><span>Where to eat · 10 stops</span></a>
+        <div><p>From the book to the street</p>
+        <h2>Spend a day <em>in Jamaica.</em></h2>
+        <nav aria-label="First visit"><a href="market.html#eat">Find a Jamaican dish <small>Breakfast to jerk</small></a><a href="events.html">What’s on · Events <small>Shows &amp; outings</small></a><a href="market.html#season">Pick fruit in season <small>Choose a month</small></a><a href="alive/?view=towns">Look up a town <small>22 town guides</small></a></nav>
+        </div>
+      </div>
+      <nav class="guide-shortcuts" aria-label="Quick links"><a href="life-costs.html#food-shop">Supermarkets</a><a href="market.html">Market estimate</a><a href="life-costs.html#fuel">Gas prices</a><a href="alive/?view=roads">Roads &amp; safety</a><a href="alive/?view=wild">Wildlife</a><a href="politics.html">Political Atlas</a><a href="index.html#preview">From chapter 24</a><a href="water.html">Water Watch</a></nav>
+    </section>
     <nav class="fg-index" aria-label="Explore Jamaica">
  <a href="culture.html"><svg viewBox="0 0 100 90" aria-hidden="true">
  <path d="M4 21 69 5 87 72 21 85Z" fill="#e75b3d"/><path d="M13 25 65 12 79 64 26 77Z" fill="#ffd456"/>
@@ -54,25 +72,11 @@
  <a href="opportunities.html"><svg viewBox="0 0 100 90" aria-hidden="true">
  <path d="M6 19H42L51 27H92V76H6Z" fill="#224b52"/><g class="ticket"><path d="M20 20 73 5 88 65 35 79Z" fill="#f9e6a3"/><path d="M33 29 65 20 M36 39 69 30 M39 49 71 40" stroke="#224b52" stroke-width="4"/></g><path d="M6 76 16 42 98 41 88 76Z" fill="#dda03a"/><path d="M38 48H69V60H38Z" fill="#fff6cf"/></svg>
  <span><b>Opportunities</b><small>Jobs, farms &amp; funding</small></span></a>
- <a href="/alive/arcade.html"><svg viewBox="0 0 100 90" aria-hidden="true">
+ <a href="/alive/arcade.html#playday"><svg viewBox="0 0 100 90" aria-hidden="true">
  <circle cx="50" cy="45" r="36" fill="#3e587f"/><path d="M14 33Q18 19 31 24L71 24Q83 22 86 34L96 67Q96 81 80 75L64 59H35L19 75Q5 81 4 67Z" fill="#ffa452"/><path d="M15 41H37M26 30V52" stroke="#231f1b" stroke-width="7"/><circle cx="66" cy="46" r="6" fill="#f9e5a9"/><circle cx="78" cy="35" r="6" fill="#ca4331"/></svg>
- <span><b>Arcade</b><small>Play nine games</small></span></a>
+   <span><b>Arcade</b><small>Red Light Shine &amp; Last Bus</small></span></a>
  </nav>
-    <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a></nav><section class="jump-guide" id="guide" aria-label="Explore Jamaica">
-      <div class="week-bar" role="group" aria-label="Start with">
-        <button aria-pressed="true" data-spread="visit">First visit</button>
-        <button aria-pressed="false" data-spread="local">Everyday life</button>
-        <button aria-pressed="false" data-spread="island">Explore the island</button>
-      </div>
-      <div class="day-planner" id="day-planner" aria-live="polite">
-        <a class="day-cover" href="market.html#eat"><img src="assets/images/jamaica-plate.svg" alt="" width="620" height="410"><span>Where to eat · 10 stops</span></a>
-        <div><p>From the book to the street</p>
-        <h2>Spend a day <em>in Jamaica.</em></h2>
-        <nav aria-label="First visit"><a href="market.html#eat">Find a Jamaican dish <small>Breakfast to jerk</small></a><a href="events.html">What’s on this week <small>Shows &amp; outings</small></a><a href="market.html#season">Pick fruit in season <small>Choose a month</small></a><a href="alive/?view=towns">Look up a town <small>22 town guides</small></a></nav>
-        </div>
-      </div>
-      <nav class="guide-shortcuts" aria-label="Quick links"><a href="life-costs.html#food-shop">Supermarkets</a><a href="market.html">Market estimate</a><a href="life-costs.html#fuel">Gas prices</a><a href="alive/?view=roads">Roads &amp; safety</a><a href="alive/?view=wild">Wildlife</a><a href="politics.html">Political Atlas</a><a href="index.html#preview">From chapter 24</a><a href="water.html">Water Watch</a></nav>
-    </section>
+    <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a></nav>
     <section class="hub-price" aria-labelledby="costs-title">
       <figure class="basket-demo index-preview">
  <div class="basket-top"><span>Same groceries · 2026</span></div>
@@ -108,7 +112,7 @@
   <div class="atlas-copy">
    <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>Find a library in Mandeville, follow a road repair or meet the American crocodile. Explore 22 town guides across 14 parishes.</p>
+   <p>Explore 22 towns across 14 parishes. Find a library, roadworks or a crocodile habitat.</p>
    <span id="isle-alive-open">Explore the island</span>
   </div>
   <div class="atlas-view" aria-hidden="true">
@@ -125,7 +129,7 @@
 </section>
     <section class="hub-water" aria-labelledby="hub-water-title">
       <figure><a href="water.html" aria-label="Open Water Watch"><img loading="lazy" src="assets/images/mona-overhead-kyle-hector-720.webp" width="720" height="540" alt="Mona Reservoir seen from overhead."></a><figcaption>Mona Reservoir · Kyle Hector · 4 Apr 2024</figcaption></figure>
-      <div><h2 id="hub-water-title">Water <em>Watch.</em></h2><p>What’s happening with my water? Follow the rain, read the reservoir levels and look up your community.</p><a class="text-link" href="water.html">Explore Water Watch</a></div>
+      <div><h2 id="hub-water-title">Water <em>Watch.</em></h2><p>Check rain, reservoir levels and local water notices.</p><a class="text-link" href="water.html">Explore Water Watch</a></div>
     </section>
     <section class="hub-beach" aria-labelledby="park-title">
       <figure><a href="public-space.html" aria-label="Explore the map of Harmony Beach Park"><img src="assets/images/harmony-beach-map.svg" alt="Locator map of Harmony Beach Park in Montego Bay" width="720" height="420" loading="lazy"></a><figcaption>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption></figure>

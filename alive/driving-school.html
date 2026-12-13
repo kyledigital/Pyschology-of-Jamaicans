@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211829">
+<title>Road Ready · Driving School · Island Arcade</title>
+<link rel="stylesheet" href="../assets/arcade-nav.css">
+<link rel="stylesheet" href="../assets/driving-school.css">
+<script defer src="../assets/motion.js"></script>
+<script defer src="../assets/arcade-nav.js"></script>
+<script defer src="../assets/taxi-shops.js"></script>
+<script defer src="../assets/driving-school-scene.js"></script>
+<script defer src="../assets/driving-school.js"></script>
+<script defer src="../assets/offline.js"></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+ <div class="dash">
+  <h1><span>L</span> Road <i>Ready</i></h1>
+  <div id="meter"><strong id="speed">0</strong> km/h</div>
+  <div class="points"><strong id="score">0</strong> pts</div>
+  <button id="pause" type="button" disabled>Pause</button>
+  <button id="reset" type="button">Reset</button>
+ </div>
+ <div id="drive">
+  <canvas aria-label="First-person view of an illustrated Jamaican coast road. The instructor gives distances and stopping cues in text." role="img"></canvas>
+  <div id="route" aria-hidden="true"><div id="progress"></div></div>
+  <div class="instruction">
+   <span id="lesson">01 / 03 · Market junction</span>
+   <b id="cue">Hold gas to start. Stay left.</b>
+   <span id="advice">Stop at the white line. Wait for traffic to clear.</span>
+  </div>
+  <div class="dial"><b id="limit">50</b><span>Limit</span></div>
+  <div class="brake-note"><span id="distance">85 m to line</span><span id="forecast">Brake distance 0 m</span></div>
+  <section id="report" tabindex="-1" aria-labelledby="result" hidden>
+   <small id="result-label"></small><h2 id="result"></h2><p id="review"></p>
+   <div class="choices"><button id="continue" type="button">Resume</button><button id="retry" type="button">Try again</button></div>
+  </section>
+ </div>
+ <div class="pad" role="group" aria-label="Driving controls">
+  <button data-control="left" aria-keyshortcuts="a ArrowLeft">Left <kbd>A</kbd></button>
+  <button data-control="right" aria-keyshortcuts="d ArrowRight">Right <kbd>D</kbd></button>
+  <button data-control="brake" aria-keyshortcuts="s ArrowDown Space">Brake <kbd>S</kbd></button>
+  <button data-control="gas" aria-keyshortcuts="w ArrowUp">Gas <kbd>W</kbd></button>
+ </div>
+ <div class="switchboard">
+  <button id="weather" type="button" aria-pressed="false">Road · Dry</button>
+  <button id="assist" type="button" aria-pressed="true">Lane assist on</button>
+  <button id="rules" type="button" aria-haspopup="dialog">Road code</button>
+ </div>
+ <span id="message" role="status" class="sr"></span>
+</main>
+<dialog id="manual" aria-labelledby="manual-title">
+ <form method="dialog"><button id="close">Close</button></form>
+ <small>Driving school · Fictional practice route</small>
+ <h2 id="manual-title">Coast road notes</h2>
+ <p>Hold gas to move. Lift to coast. Hold brake to stop. The gauge estimates the space you need once you brake in this game. Wet mode gives you less grip. Leave room to react.</p>
+ <p>Steer with the left and right buttons. Lane assist helps you follow curves. Turn it off for a challenge. Use WASD or the arrow keys, Space to brake and Escape to pause.</p>
+ <h3>Three road checks</h3>
+ <ol>
+  <li>Stop at the line at the junction. Check for crossing traffic before moving.</li>
+  <li>Stop before the occupied zebra crossing. Wait for everyone to finish crossing.</li>
+  <li>Stop at the red signal. Enter on green only when there is space to clear the junction.</li>
+ </ol>
+ <p>Keep left as conditions allow and obey the posted limits. The 50 and 30 km/h signs apply to this invented route. Check actual signs and restrictions when driving.</p>
+ <h3>How to earn 100 points</h3>
+ <p>Each check earns 20 for stopping before the line, 5 for finishing within 2 m of it and 5 for waiting. A coach intervenes on a missed stop. Finish with 5 extra points each for lane discipline and speed control. Reset to switch weather or assist.</p>
+ <p>Game scoring, stopping windows and physics are illustrative. This is independent practice, not a licence test or a real-world stopping guide.</p>
+ <p><a href="https://mtm.gov.jm/wp-content/uploads/2023/02/Road-Traffic-Regulations-May-20-2022-complete.pdf" target="_blank" rel="noopener noreferrer">Jamaica’s Road Traffic Regulations, 2022</a> · Regulations 206, 210 and 229. See also stop lines and pedestrian crossings in RM7 and RM9, printed pages 305–306.</p>
+</dialog>
+</body>
+</html>

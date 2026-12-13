@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-JM">
-<head>
+<head><script src="/assets/motion.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/events.html">
@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="assets/events.css">
   <script src="assets/events-list.js" defer></script>
   <script src="assets/events.js" defer></script>
-<script defer src="/assets/offline.js"></script></head>
+<script defer src="/assets/offline.js"></script>
+<link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
+</head>
 <body class="print-site events-page">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead">
@@ -30,22 +32,24 @@
     <header class="flyer">
       <div class="print-wrap spread">
         <div class="banner">
-          <div class="date-line"><a href="pulse.html">Jamaica Pulse</a><span>Entertainment · Preview</span></div>
+          <div class="date-line"><a href="pulse.html">Jamaica Pulse</a><span>Entertainment · Jamaica</span></div>
           <h1>What’s <span>on</span> <em>in Jamaica</em></h1>
-          <p>Find a show, take a walk or spend the day with family. Save the ones you like.</p>
+          <p>Pick a show, walk or family outing. Save your favourites.</p>
         </div>
         <img src="assets/events-night.svg" alt="" width="700" height="360" fetchpriority="high">
       </div>
     </header>
     <div class="print-wrap programme">
       <div class="times" role="group" aria-label="When do you want to go?" hidden>
-        <button data-tab="week" aria-pressed="true">This week</button>
+        <button data-tab="all" aria-pressed="true">By type</button>
+        <button data-tab="week" aria-pressed="false">This week</button>
         <button data-tab="later" aria-pressed="false">Later dates</button>
         <button data-tab="weekly" aria-pressed="false">Every week</button>
         <button data-tab="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button>
         <button data-tab="past" aria-pressed="false">Past</button>
       </div>
       <div id="filters" hidden>
+        <div id="type-picks" role="group" aria-label="Filter by type"></div>
         <div class="filters">
           <label><span>Where</span><select id="town"><option value="">All places</option></select></label>
           <label><span>What</span><select id="kind"><option value="">All activities</option></select></label>
@@ -54,7 +58,7 @@
         </div>
       </div>
       <div class="subhead"><h2 id="heading">Plan a day out</h2><p id="summary" role="status"></p></div>
-      <p id="scope">Selected listings checked 11 Dec 2026. Times are local to Jamaica. Check with the organiser before leaving.</p>
+      <p id="scope">Selected listings checked 11–13 Dec 2026. AI illustrations. Confirm times and tickets with the organiser.</p>
       <p id="caution" hidden></p>
       <p id="storage" class="sr" role="status"></p>
       <section aria-labelledby="heading" id="list">

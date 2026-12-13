@@ -1,0 +1,83 @@
+/* Jamaica Pulse · a year on each sleeve */
+.culture-hub .section-mast nav{gap:clamp(.76rem,2vw,1.8rem);flex-wrap:wrap}
+.culture-hub .section-mast :is(.quiztab,.eventtab){padding:0 .8em;justify-content:center;font-weight:850}
+.culture-hub .section-mast .quiztab{background:#1d1a16;color:#fff5d5}
+.section-mast .eventtab{background:#f9c630}
+.year-front{display:grid;grid-template-columns:52% 48%;align-items:center;padding:2.3cqw 0}
+.year-type{padding:2.4cqw 4cqw 2.4cqw 0}
+.yr-kicker,.year-sub,.yr-prompt,.year-steps,#swap{font:600 clamp(.7rem,1.12cqw,1rem)/1.22 var(--print-mono);text-transform:uppercase;letter-spacing:.02em}
+.yr-kicker,.year-sub,.year-steps{display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+.yr-kicker{border-block:var(--line);padding:.74em 0}
+.culture-hub #cover-title{font:900 12.65cqw/.83 var(--print-display);text-transform:uppercase;letter-spacing:-.046em;margin:2.6cqw 0 2.3cqw;white-space:nowrap}
+#cover-title em{font:italic 400 1.04em/.85 var(--print-serif);letter-spacing:-.06em;text-transform:none;color:#9a2a20}
+.year-type p{font:580 clamp(1rem,1.75cqw,1.55rem)/1.34 var(--print-body);max-width:36ch;letter-spacing:-.02em}
+.yr-prompt{display:inline-block;margin-top:2cqw;background:#ffcb44;padding:.55em .7em;transform:rotate(-1.3deg)}
+.culture-hub #years{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;transform:rotate(.75deg);padding:.5cqw}
+#years button{position:relative;padding:0;min-width:0;display:block;aspect-ratio:1;isolation:isolate}
+#years img{display:block;width:100%;height:auto}
+#years button span{position:absolute;bottom:0;left:0;font:900 clamp(1.01rem,2cqw,1.7rem)/1 var(--print-display);padding:.12em .32em;background:#181713;color:#fff3d1}
+#years button:is([aria-pressed=true],:hover,:focus-visible) span{color:#161815;background:#ffca35}
+#years button:is(:hover,:focus-visible){z-index:3;outline:3px solid #111}
+#years button:is(:hover,:focus-visible):after{content:attr(title);position:absolute;top:0;inset-inline:0;background:#161812;color:#ffe8bf;padding:.3em;line-height:1.16;font-size:clamp(.7rem,1.18cqw,.96rem)}
+.year-sub{border-top:var(--line);padding:.45rem 0;flex-wrap:wrap}
+.year-sub a,.year-steps a{display:inline-flex;min-height:42px;align-items:center}
+.year-sub span{color:#86431d}
+#pick{scroll-margin-top:.6rem;outline-offset:1px}
+#pick .studio{min-height:45cqw}
+#pick .studio figcaption,#pick #series{background:#1c1916;color:#fff5db;padding:.38rem}
+#pick:not(.original) .sleeve{padding:0;display:block;width:64%;top:50%;left:8%;transform:translateY(-50%) rotate(-5deg)}
+#pick:not(.original) :is(.cat,#sleeve-name){display:none}
+#year-portrait{display:block;width:100%;height:100%;object-fit:cover}
+#swap{position:absolute;top:8px;right:10px;background:#1d1914;color:#fff9db;padding:.6em 1em;min-height:40px}
+#read-year{font:900 2.35rem/.9 var(--print-display)}
+.year-steps button{font:inherit;padding:0 .8rem;background:#171918;color:#ffda68;min-height:40px}
+#pick .controls{margin-bottom:.9rem}
+#pick .deck{justify-content:center;padding-block:1.6rem}
+#pick #groove{margin:0;width:100%}
+#pick #artist:focus{outline:none}
+@media(max-width:970px){
+ .culture-hub .section-mast nav{width:100%;order:3;justify-content:space-between;gap:.35rem}
+ .section-mast{gap:.2rem}
+ .year-sub{font-size:.66rem}
+ #pick .original .sleeve{top:auto}
+}
+@media(max-width:700px){
+ .culture-hub .section-mast nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 .4rem;font-size:.85rem}
+ .culture-hub .section-mast nav a{justify-content:center}
+ .culture-hub .section-mast nav :is(.eventtab,.quiztab){grid-column:span 2;font-size:clamp(.7rem,3.4cqw,.92rem);padding:0}
+ .year-front{display:block;padding:0}
+ .year-type{display:flex;flex-direction:column;padding:1rem 0 .7rem}
+ .yr-kicker{border:0;padding:0}
+ .culture-hub #cover-title{font-size:14.6cqw;line-height:1;margin:1.5cqw 0}
+ #cover-title br{display:none}
+ #cover-title em{margin-left:.16em}
+ .year-type p{font-size:.97rem;max-width:none}
+ .yr-prompt{display:none}
+ .culture-hub #years{gap:3px;transform:none;padding:0}
+ #years button span{font-size:1.05rem}
+ .year-sub{margin-top:.55rem;gap:.3rem .4rem;font-size:clamp(.57rem,2.65cqw,.8rem)}
+ .year-sub span{width:100%}
+ #pick .deck{padding:.8rem}
+ #pick .studio{height:69cqw}
+ #pick:not(.original) .sleeve{width:54%;left:14%}
+ #swap{font-size:.58rem;top:4px;right:4px;min-height:35px}
+ #read-year{font-size:1.9rem}
+ .year-steps{font-size:.7rem}
+ #pick #artist{font-size:9.4cqw}
+ #pick .take{margin:.6rem 0;font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){#years button{transition:none}}
+.music-links>*{min-width:0}
+.play-here,.slot>div{width:100%;display:flex;gap:.5rem;align-items:center;font-size:.86rem;font-weight:700;flex-wrap:wrap}
+.play-here{scroll-margin-top:10px}
+.music-links button{--badge:#181810;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.55em .78em;color:#fff3cf;background:var(--badge);font-weight:800;border-radius:2px}
+.sound-board .play-here button,.music-links button[aria-expanded=true]{--badge:#ffcd45;color:#151512}
+.music-links .slot{flex-basis:100%}
+.music-links .slot>div{justify-content:space-between}
+.music-links .slot button{background:none;text-decoration:underline;color:inherit;padding:0}
+.slot iframe{display:block;width:100%;border:0;min-width:0}
+.sp-frame{height:152px}
+.yt-frame{aspect-ratio:16/9;min-height:201px}
+.music-links .open-music{width:100%;font-size:.86rem}
+.music-links .open-music a{display:inline-block;font-size:inherit;padding:6px 1px;min-height:32px;background:none;color:inherit;border:0;text-decoration:underline}
+@media(max-width:450px){.play-here{font-size:.82rem;gap:.42rem}.play-here button{padding:.44em .57em}.play-here svg{width:1.2em}}
