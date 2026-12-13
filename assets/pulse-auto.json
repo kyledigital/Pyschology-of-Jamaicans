@@ -2,6 +2,14 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-13T00:06:41-05:00",
+   "sources": [
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 8
+  },
+  {
    "at": "2026-12-11T21:19:08-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -12,6 +20,32 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-12",
+   "source": "https://jamaica-gleaner.com/article/letters/20261212/letter-day-help-less-fortunate-blessed-season",
+   "topics": [
+    "Bills & prices"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-12",
+   "source": "https://jamaica-gleaner.com/article/letters/20261212/corruption-ends-where-integrity-begins",
+   "topics": [
+    "Children & family",
+    "Schools & training"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-12",
+   "source": "https://jamaica-gleaner.com/article/letters/20261212/let-sugar-tax-fund-free-school-water",
+   "topics": [
+    "Water & sanitation",
+    "Schools & training"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-11",
    "source": "https://jamaica-gleaner.com/article/letters/20261211/transparency-first-ai-deal-later",
@@ -50,6 +84,41 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/minister-bartlett-projects-over-one-million-visitors-us2-1-billion-in-earnings-for-winter-season/",
+   "date": "2026-12-12",
+   "topics": [
+    "Work & business"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/one-road-authority-to-prosecute-those-who-damage-jamaicas-roads/",
+   "date": "2026-12-12",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/pm-opens-ironshore-to-fairfield-section-of-montego-bay-perimeter-road/",
+   "date": "2026-12-12",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/lowest-murder-rate-in-30-years/",
+   "date": "2026-12-12",
+   "topics": [
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/traffic-courts-to-get-real-time-tims-access/",
+   "date": "2026-12-12",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
   {
    "source": "https://nationwideradiojm.com/pm-says-one-road-authority-to-prosecute-those-who-damage-roads/",
    "date": "2026-12-11",
