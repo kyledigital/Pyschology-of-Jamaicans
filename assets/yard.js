@@ -168,9 +168,9 @@
       const key=make('span','ABCD'[i]);key.setAttribute('aria-hidden','true');
       b.append(key,make('b',q.choices[n]));choices.append(b);
     });
-    const assist=button('Take a 50/50','help',()=>{
+    const assist=button('Take a 50/50','help',event=>{
       state.assists.set(index,shuffled(state.order[index].filter(n=>n!==q.answer))[0]);narrow();
-      choices.querySelector('button:not([disabled])').focus({preventScroll:true});
+      if(event.detail===0&&!matchMedia('(pointer:coarse)').matches) choices.querySelector('button:not([disabled])').focus({preventScroll:true}); else focusTitle(title);
     });
     function narrow(){
       const right=state.order[index].indexOf(q.answer);
@@ -231,18 +231,45 @@
     ['Route Taxi Scout','Tash','Two stops down. You’re by the window with the camera, catching the signs everybody else drives past.'],
     ['Pan Chicken Boss','Roy','Three right. Halfway through the round and a line has already formed at your drum. Somebody save me a festival.'],
     ['Domino Don','Auntie Bev','Four right. You’ve been quiet all evening. Now you slam one tile and suddenly the whole verandah has an opinion.'],
-    ['Big Sound Selector','Kemar','Five right. You know just when to pull up a tune. One more answer and the whole dance would have called for a rewind.'],
+    ['Yard Mix Explorer','Kemar','Five right. You know just when to pull up a tune. One more answer and the whole dance would have called for a rewind.'],
     ['Keeper of the Yard','Miss Pearl','Six-love! When the family starts debating who sang it first, everybody turns to you. You remember the year and the dance too.']
   ];
+
+const types=[
+['Culture Tourist','Nia','Local or visiting, you’re finding the stories behind what you see.',0],
+['Parish Historian','Tash','You catch the dates and details that explain how Jamaica got here.',2],
+['Riddim Archivist','Dre','You hear a tune and want to know who voiced it first.',1],
+['Story Keeper','Miss Pearl','You know the words, the stories and how to tell them.',6],
+['Schoolyard Legend','Auntie Bev','You remember the rules and who always called a rematch.',4],
+['Yard Insider','Roy','From the cookshop to the corner, everyday Jamaica is your lane.',3],
+['Island All-Rounder','Kemar','You made connections across the island’s stories, sounds and traditions.',5]];
+function yardType(hits,counts){
+ if(hits<=3)return types[0];
+ if(hits>=7&&counts.every(n=>n>0))return types[6];
+ const best=counts.map((n,i)=>n===Math.max(...counts)?i:-1).filter(i=>i>=0);
+ if(best.length===1)return types[best[0]+1];
+ const a=types[best[0]+1];
+ return ['Yard Crossover',a[1],'Your strongest lanes tied: '+best.map(i=>topics[i]).join(' / ')+'.',a[3]];
+}
+function yardRecap(badge,counts,hits,story){
+ const wrap=make('section',null,'yard-story'),slide=make('div',null,'yard-slide'),nav=make('div',null,'yard-nav');
+ wrap.setAttribute('aria-label','Your Yard recap');slide.setAttribute('aria-live','polite');
+ const paint=i=>{
+  slide.classList.remove('yard-in');
+  slide.replaceChildren(make('small','YOUR YARD RECAP / 0'+(i+1),'yard-kicker'));
+  if(i===0)slide.append(make('strong',hits+' / 10','yard-hero'),make('p','Ten questions. Five lanes. One round.'));
+  if(i===1){const list=make('ul',null,'yard-lanes');topics.forEach((t,k)=>list.append(make('li',t+' · '+counts[k]+'/2')));slide.append(make('strong','Your five lanes','yard-hero'),list);}
+  if(i===2)slide.append(make('strong',badge,'yard-hero'),make('p',story));
+  void slide.offsetWidth;slide.classList.add('yard-in');
+  [...nav.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+ };
+ ['The score','Your lanes','The reveal'].forEach((label,i)=>nav.append(button(label,'secondary',()=>paint(i))));
+ wrap.append(slide,nav);paint(0);return wrap;
+}
+
   $('lineup').onclick=()=>{
     $('cast').replaceChildren();
-    players.forEach(([role,name],hits)=>{
-      const item=make('li',null),img=new Image(119,119);
-      img.src='assets/images/crew/'+hits+'.jpg';img.alt='';
-      const range=Array.from({length:size+1},(_,n)=>n).filter(n=>Math.round(n*6/size)===hits);
-      item.append(img,make('strong',name),make('span',role),make('b',range.join('–')+'/'+size));
-      $('cast').append(item)
-    });
+    types.forEach(([role,name,story,art])=>{const item=make('li',null),img=new Image(119,119);img.src='assets/images/crew/'+art+'.jpg';img.alt='';item.append(img,make('strong',role),make('span',name));$('cast').append(item)});
     $('characters').showModal();$('characters').scrollTop=0
   };
   async function saveCard(file,hits,pct,name,badge,pack,size,counts){
@@ -260,7 +287,7 @@
     if(size===10){
       rect(273,107,534,534,gold);c.drawImage(img,280,114,520,520);
       type(name.toUpperCase()+'  /  '+badge.toUpperCase(),699,40,cream,true);
-      type(pct+'% YARDIE',835,150,gold);
+      type(hits+' / '+size,835,150,gold);
       type('HOW YARDIE ARE YOU?   ·   '+hits+' OF 10 CORRECT',897,33,cream,true);
       topics.forEach((topic,i)=>{
         const y=971+i*60;c.font='600 35px "IBM Plex Mono",monospace';c.textAlign='left';
@@ -271,7 +298,7 @@
     }else{
       rect(143,116,794,794,gold);c.drawImage(img,150,123,780,780);
       type(name.toUpperCase()+'  /  '+badge.toUpperCase(),974,42,cream,true);
-      type(pct+'% JAMAICAN',1140,182,gold);
+      type(hits+' / '+size,1140,182,gold);
       type(pack.toUpperCase()+'   ·   '+hits+' OF '+size+' CORRECT',1216,38,cream,true);
     }
     type('A CULTURE QUIZ   /   JUST FOR FUN',1286,27,cream,true);
@@ -281,22 +308,20 @@
   }
   function finish(move){
     const hits=score(),pct=Math.round(hits*100/size);
-    const rank=Math.round(hits*6/size);
-    const [badge,name,story]=players[rank],file='assets/images/crew/'+rank+'.jpg',pack=packs.find(b=>b.dataset.mode===mode).textContent;
+
+    const counts=topics.map(topic=>state.hand.reduce((sum,q,i)=>sum+Number(q.category===topic&&q.answer===state.picks[i]),0));
+    const oldRank=Math.round(hits*6/size);
+    const pack=packs.find(b=>b.dataset.mode===mode).textContent;
+    const [badge,name,story,rank]=size===10?yardType(hits,counts):
+      [hits<=2?'Culture Tourist':mode==='film'?'Yard Film Buff':mode==='who'?'Face Finder':'Yard Mix Explorer',players[oldRank][1],
+       hits<=2?'Every card gives you another story to take home.':'That’s your result for '+pack.trim()+'; try the main round to see your five lanes.',oldRank];
+    const file='assets/images/crew/'+rank+'.jpg';
     stage.className='set final';$('progress').hidden=true;
     const img=$('scene');img.alt='Your illustrated Yard character, '+name+' the '+badge;img.hidden=false;img.src=file;
     $('side').textContent=badge;$('track').textContent=number(rank+1);$('caption').textContent='AI illustration · '+name;
-    $('badge').hidden=false;$('score').textContent=pct+(size===10?'% Yardie':'% Jamaican');$('raw').textContent=hits+' of '+size+' correct · '+pack;
+    $('badge').hidden=false;$('score').textContent=hits+' / '+size;$('raw').textContent='Correct answers · '+pack;
     $('badge').firstElementChild.textContent=state.sample?'Sample result · Just for fun':'Your culture quiz score';
-    const title=make('h2',name+' · '+badge),line=make('p',size===10?[
-      'Nia brings the questions on every road trip. By the time she gets home, she has a story for every stop.',
-      'Dre stays beside the speaker till the selector plays that tune again. Then he goes home and learns the flip side.',
-      'Tash has the window seat. She catches the signs everybody else drives past.',
-      'Roy’s got a line round the corner. Somebody save me a festival.',
-      'You’ve been quiet all evening. Now you slam one tile and suddenly the whole verandah has an opinion.',
-      'Kemar knows just when to pull up a tune. The whole dance calls for a rewind.',
-      'When the family starts debating who sang it first, everybody turns to you. You remember the year and the dance too.'
-    ][rank]:story,'note');
+    const title=make('h2',badge),line=make('p',story,'note');
     const extra=make('p','Just for fun. Your score measures what you knew this round. You can’t grade belonging.'+(state.assists.size?' 50/50 used '+state.assists.size+'×.':''),'fine');
     const actions=make('div',null,'actions'),copied=make('p','','copied');
     copied.setAttribute('role','status');
@@ -305,7 +330,7 @@
       try{await navigator.clipboard.writeText(message);copied.textContent='Result copied.'}
       catch{copied.textContent=message}
     });
-    const counts=[];
+
     const save=button('Save my card','secondary',async()=>{
       try{await saveCard(file,hits,pct,name,badge,pack,size,counts);copied.textContent='PNG card ready.'}
       catch{copied.textContent='Couldn’t save the picture. Try copying the result.'}
@@ -320,8 +345,7 @@
       box.append(make('p','Pick a topic to see both answers','fine'));
       for(const topic of topics){
         const group=make('details',null,'topic'),heading=make('summary',null);
-        const count=state.hand.reduce((sum,q,i)=>sum+Number(q.category===topic&&q.answer===state.picks[i]),0);
-        counts.push(count);
+        const count=counts[topics.indexOf(topic)];
         const meter=make('span',null,'tally');meter.setAttribute('aria-hidden','true');
         meter.append(...[0,1].map(n=>make('i',null,n<count?'won':'')));
         heading.append(make('b',topic),meter,make('strong',count+'/2'));
@@ -332,7 +356,7 @@
         $('subject').value=weak;study();$('subject').focus({preventScroll:true});
         $('lessons').scrollIntoView({block:'start',behavior:'instant'});
       });
-      panel.replaceChildren(title,box,line,extra,actions,studyLink,copied);
+      panel.replaceChildren(title,yardRecap(badge,counts,hits,story),box,extra,actions,studyLink,copied);
     }
     state.hand.forEach((q,i)=>{
       const row=make('div',null,'review');
