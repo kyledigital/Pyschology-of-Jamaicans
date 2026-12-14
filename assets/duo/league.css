@@ -52,3 +52,12 @@ body{--surf:#74f1db}
  #lobby{width:min(550px,90vw);padding:12px 18px}#lobby h2{font-size:28px;margin:6px 0}#lobby p{font-size:12px;margin:6px 0}#lobby button{min-height:38px;padding:6px 10px;font-size:14px}
  #lobby .label{display:none}#choices .rankcheck{min-height:26px}#host{margin-bottom:5px}#code{padding:6px}#leaders{max-height:26dvh}
 }
+@media(any-pointer:coarse),(max-width:760px){
+ #lobby button,#code,#choices .rankcheck{min-height:44px}
+ #code{font-size:18px}
+ #duelScore{top:calc(var(--ceiling) + 52px)}
+ .inMatch #map,.inMatch .order{top:calc(var(--ceiling) + 94px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #duelScore,.inMatch #map,.inMatch .order{top:calc(var(--ceiling) + 46px)}
+}

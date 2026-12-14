@@ -12,6 +12,7 @@ const bosses=[
  ['Cass Bell','The clock tower','I saw the hat pin. Wait until you see Draw! Three quick draws. The last bell has a longer pause.',0,6]
 ];
 const buttons=[...document.querySelectorAll('.disc')],field=$('field'),file=$('file');
+const touchScreen=matchMedia('(pointer:coarse)');
 const person=()=>({total:0,shots:6,wait:0,done:false,chain:0,bonus:0,count:0,attempts:0,fastest:Infinity,choice:-1});
 const fmt=p=>p.total.toLocaleString('en-US');
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
@@ -51,7 +52,8 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   $('stakes').hidden=!['two','host'].includes(mode);
   $('choose').disabled=mode==='guest';
   write('start',({solo:'Play the case',host:'Host a match',guest:'Join a match',two:'Settle it'})[mode]);
-  write('record',mode==='two'?'Left  A S D     /     Right  J K L':mode==='solo'?'3 bosses · Best '+best('sheriff'+ui.choice).toLocaleString()+' points':'Private match · Two screens · No cash bets')
+  const shared=touchScreen.matches?'One player per side · Tap the stars':'Left  A S D     /     Right  J K L';
+  write('record',mode==='two'?shared:mode==='solo'?'3 bosses · Best '+best('sheriff'+ui.choice).toLocaleString()+' points':'Private match · Two screens · No cash bets')
  }
  function clear(){
   field.classList.remove('pointer');targets=[];file.hidden=true;
@@ -107,12 +109,14 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
  }
  function layout(){
   const ratio=ui.cam.aspect,narrow=ratio<.9;
+  const compact=innerHeight<=530&&ratio>1;
   const height=Math.min(.173,ratio*(duo?.128:.21));
   targets.forEach((o,i)=>{
    const j=i%3,k=Math.floor(i/3),col=duo?.5:1,slot=duo&&narrow?[.29,.71,.38][j]:[.203,.5,.797][j];
    const jig=ui.quiet?0:stage===1?sin(trial+elapsed*3.54+j)*.079:.017*sin(trial+t*1.97+j);
    o.x=(duo?k*.5:0)+col*(slot+jig);
    o.y=(duo&&narrow?[.36,.488,.641][j]:[.492,.37,.573][j])+(ui.quiet?0:stage===1?.066*sin(elapsed*3.1+j*1.72+trial):.024*sin(t*2.11+j));
+   if(compact)o.y=.51+(o.y-.47)*.82;
    o.size=duo&&narrow?Math.min(.117,ratio*.192):height;
    o.mode=phase==='live'&&j===mark?(stage===1?2:0):1;
    const gone=players[k]?.done&&j===mark;
@@ -120,7 +124,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
    const b=buttons[i];b.hidden=false;
    b.classList.toggle('scored',!!gone&&players[k].hit);
    b.style.left=o.x*100+'%';b.style.top=o.y*100+'%';
-   b.style.width=Math.max(41,o.size*innerHeight)+'px';b.style.height=b.style.width;
+   b.style.width=Math.max(48,o.size*innerHeight)+'px';b.style.height=b.style.width;
    const key=(duo?'ASDJKL':'123')[i];b.firstElementChild.textContent=key;
    b.setAttribute('aria-label',key+' · '+(gone?'Done':o.mode===1?'Cross':'Star'))
   })
@@ -175,7 +179,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   const side=ix<0?Number(duo&&aim.x>=.5):Math.floor(ix/3);
   shoot(ix,aim.x,aim.y,false,side)
  };
- buttons.forEach((b,i)=>b.onclick=e=>{if(e.detail===0)shoot(i,0,0,true,Math.floor(i/3))});
+ buttons.forEach((b,i)=>b.onclick=e=>{if(e.detail===0&&!e.pointerType)shoot(i,0,0,true,Math.floor(i/3))});
  addEventListener('keydown',e=>{
   if(!inGame()||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
   if(phase==='line'&&'1234'.includes(e.key)){e.preventDefault();choose(Number(e.key)-1);return}
@@ -294,7 +298,8 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
    $('timebar').style.transform='scaleX('+(phase==='live'?clamp(1-elapsed/limit):0)+')';
    players.forEach((p,i)=>{
     write(i?'shots2':'shots',p.shots?'●'.repeat(p.shots)+'○'.repeat(6-p.shots):'Refilling');
-    write(i?'run2':'run',duo?(i?'J   K   L':'A   S   D'):'Centre hits · '+p.chain+'/3')
+    const side=touchScreen.matches?(i?'Tap right':'Tap left'):(i?'J   K   L':'A   S   D');
+    write(i?'run2':'run',duo?side:'Centre hits · '+p.chain+'/3')
    });
    write('signpost',netWait?'Waiting for rival…':phase==='wait'?'Wait for the bell':focus>0?'Slow time':stage>=2?'Quick draw':armour?'Double star · Hit twice':duo?'Play your side':isOnline?'Stars only':'Stars only · Leave the crosses')
   }

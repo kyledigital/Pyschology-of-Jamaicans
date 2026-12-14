@@ -109,3 +109,35 @@
  #prompt{font-size:8vh;margin:6px auto}#evidence{font-size:13px;margin:5px 0;max-width:70ch}
  .west #note{top:79%;font-size:16px}
 }
+#file{justify-content:safe center;padding-top:calc(58px + env(safe-area-inset-top));padding-bottom:var(--low);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#file>*{flex-shrink:0}
+@media(any-pointer:coarse){
+ #field button:active{outline:3px solid #ffedab;outline-offset:2px}
+ #actions button,.west #code,.west select{min-height:44px}
+ #scoreline{top:calc(var(--ceiling) + 54px)}
+ #signpost{pointer-events:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #scoreline{top:calc(var(--ceiling) + 46px)}
+ #timebar{top:max(27%,91px)}
+ #lineup{max-width:100%}
+ #lineup b{font-size:clamp(15px,4.7vh,21px)}
+ #lineup canvas{max-height:20dvh}
+ .west main{width:max(275px,43%);bottom:max(5%,var(--low))}
+ .west #signpost{bottom:var(--low);font-size:15px;max-width:44vw}
+ .west #note{top:73%}
+ .versus #other{padding:4px 8px}
+}
+@media(max-height:380px) and (orientation:landscape){
+ .west h1{font-size:12.5dvh}
+ .west #signpost{font-size:13px}
+ #charge small,#other small{font-size:9px}
+ #scoreline .goal{padding:3px 6px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #lineup canvas{max-height:16dvh}
+ #lineup b{font-size:18px}
+ #scoreline .goal{padding:4px 7px}
+ .west #signpost{bottom:calc(var(--low) + 72px)}
+ #timebar{top:max(22%,132px)}
+}

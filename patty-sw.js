@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v41-fair-audio';
+const version = 'patty-dash-v42-touch';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),

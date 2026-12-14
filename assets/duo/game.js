@@ -65,12 +65,47 @@ export async function game(config){
   if(id&&![...sources.values()].includes(id)){held.delete(id);$(id).classList.remove('held')}
   if(id)app.input?.()
  }
- function release(){for(const src of sources.keys())up(src);pressed.clear();hush()}
+ const touches=new Map();
+ function release(){touches.clear();for(const src of sources.keys())up(src);pressed.clear();hush()}
+ // Each finger owns its input, even if two fingers cross or share a button.
+ function changeTouch(id,next){
+  if(sources.get(id)===next)return;
+  up(id);if(next)down(id,next)
+ }
+ function endTouch(e){touches.delete(e.pointerId);up(e.pointerId)}
+ function track(b,scene=false){
+  b.onpointerdown=e=>{
+   if(e.button!==0||!playing||dialog.open||(scene&&e.pointerType==='mouse'))return;
+   e.preventDefault();b.setPointerCapture(e.pointerId);
+   touches.set(e.pointerId,b);
+   down(e.pointerId,scene?(e.clientX<innerWidth/2?'left':'right'):b.id)
+  };
+  b.onpointermove=e=>{
+   const id=e.pointerId;
+   if(touches.get(id)!==b||e.pointerType==='mouse')return;
+   if(scene){
+    const dx=e.clientX-innerWidth/2;
+    if(Math.abs(dx)>7)changeTouch(id,dx<0?'left':'right');
+    return
+   }
+   const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-hold]');
+   if(hit){changeTouch(id,hit.id);return}
+   const current=sources.get(id);if(!current)return;
+   // Ignore small gaps between keys and natural thumb tremor.
+   const r=$(current).getBoundingClientRect();
+   if(e.clientX<r.left-9||e.clientX>r.right+9||e.clientY<r.top-9||e.clientY>r.bottom+9)up(id)
+  };
+  b.onlostpointercapture=b.onpointercancel=b.onpointerup=endTouch;
+  b.oncontextmenu=e=>e.preventDefault()
+ }
+ if($('controls')?.querySelector('[data-hold]')){
+  track($('world'),true);
+  addEventListener('orientationchange',release);
+  screen.orientation?.addEventListener?.('change',release)
+ }
  for(const b of document.querySelectorAll('[data-hold]')){
-  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(e.pointerId,b.id)};
-  b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>up(e.pointerId);
-  b.oncontextmenu=e=>e.preventDefault();
-  b.onclick=e=>{if(!e.detail){down('k'+b.id,b.id);setTimeout(()=>up('k'+b.id),160)}}
+  track(b);
+  b.onclick=e=>{if(!e.detail&&!e.pointerType){down('k'+b.id,b.id);setTimeout(()=>up('k'+b.id),160)}}
  }
  function show(title,body,label,action,end=false){
   release();write('title',title);
@@ -78,7 +113,13 @@ export async function game(config){
   write('again',end?'Main menu':'Restart');dialog.showModal();
   $('resume').onclick=()=>{dialog.close();if(action){playing=true;$('controls').hidden=$('pause').hidden=false;action()}}
  }
- function help(){show(playing?'Time out':'How to play',rules,playing?'Resume':'Got it')}
+ function help(){
+  const touch=navigator.maxTouchPoints&&$('left')?'<p><strong>Touch</strong> · Hold the left or right half of the scene to move. Use your other thumb on the buttons. Slide between buttons to switch.</p>':'';
+  show(playing?'Time out':'How to play',touch+rules,playing?'Resume':'Got it');
+  if(dialog.scrollHeight>dialog.clientHeight){
+   $('title').tabIndex=-1;$('title').focus({preventScroll:true});dialog.scrollTop=0
+  }
+ }
  $('help').onclick=$('pause').onclick=help;
  $('again').onclick=()=>{dialog.close();playing=false;document.body.classList.remove('play');
   $('splash').hidden=false;$('hud').hidden=$('controls').hidden=$('pause').hidden=true;release();ui.say('');app.preview();blink=1;$('start').focus()};
