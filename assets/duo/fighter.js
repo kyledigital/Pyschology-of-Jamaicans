@@ -1,12 +1,8 @@
 import {T,PI,TAU,group,box,ell,cyl,rod,plane,round,soft,profile,vec,batch,ramp,sin,cos,clamp,mix,ink,label,flag,print} from '../probox3d/kit.js';
 import {head} from '../probox3d/people.js';
 const black='#141323',cream='#fff1d3',gold='#ffbb23';
-export const roster=[
- {name:'Dre Stone',tag:'Stone',home:'Kingston',style:'fade',skin:'#834331',short:'#05848b',trim:'#ffca22',glove:'#009eaa',stat:'All-rounder',speed:1.04,punch:1,regen:1},
- {name:'Levi Flash',tag:'Flash',home:'Portmore',style:'braids',skin:'#af5e38',short:'#8728ac',trim:'#ffd547',glove:'#d22c41',stat:'Quick hands',speed:1.18,punch:.9,regen:1},
- {name:'Omar Duke',tag:'Duke',home:'May Pen',style:'fade',skin:'#5b3027',short:'#be212a',trim:cream,glove:'#e72d1d',stat:'Heavy hitter',speed:.93,punch:1.19,regen:.95},
- {name:'Ryan Lion',tag:'Lion',home:'Montego Bay',style:'locks',skin:'#8f492e',short:'#222439',trim:gold,glove:'#e38e15',stat:'Endurance',speed:1,punch:1.02,regen:1.26}
-];
+import {roster} from './boxers.js';
+export {roster};
 const up=vec(0,1,0),delta=vec();
 function align(obj,a,b){
  delta.subVectors(b,a);obj.scale.y=delta.length();obj.position.copy(a);

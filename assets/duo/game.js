@@ -54,13 +54,16 @@ export async function game(config){
  const start=()=>{playing=true;document.body.classList.add('play');$('splash').hidden=true;
   $('hud').hidden=$('controls').hidden=$('pause').hidden=false;release();ui.say('');app.start()};
  $('start').onclick=start;
+ ui.beginMatch=start;
  function down(src,id){
   if(!playing||dialog.open||sources.has(src))return;
   if(!held.has(id))pressed.add(id);sources.set(src,id);held.add(id);$(id).classList.add('held')
+  app.input?.()
  }
  function up(src){
   const id=sources.get(src);sources.delete(src);
   if(id&&![...sources.values()].includes(id)){held.delete(id);$(id).classList.remove('held')}
+  if(id)app.input?.()
  }
  function release(){for(const src of sources.keys())up(src);pressed.clear();hush()}
  for(const b of document.querySelectorAll('[data-hold]')){
@@ -103,7 +106,8 @@ export async function game(config){
    const n=Math.max(1,Math.ceil(dt*90));
    for(let i=0;i<n&&playing;i++){app.step(dt/n);pressed.clear()}
   }
-  app.render(t,dt);renderer.render(scene,cam);$('start').disabled=false
+  app.render(t,dt);renderer.render(scene,cam);$('start').disabled=false;
+  if($('friends')){$('friends').disabled=false;app.invitation?.()}
  }
  requestAnimationFrame(draw)
 }

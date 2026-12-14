@@ -1,3 +1,5 @@
+import {spawn,drive,earn} from './route.js';
+import {league} from './league.js';
 import {game,$,write,best} from './game.js';
 import {motorcycle} from './bike.js';
 import {streets,B,meals,names} from './streets.js';
@@ -34,7 +36,7 @@ function cue(s,route){
  const turn=cross>0?'Right':'Left';
  return straight<Math.max(7,s.v*.47)?turn+' now':turn+' in '+Math.round(straight)+' m'
 }
-function map(route,s){
+function map(route,s,other){
  const c=$('map').getContext('2d'),f=v=>v*1.5+30;
  c.fillStyle='#0b162bee';c.fillRect(0,0,312,312);
  c.strokeStyle='#fbf8e4';c.lineWidth=3;c.strokeRect(2,2,308,308);
@@ -43,30 +45,24 @@ function map(route,s){
  c.strokeStyle='#ffe235';c.lineWidth=8;c.lineJoin='round';c.beginPath();
  for(const [x,z] of route)c.lineTo(f(x),f(z));c.stroke();
  const [x,z]=route.at(-1);c.beginPath();c.arc(f(x),f(z),14,0,TAU);c.fillStyle='#ffdc13';c.fill();
+ if(other){c.beginPath();c.arc(f(other.x),f(other.z),15,0,TAU);c.fillStyle='#46f4ff';c.fill();c.lineWidth=4;c.strokeStyle='#0e1541';c.stroke()}
  c.save();c.translate(f(s.x),f(s.z));c.rotate(s.a);c.fillStyle='white';c.strokeStyle='#101524';c.lineWidth=4;
  c.beginPath();c.moveTo(0,-23);c.lineTo(14,15);c.lineTo(0,10);c.lineTo(-14,15);c.closePath();c.stroke();c.fill();c.restore()
 }
 game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
  const {scene,cam,held,pressed,tone,say}=ui,city=streets(ui),bike=motorcycle(scene);
  let s,last,menu=true;
+ let rival,other=null;
  function preview(){
   menu=true;
-  const [x,z]=meals[ui.choice][3],[u,v]=meals[ui.choice][4],h=x%1!==0;
-  const a=h?(u>x?PI/2:-PI/2):(v<z?0:PI);
-  s={x:x*B-19*sin(a)-2.5*cos(a),z:z*B+19*cos(a)-2.5*sin(a),a,v:0,lean:0,roll:0,lift:0,trick:0,time:0,
-   idx:ui.choice,picked:false,done:0,total:0,bonus:0,damage:0,cool:0,air:0,lock:false,age:0,tip:0,chain:0};
+  other=null;if(rival)rival.root.visible=false;
+  s=spawn(ui.choice);
   last=s.a;write('record',best('shift')?'Best shift · J$'+best('shift'):'3 drops  /  5 kitchens  /  1 shift')
- }
- function bump(text){
-  if(s.cool>0)return;
-  s.cool=1.5;s.damage+=75;s.v*=.25;s.lift=s.air=s.trick=s.chain=0;s.lock=true;
-  say(text+' · Tip -$75',.95);tone(135,28,.29,.15,'triangle')
  }
  function checkpoint(){
   tone(530,800);tone(880,1320,.28,.11,'sine',.13);
   if(!s.picked){s.picked=true;s.age=0;say('Bag secured · Find '+names[s.idx]);return}
-  const tip=Math.max(0,Math.round(190-s.age*3)-s.damage),fee=320+tip+s.bonus;
-  s.total+=fee;s.done++;s.picked=false;
+  const fee=earn(s);
   if(s.done===3){
    ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();menu=false});return
   }
@@ -74,52 +70,8 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   say('J$'+fee+' · Next up, '+meals[s.idx][0],1.55)
  }
  function step(dt){
-  s.time+=dt;s.age+=dt;s.cool-=dt;city.move(s.time);
-  const turn=+held.has('right')-held.has('left'),gas=held.has('gas'),brake=held.has('brake');
-  const goal=meals[s.idx][s.picked?4:3],d=Math.hypot(s.x-goal[0]*B,s.z-goal[1]*B);
-  if(brake)s.v-=dt*(s.v>0?25:6);
-  else if(gas)s.v+=dt*(12-.27*s.v);
-  else s.v*=Math.exp(-.85*dt);
-  s.v=clamp(s.v,-5,24);
-  if(d<9&&s.lift<.1&&s.v>8)s.v=Math.max(8,s.v-dt*37);
-  const v=Math.abs(s.v);
-  s.lean+=(turn*.51*clamp(v/6)-s.lean)*dt*10;
-  s.a+=turn*dt*(s.v<-.25?-1:1)*(1.94+.57*clamp(v/10));
-  if(!turn){
-   const straight=Math.round(s.a/(PI/2))*PI/2;
-   if(Math.abs(s.a-straight)<.35)s.a+=(straight-s.a)*dt*6
-  }
-  if(!held.has('stunt'))s.lock=false;
-  if(held.has('stunt')&&!s.lock&&s.v>5&&!brake){
-   s.air+=dt;s.lift=Math.min(.83,s.lift+dt*1.78);
-   if(pressed.has('kick')&&!s.trick)s.trick=.03;
-   if(s.trick)s.trick=Math.min(1,s.trick+dt*8);
-   if(s.air>2){s.lock=true;s.chain=s.air=s.trick=0;s.v*=.53;say('Lost balance',.8);tone(155,53)}
-  }else{
-   s.lift=Math.max(0,s.lift-dt*2.5);
-   if(!s.lift&&s.air>0){
-    if(s.air>.32&&s.bonus<300){
-     const cash=Math.min(300-s.bonus,Math.floor(s.air*33)+(s.trick?58:0)+Math.min(3,s.chain++)*12);
-     s.bonus+=cash;say((s.trick?'One hand':'Clean landing')+' +$'+cash,.96);tone(690,1170,.22)
-    }
-    s.air=s.trick=0
-   }
-  }
-  const ok=(x,z)=>Math.min(offset(x),offset(z))<=7.42&&x>=-7&&x<=3*B+7&&z>=-7&&z<=3*B+7;
-  const x=s.x+s.v*sin(s.a)*dt,z=s.z-s.v*cos(s.a)*dt;
-  if(ok(x,z)){s.x=x;s.z=z}
-  else{
-   if(v>9)bump('Kerb');
-   if(ok(x,s.z))s.x=x;
-   if(ok(s.x,z))s.z=z;
-   s.v*=Math.exp(-dt*4)
-  }
-  s.roll+=s.v*dt;
-  for(const c of city.traffic){
-   const dx=Math.abs(c.x-s.x),dz=Math.abs(c.z-s.z);
-   if((c.along?dx:dz)<2.35&&(c.along?dz:dx)<1.27&&v>1.2)bump('Traffic')
-  }
-  if(d<=4.6&&s.lift<.05)checkpoint()
+  city.move(s.time+dt);
+  if(drive(s,dt,held,pressed,city.traffic,say,tone))checkpoint()
  }
  function render(t,dt){
   const quiet=ui.quiet,show=menu,small=ui.portrait;
@@ -129,7 +81,7 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   const speed=clamp(s.v/24);
   last+=(s.a-last)*(quiet?1:1-Math.exp(-dt*11));
   const a=show?s.a-.87+(quiet?0:.09*sin(t*.53)):last;
-  const far=show?(small?4.3:3.36):(small?5.65:4.87)+.46*speed;
+  const far=show?(small?4.3:3.36):(small?(other?7.1:5.65):4.87)+.46*speed;
   const h=show?1.23:(small?3.55:2.85)+.44*speed;
   const off=show?(small?0:-1.14):0;
   const px=s.x+off*cos(a),pz=s.z+off*sin(a);
@@ -139,8 +91,8 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   city.update(quiet?0:t,s,bike.root,route,quiet);
   if(show)return;
   ui.rev(Math.abs(s.v),held.has('gas'));
-  map(route,s);
-  write('stage','Order '+Math.min(3,s.done+1)+'/3 · '+(s.picked?'Drop off':'Pick up'));
+  map(route,s,other);
+  write('stage','Order '+(other?s.done+1:Math.min(3,s.done+1)+'/3')+' · '+(s.picked?'Drop off':'Pick up'));
   write('dest',s.picked?names[s.idx]:meals[s.idx][0]);
   const length=route.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-route[i][0],z-route[i][1]),0);
   write('desc',meals[s.idx][1]+' · '+Math.round(length)+' m');
@@ -149,5 +101,15 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   $('balance').value=s.air;$('balance').classList.toggle('red',s.air>1.35);
   write('combo',s.air?(s.air>1.35?'Release now!':s.trick?'One hand!':'Tap Trick')+' · '+s.air.toFixed(1)+' s':dist<12?'Both wheels down':cue(s,route))
  }
- return {preview,start(){preview();menu=false},step,render}
+ function duel(state,side,first){
+  menu=false;s=state.players[side];other=state.players[1-side];
+  if(first)last=s.a;
+  if(!rival)rival=motorcycle(scene,true);
+  const d=Math.hypot(other.x-s.x,other.z-s.z);
+  const forward=(other.x-s.x)*sin(last)-(other.z-s.z)*cos(last);
+  const across=(other.x-s.x)*cos(last)+(other.z-s.z)*sin(last);
+  rival.root.visible=d<105&&d>.72&&(forward>0||Math.abs(across)>1.05||forward< -7);
+  rival.pose(other,ui.quiet?0:state.time);city.move(state.time)
+ }
+ return league(ui,'ride',{preview,start(){preview();menu=false},step,render},duel)
 }})

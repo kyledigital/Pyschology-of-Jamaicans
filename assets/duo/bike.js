@@ -1,6 +1,7 @@
 import {group,round,cyl,rod,torus,ell,plane,box,profile,path,ink,flag,print,label,soft,glow,batch,shadow,PI,TAU,sin,cos} from '../probox3d/kit.js';
 const trim='#161723',metal='#a7b5c2',gold='#ffc11d',white='#fff7d9',red='#d92e1a';
-export function motorcycle(scene){
+export function motorcycle(scene,rival=false){
+ const gold=rival?'#40e1f1':'#ffc11d';
  const root=group(scene),lift=group(root,0,.317,.65),g=group(lift,0,-.317,-.65),parts=group(g),wheels=[];
  soft(root,0,.025,0,1.8,3.1,.55);
  for(const s of [-1,1]){
@@ -44,15 +45,15 @@ export function motorcycle(scene){
  round(parts,0,1.078,.631,.545,.564,.533,.033,trim);
  round(parts,0,1.104,.635,.56,.466,.548,.035,gold);
  round(parts,0,1.319,.635,.573,.08,.562,.024,trim);
- const rush=ink('express',384,256,(c,w,h)=>{
+ const rush=ink(rival?'express-rival':'express',384,256,(c,w,h)=>{
   c.fillStyle=gold;c.fillRect(0,0,w,h);flag(c,135,18,114,57);
-  c.transform(1,0,-.1,1,16,0);print(c,'YENG YENG',192,114,97,trim,352);
+  c.transform(1,0,-.1,1,16,0);print(c,rival?'RIVAL':'YENG YENG',192,114,97,trim,352);
   print(c,'EXPRESS',192,200,103,trim,290)
  });
  plane(parts,0,1.094,.912,.533,.355,rush);
  for(const s of [-1,1])plane(parts,.282*s,1.094,.63,.52,.353,rush,PI/2*s);
  // Rider, seated with boots on the pegs. The left arm can leave the bar.
- const jacket='#104e50',denim='#1c263c',skin='#703926';
+ const jacket=rival?'#642baa':'#104e50',denim='#1c263c',skin='#703926';
  for(const s of [-1,1]){
   rod(parts,[s*.095,.864,.162],[s*.216,.653,-.185],.099,denim,.082);
   ell(parts,s*.216,.653,-.185,.084,.084,.084,denim);

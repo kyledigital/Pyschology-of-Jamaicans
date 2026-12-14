@@ -4,15 +4,8 @@ import {vehicle} from '../probox3d/traffic.js';
 import {house,facade,stall,utility} from '../probox3d/shops.js';
 import {palm,spreading} from '../probox3d/greenery.js';
 import {rider} from '../probox3d/people.js';
-export const B=56;
-export const meals=[
- ['KFC','Chicken box','#b81d2a',[1,1.5],[1.5,1]],
- ['Popeyes','Chicken sandwich','#c74215',[2,1.5],[2.5,2]],
- ['Roots Pot','Vegetarian ital stew','#13704d',[2.5,1],[2,.5]],
- ['Juici Patties','Vegetable patties','#aa411d',[1.5,0],[.5,1]],
- ['Burger King','Burger combo','#1f408c',[.5,2],[1,2.5]]
-];
-export const names=['Tash','Ricardo','Shan','Marlon','Neville'];
+import {B,meals,cars,position} from './route.js';
+export {B,meals,names} from './route.js';
 const cream='#fff1be';
 function pavement(scene){
  const g=group(scene),r=rng(393);
@@ -39,7 +32,7 @@ export function streets({scene,cam,renderer}){
  const lights=lighting(scene,renderer,true);
  lights.change({id:'kingston',no:1},false);lights.sun.shadow.mapSize.set(1024,1024);
  pavement(scene);
- const sections=[],r=rng(98),friends=[],traffic=[];
+ const sections=[],r=rng(98),friends=[],traffic=cars();
  // Each block is culled as a whole beyond the fog line.
  for(let i=-1;i<4;i++)for(let j=-1;j<4;j++){
   const b=group(scene,(i+.5)*B,0,(j+.5)*B);sections.push(b);
@@ -79,14 +72,11 @@ export function streets({scene,cam,renderer}){
   f.root.rotation.y=h?0:PI/2;friends.push(f);shadow(f.root,true)
  });
  // Keep opposing streams on their left. Offset each row so traffic leaves gaps.
- for(let row=0;row<4;row++)for(let along=0;along<2;along++)for(const dir of [-1,1]){
-  const i=traffic.length,car=vehicle(i%5===3?'van':'car',i+3);
+ traffic.forEach((v,i)=>{
+  const car=v.car=vehicle(i%5===3?'van':'car',i+3);
   scene.add(car);shadow(car,true);
-  car.rotation.y=along?-dir*PI/2:dir>0?PI:0;
-  const fixed=row*B+(along?-1:1)*dir*3.4;
-  const start=(i*43+19)%193-12;
-  traffic.push({car,along,dir,fixed,start,speed:6.5+r()*5})
- }
+  car.rotation.y=v.along?-v.dir*PI/2:v.dir>0?PI:0
+ });
  const target=group(scene),gold='!#ffde22';
  torus(target,0,.058,0,4.42,.108,gold,56).rotation.x=PI/2;
  torus(target,0,.05,0,4.05,.036,'!#fff6cd',56).rotation.x=PI/2;
@@ -98,8 +88,7 @@ export function streets({scene,cam,renderer}){
   traffic,
   move(t){
    for(const v of traffic){
-    const u=((v.start+v.dir*v.speed*t+17)%202+202)%202-17;
-    v.x=v.along?u:v.fixed;v.z=v.along?v.fixed:u;
+    const u=position(v,t);
     v.car.position.set(v.x,0,v.z);v.car.visible=u>=-10&&u<=178
    }
   },

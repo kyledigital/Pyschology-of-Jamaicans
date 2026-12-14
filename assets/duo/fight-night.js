@@ -1,15 +1,11 @@
 import {game,write,$,best} from './game.js';
+import {league} from './league.js';
 import {model,roster} from './fighter.js';
 import {arena} from './arena.js';
 import {clamp,ramp,cos,sin,group,ell} from '../probox3d/kit.js';
 const keys={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyJ:'jab',KeyK:'cross',KeyL:'hook',KeyS:'guard',ArrowDown:'guard',Space:'guard'};
 const rules='<p>You fight on the left. Win three bouts to take the belt. Each goes up to three 45-second rounds. Land clean shots to win on points.</p><p><strong>A / D</strong> Move. Hold <strong>S</strong> to cover. The gold bar is stamina. Rest between combinations. Cover a shot and counter while your opponent recovers.</p><p><strong>J</strong> Jab for speed. <strong>K</strong> Cross for reach. <strong>L</strong> Hook up close. Chain different blows for more power. A full power bar makes your next hook a special.</p><p>When down, tap <strong>Jab</strong> four times before ten to get up. A second knockdown ends the bout. Touch the labelled buttons to play on mobile.</p>';
-const attacks={
- jab:{time:.328,cost:10,hp:7,range:1.15},
- cross:{time:.48,cost:17,hp:13,range:1.23},
- hook:{time:.648,cost:23,hp:19,range:1.02}
-};
-function fresh(id,x){return {id,x,z:0,hp:100,st:100,power:0,guard:0,walk:0,down:0,falls:0,hurt:0,attack:null,rest:0,points:0,stun:0,counter:0,chain:0,lastTime:-1,lastKind:''}}
+import {attacks,fresh} from './boxers.js';
 const options=roster.map(L=>L.name+' · '+L.stat);
 game({keys,rules,options,setup(ui){
  const {scene,cam,tone,say,held,pressed}=ui;
@@ -18,8 +14,10 @@ game({keys,rules,options,setup(ui){
  const spray=group(scene);
  for(let i=0;i<13;i++)ell(spray,0,0,0,.007,.014,.008,i%4?'!#fff8df':'!#ffc646',6);
  let burst=0;
+ let onlineSide=null;
   let a,b,menu,level,opponents,t,remaining,round,think,warning,block,down,count,revive,breakTime,jolt,flash,buffer,bufferTime,impact,slow,wins,fallShift;
  function preview(){
+  onlineSide=null;
   burst=0;menu=true;a=fresh(ui.choice,0);b=fresh((a.id+1)%4,1.4);
   challenger.base.visible=false;
   write('record',roster[a.id].home+'  /  '+(best('champ')?best('champ')+' title runs won':'3 bouts to the belt'))
@@ -199,9 +197,39 @@ game({keys,rules,options,setup(ui){
     meters[0].value=p.hp;meters[1].value=p.st
    }
    $('clock').firstElementChild.textContent='Round '+round;$('clock').lastElementChild.textContent=Math.max(0,Math.ceil(remaining));
-   write('power',(a.power>=100?'Special ready · Hook':'Power '+a.power+'% · Bout '+(level+1)+'/3')+' · Points '+a.points+' / '+b.points)
+   const mine=onlineSide===1?b:a;
+   write('power',(mine.power>=100?'Special ready · Hook':'Power '+mine.power+'%'+(onlineSide===null?' · Bout '+(level+1)+'/3':''))+' · Points '+a.points+' / '+b.points)
   }
   cam.updateProjectionMatrix()
  }
- return {start,preview,render,step}
+ function duel(state,side,first){
+  const old=[a,b];
+  onlineSide=side;menu=false;challenger.base.visible=true;
+  [a,b]=state.players;remaining=state.remaining;round=state.round;t=state.time;
+  down=state.down<0?null:state.players[state.down];
+  if(first){
+   jolt=burst=0;
+   [a,b].forEach((p,i)=>{
+    const el=$(i?'cpu':'you');
+    el.querySelector('b').textContent=roster[p.id].name;
+    el.querySelector('small').textContent=(i===side?'You':'Rival')+' · '+(i?'Right':'Left');
+   })
+  }else{
+   if(state.time>0&&state.time>onlineTime){
+    const dt=state.time-onlineTime;
+    jolt=Math.max(0,jolt-dt*.46);burst-=dt;
+   }
+   for(const [i,p] of state.players.entries()){
+    if(p.hp<old[i].hp){
+     tone(166,34,.196,.25,'triangle');jolt=.036;
+     burst=.28;spray.position.set(p.x,1.64,.064);spray.scale.x=i?1:-1
+    }
+   }
+  }
+  if(down||first)burst=jolt=0;
+  onlineTime=t;
+  write('tell',down?(side===state.down&&down.falls<2?'Tap Jab × '+Math.max(0,4-state.rise):'Knockdown · '+Math.min(10,Math.floor(state.count/.57)+1)):state.break>0?'Break':'')
+ }
+ let onlineTime=0;
+ return league(ui,'ring',{start,preview,render,step},duel)
 }})
