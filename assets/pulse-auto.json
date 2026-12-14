@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-14T01:44:39-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 3
+  },
+  {
    "at": "2026-12-13T23:10:56-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -21,6 +30,33 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-14",
+   "source": "https://jamaica-gleaner.com/article/letters/20261214/letter-day-who-owns-road-dr-chang",
+   "topics": [
+    "Transport & roads",
+    "Government"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "https://jamaica-gleaner.com/article/letters/20261214/government-policy-obstructs-ccj-empowerment",
+   "topics": [
+    "Safety & justice",
+    "Government"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "https://jamaica-gleaner.com/article/letters/20261214/rebuilding-demands-accountability",
+   "topics": [
+    "Weather & recovery",
+    "Public finances"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-12",
    "source": "https://jamaica-gleaner.com/article/letters/20261212/letter-day-help-less-fortunate-blessed-season",
