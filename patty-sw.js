@@ -1,8 +1,11 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v37-arcade-3d';
+const version = 'patty-dash-v39-copper-bay';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
+ '/alive/yeng-yeng.html','/alive/fight-night.html','/assets/duo/arcade.svg',
+ '/alive/sheriff.html',...['sheriff.jpg','sheriff.css','sheriff.js','sheriff-room.js','copper-bay.js','suspects.js'].map(name=>'/assets/duo/'+name),
+ ...['game.css','hub.css','game.js','bike.js','streets.js','yeng-yeng.js','arena.js','fighter.js','fight-night.js','bike.jpg','ring.jpg'].map(name=>'/assets/duo/'+name),
  ...['shine','last-bus'].flatMap(key=>['/alive/'+key+'.html',...['.js','.css','-art.js'].map(ext=>'/alive/assets/'+key+ext)]),
  '/alive/catch.html','/assets/cove.css','/assets/cove.js','/assets/cove-view.js','/assets/cove-life.js','/assets/cove-crew.js',
  '/assets/almond-bay.jpg','/assets/blue-water.jpg','/assets/sanctuary.jpg',

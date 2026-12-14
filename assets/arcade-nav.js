@@ -10,7 +10,7 @@
  const square=/\/(patty|domino|riddim|lunch)\.html$/.test(location.pathname);
  const coast=/\/(catch|driving-school)\.html$/.test(location.pathname);
  const playday=/\/(market-rush|baton-dash|shine|last-bus)\.html$/.test(location.pathname);
- const arcade='/alive/arcade.html'+(square?'#square':coast?'#coast':playday?'#playday':'');
+ const arcade='/alive/arcade.html'+(square?'#square':coast?'#coast':playday?'#playday':'#rush');
  const logo='<svg width="32" height="28" viewBox="0 0 40 35" aria-hidden="true"><path fill="#ffbc42" d="M1 20a19 19 0 0 1 38 0Z"/><path d="M1 24q5-4 10 0t10 0t10 0t10 0M1 31q5-4 10 0t10 0t10 0t10 0" fill="none" stroke="#84e6ce" stroke-width="3"/></svg>';
  if(!document.querySelector('link[rel="icon"]')){
   const icon=document.createElement('link');icon.rel='icon';

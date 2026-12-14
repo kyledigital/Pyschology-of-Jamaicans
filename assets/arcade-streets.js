@@ -1,7 +1,7 @@
 (()=>{
  const tabs=document.querySelectorAll('[data-street]');
  function change(){
-  const chosen=Array.from(tabs).find(tab=>'#'+tab.dataset.street===location.hash)?.dataset.street||'rush';
+  const chosen=Array.from(tabs).find(tab=>'#'+tab.dataset.street===location.hash)?.dataset.street||'new';
   tabs.forEach(tab=>{
    const active=tab.dataset.street===chosen;
    tab.setAttribute('aria-pressed',String(active));

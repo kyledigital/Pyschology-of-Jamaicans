@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131526"><title>Yeng Yeng Express · Island Arcade</title>
+<link rel="icon" href="/assets/duo/arcade.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/duo/game.css">
+</head><body class="ride">
+<canvas id="world" aria-label="Yeng Yeng Express 3D playfield"></canvas>
+<div id="shade"></div>
+<header><a href="/alive/arcade.html#new">Island Arcade</a><div>
+<button id="audio" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button><button id="help">How to play</button>
+</div></header>
+<section id="hud" hidden><div class="order"><span id="stage"></span><b id="dest"></b><div id="desc"></div></div>
+<canvas id="map" width="312" height="312" aria-label="Street map. White marks your bike, yellow shows the route."></canvas>
+<div id="dash"><b id="km">0</b> km/h <strong id="money">J$0</strong><div id="combo"></div><progress id="balance" hidden max="2" value="0" aria-label="Wheelie time, release before full"></progress></div>
+</section>
+<div id="note" role="status"></div>
+<div id="controls" hidden>
+<div><button id="left" data-hold="left" class=""><small>A</small>Left</button><button id="right" data-hold="right" class=""><small>D</small>Right</button></div>
+<div><button id="kick" data-hold="kick" class=""><small>X</small>Trick</button><button id="stunt" data-hold="stunt" class=""><small>Space</small>Wheelie</button><button id="brake" data-hold="brake" class="defend"><small>S</small>Brake</button><button id="gas" data-hold="gas" class="hot"><small>W</small>Gas</button></div>
+</div>
+<main id="splash"><div id="tag">Lunch rush · Kingston</div>
+<h1>Yeng Yeng<br><em>Express</em></h1>
+<p id="info">Pick up, beat the traffic and deliver three orders. Land tricks for bigger tips.</p>
+<label for="choose">First pickup</label><select id="choose"></select>
+<button id="start" disabled>Start shift</button><div id="record"></div>
+</main>
+<dialog id="overlay" aria-labelledby="title"><h2 id="title"></h2><div id="rules"></div><button id="resume" class="hot">Resume</button><button id="again">Restart</button></dialog>
+<noscript>Turn on JavaScript to play Yeng Yeng Express.</noscript>
+<script src="/assets/motion.js"></script>
+<script type="module" src="/assets/duo/yeng-yeng.js"></script>
+</body></html>

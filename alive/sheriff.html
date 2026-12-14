@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211422">
+<title>Who Shot the Sheriff? · Island Arcade</title>
+<link rel="icon" href="/assets/duo/arcade.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/duo/game.css">
+<link rel="stylesheet" href="/assets/duo/sheriff.css">
+</head>
+<body class="west">
+<canvas id="world" aria-label="Sunset on the fairground at Copper Bay"></canvas><div id="shade"></div>
+<header><a href="/alive/arcade.html#new">Island Arcade</a><div>
+<button id="audio" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button><button id="help">How to play</button><button id="leave">Leave</button>
+</div></header>
+<main id="splash">
+<div id="tag">Copper Bay &nbsp; ★ &nbsp; Jamaica</div>
+<h1>Who shot<br><i>the</i> <em>Sheriff?</em></h1>
+<p id="info">Somebody shot the hat clean off the sheriff at the fair. Win three rounds and find out who.</p>
+<div class="selects"><div><label for="mode">Mode</label><select id="mode"><option value="solo">Story mode</option><option value="host">Online · Host</option><option value="guest">Online · Join</option><option value="two">2 · Same screen</option></select></div>
+<div><label for="choose">Pace</label><select id="choose"></select></div></div>
+<select id="stakes" aria-label="Settle it" hidden></select>
+<button id="start" disabled>Play the case</button><div id="record"></div>
+</main>
+<section id="hud" hidden>
+ <div id="scoreline"><div><span id="chapter"></span><b id="score"></b></div>
+ <div class="goal"><b id="mission"></b><span id="tally"></span></div>
+ <div><span id="chances">Chances</span><b id="life"></b></div></div>
+ <div id="field" aria-label="Tap the gold targets">
+  <button class="disc" hidden><span>1</span></button>
+  <button class="disc" hidden><span>2</span></button>
+  <button class="disc" hidden><span>3</span></button>
+  <button class="disc" hidden><span>J</span></button>
+  <button class="disc" hidden><span>K</span></button>
+  <button class="disc" hidden><span>L</span></button>
+  <div id="sight"></div>
+ </div>
+ <div id="charge"><b id="shots"></b><small id="run"></small></div>
+ <div id="other"><b id="shots2"></b><small id="run2"></small></div>
+ <div id="timebar"></div>
+ <div id="signpost" role="status"></div>
+ <div id="file" hidden><div id="fileTag"></div><canvas width="300" height="270" id="boss" hidden></canvas><h2 id="prompt"></h2><p id="evidence"></p>
+ <div id="lineup"></div><button id="proceed" class="hot">Next round</button></div>
+</section>
+<div id="note" role="status"></div><div id="controls" hidden></div>
+<dialog id="overlay" aria-labelledby="title"><h2 id="title"></h2><div id="rules"></div>
+<button id="resume" class="hot">Resume</button><button id="again">Restart</button></dialog>
+<dialog id="lobby" aria-labelledby="roomTitle">
+ <h2 id="roomTitle">Private room</h2>
+ <p id="status" role="status"></p><strong id="deal"></strong>
+ <label for="code">Room code</label><input id="code" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <div id="actions"><button id="connect" class="hot">Connect</button><button id="copy">Copy invite</button><button id="closeRoom">Leave</button></div>
+ <p id="tip">Share only with a friend. PeerJS and Google STUN help connect you. A direct game can reveal your network address to the other player. No accounts, camera or mic.</p>
+</dialog>
+<script src="/assets/motion.js"></script>
+<script type="module" src="/assets/duo/sheriff.js"></script>
+</body></html>
