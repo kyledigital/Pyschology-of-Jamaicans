@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#221633">
-<title>One and Ready! · Island Arcade</title>
-<link rel="stylesheet" href="/assets/taxi.css">
+<meta name="theme-color" content="#0e1b1e">
+<title>One and Ready! · Probox 3D · Island Arcade</title>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/assets/probox3d/vendor/three.module.js">
+<link rel="modulepreload" href="/assets/probox3d/scene.js">
 <link rel="stylesheet" href="/assets/arcade-nav.css">
 <link rel="stylesheet" href="/assets/taxi-garage.css">
 <link rel="stylesheet" href="/assets/taxi-routes.css">
+<link rel="stylesheet" href="/assets/taxi.css">
 <script defer src="/assets/motion.js"></script>
 <script defer src="/assets/arcade-nav.js"></script>
 <script defer src="/assets/offline.js"></script>
@@ -19,49 +23,82 @@
 <script defer src="/assets/taxi-scene.js"></script>
 <script defer src="/assets/taxi-engine.js"></script>
 <script defer src="/assets/taxi-input.js"></script>
+<script defer src="/assets/probox3d/view.js"></script>
 <script defer src="/assets/taxi.js"></script>
+<link rel="stylesheet" href="/assets/probox3d/compact.css">
 </head>
-<body>
-<div id="arcade-nav"></div>
-<main>
-<section id="cab" aria-label="One and Ready! Route taxi race">
-<div class="frame">
+<body data-mode="ready" data-view="loading">
+<main id="cab" aria-label="One and Ready! Probox taxi race">
  <div id="street">
-  <canvas tabindex="0" id="race" width="1200" height="630" aria-label="Three-lane taxi race. Tap either side to steer or the middle to brake. Left and right change lanes. Hold up for boost and down to brake. Space to honk, P to pause." aria-describedby="instructions"></canvas>
-  <section class="poster" id="intro">
-   <div id="dispatch">
-    <button id="routeBtn" aria-haspopup="dialog">
-     <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 7 13 3 26 7 38 3V28L26 33 13 29 2 33Z" fill="#ffe8ab"/><path d="M13 3 26 7V33L13 29Z" fill="#ffbf42"/><path d="M7 23Q10 11 18 16T33 10" fill="none" stroke="#351932" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="32" cy="10" r="4" fill="#de4540"/></svg>
-     <span><b>Routes</b><small id="which">Kingston</small></span>
-    </button>
-    <span id="runStats"></span>
-    <button id="garageBtn" aria-haspopup="dialog">
-     <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 35V9L20 1 39 9V35H34V13H6V35Z" fill="#6be8cf"/><path d="M11 24 14 17H26L29 24 32 25V34H28V32H12V34H8V25Z" fill="#fff1bc"/><path d="M15 19H25L27 24H13Z" fill="#394467"/><path d="M11 28H15M25 28H29" stroke="#321738" stroke-width="2"/></svg>
-     <span><b>Garage</b><small id="bank">J$0</small></span>
-    </button>
+  <canvas id="ride" aria-hidden="true"></canvas>
+  <canvas tabindex="0" id="race" width="1200" height="630" aria-label="Three-lane taxi race. Tap either side to steer, centre to brake. Left and right or A and D change lanes. Hold up for boost and down to brake. Space to honk, C for camera, P to pause." aria-describedby="instructions"></canvas>
+  <div class="grade"></div>
+  <div id="speedlines" hidden aria-hidden="true"></div>
+  <header class="mast">
+   <div id="arcade-nav"></div>
+   <div class="utility">
+    <button id="help" aria-label="How to play" title="How to play"><svg class="icon help-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1.5 1-1.7 1.3-1.7 2.4M12 16.9v.05"/></svg><span>How to play</span></button>
+    <button id="sound" type="button" aria-label="Game audio" aria-pressed="true" title="Sound"><svg class="icon audio-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><g class="audible"><path d="M15.5 9q3 3 0 6M18.5 6q6 6 0 12"/></g><path class="muted" d="m15.8 9 5.4 6m0-6-5.4 6"/></svg><span class="sr">Sound on</span></button>
+    <button id="full" hidden aria-label="Full screen" title="Full screen"><svg class="icon expand-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    <button id="garageBtn" aria-haspopup="dialog"><svg class="icon garage-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 21V7l10-4.4L22 7v14M6 19h12v-4l-1.7-4H7.7L6 15zm0-4h12m-11 4v2m10-2v2M9 17h.3m5.4 0h.3"/></svg><span>Garage<small id="bank">J$0</small></span></button>
    </div>
+  </header>
+  <section id="intro" aria-label="Dispatch">
    <div class="brand">
-    <div class="route" id="routeName"></div>
-    <h1>One <i>and</i> <em>Ready!</em></h1>
+    <div class="kicker"><i></i>Route taxi racing</div>
+    <h1><span>One <i>and</i></span> <em>Ready!</em></h1>
+    <div id="renderMode" hidden>Classic view</div>
    </div>
    <div class="launch">
+    <button id="routeBtn" aria-haspopup="dialog">
+     <span class="routeNo"><svg class="icon route-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 16.2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM16 5.2H6.8c-4.2 0-4.2 6.8 0 6.8H17c4.5 0 4.5 6.7 0 6.7H8"/><circle cx="18.5" cy="5.2" r="2.5"/></svg></span>
+     <span class="routeName"><small><b id="which">Kingston</b> <span id="trip"></span></small><strong id="routeName">Half-Way Tree to Red Hills Road</strong></span>
+     <span class="change">Routes</span>
+    </button>
     <div class="choose" role="group" aria-label="Shift">
-     <button data-shift="day" aria-pressed="true">Day shift</button><button data-shift="sunset" aria-pressed="false">Rush hour</button>
+     <button data-shift="day" aria-pressed="true"><svg class="icon day-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.25 4.25l2.1 2.1m11.3 11.3 2.1 2.1m0-15.5-2.1 2.1m-11.3 11.3-2.1 2.1"/></svg>Day shift</button>
+     <button data-shift="sunset" aria-pressed="false"><svg class="icon rush-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 15h20m-16 0a6 6 0 0 1 12 0m-6-10V2m-7 6L3 6m16 2 2-2M5 19h14m-11 3h8"/></svg>Rush hour</button>
     </div>
-    <button id="start" class="primary">Drive now</button>
+    <button id="start" class="primary" disabled><span>Drive now</span><i></i></button>
    </div>
+   <div class="plateTag" aria-hidden="true"><i></i><span id="runStats"></span></div>
   </section>
+  <span id="loading" role="status"><span></span>Starting engine</span>
   <div id="raceInfo" hidden>
    <div class="dash">
     <div class="cash"><small>Shift net</small><strong id="cash">J$0</strong></div>
     <div class="riders"><small>Seats <span id="load"></span></small><div id="seats" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-    <div class="odometer"><small>km/h</small><strong id="speed">0</strong></div>
-    <div class="tank"><small>Fuel <span id="tank"></span></small><div><b id="fuel"></b></div></div>
-    <button id="pause" aria-label="Pause race">Ⅱ</button>
+    <div class="progress">
+     <div class="speed"><b id="rank"></b><span id="ahead"></span><span id="left"></span></div>
+     <div id="racebar"><div id="track"><span id="you"></span><span id="flash"></span></div></div>
+    </div>
+    <div class="tank"><small><svg class="icon fuel-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 21V4h12v17m-14 0h16M4 11h10m1 1h1.5a2 2 0 0 1 2 2v3a1.75 1.75 0 0 0 3.5 0V8l-4-4m3 6h-2V6"/></svg><span id="tank"></span></small><div><b id="fuel"></b></div></div>
+    <div class="odometer"><strong id="speed">0</strong><small>km/h</small></div>
+    <button id="pause" aria-label="Pause race"><svg class="icon pause-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path stroke-width="4.8" stroke-linecap="butt" d="M7.4 4v16M16.6 4v16"/></svg></button>
    </div>
-   <div id="racebar"><div id="track"><span id="you"></span><span id="flash"></span></div></div>
-   <div class="speed"><b id="rank"></b><span id="ahead"></span><span id="left"></span></div>
    <div id="guide"><b></b><span></span></div>
+   <button id="camera" aria-label="Change camera" title="Change camera (C)"><svg class="icon camera-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h4l1.8-3h6.4L17 7h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Chase</span></button>
+   <div id="hotzones" aria-hidden="true"><span>Left</span><span>Brake</span><span>Right</span></div>
+  </div>
+  <div class="radio">
+   <div id="message" role="status"><b id="name"></b><span id="call"></span></div>
+   <div id="checkpoint" hidden><b id="limit"></b><span id="patrol"></span></div>
+  </div>
+  <div class="drive-choice" role="group" aria-label="Steering controls">
+   <button type="button" data-drive="tap" aria-label="Tap steering" aria-pressed="true"><svg class="icon touch-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 12V4a1.5 1.5 0 1 1 3 0v6c2-1 3 0 3.1.8 2-1 3.1.4 3.1 1.1 1-.3 2.3.2 2.3 1.9 0 4-1.1 6.3-2.5 7.2H9l-6-7.3c-.8-1.2.4-3 2-2.4L10 14M4 7a6 6 0 0 1 2-5M17 2a6 6 0 0 1 2 5"/></svg>Tap</button>
+   <button type="button" data-drive="stick" aria-label="Joystick steering" aria-pressed="false"><svg class="icon stick-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="15" width="20" height="6" rx="1.5"/><path d="M12 15V8M5 18h1m3 0h1"/><circle cx="12" cy="5" r="3"/></svg>Stick</button>
+  </div>
+  <div id="controls" aria-label="Driving controls">
+   <div id="stick" hidden role="group" aria-label="Drag to steer, hold for another lane">
+    <span class="stick-rail"></span><span id="knob" aria-hidden="true"></span>
+    <button type="button" data-pad="left" aria-label="Steer left">L</button>
+    <button type="button" data-pad="right" aria-label="Steer right">R</button>
+   </div>
+   <button data-key="left"><b>Left</b><small>A</small></button>
+   <button data-key="right"><b>Right</b><small>D</small></button>
+   <button data-key="horn"><svg class="icon horn-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 10h4l9-5v14l-9-5H3Zm4 0v4m12-5 2-2m-2 5h3m-3 3 2 2"/></svg><b>Horn</b><small id="hornKey">Space</small></button>
+   <button data-key="brake"><svg class="icon brake-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8.6v4M12 15.5v.1M3.5 5Q-2 12 3.5 19m17-14q5.5 7 0 14"/></svg><b>Brake</b><small>S</small></button>
+   <button data-key="boost"><svg class="icon boost-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13 0 3 14h7L8 24l13-15h-8l3-9Z"/></svg><b>Boost</b><small>W</small></button>
   </div>
   <section id="panel" hidden aria-labelledby="head">
    <div class="receipt"><small id="outcome"></small><h2 id="head" tabindex="-1"></h2>
@@ -72,42 +109,21 @@
    </div>
   </section>
  </div>
- <div class="radio">
-  <div id="message" role="status"><span id="name"></span><span id="call"></span></div>
-  <div id="checkpoint" hidden><b id="limit"></b><span id="patrol"></span></div>
-  <div class="drive-choice" role="group" aria-label="Steering controls">
-   <button type="button" data-drive="tap" aria-label="Tap steering" aria-pressed="true">Tap</button>
-   <button type="button" data-drive="stick" aria-label="Joystick steering" aria-pressed="false"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M9 6h2v8H9zM5 12h10l3 3H2zM2 16h16v2H2z"/><circle cx="10" cy="5" r="4"/></svg>Stick</button>
+</main>
+<dialog id="manual" aria-labelledby="how">
+ <header><h2 id="how">How to play</h2><button type="button" id="closeHelp" aria-label="Close instructions"><svg class="icon close-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></header>
+ <div class="helpBody">
+  <p id="instructions">Beat Flash, the orange taxi. Bank your fares at the finish. You accelerate automatically.</p>
+  <div class="tapZones" aria-hidden="true"><div>Steer left</div><div>Brake</div><div>Steer right</div></div>
+  <p>Tap a side of the road or swipe to steer. Hold the middle to stop. Choose Stick to drag the steering knob. You can hold Boost with your other thumb.</p>
+  <div class="roadbook">
+   <p><b>Left lane</b>Pick up riders on yellow. They pay when you reach their stop in any lane.</p>
+   <p><b>Right lane</b>Buy fuel and break big bills on blue. Take a green link road for a free burst of speed.</p>
+   <p><b>On the road</b>Honk to make a gap. Dodge three potholes in a row for J$150.</p>
+   <p><b>Speed check</b>Tap Brake before the sign to hold the speed limit. Boost cancels the limiter.</p>
   </div>
-  <button id="sound" type="button" aria-label="Game audio" aria-pressed="true"><span>Sound on</span></button>
- </div>
- <div id="controls" aria-label="Driving controls">
-  <div id="stick" hidden role="group" aria-label="Drag to steer, hold for another lane">
-    <span aria-hidden="true" class="stick-rail"></span><span id="knob" aria-hidden="true"></span>
-    <button type="button" data-pad="left" aria-label="Steer left">L</button>
-    <button type="button" data-pad="right" aria-label="Steer right">R</button>
-  </div>
-  <button data-key="left"><b>Left</b><small>A</small></button>
-  <button data-key="right"><b>Right</b><small>D</small></button>
-  <button data-key="horn"><b>Horn</b><small id="hornKey">Space</small></button>
-  <button data-key="brake"><b>Brake</b><small>S</small></button>
-  <button data-key="boost"><b>Boost</b><small>W</small></button>
- </div>
-</div>
-<div id="instructions">
- <div class="pitch">
-  <h2>Beat Flash. <em>Bank the fares.</em></h2>
-  <p>Tap the left or right side of the road to steer. Tap the middle to brake, or hold it to stop. Choose <strong>Stick</strong> and drag the red knob for joystick steering. Hold it to cross a second lane.</p>
-  <p>Your Probox accelerates automatically. Hold Boost to pass Flash, the orange taxi. Tap the horn to make a gap.</p>
- </div>
- <div class="rules">
-  <p><b class="yellow">Left lane</b> Pick up waiting riders in yellow zones. They pay at their stops, in any lane.</p>
-  <p><b class="blue">Right lane</b> Pull in for gas and change big bills. Hit a green link road to skip the jam.</p>
-  <p><b class="yellow">Potholes</b> Dodge three in a row for J$150. Hitting one cuts your speed and breaks the streak.</p>
-  <p><b class="blue">Police</b> Watch the mirror. Tap Brake before the sign to hold the speed limit. Boost cancels the limiter.</p>
- </div>
-</div>
-<details id="rules"><summary>How the money works &amp; the story behind the game</summary>
+  <p class="keyboard"><strong>Keyboard</strong> A / D steer · S brake · W boost · Space horn · P pause · C camera. Arrow keys work too.</p>
+  <details id="rules"><summary>How the money works &amp; the story behind the game</summary>
  <div>
   <p>Start with three riders. Fill the fourth seat for a J$100 bonus. Each route has its own fare. <span id="ruleFare"></span> A pink seat means a rider has a J$1,000 note. Visit the next pump before their stop to make change or you’ll have to give them credit. Credit stays out of your take-home pay.</p>
   <p>A fuel stop costs J$210 and adds up to 56 percentage points. Holding boost burns more gas. If the tank runs dry, your shift ends. Beat Flash to the terminus for another J$500. Rush hour brings heavier traffic and a quicker rival. Your best completed shift is saved on this device.</p>
@@ -119,5 +135,8 @@
  </div>
 </details>
 <footer><a href="/alive/arcade.html">All games</a><span id="network" role="status">Checking offline play…</span><a href="/alive/?view=street">Town life</a></footer>
-</section>
-</main></body></html>
+
+ </div>
+</dialog>
+<noscript>Turn on JavaScript to drive. <a href="/alive/arcade.html">Back to Arcade</a></noscript>
+</body></html>

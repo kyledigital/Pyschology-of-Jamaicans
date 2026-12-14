@@ -1,0 +1,80 @@
+/* Added after each game's own styles. Only direct manipulation surfaces
+   own gestures. Page text, dialogs and the rest of the hub still scroll. */
+[data-arcade] :is(button,a,summary,select){touch-action:manipulation}
+#stage.dimensional::before{background:linear-gradient(0deg,#140d2da8,transparent 18%)}
+#stage.dimensional[data-state=ready]::before{background:linear-gradient(180deg,#29223b3b,transparent 48%,transparent 83%,#140d2d9e)}
+[data-arcade] :is(button,canvas,#lobby,.strip,.which){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[data-arcade] :is(button,a,summary,select):focus-visible{outline-offset:-3px}
+[data-arcade] #pause,[data-arcade] :is(#action,#left,#right,#pass,.runner,.pad button,#pad button,#glass,#game canvas,#track,[data-control]){touch-action:none}
+[data-arcade=arcade] :is(.strip,.which,.strip a,.which button){touch-action:pan-y pinch-zoom}
+[data-arcade=arcade] .which button{min-height:44px}
+[data-arcade=arcade] footer a,[data-arcade=patty] footer a{display:inline-flex;min-height:44px;align-items:center}
+[data-arcade=baton-dash] #trackside{pointer-events:none;z-index:1}
+#stadium{display:block;width:100%;position:absolute;left:0;pointer-events:none;visibility:hidden}
+.stage.dimensional #stadium{visibility:visible}
+.stage.dimensional #track{opacity:0}
+.stage.dimensional:after{display:none}
+[data-input=touch][data-arcade=baton-dash] .runner small{display:none}
+[data-input=touch][data-arcade=baton-dash] #pass{align-self:stretch}
+[data-input=touch][data-arcade=baton-dash] .actions .runner{min-height:68px}
+[data-input=touch][data-arcade=baton-dash] #pass.next{background:#ffcf24;color:#141b22}
+@media (min-width:550px) and (orientation:landscape) and (max-height:550px){
+ [data-input=touch][data-arcade=baton-dash] main{width:100%;margin:0}
+ [data-input=touch][data-arcade=baton-dash] .board{display:flex;position:absolute;top:0;left:23vw;width:54vw;height:44px;margin:0;padding:0;align-items:center;justify-content:center;gap:3vw;z-index:3;pointer-events:none}
+ [data-input=touch][data-arcade=baton-dash] .board h1{font-size:clamp(21px,3.3vw,32px)}
+ [data-input=touch][data-arcade=baton-dash] .board .scores{gap:1vw;padding:0}
+ [data-input=touch][data-arcade=baton-dash] .board .scores div{min-width:47px}
+ [data-input=touch][data-arcade=baton-dash] .board .scores b{font-size:18px}
+ [data-input=touch][data-arcade=baton-dash] .board .scores small{font-size:9px}
+ [data-input=touch][data-arcade=baton-dash] .stage #track{height:calc(100svh - 210px - env(safe-area-inset-bottom))}
+ [data-input=touch][data-arcade=baton-dash] .actions .runner{min-height:49px}
+ [data-input=touch][data-arcade=baton-dash] .controls{margin:0;padding:0}
+}
+[data-arcade=baton-dash] #track,[data-arcade=driving-school] canvas{touch-action:none;cursor:pointer}
+[data-arcade=catch] #sea{touch-action:pan-y pinch-zoom}
+[data-arcade=catch] #sea.fishable{cursor:crosshair;touch-action:none}
+[data-arcade=catch] #cast-aim{position:absolute;top:39%;bottom:0;border-left:2px dashed #fff8c7;filter:drop-shadow(1px 1px 2px #001533);pointer-events:none;z-index:3}
+[data-arcade=catch] #cast-aim:before{content:'';position:absolute;left:-14px;top:-12px;width:21px;height:21px;border:3px solid white;background:#fbbb26;border-radius:50%}
+[data-arcade=catch] #cast-aim:after{content:'Release';position:absolute;left:-28px;top:-38px;padding:4px 6px;color:#fffbe3;background:#06242b;text-transform:uppercase;font:800 11px/1.1 system-ui}
+[data-arcade=catch] #scene:has(#cast-aim:not([hidden])){cursor:crosshair}
+[data-arcade=catch] #action.held{box-shadow:inset 0 0 0 3px #fff5d8}
+[data-input=touch] :is(.runner,.pad,#pad,#produce,.ticket) kbd{display:none}
+[data-input=touch] :is(button:not(:disabled),a):active{filter:brightness(1.18)}
+[data-input=touch] :is(#arcade-nav a,#arcade-nav button,#pause,#audio,#motion,#action,#sound,#volume,#rules,#hint[type=button],#undo,#pass,#draw,#serve,#guide button){min-width:44px;min-height:44px}
+[data-input=touch] :is(#stage #go,#stage #again,#stage #audio,#stage #pause,#stage #pad button){min-height:46px}
+[data-input=touch] #stage #pad button{touch-action:none}
+[data-input=touch] #stage #bottom a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+[data-input=touch] dialog :is(button,a){min-height:44px}
+[data-input=touch] dialog{overscroll-behavior:contain;max-height:92dvh}
+[data-input=touch][data-arcade=catch] :is(header,#home,header .top button){min-height:44px}
+[data-input=touch][data-arcade=catch] #action{min-height:54px}
+[data-input=touch][data-arcade=catch] #chart button{min-height:44px}
+[data-input=touch][data-arcade=market-rush] #hint{min-height:44px}
+[data-input=touch][data-arcade=last-bus] :is(#collection,#record){min-height:44px;display:inline-flex;align-items:center}
+[data-input=touch] #arcade-nav{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+@media (orientation:landscape) and (max-height:600px){
+ [data-input=touch][data-arcade=catch] #scene{height:calc(100svh - 44px)}
+ [data-input=touch][data-arcade=catch] main{padding:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left))}
+ [data-input=touch][data-arcade=catch] header{padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right))}
+ [data-input=touch][data-arcade=bank] main{grid-template-columns:minmax(145px,1fr) min(66%,calc((100svh - 150px)*1.79))}
+ [data-input=touch][data-arcade=baton-dash] #track{min-height:118px;height:calc(100svh - 265px)}
+ [data-input=touch] #stage #pad{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ [data-input=touch] #stage #pad button{min-width:108px;min-height:56px}
+ [data-input=touch] #stage #audio{right:max(7px,env(safe-area-inset-right))}
+ [data-input=touch] #stage #go{font-size:clamp(18px,5.4svh,25px)}
+ [data-input=touch][data-arcade=driving-school] main{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+}
+@media (max-height:740px) and (orientation:portrait){
+ [data-input=touch][data-arcade=baton-dash] #track{height:clamp(165px,100svh - 412px,382px)}
+ [data-input=touch][data-arcade=catch] #scene{height:clamp(217px,100svh - 384px,340px)}
+ [data-input=touch][data-arcade=catch] .mast{padding-block:4px}
+ [data-input=touch][data-arcade=market-rush] #stall{min-height:95px;height:clamp(106px,100svh - 527px,190px)}
+ [data-input=touch][data-arcade=market-rush] #produce svg{height:42px}
+ [data-input=touch][data-arcade=arcade] .road{min-height:58px}
+}
+@media (max-width:360px){
+ [data-input=touch][data-arcade=catch] .top button{padding-inline:3px;font-size:.62rem}
+ [data-input=touch][data-arcade=catch] header{padding-inline:4px}
+ [data-input=touch][data-arcade=catch] #home{font-size:14px}
+ [data-input=touch][data-arcade=tax] #sound{font-size:12px}
+}

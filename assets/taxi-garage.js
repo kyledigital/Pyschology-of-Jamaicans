@@ -160,6 +160,7 @@ window.TaxiGarage=(()=>{
  }
  function preview(i){
   const canvas=dialog.querySelector('#tg-car'),c=canvas.getContext('2d'),item=lot[i];
+  if(window.taxiShowroom?.(canvas,{...item,...state.cars[i]}))return;
   if(window.TaxiMotors?.preview)TaxiMotors.preview(c,700,346,{...item,...state.cars[i]});
   else if(window.TaxiCars?.draw)TaxiCars.draw(c,'player',350,340,326,{color:item.paint});
   else {c.fillStyle=item.paint;c.font='900 68px ANHead,sans-serif';c.textAlign='center';c.fillText(item.name,350,200)}

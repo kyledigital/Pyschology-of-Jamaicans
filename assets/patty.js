@@ -223,7 +223,7 @@ for(const k of ['left','right']){
  $(k).onclick=e=>{if(!e.detail&&phase==='playing')x=max(53,min(W-53,x+(k==='left'?-55:55)))}
 }
 function steer(e){const r=game.getBoundingClientRect();target=max(53,min(W-53,(e.clientX-r.left)*W/r.width))}
-game.onpointerdown=e=>{if(phase==='playing'){downId=e.pointerId;game.setPointerCapture(e.pointerId);steer(e)}};
+game.onpointerdown=e=>{if(phase==='playing'&&downId==null&&e.button===0){downId=e.pointerId;game.setPointerCapture(e.pointerId);steer(e)}};
 game.onpointermove=e=>{if(downId===e.pointerId)steer(e)};
 game.onpointerup=e=>{
  if(e.pointerId!==downId)return;
@@ -231,6 +231,7 @@ game.onpointerup=e=>{
  if(e.pointerType==='mouse')target=null
 };
 game.onlostpointercapture=game.onpointercancel=e=>{if(downId===e.pointerId){downId=null;target=null}};
+window.addEventListener('resize',()=>{downId=null;target=null;move('left',false);move('right',false)});
 window.addEventListener('arcadepause',pause);
 window.addEventListener('blur',pause);
 let raf=0;

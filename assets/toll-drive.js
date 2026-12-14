@@ -200,12 +200,21 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>up(e.code));
 stage.addEventListener('pointerdown',e=>{
- if(s.state!=='play'||e.button!==0||e.target.closest('#pause'))return;
+ if(s.state!=='play'||e.button!==0||e.target.closest('#pause,#audio,a'))return;
  const i=pad.indexOf(e.target.closest('button'));
  const dir=i===-1?Number(e.clientX>stage.getBoundingClientRect().left+stage.clientWidth/2):i;
  e.preventDefault();stage.setPointerCapture(e.pointerId);down(e.pointerId,dir)
 });
+// Slide across the road to switch pedals. The narrow middle strip coasts.
+stage.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'||!stage.hasPointerCapture(e.pointerId)||s.state!=='play')return;
+ const b=stage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
+ const next=x<.445?0:x>.555?1:null;
+ if(next===presses.get(e.pointerId))return;
+ up(e.pointerId);if(next!==null)down(e.pointerId,next)
+});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,e=>up(e.pointerId));
+window.addEventListener('resize',()=>{for(const key of presses.keys())if(typeof key==='number')up(key)});
 pad.forEach((btn,i)=>btn.onclick=e=>{
  if(e.detail===0){const token=Symbol();down(token,i);setTimeout(()=>up(token),180)}
 });

@@ -125,6 +125,22 @@ function press(id,action){
  held.set(id,action);syncButtons();
 }
 function release(id){held.delete(id);syncButtons()}
+// Hold Gas with one thumb. Slide the other across the windscreen to steer,
+// or hold the centre to brake. The four labelled pedals remain available.
+function onRoad(e){
+ const r=canvas.getBoundingClientRect(),u=(e.clientX-r.left)/r.width;
+ const action=u<.35?'left':u>.65?'right':'brake';
+ if(held.get(e.pointerId)!==action)press(e.pointerId,action)
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0||s.mode!=='driving'||e.pointerType==='mouse')return;
+ e.preventDefault();canvas.setPointerCapture(e.pointerId);onRoad(e)
+});
+canvas.addEventListener('pointermove',e=>{
+ if(canvas.hasPointerCapture(e.pointerId)&&held.has(e.pointerId)&&s.mode==='driving')onRoad(e)
+});
+for(const name of ['pointercancel','pointerup','lostpointercapture'])canvas.addEventListener(name,e=>release(e.pointerId));
+window.addEventListener('resize',()=>{for(const k of held.keys())if(typeof k==='number')release(k)});
 for(const b of buttons){
  b.onpointerdown=e=>{
   if(e.button!==0)return;
@@ -148,6 +164,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>release(e.code));
 const background=()=>{if(s.mode==='driving')report(false);else stop()};
 window.addEventListener('blur',background);
+window.addEventListener('pagehide',background);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)background()});
 window.addEventListener('arcademotion',e=>quiet=!e.detail.enabled);
 $('pause').onclick=$('continue').onclick=pause;

@@ -173,13 +173,28 @@ window.addEventListener('keydown',e=>{
  }else if(e.code==='Space'&&!e.repeat&&s.state!=='play'&&e.target===document.body){e.preventDefault();start()}
 });
 window.addEventListener('keyup',e=>up(e.code));
+const drags=new Map();
 stage.addEventListener('pointerdown',e=>{
- if(s.state!=='play'||e.button!==0||e.target.closest('#dash'))return;
+ if(s.state!=='play'||e.button!==0||e.target.closest('#dash,#audio,a'))return;
  const i=pad.indexOf(e.target.closest('button'));
  const dir=i===-1?Number(e.clientX>stage.getBoundingClientRect().left+stage.clientWidth/2):i;
- e.preventDefault();stage.setPointerCapture(e.pointerId);down(e.pointerId,dir)
+ e.preventDefault();stage.setPointerCapture(e.pointerId);
+ if(i===-1&&e.pointerType!=='mouse'&&road)drags.set(e.pointerId,{x:e.clientX,y:e.clientY,tap:dir});
+ else down(e.pointerId,dir)
 });
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,e=>up(e.pointerId));
+stage.addEventListener('pointermove',e=>{
+ const p=drags.get(e.pointerId);if(!p||s.state!=='play')return;
+ const dx=e.clientX-p.x;
+ if(Math.abs(dx)<Math.min(85,Math.max(34,stage.clientWidth*.112))||Math.abs(dx)<Math.abs(e.clientY-p.y))return;
+ up(e.pointerId);down(e.pointerId,dx<0?0:1);
+ p.tap=null;p.x=e.clientX;p.y=e.clientY
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,e=>{
+ const p=drags.get(e.pointerId);
+ if(ev==='pointerup'&&p?.tap!=null&&s.state==='play')down(e.pointerId,p.tap);
+ drags.delete(e.pointerId);up(e.pointerId)
+});
+window.addEventListener('resize',()=>{drags.clear();for(const key of presses.keys())if(typeof key==='number')up(key)});
 pad.forEach((btn,i)=>btn.onclick=e=>{
  if(e.detail===0){const token=Symbol();down(token,i);setTimeout(()=>up(token),road?80:160)}
 });
@@ -197,7 +212,7 @@ function loop(now){
  requestAnimationFrame(loop)
 }
 reset();mode('ready');
-if(matchMedia('(pointer:coarse)').matches)text('hint',road?'Tap either side to change lanes.':'Hold left to brake, right for gas. Lift to coast.');
+if(matchMedia('(any-pointer:coarse)').matches)text('hint',road?'Tap either side or swipe to steer.':'Hold left to brake, right for gas. Lift to coast.');
 window.addEventListener('resize',paint);document.fonts.ready.then(paint);
 requestAnimationFrame(loop)
 })();

@@ -54,6 +54,20 @@ window.TaxiInput=({field,keys,driving,begin,command,hint})=>{
   el.addEventListener('lostpointercapture',up);
   el.addEventListener('contextmenu',e=>e.preventDefault())
  }
+ // A browser may only synthesise a click for the first finger. Pause and
+ // change view must work while another finger is holding a driving control.
+ for(const b of [$('pause'),$('camera')]){
+  let owner=null;
+  b.addEventListener('pointerdown',e=>{
+   if(e.isPrimary||e.pointerType!=='touch'||!driving()||owner!==null)return;
+   e.preventDefault();owner=e.pointerId;b.setPointerCapture(owner)
+  });
+  observe(b,e=>{
+   if(e.pointerId!==owner)return;
+   owner=null;
+   if(e.type==='pointerup'&&driving()&&b.contains(document.elementFromPoint(e.clientX,e.clientY)))b.click()
+  })
+ }
  for(const b of keys){
   b.onpointerdown=e=>{
    if(e.button!==0)return;
@@ -124,6 +138,7 @@ window.TaxiInput=({field,keys,driving,begin,command,hint})=>{
  observe(stick,e=>{if(e.pointerId===pad)resetStick()});
  stick.onclick=e=>{if(!e.detail&&e.target.dataset.pad)pulse(e.target.dataset.pad)};
  window.addEventListener('resize',reset);
+ window.addEventListener('pagehide',reset);
  field.addEventListener('dragstart',e=>e.preventDefault());
  return {reset,press,release,init:()=>setStyle(style,false),stick:()=>style==='stick'}
 };

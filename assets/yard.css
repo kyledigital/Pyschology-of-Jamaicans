@@ -133,6 +133,33 @@ body.looping .hand:after{right:116%;top:76%;animation-delay:-1.45s;width:7%}
 #study .entry{padding:.6rem}
 #study p{line-height:1.5}
 #study .references a{color:var(--leaf);text-decoration:underline}
+.practice-note{font-weight:600;line-height:1.5;padding-top:.5rem}
+#study .entry,#collection .entry,.answered-card{scroll-margin-block:12px;overflow-wrap:anywhere}
+.choices,#main .choices .pick,.pick b{min-width:0;overflow-wrap:anywhere;white-space:normal}
+#main :is(.pick,.help,.study-link,#packs button,.answered-card summary){min-height:44px}
+.practice{padding-top:.65rem}
+#main .practice .choices{grid-template-columns:1fr;gap:.55rem}
+#main .practice .pick{background:#fff9e7;border:1px solid #2e381f82;border-radius:3px;font-size:1rem;gap:.55rem;padding:.42em .56em;box-shadow:0 2px #bda76e}
+#main .practice .pick:enabled:is(:focus-visible,:active){background:var(--gold)}
+#main .practice .study-link{font-weight:750;color:var(--leaf);background:none;padding:.5em 0;text-decoration:underline;text-underline-offset:.22em}
+#main .practice .practice-result{color:var(--leaf);font-weight:800;scroll-margin-top:12px;padding:0 0 .55rem}
+#main .practice .practice-result strong{padding:.28em 0 0;font:900 1.57rem/1.05 var(--print-display);text-transform:uppercase}
+#main .marked-choices{list-style:none;padding:0;margin:.52rem 0;display:grid;gap:.27rem;color:var(--ink)}
+#main .marked-choices li{background:#fff4d9;display:flex;align-items:center;justify-content:space-between;gap:.62rem;padding:.59rem .64rem;line-height:1.22;border-radius:3px;font-size:1rem;overflow-wrap:anywhere}
+#main .marked-choices li.right{background:#a3eed0}
+#main .marked-choices li.missed{background:#ffd580}
+#main .marked-choices li small{font:600 .76rem/1.25 var(--print-mono);color:inherit;text-align:right;flex-shrink:0}
+#main .answered-card summary{cursor:pointer;color:var(--gold);line-height:1.3;padding:10px 0;font-weight:650}
+#main .answered-card p{font-weight:700}
+@media (min-width:950px) and (min-height:580px){
+ #main .feedback #round{gap:.9rem;padding-block:1.7rem}
+ #main .feedback #play{gap:.85rem}
+ #main .feedback .answered-card{border-top:1px solid #f5df9c55}
+ #main .feedback .marked-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
+ #main .feedback .marked-choices li{flex-wrap:wrap;gap:.25rem .55rem}
+ #main .feedback .marked-choices li small{font-size:.72rem}
+ #main .feedback .answered-card p{line-height:1.35}
+}
 .copied:empty{display:none}
 #main #peek{display:flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--cream);font-size:1.15rem;padding:.3em .9em}
 #peek span{color:var(--gold)}
@@ -191,6 +218,24 @@ body.looping .hand:after{right:116%;top:76%;animation-delay:-1.45s;width:7%}
  .hand{width:min(77%,55svh)}
 }
 @media(max-width:370px){#main .title h1{font-size:10.25vw}#round{padding-inline:12px}}
+@media(max-width:700px) and (orientation:portrait),(max-width:600px){
+ #main .set:not(.final) .hand{width:clamp(122px,min(43vw,18svh),196px)}
+ #main .set:not(.final) .felt{padding-block:8px 20px}
+ #main .yard-intro{font-size:.84rem;margin-bottom:.55rem}
+ #main .set:not(.final) #round{padding-block:13px;gap:10px}
+ #main .set:not(.final) #play{gap:10px}
+}
+@media(max-height:650px) and (max-width:600px){
+ #play .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main #play .pick{padding:.41rem;gap:.38rem;font-size:.94rem}
+ #main #play .choices .pick:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:565px) and (min-width:601px){
+ #main .set:not(.final) .hand{width:min(70%,48svh)}
+ #main .set:not(.final) .felt{padding-block:19px 31px}
+ #main #play .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main #play .choices .pick:last-child:nth-child(odd){grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){body.looping .hand:before,body.looping .hand:after{animation:none}}
 .final .back,.final .face:after,.final .ribbon:before,.final .ribbon:after,.final .hand:before,.final .hand:after{display:none}
 .final .face{padding:0;border:2px solid var(--ink);overflow:hidden;border-radius:3.5cqw;box-shadow:.95cqw 1.3cqw 0 var(--ink)}

@@ -74,6 +74,7 @@ function populate(){
 function update(){
  const {mode:m,zone:z,phase,day,casts}=g,menu=phase==='menu',idle=phase==='idle';
  $('welcome').hidden=!menu;$('meters').hidden=$('helm').hidden=menu;
+ $('sea').classList.toggle('fishable',!menu&&phase!=='done'&&z!==1);
  $('nameplate').hidden=!menu;$('pause').disabled=menu;
  $('place').textContent=places[z];$('date').textContent=menu?'Choose your crew':m===1?'Free play':(m===0?'Day '+day+' · ':'')+casts+(casts===1?' cast':' casts');
  $('chart').hidden=m!==0;
@@ -84,7 +85,7 @@ function update(){
  act.disabled=!['idle','fight','bite','power','sink'].includes(phase);
  land.disabled=!idle;land.textContent=['Go home','Finish','Dock'][m];
  $('scene').classList.toggle('aim',idle&&z!==1);
- $('help').textContent=menu?'Touch · Mouse · Keyboard':z===1?'Nursery · No fishing':matchMedia('(pointer:coarse)').matches?'Tap water to cast · Hold to reel':'Space to fish · Esc to pause'
+ $('help').textContent=menu?'Touch · Mouse · Keyboard':z===1?'Nursery · No fishing':matchMedia('(any-pointer:coarse)').matches?'Drag to aim · Tap to strike · Hold to reel':'Space to fish · Esc to pause'
  $('sea').setAttribute('aria-label',z===1?'Mangrove fish sanctuary with a protected turtle. Choose Help reef to tend the nursery.':(z===2?'Open water at sunset. ':m===1?'A pier above the reef. ':'A Jamaican fishing village above a reef. ')+'Use Cast below to aim by power, or tap the water to cast.')
 }
 function message(title,copy,action,tip=''){
@@ -259,7 +260,7 @@ function hook(){
  update();gauge(true,true);ping(470)
 }
 function press(id){
- if(input!==null||modal.open||act.disabled)return;
+ if(input!==null||aim||modal.open||act.disabled)return;
  if(g.phase==='sink'){settle(true);return}
  if(g.phase==='idle'&&g.zone===1){g.reef=Math.min(100,g.reef+14);next('Nursery tended · Reef '+g.reef+'%');return}
  held=true;input=id;act.classList.add('held');
@@ -273,15 +274,41 @@ function release(id,cancel=false){
  if(input!==id)return;
  clearHold();if(g.phase==='power'){if(cancel)idle();else cast(.34+.58*(g.age<.14?.5:g.power))}
 }
-act.onpointerdown=e=>{if(e.button!==0||input!==null)return;act.setPointerCapture(e.pointerId);press(e.pointerId)};
+act.onpointerdown=e=>{if(e.button!==0||input!==null||aim)return;act.setPointerCapture(e.pointerId);press(e.pointerId)};
 act.onpointerup=e=>release(e.pointerId);act.onpointercancel=e=>release(e.pointerId,true);
 act.onlostpointercapture=e=>release(e.pointerId,true);act.oncontextmenu=e=>e.preventDefault();
 act.onclick=e=>{if(!e.detail){press('tap');release('tap')}};
-$('sea').onclick=e=>{
- if(modal.open||g.phase!=='idle'||g.zone===1)return;
- const b=$('sea').getBoundingClientRect();if(e.clientY>b.top+b.height*.39)cast((e.clientX-b.left)/b.width)
-};
+const sea=$('sea'),marker=document.createElement('i');
+marker.id='cast-aim';marker.hidden=true;marker.setAttribute('aria-hidden','true');sea.after(marker);
+let aim=null;
+function aimAt(e){
+ const rect=sea.getBoundingClientRect();
+ aim.x=bound((e.clientX-rect.left)/rect.width,.34,.92);
+ marker.style.left=aim.x*100+'%'
+}
+sea.addEventListener('pointerdown',e=>{
+ if(e.button!==0||modal.open||aim||input!==null||g.zone===1)return;
+ const b=sea.getBoundingClientRect();
+ if(g.phase==='idle'&&e.clientY>b.top+b.height*.39){
+  e.preventDefault();sea.setPointerCapture(e.pointerId);
+  aim={id:e.pointerId,x:0};aimAt(e);marker.hidden=false
+ }else if(['bite','fight','sink'].includes(g.phase)){
+  e.preventDefault();sea.setPointerCapture(e.pointerId);press(e.pointerId)
+ }
+});
+sea.addEventListener('pointermove',e=>{if(aim?.id===e.pointerId)aimAt(e)});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])sea.addEventListener(name,e=>{
+ const cancelled=e.type!=='pointerup';
+ if(aim?.id===e.pointerId){
+  const b=sea.getBoundingClientRect();aimAt(e);const {x}=aim;aim=null;marker.hidden=true;
+  if(!cancelled&&e.clientY>=b.top+b.height*.34&&e.clientY<=b.bottom+14&&g.phase==='idle'&&g.zone!==1&&!modal.open)cast(x)
+ }else release(e.pointerId,cancelled)
+});
+function dropAim(){marker.hidden=true;aim=null}
+for(const k of ['blur','resize','pagehide'])window.addEventListener(k,dropAim);
+modal.addEventListener('close',dropAim);
 function pause(){
+ dropAim();
  if(modal.open||g.phase==='menu'||g.phase==='incident')return;
  if(g.phase==='power')idle();
  sheet(names[g.mode],'Take a breather','<p>The boat and the clock will wait.</p>',[['Resume'],['Change crew',menu]],true)

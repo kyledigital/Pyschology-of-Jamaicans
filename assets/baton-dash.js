@@ -25,14 +25,23 @@
  function feedback(note,sec=.85){s.note=note;s.until=s.time+sec}
  function rank(){return 1+s.rivals.filter(p=>p>s.pos).length}
  function passing(){return s.leg<legs&&s.rem<=12&&!s.passed}
- function step(left){
+ // Judge cadence from the two input events. Animation frames can be
+ // delayed while a phone warms up the renderer or rotates its screen.
+ // Avoid charging more than one unpainted simulation frame for a stall.
+ function beatAge(stamp){
+  if(s.beat==null)return s.delay;
+  const wallTime=(stamp-s.beat)/1000;
+  return Math.min(wallTime,Math.max(.52,s.delay+.08))
+ }
+ function step(left,stamp=performance.now()){
   if(paused()||s.finished||passing()||s.passed)return;
   if(!s.started){
    s.started=true;s.left=!left;s.pace=4.9;s.delay=0;
    $('pause').disabled=false;$('auto').disabled=true;feedback('And they’re off!');tone(530);
   }else{
-   if(auto||s.delay<.095)return;
-   const good=s.delay>=.235&&s.delay<=.52,correct=left===s.left;
+   const interval=beatAge(stamp);
+   if(auto||interval<.095)return;
+   const good=interval>=.235&&interval<=.52,correct=left===s.left;
    if(!correct){s.streak=0;s.pace=Math.max(4,s.pace-.35);feedback('Switch feet');tone(120);return}
    if(good){
     s.streak++;s.best=Math.max(s.best,s.streak);
@@ -40,12 +49,12 @@
     feedback(s.streak%8===0?'Flying!':s.streak>=4?'Sweet rhythm!':'Good stride');
     tone(left?362:420,.075)
    }else{
-    s.streak=0;s.pace=clamp(s.pace+(s.delay<.235?-.36:.08),4,8.1);
-    feedback(s.delay<.235?'Too quick':'Pick it up');tone(150)
+    s.streak=0;s.pace=clamp(s.pace+(interval<.235?-.36:.08),4,8.1);
+    feedback(interval<.235?'Too quick':'Pick it up');tone(150)
    }
    s.left=!left;s.delay=0
   }
-  update()
+  s.beat=stamp;update()
  }
  function pass(){
   if(!passing()||s.finished||paused())return;
@@ -68,7 +77,7 @@
    if(!s.passed){
     s.passes.push(0);s.drag=1.22;feedback('Late handoff',1.4);tone(113,.28)
    }else if(s.passes.at(-1)===2)s.boost=2.2;
-   s.tail=1;s.passed=false;s.leg++;s.rem+=length;s.delay=0;
+   s.tail=1;s.passed=false;s.leg++;s.rem+=length;s.delay=0;s.beat=null;
   }
   update();scene(s,motion);
   if(s.pos>=total)finish()
@@ -79,12 +88,13 @@
   set('call',label);set('event',idle?'4 × 60 m · Yellow team':change?'Exchange zone':'Leg '+s.leg+' · Yellow team');
   set('distance',Math.ceil(s.rem)+(s.leg===4?' m left':' m'));
   set('value0',s.leg+' / 4');set('value1',s.time.toFixed(1)+'s');set('value2',idle?'–':['1st','2nd','3rd'][rank()-1]);
-  const cue=change?'Tap Pass now. Gold earns a boost.':s.passed?'Handoff set. Get ready.':auto?'You handle the three passes.':idle?'Alternate left and right. Tap on gold.':'Tap '+next+' when white meets gold.';
+  const touch=(document.documentElement.dataset.input|| (matchMedia('(pointer: coarse)').matches?'touch':'keys'))==='touch';
+  const cue=change?(touch?'Tap the track on gold to pass.':'Tap Pass now. Gold earns a boost.'):s.passed?'Handoff set. Get ready.':auto?'You handle the three passes.':idle?(touch?'Tap each side of the track in turn.':'Alternate left and right. Tap on gold.'):'Tap '+next+' when white meets gold.';
   set('advice',cue);
   set('streak',change||auto?s.passes.filter(p=>p).length+' / 3 passes':s.streak+' in a row');
   $('zone').style.inset=change?'0 25%':'0 35% 0 29.375%';
   $('meter').style.opacity=auto&&!change?.38:1;
-  $('pulse').style.left=(100*clamp(change?1-s.rem/12:auto?(s.time*1.5)%1:s.delay/.8,0,1))+'%';
+  $('pulse').style.left=(100*clamp(change?1-s.rem/12:auto?(s.time*1.5)%1:beatAge(performance.now())/.8,0,1))+'%';
   ['pink','aqua','ours'].forEach((id,i)=>{$(id).style.width=100*clamp((i===2?s.pos:s.rivals[i])/total,0,1)+'%'});
   for(const id of ['left','right','pass']){
    const b=$(id),primary=change?id==='pass':id===next&&(!auto||idle)&&!s.passed;
@@ -98,16 +108,26 @@
  }
  function bind(id,fn){
   const b=$(id);
-  b.addEventListener('pointerdown',e=>{if(e.button===0&&!b.disabled){e.preventDefault();fn()}});
+  b.addEventListener('pointerdown',e=>{if(e.button===0&&!b.disabled){e.preventDefault();fn(e.timeStamp)}});
   b.addEventListener('click',e=>{if(!e.detail&&!b.disabled)fn()})
  }
- bind('left',()=>step(true));bind('right',()=>step(false));bind('pass',pass);
+ bind('left',time=>step(true,time));bind('right',time=>step(false,time));bind('pass',pass);
+ document.querySelector('dialog')?.addEventListener('close',()=>{s.beat=null});
+ // While strides are locked for an exchange, the entire track is Pass.
+ $('track').addEventListener('pointerdown',e=>{
+  if(paused()||e.button!==0||e.pointerType==='mouse'||s.finished)return;
+  e.preventDefault();
+  const b=$('track').getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
+  const action=passing()?'pass':x<.5?'left':'right';
+  if($(action).disabled)return;
+  if(action==='pass')pass();else step(action==='left',e.timeStamp)
+ });
  $('auto').onclick=()=>{auto=!auto;reset()};
  document.addEventListener('keydown',e=>{
   if(paused()||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key.toLowerCase();
-  if(k==='a'||k==='arrowleft'){e.preventDefault();step(true)}
-  if(k==='d'||k==='arrowright'){e.preventDefault();step(false)}
+  if(k==='a'||k==='arrowleft'){e.preventDefault();step(true,e.timeStamp)}
+  if(k==='d'||k==='arrowright'){e.preventDefault();step(false,e.timeStamp)}
   if(k===' '&&s.started&&(!e.target.closest('button,a')||e.target.classList.contains('runner')||passing())){e.preventDefault();pass()}
  });
  reset()

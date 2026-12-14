@@ -105,14 +105,19 @@
   }
   keys.forEach(b=>b.classList.toggle('active',pressed.has(b.dataset.key)||lit.get(b.dataset.key)>r.elapsed));
  }
- function render(){scene.render(run,mode,t,quiet())}
+ function render(){
+  scene.render(run,mode,t,quiet());
+  $('speedlines').hidden=mode!=='race'||quiet()||!run?.boosting||run.speed<21||run.hold>0;
+  document.body.classList.toggle('show-zones',mode==='race'&&!inputs.stick()&&run?.elapsed<2.7)
+ }
  function frame(time){
   timer=0;
   const dt=last?min(.1,(time-last)/1000):0;
   if(mode==='ready'&&dt<1/36&&last){schedule();return}
   last=time;t+=dt;
   if(mode==='race'){
-   acc+=dt;
+   // Slow only the short boarding shot. The race, fuel and Flash share a clock.
+   acc+=dt*(quiet()?1:scene.boardingPace(run));
    while(acc>=1/60&&!run.done){
     run.step(1/60);acc-=1/60;
    }
@@ -128,12 +133,14 @@
   inputs.reset();pressed.clear();lit.clear();run?.release();keys.forEach(b=>b.classList.remove('active'))
  }
  function show(state){
-  mode=state;release();last=0;acc=0;
+  mode=state;document.body.dataset.mode=state;release();last=0;acc=0;
+  field.tabIndex=mode==='race'?0:-1;
+  $('controls').inert=mode!=='race';
   $('intro').hidden=mode!=='ready';$('raceInfo').hidden=mode!=='race';$('panel').hidden=mode==='race'||mode==='ready';
   $('pause').disabled=mode!=='race';
   for(const b of [...keys,...document.querySelectorAll('[data-pad]')])b.disabled=mode==='pause'||mode==='over';
   $('stick').inert=mode==='pause'||mode==='over';
-  if(mode!=='race'){$('checkpoint').hidden=true;$('message').hidden=false}
+  if(mode!=='race'){$('checkpoint').hidden=true;$('message').hidden=false;$('speedlines').hidden=true}
   if(mode==='race'){
    status();field.focus({preventScroll:true})
   }
@@ -151,12 +158,14 @@
   for(const a of shifts)a.setAttribute('aria-pressed',String(a.dataset.shift===shift));
   write($('which'),route.name);
   write($('ruleFare'),'On this run, each rider pays '+money(route.fare)+' by day or '+money(route.fare+50)+' in rush hour.');
-  write($('routeName'),route.from+'  /  '+route.to);
+  write($('routeName'),route.from+' to '+route.to);
+  write($('trip'),(route.length/1000).toFixed(1)+' KM · '+money(run.fare)+' / rider');
   wallet();
   tip(inputs.stick());
   write($('hornKey'),'Space');show('ready')
  }
  function start(){
+  if(!scene.loaded())return;
   runID=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
   enableAudio();fx('start');run=new TaxiRun(shift,signal,Date.now(),route,TaxiGarage.active());messageUntil=4;
   call('Stand','“One and ready!” Left for fares.');
@@ -227,6 +236,7 @@
    return
   }
   if(mode==='pause'||mode==='over')return;
+  if(key==='c'&&mode==='race'&&!$('camera').hidden){if(!e.repeat)$('camera').click();return}
   if(key===' '&&e.target.closest?.('button,a'))return;
   if(!map[key])return;
   e.preventDefault();if(!e.repeat)inputs.press(key,map[key])
@@ -253,7 +263,7 @@
  $('pause').onclick=pause;
  $('back').onclick=()=>{ready(shift);$('start').focus({preventScroll:true})};
  $('sound').onclick=()=>{
-  sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));write($('sound').firstElementChild,sound?'Sound on':'Sound off');
+  sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));write($('sound').querySelector('span'),sound?'Sound on':'Sound off');
   if(sound){enableAudio();fx('coin')}else audio?.suspend().catch(()=>{});
   if(mode==='race')field.focus({preventScroll:true})
  };

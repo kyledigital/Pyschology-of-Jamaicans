@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v32-yard-story';
+const version = 'patty-dash-v36-arcade-3d';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
@@ -7,6 +7,10 @@ const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','
  '/alive/catch.html','/assets/cove.css','/assets/cove.js','/assets/cove-view.js','/assets/cove-life.js','/assets/cove-crew.js',
  '/assets/almond-bay.jpg','/assets/blue-water.jpg','/assets/sanctuary.jpg',
  '/alive/market-rush.html','/alive/baton-dash.html','/assets/arcade-fruits.js','/assets/relay-track.js',
+ ...['relay.js','relay-world.js','stadium.js','sprinters.js'].map(name=>'/assets/probox3d/'+name),
+ ...['express.js','express-world.js','express-country.js','rally-props.js','sprint-car.js'].map(name=>'/assets/probox3d/'+name),
+ '/assets/fonts/instrument-serif-latin-400-normal.woff2',
+ '/assets/probox3d/instructor.js','/assets/probox3d/school-world.js',
  '/assets/market-rush.css','/assets/baton-dash.css',
  '/assets/playday.css','/assets/playday.js','/assets/market-rush.js','/assets/baton-dash.js',
  '/assets/fonts/ibm-plex-mono-latin-600-normal.woff2','/assets/driving-school-scene.js',
@@ -15,7 +19,8 @@ const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','
  '/assets/rally-cars.js','/assets/rally-scene.js','/assets/arcade-streets.js',
  '/assets/taxi-engine.js','/assets/taxi-input.js','/assets/taxi-scene.js','/assets/taxi-shops.js','/assets/taxi-motors.js',
  '/assets/taxi-routes.js','/assets/taxi-routes.css','/assets/taxi-garage.js','/assets/taxi-garage.css',
- '/assets/motion.js','/assets/arcade-nav.js','/assets/arcade-nav.css','/assets/offline.js',
+ ...['compact.css','horizon.js','greenery.js','kit.js','motors.js','people.js','road.js','scene.js','shops.js','showroom.js','traffic.js','view.js','vendor/three.module.js','vendor/three.core.js'].map(name=>'/assets/probox3d/'+name),
+ '/assets/motion.js','/assets/arcade-nav.js','/assets/arcade-nav.css','/assets/arcade-touch.js','/assets/arcade-touch.css','/assets/offline.js',
  '/assets/fonts/dm-sans-latin-wght-normal.woff2','/assets/fonts/barlow-condensed-latin-900-normal.woff2'];
 // Keep the illustrated pack optional. Save the whole game on a quiz visit
 // so a random hand never depends on a partial set of cached cards.
@@ -35,12 +40,17 @@ self.addEventListener('message',event=>{
  if(event.data!=='save-yard-quiz')return;
  event.waitUntil((async()=>{
    const cache=await caches.open(version);
-   if(!await cache.match('/jamaican.html'))await cache.addAll(quiz);
+   if(!await cache.match('/jamaican.html'))await cache.addAll(quiz.map(file=>new Request(file,{cache:'reload'})));
  })().catch(()=>{}))
 });
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache = await caches.open(version);
  await cache.addAll(files);
+ // Keep a previously saved quiz playable throughout a version change.
+ // Do not retire the old cache until the replacement hand is complete.
+ if(await caches.match('/jamaican.html')&&!await cache.match('/jamaican.html')){
+  await cache.addAll(quiz.map(file=>new Request(file,{cache:'reload'})));
+ }
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -53,11 +63,12 @@ self.addEventListener('fetch',event=>{
  const page=r.mode==='navigate';
  const inPack=quiz.includes(url.pathname);
  if(!page&&!files.includes(url.pathname)&&!inPack)return;
- event.respondWith(fetch(r).catch(async err=>{
+ const offline=async err=>{
   const cache=await caches.open(version);
   const asset=page&&!files.includes(url.pathname)&&!inPack?game:url.pathname;
   const saved=await cache.match(asset)||(page&&inPack?await cache.match(game):undefined);
   if(!saved)throw err;
   return saved;
- }));
+ };
+ event.respondWith(self.navigator.onLine===false?offline(new Error('Offline')):fetch(r).catch(offline));
 });

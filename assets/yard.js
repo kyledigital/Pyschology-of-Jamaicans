@@ -53,7 +53,17 @@
     'smile-orange':'An open-air hotel restaurant overlooking the sea'
   };
   const {topics,cards:yardie}=window.SCHOOLYARD||{topics:[],cards:[]};
-  const modes={yardie,who,film,mix:original.concat(more.mix)};
+  // The library contains both three- and four-choice questions. Exclude
+  // incomplete records before dealing instead of rendering an empty hand.
+  const playable=q=>q&&typeof q.question==='string'&&q.question.trim()&&
+    Array.isArray(q.choices)&&[3,4].includes(q.choices.length)&&
+    q.choices.every(s=>typeof s==='string'&&s.trim())&&
+    new Set(q.choices.map(s=>s.trim().toLowerCase())).size===q.choices.length&&
+    Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.choices.length;
+  const modes=Object.fromEntries(Object.entries({yardie,who,film,mix:original.concat(more.mix)})
+    .map(([k,rows])=>[k,rows.filter(playable)]));
+  const canDeal=k=>k==='yardie'?topics.length===5&&topics.every(t=>modes.yardie.filter(c=>c.category===t).length>=2):
+    k==='mix'?Object.keys(scenes).every(t=>modes.mix.some(c=>c.category===t)):modes[k].length>=6;
   let size=10;
   const states=new Map(),pools=new Map(),collection=new Map();
   let state,mode;
@@ -78,7 +88,7 @@
       try{const v=JSON.parse(localStorage.getItem('yardie-dealt-v1')||'[]');if(Array.isArray(v))seen=v.filter(x=>typeof x==='string').slice(-150)}catch{}
       const older=new Map(seen.map((id,i)=>[id,i]));
       const groups=topics.map(t=>{
-        const group=yardie.filter(q=>q.category===t);
+        const group=modes.yardie.filter(q=>q.category===t);
         if(sample)return group.slice(0,2);
         return shuffled(group).sort((a,b)=>(older.get(a.id)??-1)-(older.get(b.id)??-1)).slice(0,2);
       });
@@ -112,18 +122,28 @@
     $('grooves').style.gridTemplateColumns='repeat('+size+',1fr)';
     $('stock').textContent=new Set(Object.values(modes).flat().map(c=>c.id)).size+' questions in all';
     packs.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
-    if(modes[mode].length<size){
-      stage.className='set no-art';$('scene').hidden=true;$('progress').hidden=true;
-      state=null;panel.replaceChildren(make('h2','This pack didn’t load.'),make('p','Try a different pack or reload the page.'));
+    if(!canDeal(mode)){
+      stage.className='set no-art';$('scene').hidden=true;$('progress').hidden=true;$('badge').hidden=true;
+      state=null;panel.replaceChildren(make('h2','This pack didn’t load.'),make('p','Choose another pack or reload to get the missing cards.'),button('Reload pack','primary',()=>location.reload()));
       return;
     }
     state=states.get(mode);if(sample||!state)deal(sample);render(move);
   }
   packs.forEach(b=>b.onclick=()=>{
-    if(mode===b.dataset.mode&&!state?.sample)return;
-    history.pushState(null,'','#'+b.dataset.mode);select();
+    if(mode===b.dataset.mode&&state&&!state.sample){
+      if(panel.querySelector('.choices')){
+        focusTitle(panel.querySelector('h2'),['place']);
+        showChoices();
+      }
+      else panel.querySelector('.primary')?.scrollIntoView({block:'nearest',behavior:'instant'});
+      return
+    }
+    history.pushState(null,'','#'+b.dataset.mode);select(true);
   });
-  window.addEventListener('hashchange',()=>select());
+  window.addEventListener('hashchange',()=>{
+    const hash=location.hash.slice(1);
+    if(!hash||hash==='sample'||Object.hasOwn(modes,hash))select(true);
+  });
   const score=()=>state.picks.filter((pick,i)=>state.hand[i].answer===pick).length;
   function focusTitle(title,ids=[]){
     title.tabIndex=-1;
@@ -138,6 +158,32 @@
   function pop(el){
     if(!window.islandMotion?.current())return;
     el.animate?.([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'});
+  }
+  // On a short screen a complete question can sit just above the fold
+  // while every answer is below it. Reveal only as much as is necessary.
+  function showChoices(){
+    const list=panel.querySelector('.choices'),title=panel.querySelector('h2');
+    if(!list||!title)return;
+    const bottom=list.getBoundingClientRect().bottom;
+    const top=title.getBoundingClientRect().top;
+    const vh=window.visualViewport?.height||innerHeight;
+    if(bottom>vh-14||top<0){
+      const minimum=bottom-vh+14;
+      const start=[$('main').querySelector('.title'),$('packs'),stage,$('round')]
+        .map(el=>el.getBoundingClientRect().top-7)
+        .find(y=>y>=minimum&&y<=top-7);
+      window.scrollBy({top:top<0?top-14:start??Math.min(top-14,minimum),behavior:'instant'});
+    }
+  }
+  function answers(q,order,choose){
+    const list=make('div',null,'choices');
+    list.setAttribute('role','group');list.setAttribute('aria-label','Choose an answer');
+    for(const [i,n] of order.entries()){
+      const b=button(null,'pick',()=>choose(n,b));
+      const key=make('span','ABCD'[i]);key.setAttribute('aria-hidden','true');
+      b.append(key,make('b',q.choices[n]));list.append(b)
+    }
+    return list
   }
   function reference(q){
     const row=make('div',null,'references');row.append(link(q.publisher,q.source));
@@ -168,15 +214,9 @@
     picture(q,answered);count();
     if(answered){reveal(q,picks[index],move);return}
     const title=make('h2',q.question);
-    const choices=make('div',null,'choices');
-    choices.setAttribute('role','group');choices.setAttribute('aria-label','Choose an answer');
-    state.order[index].forEach((n,i)=>{
-      const b=button(null,'pick',()=>{
-        if(index!==state.index||state.picks.length!==index||state.hand[index]!==q)return;
-        state.picks.push(n);collect(q);render();
-      });
-      const key=make('span','ABCD'[i]);key.setAttribute('aria-hidden','true');
-      b.append(key,make('b',q.choices[n]));choices.append(b);
+    const choices=answers(q,state.order[index],n=>{
+      if(index!==state.index||state.picks.length!==index||state.hand[index]!==q)return;
+      state.picks.push(n);collect(q);render();
     });
     const assist=button('Take a 50/50','help',event=>{
       state.assists.set(index,shuffled(state.order[index].filter(n=>n!==q.answer))[0]);narrow();
@@ -190,7 +230,7 @@
     }
     if(state.assists.has(index))narrow();
     panel.replaceChildren(title,choices,assist);
-    if(move){focusTitle(title,['place']);pop(choices)}
+    if(move){focusTitle(title,['place']);showChoices();pop(choices)}
     if(hand[index+1]){const next=new Image();next.src=scene(hand[index+1])}
   }
   function reveal(q,n,move){
@@ -201,8 +241,44 @@
     const title=make('h2',q.choices[q.answer]);title.setAttribute('aria-label','Answer: '+q.choices[q.answer]);
     const desc=make('p',q.note,'note');desc.id='context';
     const next=button(state.index===size-1?'Reveal my character':'Next card','primary',()=>{state.index++;render()});
-    panel.replaceChildren(report,title,desc,next,reference(q));
+    const review=make('details',null,'answered-card');
+    review.append(make('summary','Question and choices'),make('p',q.question),markedChoices(q,state.order[state.index],n));
+    review.open=matchMedia('(min-width: 950px) and (min-height: 580px)').matches;
+    panel.replaceChildren(report,title,desc,next,reference(q),review);
     if(move){focusTitle(title,['response','context','hits']);pop(report)}
+  }
+  function markedChoices(q,order,pick){
+    const opts=make('ol',null,'marked-choices');
+    for(const i of order){
+      const ok=i===q.answer,selected=i===pick;
+      const item=make('li',null,ok?'right':selected?'missed':'');
+      item.append(make('b',q.choices[i]));
+      if(ok||selected)item.append(make('small',ok?(selected?'Correct pick':'Correct'):'You chose'));
+      opts.append(item)
+    }
+    return opts
+  }
+  // Practice is scoped to its own card. It never consumes a draw, changes
+  // the score, spends a hint or sends a key press to the scored round.
+  function practice(q){
+    const part=make('div',null,'practice');
+    function ask(move=false){
+      const order=shuffled(q.choices.map((_,i)=>i));
+      const pick=n=>{
+        if(!part.isConnected)return;
+        const label=make('p',n==null?'The answer':n===q.answer?'Right on!':'Now you know','practice-result');
+        const answer=make('strong',q.choices[q.answer]);
+        label.tabIndex=-1;label.append(answer);
+        part.replaceChildren(label,markedChoices(q,order,n),make('p',q.note),reference(q),button('Try again','study-link',()=>ask(true)));
+        label.focus({preventScroll:true});
+        if(label.getBoundingClientRect().top<0)label.scrollIntoView({block:'start',behavior:'instant'})
+      };
+      const opts=answers(q,order,pick);
+      opts.setAttribute('aria-label',q.question);
+      part.replaceChildren(opts,button('Show answer','study-link',()=>pick(null)));
+      if(move)opts.firstElementChild.focus()
+    }
+    ask();return part
   }
   function collect(q){
     if(collection.has(q.id))return;
@@ -211,7 +287,7 @@
     const details=make('details',null,'entry'),label=make('summary',null),thumb=new Image();
     thumb.alt='';thumb.loading='lazy';thumb.src=scene(q);
     label.append(thumb,make('span',q.choices[q.answer]));
-    details.append(label,make('strong',q.question),make('p',q.note),reference(q));
+    details.append(label,make('strong',q.question),practice(q));
     $('collection').prepend(details);
   }
   $('peek').onclick=()=>{
@@ -221,14 +297,20 @@
   };
   function study(){
     const subject=$('subject').value;
-    const items=yardie.filter(q=>q.category===subject).map(q=>{
+    const items=modes.yardie.filter(q=>q.category===subject).map(q=>{
       const details=make('details',null,'entry'),label=make('summary',null),thumb=new Image(76,76);
       thumb.alt='';thumb.loading='lazy';thumb.src=scene(q);
       label.append(thumb,make('span',q.question));
-      details.append(label,make('strong',q.choices[q.answer]),make('p',q.note),reference(q));
+      details.append(label,practice(q));
+      details.addEventListener('toggle',()=>{
+        if(!details.open)return;
+        const bottom=details.getBoundingClientRect().bottom;
+        if(bottom>innerHeight-8)details.scrollIntoView({block:'start',behavior:'instant'})
+      });
       return details;
     });
-    $('study').replaceChildren(...items);
+    if(items.length)$('study').replaceChildren(...items);
+    else $('study').replaceChildren(make('p','These questions didn’t load. Try another topic or reload the pack.'));
   }
   if(topics.length){
     $('lessons').hidden=false;
@@ -373,7 +455,11 @@ function yardRecap(badge,counts,hits,story){
       if(await copyText(message))copied.textContent='Result and link copied. You can save the picture separately.';
       else copied.textContent=message;
     });
-    if(state.sample)actions.append(button('Try the quiz','primary',()=>{history.pushState(null,'','#yardie');select(true)}));
+    if(state.sample)actions.append(button('Try the quiz','primary',()=>{
+      const prior=states.get('yardie');
+      if(prior&&prior.index===prior.hand.length)states.delete('yardie');
+      history.pushState(null,'','#yardie');select(true)
+    }));
     else{
       save.disabled=true;actions.append(button('Play again','primary',()=>{deal();render()}),share,save,copy);
       saveCard(file,hits,pct,name,badge,pack,size,counts).then(blob=>{
@@ -406,7 +492,7 @@ function yardRecap(badge,counts,hits,story){
     state.hand.forEach((q,i)=>{
       const row=make('div',null,'review');
       row.append(make('small',number(i+1)+' · '+(state.picks[i]===q.answer?'Correct':'Discovered')),
-        make('h3',q.question),make('strong',q.choices[q.answer]),make('p',q.note),reference(q));
+        make('h3',q.question),markedChoices(q,state.order[i],state.sample?null:state.picks[i]),make('p',q.note),reference(q));
       (groups.get(q.category)||summary).append(row);
     });
     if(size===6)panel.append(summary);
@@ -415,9 +501,32 @@ function yardRecap(badge,counts,hits,story){
   document.addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;
     const i='abcd'.indexOf(e.key.toLowerCase());
-    if(i>=0&&e.key.length===1)panel.querySelectorAll('.pick')[i]?.click();
+    if(i<0||e.key.length!==1)return;
+    const entry=e.target.closest('.entry');
+    if(entry&&!entry.open)return;
+    if(!entry&&e.target!==document.body&&!panel.contains(e.target))return;
+    const scope=entry||panel;
+    const rect=scope.getBoundingClientRect();
+    if(rect.bottom<0||rect.top>=innerHeight)return;
+    scope.querySelectorAll('.choices .pick')[i]?.click();
   });
   select();
-  if('serviceWorker' in navigator && navigator.onLine)
-    navigator.serviceWorker.ready.then(r=>r.active?.postMessage('save-yard-quiz')).catch(()=>{});
+  if(scrollY===0&&(!location.hash||Object.hasOwn(modes,location.hash.slice(1)))){
+    document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(!scrollY&&state?.index===0&&document.activeElement===document.body)showChoices()
+    }))
+  }
+  if('serviceWorker' in navigator){
+    // A returning visitor can start on the previous worker. Seed the new
+    // quiz cache as soon as the replacement takes control of this tab.
+    let saved;
+    const save=worker=>{
+      if(!worker||worker===saved||!navigator.onLine)return;
+      worker.postMessage('save-yard-quiz');
+      saved=worker;
+    };
+    navigator.serviceWorker.addEventListener('controllerchange',()=>save(navigator.serviceWorker.controller));
+    navigator.serviceWorker.ready.then(r=>save(r.active)).catch(()=>{});
+    window.addEventListener('online',()=>save(navigator.serviceWorker.controller));
+  }
 })();
