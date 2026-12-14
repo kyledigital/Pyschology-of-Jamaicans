@@ -83,7 +83,7 @@ export async function game(config){
  $('again').onclick=()=>{dialog.close();playing=false;document.body.classList.remove('play');
   $('splash').hidden=false;$('hud').hidden=$('controls').hidden=$('pause').hidden=true;release();ui.say('');app.preview();blink=1;$('start').focus()};
  dialog.oncancel=e=>{if(!playing&&!$('again').hidden){e.preventDefault();$('again').click()}};
- $('audio').onclick=()=>{audio??=new AudioContext();audio.resume();sound=!sound;if(!sound)hush();write('audio',sound?'Sound on':'Sound off');$('audio').setAttribute('aria-pressed',sound);ui.tone(550,820)};
+ $('audio').onclick??=()=>{audio??=new AudioContext();audio.resume();sound=!sound;if(!sound)hush();write('audio',sound?'Sound on':'Sound off');$('audio').setAttribute('aria-pressed',sound);ui.tone(550,820)};
  addEventListener('keydown',e=>{
   if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='Escape'&&playing){e.preventDefault();if(!app.networked?.())help();return}

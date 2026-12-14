@@ -1,9 +1,10 @@
+import {fairAudio} from './fair-audio.js';
 import {game,$,write,best} from './game.js';
 import {bay} from './copper-bay.js';
 import {lineup,names,poster} from './suspects.js';
 import {rooms,deals} from './sheriff-room.js';
 import {rng,clamp,PI,sin,cos} from '../probox3d/kit.js';
-const rules='<p>At the Copper Bay fair, hit the <strong>stars</strong> and leave the red crosses alone. Tap a target or use <strong>1, 2, 3</strong>. The centre earns extra points. Six shots refill automatically.</p><p>Three centre hits in a row slow the clock. In the showdown, wait for <strong>Draw!</strong> before tapping the star. Hit a cross or let a star go by and you lose a chance. Easy pace gives unlimited chances.</p><p><strong>Two players</strong> share the screen. Play the left targets with A S D and the right with J K L, or use touch on either side. Each player gets a shot at the same challenge. Misses cost points. Highest score wins.</p><p>Earn clues and identify the culprit for 600 extra points. Switch sound on for the original rhythm and bells.</p>';
+const rules='<p>At the Copper Bay fair, hit the <strong>stars</strong> and leave the red crosses alone. Tap a target or use <strong>1, 2, 3</strong>. The centre earns extra points. Six shots refill automatically.</p><p>Three centre hits in a row slow the clock. In the showdown, wait for <strong>Draw!</strong> before tapping the star. Hit a cross or let a star go by and you lose a chance. Easy pace gives unlimited chances.</p><p><strong>Two players</strong> share the screen. Play the left targets with A S D and the right with J K L, or use touch on either side. Each player gets a shot at the same challenge. Misses cost points. Highest score wins.</p><p>Earn clues and identify the culprit for 600 extra points. Use the sound button to mute or restore the rhythm and effects.</p>';
 const titles=['Tin star trail','Record run','High noon'],rounds=[5,6,3];
 const bosses=[
  ['Miss Pepper','Market Square','The hat flew past my stall. Ring five gold stars and I’ll give you the colour. My last star takes two hits.',2,4],
@@ -15,7 +16,7 @@ const person=()=>({total:0,shots:6,wait:0,done:false,chain:0,bonus:0,count:0,att
 const fmt=p=>p.total.toLocaleString('en-US');
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
- const world=bay(ui),aim={x:.5,y:.5},tone=ui.tone;
+ const world=bay(ui),aim={x:.5,y:.5},fx=fairAudio(document.getElementById('audio')),tone=fx.tone;
  let phase='menu',players=[],duo=false,stage=0,idx=0,t=0,roll,caseFile,focus=0,life=4,elapsed=0,delay=0,
   beat=0,targets=[],turn=0,mark=0,limit=1,speed=1,last=-1,trial=0;
  let rival,netWait=false,leg=0,isOnline=false,cleared=0,armour=0,shifted=false,readyLocal=false,remoteReady=-1;
@@ -63,12 +64,12 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   isOnline=net.on;leg=0;readyLocal=false;remoteReady=-1;netWait=false;
   rival={...person(),leg:0};roll=rng(isOnline?net.seed:seed());caseFile=lineup(isOnline?(net.seed^0x7afae222):seed());speed=[.71,1,1.37][ui.choice];
   caseFile.cards.forEach((b,i)=>b.onclick=()=>choose(i));
-  if(duel())openRound();else meetBoss()
+  if(duel())openRound();else{tone(392,392,.21,.095,'triangle');tone(588,588,.25,.09,'triangle',.125);meetBoss()}
  }
  function signal(what){
   if(what==='bell'){tone(1010,980,.52,.16);tone(1532,1527,.26,.055)}
   if(what==='bad'){tone(144,48,.21,.16,'triangle');tone(94,38,.24,.12,'sine',.09)}
-  if(what==='hit'){tone(690,1040,.13,.087,'triangle');tone(1700,1240,.28,.057)}
+  if(what==='hit')fx.hit()
   if(what==='win')for(let j=0;j<4;j++)tone([392,494,587,784][j], [392,494,587,784][j],.32,.078,'triangle',j*.09)
  }
  function music(){
@@ -128,7 +129,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   p.chain=0;p.wait=Math.max(p.wait,.24);
   if(duel()){p.total=Math.max(0,p.total-80);ui.say((isOnline?'':p===players[0]?'Left · ':'Right · ')+why,.45);sendProgress('score')}
   else{if(ui.choice>0)life--;ui.say(why,.52)}
-  signal('bad');
+  if(why==='Time up')signal('bad');else fx.miss();
   if(life<=0){phase='over';ui.finish('Out of chances','<p>You scored <strong>'+fmt(p)+'</strong> points. Try Easy for unlimited chances, or play again at this pace.</p>','Try again',start)}
  }
  function shoot(i,x,y,keyboard=false,side=0){
@@ -137,7 +138,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   const o=targets[i];
   if(o&&keyboard){x=o.x;y=o.y}
   aim.x=x;aim.y=y;p.attempts++;
-  world.fx.kick=1;tone(205,31,.194,.26,'triangle');tone(1140,167,.066,.042,'sawtooth');
+  world.fx.kick=1;fx.shot();
   p.shots--;p.wait=p.shots?.107:.76;
   if(phase==='wait'){
    p.done=true;penalise(p,'Too soon');return
@@ -153,7 +154,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   if(stage>=2)p.fastest=Math.min(ms,p.fastest);
   const amount=100+Math.round(100*clamp(1-elapsed/limit))+(centre?65:0)+Math.min(p.chain,3)*20;
   p.total+=amount;p.chain=centre?p.chain+1:0;
-  Object.assign(world.fx,{burst:.44,x:o.x,y:o.y});signal('hit');
+  Object.assign(world.fx,{burst:.44,x:o.x,y:o.y});fx.hit(centre);
   const bonus=p.chain===3;
   if(bonus){if(!duel())focus=2.7;else p.total+=75;p.chain=0}
   sendProgress('score');
@@ -197,7 +198,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
  }
  function nextBeat(){
   readyLocal=false;
-  if(stage===2){turn=0;identify()}else{stage++;if(duel())openRound();else meetBoss()}
+  if(stage===2){turn=0;identify()}else{stage++;if(duel())openRound();else{tone(392,392,.21,.095,'triangle');tone(588,588,.25,.09,'triangle',.125);meetBoss()}}
  }
  function identify(){
   phase='line';file.hidden=false;
