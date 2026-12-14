@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v36-arcade-3d';
+const version = 'patty-dash-v37-arcade-3d';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = [...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
@@ -36,21 +36,34 @@ const quiz=[
  ...['sound','food','road','sport','arts','yard'].map(x=>'/assets/images/jamaican-'+x+'.svg'),
  ...'toots shabba sister-nancy jimmy-cliff yellowman super-cat miss-lou u-roy koffee tiger lady-saw king-tubby camera millie-small marcia-griffiths spice harder dancehall-queen sprinter ghetta-life rockers smile-orange'.split(' ').map(x=>'/assets/images/yard/'+x+'.jpg')
 ];
+// Keep network slots free for the card being played. The entry page is
+// a completion marker, so it is stored only when all its assets are ready.
+async function savePack(cache,items,entry){
+ const pending=items.filter(file=>file!==entry);
+ const request=file=>new Request(file,{priority:'low',cache:/\.(js|css|html)$/.test(file)?'reload':'default'});
+ async function next(){
+  while(pending.length)await cache.add(request(pending.shift()));
+ }
+ await Promise.all([next(),next(),next()]);
+ await cache.add(request(entry));
+}
+let pendingQuiz;
+function saveQuiz(){
+ if(!pendingQuiz)pendingQuiz=(async()=>{
+  const cache=await caches.open(version);
+  if(!await cache.match('/jamaican.html'))await savePack(cache,quiz,'/jamaican.html');
+ })().finally(()=>{pendingQuiz=null});
+ return pendingQuiz;
+}
 self.addEventListener('message',event=>{
- if(event.data!=='save-yard-quiz')return;
- event.waitUntil((async()=>{
-   const cache=await caches.open(version);
-   if(!await cache.match('/jamaican.html'))await cache.addAll(quiz.map(file=>new Request(file,{cache:'reload'})));
- })().catch(()=>{}))
+ if(event.data==='save-yard-quiz')event.waitUntil(saveQuiz().catch(()=>{}));
 });
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache = await caches.open(version);
- await cache.addAll(files);
+ await savePack(cache,files,'/alive/arcade.html');
  // Keep a previously saved quiz playable throughout a version change.
  // Do not retire the old cache until the replacement hand is complete.
- if(await caches.match('/jamaican.html')&&!await cache.match('/jamaican.html')){
-  await cache.addAll(quiz.map(file=>new Request(file,{cache:'reload'})));
- }
+ if(await caches.match('/jamaican.html'))await saveQuiz();
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -70,5 +83,12 @@ self.addEventListener('fetch',event=>{
   if(!saved)throw err;
   return saved;
  };
+ if(inPack&&r.destination==='image'){
+  event.respondWith((async()=>{
+   const cache=await caches.open(version);
+   return await cache.match(url.pathname)||fetch(r);
+  })());
+  return;
+ }
  event.respondWith(self.navigator.onLine===false?offline(new Error('Offline')):fetch(r).catch(offline));
 });
