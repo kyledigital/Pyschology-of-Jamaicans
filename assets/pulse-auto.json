@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-13T01:36:43-05:00",
+   "at": "2026-12-13T23:10:56-05:00",
    "sources": [
     "Nationwide 90FM",
-    "JIS"
+    "JIS",
+    "The Gleaner"
    ],
-   "added": 0
+   "added": 10
   },
   {
    "at": "2026-12-11T21:19:08-05:00",
@@ -84,6 +85,81 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/chronic-law-trial-date-provisionally-set-pending-suppression-of-evidence-ruling/",
+   "date": "2026-12-13",
+   "topics": [
+    "Arts & culture"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/firefighters-respond-to-massive-blaze-at-packaging-factory-in-st-andrew/",
+   "date": "2026-12-13",
+   "topics": [
+    "Water & sanitation",
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/supreme-court-orders-public-lab-workers-back-to-work-following-major-crash/",
+   "date": "2026-12-13",
+   "topics": [
+    "Safety & justice",
+    "Work & business"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/health-ministry-advances-rehabilitation-of-western-hospitals/",
+   "date": "2026-12-13",
+   "topics": [
+    "Health care"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/long-hill-bypass-to-be-completed-may-2027/",
+   "date": "2026-12-13",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/dr-tufton-urges-lab-staff-to-obey-supreme-court-return-to-work-order/",
+   "date": "2026-12-13",
+   "topics": [
+    "Safety & justice",
+    "Health care"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/edna-manley-college-board-chair-highlights-role-of-festivals-in-promoting-culture/",
+   "date": "2026-12-13",
+   "topics": [
+    "Arts & culture"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/brixton-hill-primary-and-infant-gets-new-perimeter-wall-and-gate/",
+   "date": "2026-12-13",
+   "topics": [
+    "Schools & training"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/prepare-students-to-monetise-art-and-compete-globally-dr-morris-dixon-charges-emcvpa/",
+   "date": "2026-12-13",
+   "topics": [
+    "Schools & training",
+    "Arts & culture"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/court-orders-laboratory-workers-back-to-work/",
+   "date": "2026-12-13",
+   "topics": [
+    "Health care",
+    "Safety & justice"
+   ]
+  },
   {
    "source": "https://jis.gov.jm/minister-bartlett-projects-over-one-million-visitors-us2-1-billion-in-earnings-for-winter-season/",
    "date": "2026-12-12",
