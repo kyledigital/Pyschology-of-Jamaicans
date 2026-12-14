@@ -1,0 +1,6 @@
+@media(max-width:760px){
+.volume-excerpt .vol-spread.read-first{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+.volume-excerpt .read-first .vol-transcript{order:-1;width:100%;padding-top:0}
+.volume-excerpt .read-first #reader-copy p{font:500 18px/1.55 "DM Sans",system-ui}
+.volume-excerpt .read-first .vol-proof{margin:auto}
+}

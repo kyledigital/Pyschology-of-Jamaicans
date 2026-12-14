@@ -1,12 +1,12 @@
 // Dates use the Jamaican calendar. See opportunity-maintenance.md in the preview folder.
 window.OPPORTUNITIES=[
-{id:'health-admin', route:'jobs', title:'Administrative assistant', provider:'Ministry of Health & Wellness', type:'Job', place:'Jamaica', checked:'2026-12-12', state:'open', closes:'2026-12-18',
+{id:'health-admin', route:'jobs', title:'Administrative assistant', provider:'Ministry of Health & Wellness', type:'Job', place:'Jamaica', checked:'2026-12-14', state:'open', closes:'2026-12-18',
  offer:'One post in the Social Work in Health Unit. Help organise meetings, records and budgets.',
  who:'A diploma in administration or management or the equivalent, plus three years in administrative work.',
  step:'See page 3 for the résumé instructions and where to send it.',
  cta:'Read the job notice (PDF)', link:'https://www.moh.gov.jm/wp-content/uploads/2026/12/Career-Opportunity-Administrative-Assistant-GMG-AM-2-Enabling-Environment.pdf',
  source:'https://www.moh.gov.jm/vacancies/administrative-assistant-gmg-am-2-vacant-1-position/', credit:'Ministry vacancy page'},
-{id:'boj-database', route:'jobs', title:'Database administrator', provider:'Bank of Jamaica', type:'Job', place:'Jamaica', checked:'2026-12-12', state:'open', closes:'2026-12-18',
+{id:'boj-database', route:'jobs', title:'Database administrator', provider:'Bank of Jamaica', type:'Job', place:'Jamaica', checked:'2026-12-14', state:'open', closes:'2026-12-18',
  offer:'A full-time post keeping the central bank’s databases available and reliable.',
  who:'A degree in computing, IT, informatics or a related field and three years managing databases, including relational systems.',
  step:'Review the technical requirements. BOJ asks for a cover letter and full résumé.',
@@ -59,7 +59,7 @@ window.OPPORTUNITIES=[
  who:'DBJ describes support for small firms in productive sectors. Current eligibility needs confirmation.',
  step:'Confirm whether the voucher is still available and ask what share you would have to pay.',
  cta:'Check with DBJ',link:'https://dbankjm.com/contact-us-3/',source:'https://dbankjm.com/services/business-support-services/voucher-for-technical-assistance/',credit:'DBJ voucher description'},
-{id:'china-study',route:'international',title:'Study in China',provider:'Chinese Government · Jamaica’s Ministry of Finance and the Public Service',type:'Scholarship',place:'Jamaica to China',checked:'2026-12-12',state:'open',closes:'2027-01-29',
+{id:'china-study',route:'international',title:'Study in China',provider:'Chinese Government · Jamaica’s Ministry of Finance and the Public Service',type:'Scholarship',place:'Jamaica to China',checked:'2026-12-14',state:'open',closes:'2027-01-29',
  offer:'The 2027/28 award covers tuition, accommodation, travel and medical insurance. Recipients sign an agreement to return and work in Jamaica.',
  who:'Jamaican citizens permanently resident here who do not hold Chinese citizenship. Check age, degree, health, passport and US visa requirements.',
  step:'Undergraduates need a CSCA score. Check the December or January exam dates, then follow the online and paper steps.',

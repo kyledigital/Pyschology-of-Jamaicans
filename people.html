@@ -31,7 +31,7 @@
 <script defer src="assets/country.js"></script>
 
 <link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/dates.css"><link rel="stylesheet" href="/assets/dates.css"></head>
 <body>
 <a href="#controls" class="skip">Skip to controls</a>
 <header><a id="logo" href="pulse.html"><svg viewBox="0 0 66 55" aria-hidden="true"><path fill="#ffbc47" d="M3 30a30 30 0 0160 0Z"/><path fill="none" stroke="#abe7d9" stroke-width="4" d="M1 36q8-4 16 0t16 0t16 0t16 0M1 44q8-4 16 0t16 0t16 0t16 0M1 52q8-4 16 0t16 0t16 0t16 0"/></svg>Jamaica<br>Pulse</a>
@@ -40,7 +40,7 @@
 <main>
  <div class="hud-heading"><h1 id="title">Mood Reader</h1>
  <nav aria-label="Display"><a href="#country" id="country-link">Country</a><a id="mood" href="#mood" data-mode="mood">News &amp; polls</a><a id="people" href="#people" data-mode="people">Population</a></nav></div>
- <section id="country-view" aria-label="Jamaica country dashboard" hidden>
+ <details class="date-slip"><summary>What’s measured? · Dates and sources</summary><div><p><a href="https://wups.statinja.gov.jm/WUP/20261116_CPI_04b05ff3-f4e6-4274-804c-0e0885464321.pdf#page=1">STATIN</a> · Published 16 Nov 2026. From Oct 2025 to Oct 2026, food and non-alcoholic drinks rose 10.9% nationally. The J$1,000 basket illustrates the index. Individual bills vary.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-47-of-jamaicans-believe-the-country-is-heading-in-the-wrong-direction/">Country direction</a> · Reported 6 Oct 2026. Nationwide / Bluedot surveyed 1,568 registered voters on 5–28 Sep 2026. Reported margin ±2.5 points.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">Voting intention</a> · Reported 7 Oct 2026, same field dates. The one-point gap is inside the margin. No election forecast.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-cost-of-living-overtakes-crime-as-publics-biggest-concern/">Biggest concern</a> · Reported 6 Oct 2026. A quarter of respondents named the cost of living. Same September field dates.</p><p><a href="https://statinja.gov.jm/">STATIN labour force</a> · July 2026 unemployment rate, 3.4%. Release date unconfirmed. <a href="https://jis.gov.jm/minimum-wage-moves-to-17000-up-from-16000/">Minimum wage</a> · JIS reported the 1 July change on 25 June 2026.</p><p><a href="#reactions">Civic reactions</a> · News coverage and public responses have separate labels. A missing sample means there’s no percentage to show.</p><p><a href="#household">Household experiment</a> · Try your own amounts. Starting values are fictional.</p></div></details><section id="country-view" aria-label="Jamaica country dashboard" hidden>
    <div class="cr-menu">
      <label for="lens">Explore by lens</label>
      <select id="lens">
@@ -68,7 +68,7 @@
      </nav>
    </div>
    <div id="lens-panel" tabindex="-1"></div>
-   <section id="study-guide" aria-label="Education and getting there" hidden></section>
+   <details class="date-slip"><summary>Campus buses · Schedules end 15 Dec 2026</summary><div><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_19Ax.pdf">JUTC 19Ax</a> · Greater Portmore to UWI Back Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_508.pdf">JUTC 508</a> · Old Harbour to UWI Front Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="https://www.mona.uwi.edu/osf/scholarships-bursaries">UWI Mona</a> · 2026/27 second round closed 30 Sep 2026. Page undated. No later deadline verified on 14 Dec.</p><p><a href="https://www.utech.edu.jm/admissions/department-of-student-financing/financial-aid/scholarships-bursaries/">UTech Jamaica</a> · Undated funding guide. Check each award for dates and eligibility.</p><p><a href="https://www.heart-nsta.org/new-programmes-list/">HEART/NSTA</a> · Programme list only. Confirm intake dates with the provider.</p></div></details><section id="study-guide" aria-label="Education and getting there" hidden></section>
    <span class="cr-sr" role="status" id="lens-status"></span>
    <section id="household" class="cr-section" aria-labelledby="home-heading" tabindex="-1">
      <div class="family-bridge"><div class="cr-flag">Household lab &nbsp; / &nbsp; Illustrative J$</div><a href="family.html">Compare rents, schools &amp; buses</a><a href="#lens-education">Schools &amp; transport</a></div>

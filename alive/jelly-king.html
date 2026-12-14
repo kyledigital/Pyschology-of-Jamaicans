@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelly King</title>
+<meta name="theme-color" content="#102820">
+<link rel="icon" href="/assets/duo/arcade.svg">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/jelly3d/game.css">
+<script src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script type="module" src="/assets/jelly3d/game.js"></script>
+</head><body>
+<nav id="arcade-nav" aria-label="Game navigation"></nav>
+<main>
+<header><h1>Jelly King</h1><div class="hud"><div>Time<b id="time">60s</b></div><div>Points<b id="score">0</b></div><div>Streak<b id="streak">0</b></div></div>
+<button id="pause" disabled>Pause</button></header>
+<section id="scene">
+<canvas id="view" aria-label="Roadside coconut stand, open van and customer"></canvas>
+<aside id="ticket"><div><small id="order">Roadside shift</small><strong id="request">60 seconds</strong></div><div id="line" role="meter" aria-label="Patience" aria-valuemin="0" aria-valuemax="100"><i></i></div></aside>
+<button id="quality" aria-label="Toggle 3D quality"></button>
+<div id="timing" hidden><strong>Tap in gold</strong><div><i id="cursor"></i></div></div>
+<div id="bonus" hidden></div>
+<div id="overlay"><small id="kicker">Jelly King</small><strong id="result">Opening the stand…</strong><p id="summary"></p></div>
+</section>
+<footer><div class="info"><span id="feedback" role="status">Preparing the van</span><small id="best">Best 0</small></div>
+<div class="buttons"><button id="action" disabled>Loading</button><button id="practice" hidden>Practice</button></div></footer>
+</main></body></html>

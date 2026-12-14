@@ -1,0 +1,37 @@
+.doors{display:flex;gap:10px;margin-top:20px;border-top:1px solid;padding-top:12px}
+.doors a{color:#201c19;flex:1 0 auto;display:flex;align-items:center;gap:8px;font:800 clamp(14px,1.2vw,18px)/1.1 "DM Sans",sans-serif;text-decoration:none;min-height:46px}
+.doors a:hover,.doors a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.doors svg{width:clamp(45px,4.5vw,69px)}
+.picks,.dub{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 3%;background:#203839;color:#fff1cd;font:800 clamp(12px,3.2vw,17px)/1.25 "DM Sans",sans-serif}
+.picks a,.dub{display:flex;align-items:center;min-height:46px;color:#fff1cd;text-decoration:none;text-align:center}
+.picks a:first-child,.dub b{color:#ffd053}
+.picks a:hover,.dub:hover{text-decoration:underline}
+.dub{margin:12px 0;background:repeating-linear-gradient(125deg,#fff1 0 1px,transparent 1px 9px),#263839}
+.dub b{font:900 clamp(20px,5vw,28px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.print-site a.dub span{color:#fff1cd;border-bottom:1px solid}
+.print-site a.dub:hover span{color:white}
+.print-site a.dub{padding-inline:16px}
+.print-site .picks a{color:#fff1cd}
+.print-site .picks a:first-child{color:#ffda70}
+@media(max-width:400px){.picks{font-size:12.5px}}
+@media(max-width:369px){header:has(.jump-home){gap:3px!important;padding-inline:4px!important}header:has(.jump-home) .jump-home{margin-right:3px}header:has(.jump-home)>div button{font-size:10px!important;padding-inline:5px!important}}
+#explore{scroll-margin-top:92px}
+header .jump-home{display:inline-flex;align-items:center;min-height:44px;color:#ffdc86!important;margin:0 9px 0 0;padding:0!important}
+header:has(.jump-home)>a{font:800 14px/1.1 system-ui!important;text-transform:none!important}
+header:has(.jump-home)>a:before{display:none!important}
+header:has(.jump-home)>div{margin-left:auto}
+.atlas-skip{display:flex;justify-content:space-between;align-items:center;padding:0 4%;color:#fff4db;background:#15393a;font:800 14px Desk,system-ui}
+.atlas-skip a{color:inherit;display:flex;align-items:center;min-height:44px;text-underline-offset:3px}
+body:not(.pan-mode) #scene :is(#waters,#camera,#detail,#content){touch-action:pan-y pinch-zoom!important;overscroll-behavior:auto!important}
+#places{scroll-margin-top:12px}
+@media(max-width:800px){
+body.with-story #scene #detail{height:auto!important;max-height:none!important;overflow:visible;position:relative;inset:auto}
+body.with-story #scene #detail #content{position:relative;height:auto!important;max-height:none!important;overflow:visible!important}
+.doors{margin-top:13px;padding-top:8px}
+.doors a{gap:5px;font-size:clamp(12px,3.5vw,16px)}
+.doors svg{width:clamp(32px,11vw,50px)}
+.home-hero .hero-description{font-size:16px;line-height:1.35}
+.home-hero .actions{gap:14px}
+.home-hero .actions a{font-size:clamp(12px,3.4vw,15px);padding-inline:4px}
+.home-hero .actions a.button{padding-inline:14px}
+}

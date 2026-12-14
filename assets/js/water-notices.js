@@ -1,9 +1,24 @@
 (() => {
   'use strict';
 
-  const reviewDate = '2026-12-12';
+  const reviewDate = '2026-12-14';
   const directory = 'https://www.nwcjamaica.com/advisories.php';
   const notices = [
+    {
+      place:'Windsor Forest', parish:'Portland', date:'2026-12-14', time:'9:12 am',
+      areas:['Windsor Forest','Commodore','Hartford','Fair Prospect','sections of Black Rock','sections of Long Bay'],
+      vicinity:'NWC also included nearby areas.',
+      reason:'NWC reported a JPS power supply problem at the Windsor Forest facility.',
+      timing:'The facility needs power to restart. No restoration time was given.',
+      file:'4-20261214-NWC AWAITING JPSCO TO CORRECT A POWER SUPPLY ISSUE IN PORTLAND.pdf'
+    },
+    {
+      place:'Charles Town', parish:'St. Ann', date:'2026-12-13', time:'4:12 pm',
+      areas:['Charles Town','Windsor Heights'],
+      reason:'NWC reported a mechanical problem at the Charles Town facility in St. Ann.',
+      timing:'Assessment pending at publication. No restoration time was given.',
+      file:'4-20261213-NWC WORKING TO RESOLVE MECHANICAL ISSUE AT THE CHARLES TOWN FACILITY, ST. ANN.pdf'
+    },
     {
       place: 'Long Hill', parish: 'St. Elizabeth', date: '2026-12-11', time: '4:12 pm',
       areas: ['Junction', 'Comma Pen', 'Nain', 'Gazeland', 'Cheapside', 'Exton', 'Bull Savannah'],

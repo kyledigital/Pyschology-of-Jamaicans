@@ -52,3 +52,10 @@ body:has(#arcade-nav){padding-inline:env(safe-area-inset-left,0px) env(safe-area
  #arcade-nav .an-home{font-size:16px}
  #arcade-nav .an-leave{margin:0;gap:8px}
 }
+
+#arcade-nav .jump-home{min-width:44px;color:#ffce65}
+.mast #arcade-nav a.jump-home{display:inline-flex!important;color:#fff4cc;font:800 13px/1 ANInk,sans-serif}
+@media(max-width:420px){.mast #arcade-nav:has(.jump-home){gap:5px}.mast #arcade-nav:has(.jump-home) .an-motion{font-size:10px;min-width:60px;gap:3px}}
+@media(max-width:360px){.mast #arcade-nav:has(.jump-home) .an-motion{min-width:42px;font-size:0}.mast #arcade-nav:has(.jump-home) .an-motion:before{display:none}.mast #arcade-nav:has(.jump-home) .an-motion:after{content:"Motion";font-size:10px}.mast #arcade-nav:has(.jump-home) .an-motion[aria-pressed=true]:after{color:#8df0be}}
+#arcade-nav:has(.jump-home) .an-home{margin-right:auto}
+@media(max-width:560px){#arcade-nav:has(.jump-home){gap:8px;font-size:12px}#arcade-nav:has(.jump-home) .an-home svg{display:none}#arcade-nav:has(.jump-home) .an-home i{display:inline}}

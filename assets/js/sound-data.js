@@ -1,20 +1,20 @@
-// Static editorial snapshot from both Jamaica artist pages, captured 12 December.
+// Static editorial snapshot from both Jamaica artist pages, captured 14 December.
 // Retain publisher ranks and totals. No derived totals from rounded line items.
 window.soundEdition = {
- date:'12 December 2026',iso:'2026-12-12',
+ date:'14 December 2026',iso:'2026-12-14',
  source:'https://chingboss.com/charts/jamaica/artists/full/',
  // [name, points, publisher movement, artwork, Spotify artist, official YouTube video, listening pick, evidence for dancehall connection]
  artists:[
- ['Masicka',202,0,'masicka','2Gzy8TYJ5xrEMDyUjZuDsK','_zZaC5hcHRo','1 Psalm · with Damian Marley','https://music.apple.com/fj/artist/masicka/378932635'],
- ['Malie Donn',72,0,'malie','0sP79Bq6zJj6EskteStNBW','XsGS0d2xLXA','Van Cleef','https://music.apple.com/us/album/the-golden-child/6795134980'],
- ['Skippa',62,0,'skippa','5EWUPUksGg8Gslp0xz7zbv','ERKJg6uvHtM','Detox','https://music.apple.com/us/album/glocks-and-chips-single/6789717200'],
+ ['Masicka',166,0,'masicka','2Gzy8TYJ5xrEMDyUjZuDsK','_zZaC5hcHRo','1 Psalm · with Damian Marley','https://music.apple.com/fj/artist/masicka/378932635'],
+ ['Malie Donn',73,0,'malie','0sP79Bq6zJj6EskteStNBW','XsGS0d2xLXA','Van Cleef','https://music.apple.com/us/album/the-golden-child/6795134980'],
+ ['Skippa',72,0,'skippa','5EWUPUksGg8Gslp0xz7zbv','ERKJg6uvHtM','Detox','https://music.apple.com/us/album/glocks-and-chips-single/6789717200'],
  ['Drake',45,0,'disc','3TVXtAsR1Inumwj472S9r4','uxpDa-c-4Mc','Hotline Bling'],
  ['Merkz',34,0,'tape','29AFti42Z8GdHt7d4WeKTk','Bgmh17_hox0','Moneyfesting · with Countree Hype','https://music.apple.com/us/album/wheelchair-single/1879578231'],
- ['Neil Diamond',29,130,'guitar','7mEIug7XUlQHikrFxjTWes','F8y9dojrjdE','Sweet Caroline · Global Singalong'],
- ['DJ Mac',27,0,'stack','3EC3CDEkhHY70vYFBVasZc','Uxh_TC7dgyc','Siance · with Govana','https://www.jamaicaobserver.com/2026/06/10/dj-mac-ing/'],
- ['Mariah Carey',23,54,'microphone','4iHNK0tOyZPYnBU7nGAgpQ','yXQViqx6GMY','All I Want for Christmas Is You'],
- ['RajahWild',21,2,'rajah','5t36kC15OK6oYHpfb3rDPI','Yx3iBT49o3g','Wild Out','https://www.jamaicaobserver.com/2025/05/09/rajahwild-set-drop-debut-album-rocket-science/'],
- ['Alkaline',19,-2,'alkaline','2LIAgeQ5NZurwixfoG3CWZ','I8NKj3-4PEU','City','https://www.jamaicaobserver.com/2026/03/20/alkalines-new-album-npt-drop-march-21/']
+ ['Mariah Carey',22,0,'microphone','4iHNK0tOyZPYnBU7nGAgpQ','yXQViqx6GMY','All I Want for Christmas Is You'],
+ ['DJ Mac',22,0,'stack','3EC3CDEkhHY70vYFBVasZc','Uxh_TC7dgyc','Siance · with Govana','https://www.jamaicaobserver.com/2026/06/10/dj-mac-ing/'],
+ ['Skillibeng',20,0,'keys','5FkUhnHQ0KC63549LHHtst','rMWdX1_cEXg','Crocodile Teeth','https://music.apple.com/qa/artist/skillibeng/1556781893'],
+ ['RajahWild',19,1,'rajah','5t36kC15OK6oYHpfb3rDPI','Yx3iBT49o3g','Wild Out','https://www.jamaicaobserver.com/2025/05/09/rajahwild-set-drop-debut-album-rocket-science/'],
+ ['Luther Vandross',18,-1,'disc','19y5MFBH7gohEdGwKM7QsP','pNj9bXKGOiI','Never Too Much']
  ],
  // Milestones. The years refer to the event described, sometimes after a record was released.
  eras:[

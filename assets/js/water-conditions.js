@@ -12,11 +12,11 @@
   };
   const snapshot = {
     mona: {
-      date: '2026-12-12', percent: 71.5, stored: 577.7, capacity: 808.5,
+      date: '2026-12-14', percent: 71.4, stored: 577.4, capacity: 808.5,
       previous: { date: '2026-12-03', percent: 71.2, stored: 575.9, capacity: 808.5 }
     },
     hermitage: {
-      date: '2026-12-12', percent: 75.4, stored: 296.8, capacity: 393.5,
+      date: '2026-12-14', percent: 73.8, stored: 290.3, capacity: 393.5,
       previous: { date: '2026-12-03', percent: 82.4, stored: 324.1, capacity: 393.5 }
     },
     rainfall: {
@@ -220,7 +220,7 @@
     const comparison = 'We compare dated volumes at the same reservoir when its capacity matches in both reports. The change covers the whole interval between readings.';
     const scale = volumeComparison(data, today);
     root.replaceChildren(controls, profiles, caption, ...(scale ? [scale] : []), method(
-      'NWC reports stored water for two sources serving Kingston and St Andrew. Household water use and hours of supply need separate measures. ' +
+      'NWC dated this reading 14 Dec 2026. No separate publication timestamp is shown. NWC reports stored water for two sources serving Kingston and St Andrew. Household water use and hours of supply need separate measures. ' +
       comparison + ' We flag a reading older than NWC’s stated weekly cycle.',
       [['NWC storage readings', sources.levels], ['NWC’s 3 December figures', sources.previous]]));
   }
@@ -255,7 +255,7 @@
       obs.append(el('p', 'wc-meta', rain.station + ' airport, Kingston · ' + monthYear.format(dateValue(rain.end))),
         rainBars(rain), el('p', 'wc-observation-note', 'One coastal station. Rain in the hills that feed the reservoirs can differ.'));
       if (observedDate(rain.missingMonth, today) && rain.missingMonth > rain.end) {
-        obs.append(el('p', 'wc-meta', monthYear.format(dateValue(rain.missingMonth)) + ' total missing from the station table at the 12 December check.'));
+        obs.append(el('p', 'wc-meta', monthYear.format(dateValue(rain.missingMonth)) + ' total missing from the station table at the 14 December check.'));
       }
     } else obs.append(el('p', 'wc-unavailable', 'No verified station comparison.'));
     const fc = data.outlook;

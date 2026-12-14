@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jamaica Bobsled · Island Arcade</title>
+<meta name="theme-color" content="#061c27">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/ice/game.css">
+<script src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/offline.js"></script>
+<script type="module" src="/assets/ice/game.js"></script>
+</head>
+<body>
+<nav id="arcade-nav" aria-label="Game navigation"></nav>
+<main id="stage" data-phase="ready">
+<canvas id="world" aria-label="Two-person Jamaican sled on a fictional mountain ice track"></canvas>
+<header id="poster"><small>Island Arcade &nbsp; / &nbsp; Ice racing</small><h1>Jamaica<br><em>Bobsled</em></h1></header>
+<section id="intro">
+<div><small id="best">Two riders &nbsp; / &nbsp; One run</small><p>Tap to push. Hold left or right to follow the teal line. Wall hits cost speed.</p></div>
+<button id="start" disabled>Loading ice…</button>
+</section>
+<section id="race" hidden>
+<div id="strip"><div><small>Run time</small><b id="time">0.00</b></div><div><small>km/h</small><b id="speed">0</b></div><div><small>Wall hits</small><b id="hits">0</b></div><button id="pause">Pause</button></div>
+<progress id="distance" max="1130" value="0" aria-label="Course progress"></progress>
+<div id="note" role="status"></div>
+<div id="pushzone" hidden><small>Tap repeatedly or press Space</small><button id="push">Push</button></div>
+<div id="steer" hidden><button id="left">Left</button><button id="right">Right</button></div>
+</section>
+<section id="over" hidden><div><small id="label"></small><h2 id="result"></h2><p id="report"></p><button id="resume">Resume</button><button id="retry">Race again</button><a href="/alive/arcade.html#new">Back to Arcade</a></div></section>
+</main>
+</body></html>

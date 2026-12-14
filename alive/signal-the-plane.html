@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Signal the Plane · Island Arcade</title>
+<meta name="theme-color" content="#071e27">
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/tarmac/game.css">
+<script src="/assets/motion.js"></script><script defer src="/assets/arcade-nav.js"></script><script defer src="/assets/offline.js"></script>
+<script type="module" src="/assets/tarmac/shift.js"></script></head>
+<body><nav id="arcade-nav" aria-label="Arcade navigation"></nav>
+<main data-mode="ready">
+<section id="field" aria-label="Apron at Bay View, a fictional Jamaican airport">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="poster"><small>Island Arcade &nbsp; / &nbsp; Ground crew</small><h1>Signal <i>the</i><br><em>Plane</em></h1></div>
+<div id="fleet" role="group" aria-label="Choose the first arrival"><small>First arrival</small>
+<button aria-pressed="true">Air Jamaica</button><button aria-pressed="false">Twin-prop</button><button aria-pressed="false">Four-jet</button></div>
+<div id="markers" hidden>
+<button id="inbound" class="pin"><span></span></button>
+<button id="a" class="pin"><span></span></button>
+<button id="b" class="pin"><span></span></button>
+</div>
+<div id="reward" role="status"></div>
+<button id="cam" hidden>Gate cam</button>
+</section>
+<div id="hud">
+<strong>Signal the Plane</strong>
+<div id="stats" hidden><div>Shift<b id="time">60s</b></div><div>Points<b id="score">0</b></div><div>Streak<b id="combo">0</b></div><div>Sent<b id="count">0</b></div></div>
+<div class="right"><button id="sound" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button><button id="help">How to play</button></div>
+</div>
+<footer>
+<section id="start"><div><small>Bay View &nbsp; · &nbsp; Jamaica</small><h2>Two gates. One minute.</h2><p id="record">Park each plane, send the crews and clear it on time.</p></div>
+<div class="pair"><button class="gold" id="go" disabled>Opening apron…</button><button id="practice" disabled>Practice</button></div></section>
+<section id="controls" hidden><div class="guide"><b id="focus"></b><span id="hint" role="status"></span></div>
+<div class="tasks">
+<button id="bags"><svg viewBox="0 0 32 32"><path d="M11 9V5h10v4M4 10h24v16H4zM10 10v16m12-16v16M8 26v3m16-3v3"/></svg><b>Baggage</b><small></small></button>
+<button id="fuel"><svg viewBox="0 0 32 32"><path d="M3 28h18m-15 0V4h12v24M6 13h12m0 4h3q2 0 2 3v2a3 3 0 0 0 6 0V11l-6-6m2 4v5h4"/></svg><b>Fuel</b><small></small></button>
+<button id="check"><svg viewBox="0 0 32 32"><path d="M24 3a8 8 0 0 0-10 10L3 24a4 4 0 0 0 5 5l11-11A8 8 0 0 0 29 8l-6 6-5-5z"/></svg><b>Maintenance</b><small></small></button>
+<button class="gold" id="release" hidden>Clear flight</button></div>
+</section>
+</footer>
+<dialog aria-labelledby="heading"><small id="kicker"></small><h2 id="heading"></h2><p id="summary"></p>
+<div id="rules"><ol><li>Tap the arrival, then an empty gate.</li><li>Send each requested crew. Tap the other gate while a job runs. Each crew serves one plane at a time.</li><li>Tap <b>Clear flight</b> before the clock runs out. Three on time earns a streak bonus.</li></ol>
+<p>Late flights lose 10 points every three seconds. After nine seconds late, the plane leaves.</p>
+<details><summary>Keys and credits</summary><p>Space selects the arrival. A or B selects a gate. Use 1, 2, 3 for crews, Enter to clear and Escape to pause.</p><p>Title inspired by Elephant Man’s <a href="https://music.apple.com/us/song/974824497" target="_blank" rel="noopener">Signal De Plane</a>. Original game sounds. The Air Jamaica paint scheme is a fan tribute with an original hummingbird illustration. No airline affiliation. Fictional airport and flight times.</p><p><a href="https://airandspace.si.edu/explore/stories/pan-american-airways-international-commercial-aviation" target="_blank" rel="noopener">Aviation poster archive</a> · CC0 scenery from <a href="https://polyhaven.com/a/umhlanga_sunrise" target="_blank" rel="noopener">Poly Haven</a></p></details></div>
+<div class="pair"><button class="gold" id="resume">Resume</button><button id="quit">End shift</button></div></dialog>
+</main></body></html>

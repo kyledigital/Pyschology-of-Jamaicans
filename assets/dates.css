@@ -1,0 +1,9 @@
+.date-slip{box-sizing:border-box;width:min(100%,1120px);margin:6px auto 12px;border-block:1px dashed currentColor;color:inherit;font:500 15px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.date-slip>summary{font:700 14px/1.25 system-ui,sans-serif;color:inherit;padding:13px 5px;cursor:pointer;text-transform:none;letter-spacing:0;display:block}
+.date-slip>summary:before{content:'+';display:inline-block;margin-right:10px;color:#241d19;background:#ffca49;width:21px;text-align:center;line-height:21px}
+.date-slip[open]>summary:before{content:'−'}
+.date-slip>div{background:#fff4d5;color:#201e1c;padding:4px 16px}
+.date-slip>div p{margin:12px 0;max-width:78ch;font:500 15px/1.45 system-ui,sans-serif}
+.date-slip>div a{color:#194a54;font-weight:800;text-decoration:underline}
+.date-slip:has(+#study-guide[hidden]){display:none}
+@media(max-width:700px){.date-slip{width:95%}}

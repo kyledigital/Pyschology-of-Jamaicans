@@ -66,18 +66,7 @@ function listen(id,spot,video,title,track=false){
 window.soundShelf={showCut:y=>{if(cuts[y])listen('cut-listen',...cuts[y],true)}};
 const digit=n=>String(n).padStart(2,'0');
 $('chart-links').insertAdjacentHTML('beforebegin','<p class="chart-mobile-note" aria-hidden="true" id="mobile-why"></p>');
-const note=[
- '46 entries put Masicka first. Apple Music supplied the largest share of his points.',
- 'Second on 15 entries. Apple Music contributed 46 of his 72 points.',
- '19 entries, four more than the artist at No. 2. Position depends on points.',
- 'Every point shown for Drake came from Apple Music.',
- '12 entries across Apple Music and Deezer. Merkz rounds out the first five.',
- 'The biggest climb in this ten. All 29 points came from Deezer.',
- 'The producer appears on seven entries, with points from Apple Music and Deezer.',
- 'Seven entries. Deezer contributed 20 of the 23 points.',
- 'A two-place rise puts RajahWild inside the first ten on eight entries.',
- 'Six entries on Apple Music keep Alkaline in the first ten after a two-place drop.'
-];
+const note=["36 entries. Apple Music accounts for 124 of his 166 points.", "18 entries. Of his 73 points, 18 come from Deezer.", "20 entries across Apple Music and YouTube. Just one point behind Malie Donn.", "14 entries, with all 45 points on Apple Music.", "11 entries. All 34 points come from Apple Music.", "Six entries. Deezer contributes 17 points.", "Five entries on Apple Music. Level on points with Mariah Carey, listed seventh by the publisher.", "Five entries across three platforms. YouTube contributes 11 points.", "Six entries on Apple Music. Up one place.", "Six entries. All 18 points come from Deezer."];
 let chart=0,era=eras.findIndex(row=>row[0]===2010),filtered=false,style='all';
 const highlights=()=>eras.map((a,i)=>style==='all'||a[3].toLowerCase().includes(style)?i:-1).filter(i=>i>=0);
 const visible=()=>artists.map((a,i)=>filtered&&!a[7]?-1:i).filter(i=>i>=0);
@@ -102,7 +91,7 @@ function showChart(i,update){
  chart=i;
  const [artist,score,move,key,spot,video,t]=artists[i];
  const ids=visible();
- const movement=move===0?'Held position':(move>0?'Up ':'Down ')+Math.abs(move)+' places';
+ const movement=move===0?'Held position':(move>0?'Up ':'Down ')+Math.abs(move)+(Math.abs(move)===1?' place':' places');
  $('chart-img').innerHTML=art(key);
  $('pic-label').textContent=caption(key);
  $('chart-rank').textContent='No. '+digit(i+1);

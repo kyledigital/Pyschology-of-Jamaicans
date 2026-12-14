@@ -45,6 +45,7 @@
   qs('.vol-transcript h1').textContent=page.title;
   articles.forEach((node,n)=>node.hidden=i!==n);
   chooser.selectedIndex=i;
+  qs('.vol-spread').classList.toggle('read-first',i===3);
   if(i===0&&document.activeElement===prev)next.focus({preventScroll:true});
   if(i===3&&document.activeElement===next)prev.focus({preventScroll:true});
   prev.disabled=i===0;next.disabled=i===3;

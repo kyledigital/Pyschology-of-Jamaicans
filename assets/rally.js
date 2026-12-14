@@ -1,7 +1,35 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), stage=$('stage'), road=document.body.dataset.game==='potholes';
-const saveKey='island-'+document.body.dataset.game+'-best-v1', clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lesson=road&&new URLSearchParams(location.search).get('lesson')==='1';
+if(lesson){
+ document.body.classList.add('academy');
+ document.title='Pothole Dash · Learn Academy';
+ $('series').textContent='Learn Academy / Lime Walk';
+ $('title').innerHTML='Pothole <em>Dash</em>';
+ $('summary').innerHTML='Five gaps. Keep your passengers comfortable.<br>Steer early. Only switch when you need to.';
+ $('switch-road').href='potholes.html';$('switch-road').textContent='Full game';
+ $('gauge').previousElementSibling.textContent='Clear';
+ $('target').previousElementSibling.textContent='Smooth';
+ $('remaining').previousElementSibling.textContent='Gaps';
+ $('road-options').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   $('road-options').hidden=true;
+   $('road-answer').hidden=false;
+   $('reason').textContent=(i===1?'Right! ':'It’s the municipal corporation. ')+'The local authority looks after parochial roads. The NWA maintains main roads. Check the road class first.';
+   $('reason').focus();
+ });
+ $('replay').onclick=()=>{$('lesson').hidden=true;$('audio').hidden=false;start()};
+}
+function askRoad(){
+ mode('end');
+ $('audio').hidden=true;
+ $('poster').hidden=$('bottom').hidden=true;
+ $('road-options').hidden=false;$('road-answer').hidden=true;
+ $('ride-score').textContent=s.points+' / 500 points · '+s.perfect+' smooth passes · '+s.combo+' clear';
+ $('lesson').hidden=false;
+ $('road-options').firstElementChild.focus();
+}
+const saveKey=lesson?'academy-dash-v1':'island-'+document.body.dataset.game+'-best-v1', clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const intro=$('summary').innerHTML, series=$('series').textContent, title=$('title').innerHTML;
 const draw=window.makeRallyScene(stage.querySelector('canvas'),road);
 const checkpoints=[ [124,70], [288,90], [392,40], [523,80], [663,60], [775,40] ].map(([z,limit],i)=>({z,limit,gate:i%3===2}));
@@ -30,6 +58,7 @@ function sound(notes,kind='triangle'){
  })
 }
 function makeRows(){
+ if(lesson)return [-1,-1,0,1,0].map((lane,i)=>({z:42+i*36,bad:[-1,0,1].filter(x=>x!==lane),repair:null}));
  let lane=0;
  const r=[];
  for(let i=0;i<26;i++){
@@ -42,13 +71,13 @@ function makeRows(){
  return r
 }
 function reset(){
- s={road,dist:0,clock:0,limit:70,secs:56,cash:500,speed:road?60:55,combo:0,tyres:3,points:0,perfect:0,tickets:0,hit:0,x:0,lane:0,steer:0,brake:false,index:0,flash:0,glow:0,items:road?makeRows():checkpoints,finish:road?52+25*31:775};
+ s={road,shifts:0,changed:-99,lastLane:0,dist:0,clock:0,limit:70,secs:56,cash:500,speed:road?60:55,combo:0,tyres:3,points:0,perfect:0,tickets:0,hit:0,x:0,lane:0,steer:0,brake:false,index:0,flash:0,glow:0,items:road?makeRows():checkpoints,finish:lesson?186:road?52+25*31:775};
 }
 function feedback(msg,time=1.4){text('feedback',msg);s.flash=time}
 function progress(){
  $('progress').firstElementChild.style.transform='scaleX('+clamp(s.dist/s.finish,0,1)+')';
  if(road){
-  text('gauge',s.tyres+'/3');text('target','×'+s.combo);text('money',s.points);text('remaining',s.index+'/26');
+  text('gauge',lesson?s.combo:s.tyres+'/3');text('target',lesson?s.perfect:'×'+s.combo);text('money',s.points);text('remaining',s.index+'/'+s.items.length);
   const row=s.items[s.index];
   if(row){
    const available=[-1,0,1].filter(i=>!row.bad.includes(i)).map(i=>['left','middle','right'][i+1]);
@@ -75,7 +104,7 @@ function report(win){
  $('title').innerHTML=win?(road?'Rims <em>intact!</em>':'Toll <em>paid!</em>'):(road?'Flat <em>tyre!</em>':(s.cash<0?'Broke <em>again!</em>':'Time <em>up!</em>'));
  $('summary').innerHTML=road?s.index+' of 26 stretches · '+s.tyres+' tyres left<br>'+(win?'Your mechanic just cancelled lunch.':'The road has claimed another rim.'):
   s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.perfect+' perfect checks'+(win?' · J$'+Math.floor(s.secs)*10+' time bonus':'')+'<br>'+(win?(s.tickets?'That was an expensive shortcut.':'Clean licence. Keep the change.'):(s.cash<0?'The fines ate your lunch money.':'You could have taken the old road.'));
- sound(win?[392,494,587,784]:[300,210,130]);mode('end');
+ if(lesson){askRoad();return}sound(win?[392,494,587,784]:[300,210,130]);mode('end');
 }
 function step(dt){
  const l=[...presses.values()].includes(0),r=[...presses.values()].includes(1);
@@ -83,19 +112,27 @@ function step(dt){
  if(road){
   const delta=s.lane-s.x;
   s.x+=clamp(delta,-dt*6.5,dt*6.5);s.steer+=(clamp(delta*1.5,-1,1)-s.steer)*Math.min(1,dt*15);
-  s.speed=60+s.index*1.55;
+  s.speed=lesson?54:60+s.index*1.55;
  }else{
   s.secs=Math.max(0,s.secs-dt);
   s.speed=clamp(s.speed+(l?-48:r?34:0)*dt,18,122);
  }
  s.dist+=s.speed/3.6*dt;
  s.hit=Math.max(0,s.hit-dt);s.glow=Math.max(0,s.glow-dt);
- if((s.flash-=dt)<=0)text('feedback',road?'Dodge the holes':'Aim for '+(s.items[s.index].limit-10)+'–'+s.items[s.index].limit);
+ if((s.flash-=dt)<=0)text('feedback',lesson?'Keep it smooth':road?'Dodge the holes':'Aim for '+(s.items[s.index].limit-10)+'–'+s.items[s.index].limit);
  const item=s.items[s.index];
  if(s.dist>=item.z){
   s.index++;
   if(road){
-   if(item.bad.some(x=>Math.abs(s.x-x)<.55)){
+   if(lesson){
+    const clear=!item.bad.some(x=>Math.abs(s.x-x)<.55);
+    const calm=clear&&s.shifts===Math.abs(s.lane-s.lastLane)&&item.z-s.changed>8;
+    if(clear){s.combo++;s.points+=calm?100:50;if(calm)s.perfect++}
+    s.lastLane=s.lane;s.shifts=0;
+    feedback(calm?'Smooth +100':clear?'Clear +50':'Bump · steer early',1.2);
+    if(moving){s.glow=calm?.32:0;s.hit=clear?0:.25}
+    sound(calm?[420,630]:clear?[360]:[108]);
+   }else if(item.bad.some(x=>Math.abs(s.x-x)<.55)){
     s.tyres--; s.combo=0;s.hit=.4;feedback('Brap! Tyre gone',.85);sound([96,60],'sawtooth')
    }else{
     s.combo++;
@@ -148,14 +185,18 @@ function mode(state){
 }
 function start(){
  try{ctx=ctx||new AudioContext();if(ctx.state==='suspended')ctx.resume()}catch{}
- if(s.state!=='pause'){reset();feedback(road?'Keep your tyres':'Aim for 60–70',1.2)}
+ if(s.state!=='pause'){reset();feedback(lesson?'One tap per lane':road?'Keep your tyres':'Aim for 60–70',1.2)}
  last=performance.now();mode('play');sound([330,495])
 }
 function pause(){if(s.state==='play')mode('pause')}
 function down(key,dir){
  if(s.state!=='play'||presses.has(key))return;
  presses.set(key,dir);pad[dir].classList.add('held');
- if(road)s.lane=clamp(s.lane+(dir?1:-1),-1,1);
+ if(road){
+  const lane=clamp(s.lane+(dir?1:-1),-1,1);
+  if(lesson&&lane!==s.lane){s.shifts++;s.changed=s.dist}
+  s.lane=lane;
+ }
 }
 function up(key){
  presses.delete(key);
@@ -164,6 +205,7 @@ function up(key){
 $('go').onclick=start;$('again').onclick=()=>{s.state='ready';start()};$('pause').onclick=pause;
 const codes={ArrowLeft:0,KeyA:0,ArrowRight:1,KeyD:1,...(road?{}:{ArrowDown:0,ArrowUp:1})};
 window.addEventListener('keydown',e=>{
+ if(lesson&&!$('lesson').hidden)return;
  if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('#arcade-nav'))return;
  if(e.code==='Escape'||e.code==='KeyP'){
   if(e.repeat)return;

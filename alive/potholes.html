@@ -16,7 +16,7 @@
 <script defer src="/assets/offline.js"></script>
 <link rel="stylesheet" href="/assets/arcade-touch.css">
 <script defer src="/assets/arcade-touch.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/academy.css"></head>
 <body data-game="potholes">
 <div id="arcade-nav"></div>
 <main id="stage" data-state="ready">
@@ -39,8 +39,16 @@
    <p id="summary">Dodge the holes. Grab the spanners.<br>Three hits and you’re on the rim.</p>
    <div class="buttons"><button id="go">Start engine</button><button id="again" hidden>Restart</button></div>
  </section>
- <div id="bottom">
-   <b id="best"></b><span id="hint">Steer with A and D or tap the sides.</span><a href="/alive/toll.html">Try Toll Patrol</a>
+ <section id="lesson" hidden aria-labelledby="question">
+ <small>Learn Academy &nbsp; / &nbsp; Fictional road</small>
+ <h2 id="question">Who fixes Lime Walk?</h2>
+ <p id="ride-score"></p>
+ <p>Lime Walk is a <strong>parochial road</strong> serving a neighbourhood. Who maintains it?</p>
+ <div id="road-options"><button>National Works Agency</button><button>Municipal corporation</button><button>National Water Commission</button></div>
+ <div id="road-answer" hidden><p id="reason" tabindex="-1"></p><a href="https://nwa.gov.jm/history/">Road guide · National Works Agency</a><button id="replay">Drive again</button></div>
+ <a href="potholes.html">Play the full Rim Rescue</a>
+</section><div id="bottom">
+   <b id="best"></b><span id="hint">Steer with A and D or tap the sides.</span><a href="?lesson=1" id="switch-road">Pothole Dash · Short round</a>
  </div>
  <div id="pad" hidden>
   <button id="left">Left<kbd>A</kbd></button>

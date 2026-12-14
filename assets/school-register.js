@@ -11,7 +11,7 @@ window.studyRegister = {
    entry:['Entry requirements','https://www.mona.uwi.edu/content/entry-requirements'],
    steps:'Check the subjects needed for your chosen major before starting a Mona application.',
    aid:'https://www.mona.uwi.edu/osf/scholarships-bursaries',aidLabel:'Scholarships & bursaries',
-   funding:'The 2026/27 second round has ended. No new window verified.',
+   funding:'The second 2026/27 round closed 30 September 2026. Deadline checked 14 December. No new window verified.',
    prepare:'Match the faculty and year of study to the award. Check the referee affidavit requirements.',
    compare:'University degree pathways in IT, Computer Science and Software Engineering.',
    commute:'Two dated weekday examples serve different gates. Find the gate closest to your class.',

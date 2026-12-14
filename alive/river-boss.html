@@ -1,0 +1,45 @@
+<!doctype html><html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#073c36">
+<title>River Boss · Island Arcade</title>
+<link rel="icon" href="/assets/duo/arcade.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/river/game.css"></head>
+<body data-view="menu">
+<canvas id="scene" aria-label="River Boss, a 3D tour on a bamboo raft"></canvas>
+<div id="shade"></div>
+<header><a id="arcade" href="/alive/arcade.html#new">Island Arcade</a><output id="bill" hidden>J$0</output>
+<div><button id="audio" aria-pressed="true">Sound on</button><button id="pause">Guide</button></div></header>
+<main id="home">
+ <div id="logo"><div class="town"><i></i> GREAT RIVER <b>★</b> JAMAICA <i></i></div>
+ <h1><span>River</span> <em>Boss</em></h1></div>
+ <div id="launch"><button class="main" id="play" disabled>Loading river…</button>
+ <div class="pick">Or play one stop</div>
+ <div id="stops">
+ <button data-start="river"><svg viewBox="0 0 40 32"><path d="M2 19h36l-5 6H7zM11 19V9h17v10M28 9l6-6M2 30q4 2 9-1t9 0t9 0t9 0"/></svg>Raft</button>
+ <button data-start="spa"><svg viewBox="0 0 40 32"><path d="M20 29Q2 30 2 12q17 0 18 17Q40 29 38 12q-16 0-18 17M13 15q1-8 7-13 6 5 7 13M20 17v10"/></svg>Spa</button>
+ <button data-start="shop"><svg viewBox="0 0 40 32"><path d="M7 14c-2 20 28 20 26 0l-4-5H11zM7 14h26M20 13l5-10h7M12 19q1 4 5 5"/></svg>Shop</button>
+ <button data-start="photo"><svg viewBox="0 0 40 32"><path d="M3 9h8l3-5h12l3 5h8v20H3z"/><circle cx="20" cy="18" r="7"/></svg>Photo</button>
+ </div></div>
+</main>
+<section id="game" hidden>
+ <div id="hud"><div id="stage"></div><strong id="title"></strong><div id="meter"><div id="fill"></div><i></i></div></div>
+ <div id="toast" role="status"></div>
+ <div id="guide"></div><div id="brush" hidden></div>
+ <div id="dock"><div id="hint" aria-live="polite"></div><div id="pad"></div></div>
+</section>
+<div id="post" hidden><div id="receipt"><div class="tag" id="caption"></div><h2 id="review"></h2>
+<div id="total"></div><div id="earn"></div><div id="comment"></div><div id="stamp"></div>
+<div class="stack"><button id="next" class="main">Continue</button><button id="save" hidden>Save postcard</button><button id="homeBtn">Main menu</button></div></div></div>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="tag">River Boss · Field guide</div><h2 id="panelTitle">A day on the raft</h2>
+ <div class="stack"><button id="return" class="main">Back</button><button id="reset">End tour</button><button id="motion" aria-pressed="true">Motion on</button></div>
+ <p>Steer for gold stars. Give your guest a limestone foot rub, get the snack orders right and line up a souvenir photo. Play all four for a guest review.</p>
+ <p>Tap, drag or use the buttons. Keyboard players can use A and D to steer, Space for the spa and photo, and 1–3 for snacks. Escape pauses play.</p>
+ <details><summary>The real Great River</summary>
+ <p>At Lethe, bamboo rafting tours can include a limestone foot rub. One operator pairs the ride with a taste of duckunoo, a traditional sweet. Floating shops also sell refreshments like coconut and sugar cane.</p>
+ <p>Our route, characters, tips in Jamaican dollars and ratings are fictional. The spa is an arcade challenge.</p>
+ <a href="https://chukka.com/jamaica/chukka-lethe-village" target="_blank" rel="noopener">CHUKKA at Lethe</a>
+ <a href="https://tourismmontegobay.com/experiences/great-river-bamboo-rafting-limestone-massage-at-lethe-jamaica" target="_blank" rel="noopener">Great River tour description</a>
+ </details>
+</dialog>
+<div id="error" hidden role="alert"></div>
+<script type="module" src="/assets/river/game.js"></script></body></html>
