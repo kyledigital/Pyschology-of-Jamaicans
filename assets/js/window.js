@@ -63,6 +63,7 @@
   ['Play','Road Ready','alive/driving-school.html','jamaican-road','driving school practice game'],
   ['Play','One and Ready','alive/taxi.html','jamaican-road','game probox taxi traffic driving race fleet'],
   ['Play','Toll Patrol','alive/toll.html','roadworks','game police driving'],
+  ['Play','Taíno daily life','yard-time.html?game=village','assets/roots/artwork/village3d.webp','taino jamaica history 3d cassava village pottery'],
   ['Play','Jamaica Bobsled','alive/bobsled.html','assets/ice/tile.jpg','bobsleigh winter race team ice sport sled arcade game'],
   ['Play','River Boss','alive/river-boss.html','assets/river/cover.jpg','bamboo raft river tour arcade game'],
   ['Play','Signal the Plane','alive/signal-the-plane.html','assets/tarmac/tile.jpg','3d airport planes flight tarmac ground crew gates shift game'],

@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v49-island-ice';
+const version = 'patty-dash-v57-village';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = ['/alive/bobsled.html','/assets/ice/game.js','/assets/ice/track.js','/assets/ice/game.css','/assets/ice/tile.jpg','/alive/river-boss.html',...['banks.js','cover.jpg','crew.js','effects.js','game.css','game.js','spa.js','stops.js','water.js','world.js'].map(n=>'/assets/river/'+n),'/alive/signal-the-plane.html',...['tile.jpg','apron.js','fleet.js','shift.js','game.css'].map(n=>'/assets/tarmac/'+n),'/assets/jelly3d/asphalt.webp','/assets/jelly3d/bark.webp','/assets/jelly3d/boards.webp','/assets/jelly3d/brow.webp','/assets/jelly3d/coast.webp','/assets/jelly3d/curl0.webp','/assets/jelly3d/curl1.webp','/assets/jelly3d/fabric0.webp','/assets/jelly3d/fabric1.webp','/assets/jelly3d/fold0.webp','/assets/jelly3d/fold1.webp','/assets/jelly3d/gravel.webp','/assets/jelly3d/iris.webp','/assets/jelly3d/lash.webp','/assets/jelly3d/leaves.webp','/assets/jelly3d/skin0.webp','/assets/jelly3d/skin1.webp','/assets/jelly3d/timber.webp','/assets/jelly3d/visitor0.bin','/assets/jelly3d/visitor0.json','/assets/jelly3d/visitor1.bin','/assets/jelly3d/visitor1.json','/alive/jelly-king.html','/assets/jelly3d/stand.jpg',...['scene','produce','game','visitors'].map(n=>'/assets/jelly3d/'+n+'.js'),'/assets/jelly3d/game.css','/assets/doors.css','/assets/academy.css',...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
@@ -25,6 +25,40 @@ const files = ['/alive/bobsled.html','/assets/ice/game.js','/assets/ice/track.js
  ...['compact.css','horizon.js','greenery.js','kit.js','motors.js','people.js','road.js','scene.js','shops.js','showroom.js','traffic.js','view.js','vendor/three.module.js','vendor/three.core.js'].map(name=>'/assets/probox3d/'+name),
  '/assets/motion.js','/assets/arcade-nav.js','/assets/arcade-nav.css','/assets/arcade-touch.js','/assets/arcade-touch.css','/assets/offline.js',
  '/assets/fonts/dm-sans-latin-wght-normal.woff2','/assets/fonts/barlow-condensed-latin-900-normal.woff2'];
+const villagePack = [
+ "/yard-time.html",
+ "/village-notes.html",
+ "/assets/js/window.js",
+ "/assets/css/window.css",
+ "/assets/css/print.css",
+ "/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+ "/assets/fonts/barlow-condensed-latin-800-normal.woff2",
+ "/assets/fonts/barlow-condensed-latin-700-normal.woff2",
+ "/assets/roots/artwork/cook.webp",
+ "/assets/roots/artwork/garden.webp",
+ "/assets/roots/artwork/griddle.webp",
+ "/assets/roots/artwork/hammock.webp",
+ "/assets/roots/artwork/mound.webp",
+ "/assets/roots/artwork/pot.webp",
+ "/assets/roots/artwork/rest.webp",
+ "/assets/roots/artwork/river.webp",
+ "/assets/roots/artwork/village3d.webp",
+ "/assets/roots/edition.css",
+ "/assets/roots/games.css",
+ "/assets/roots/games.js",
+ "/assets/roots/grove.js",
+ "/assets/roots/hamlet.js",
+ "/assets/roots/marbles.svg",
+ "/assets/roots/records.js",
+ "/assets/roots/stamp.js",
+ "/assets/roots/stories.js",
+ "/assets/roots/village.css",
+ "/assets/roots/village.js",
+ "/assets/roots/walker.bin",
+ "/assets/roots/walker.js",
+ "/assets/roots/walker.json"
+];
+for(const file of villagePack)if(!files.includes(file))files.push(file);
 // Keep the illustrated pack optional. Save the whole game on a quiz visit
 // so a random hand never depends on a partial set of cached cards.
 const quiz=[
