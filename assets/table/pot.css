@@ -1,0 +1,101 @@
+/* A recipe printed on a gingham tablecloth. */
+.sunday{--ox:#6e201d;--sea:#12473f;--ink:#1f201c;--light:#fff0cf;--gold:#ffcc53}
+#kitchen{max-width:74rem;padding-bottom:2rem}
+#kitchen [hidden]{display:none}
+#kitchen :where(h1,h2,p,ol,ul,figure){margin:0;padding:0}
+#kitchen :where(a,button,summary){font:760 1rem/1.24 var(--print-body);color:inherit;cursor:pointer;min-height:46px;text-underline-offset:4px;touch-action:manipulation}
+#kitchen a{display:inline-flex;align-items:center}
+#kitchen button{border:0;background:none}
+#kitchen .menu{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.45rem 0;gap:0 1.4rem}
+#kitchen .menu>*:first-child{margin-right:auto}
+#kitchen .menu a:first-child{font:650 .77rem/1.3 var(--print-mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.pot-story{
+ display:grid;grid-template-columns:46% 1fr;align-items:center;position:relative;isolation:isolate;
+ color:var(--light);background:var(--print-grain) 0 0/4px 4px,#67221e;
+ border:1.5px solid var(--ink)
+}
+.pot-story:before{
+ content:'';position:absolute;z-index:-1;inset:0 54% 0 0;
+ background:repeating-linear-gradient(90deg,#9225167a 0 21px,transparent 21px 42px),repeating-linear-gradient(0deg,#9225167a 0 21px,transparent 21px 42px),#ffe3b6;
+ border-right:1.5px solid var(--ink)
+}
+#kitchen .pot-story figure{align-self:center;width:min(84%,465px);margin:clamp(1.65rem,3.4vw,3.25rem) auto;transform:rotate(-3deg);padding:10px 10px 0;background:#fff4d4;color:#241b18;box-shadow:1px 2px 1px #1d0b0a77,1px 9px 1.7rem #1d0b0a55}
+#pot-picture{width:100%;height:auto;display:block;aspect-ratio:414/386;object-fit:cover}
+#kitchen figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding:.75rem .25rem;color:var(--ox);font:700 clamp(.71rem,1.15vw,1rem)/1.1 var(--print-mono);text-transform:uppercase}
+.pot-story section{padding:clamp(1.25rem,3.5vw,3rem);align-self:center}
+.k-label{font:600 clamp(.76rem,1.23vw,.91rem)/1.25 var(--print-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ox)}
+.pot-story .k-label{color:#ffda82}
+#kitchen :is(h1,#cook-title,#story-title){font:900 clamp(3.8rem,7.4vw,6.75rem)/.98 var(--print-display);letter-spacing:-.037em;text-transform:uppercase;margin:.5rem 0}
+#kitchen :is(h1,h2) em{font:italic 400 1.02em/.9 var(--print-serif);letter-spacing:-.037em;text-transform:none}
+#kitchen h1 em{color:#ffdb8b}
+#practice{border-top:1px dashed #ffdc958c;padding-top:1.2rem;margin-top:1.65rem}
+#practice h2{font:770 clamp(1.4rem,2.32vw,2.11rem)/1.12 var(--print-body);letter-spacing:-.03em;margin:.49rem 0 1rem;text-wrap:pretty}
+#practice h2:focus{outline:0}
+#practice-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.58rem 1rem}
+#practice-foot button.pot-pick,#practice-foot .pot-action{display:flex;justify-content:start;text-align:left;align-items:center;text-decoration:none;gap:.88rem;background:var(--light);color:var(--ink);width:100%;font-size:clamp(1.01rem,1.6vw,1.22rem);min-height:54px;padding:.73rem .94rem}
+#practice-foot button.pot-pick b{display:grid;place-items:center;color:var(--ox);font:850 1.4rem/1 var(--print-display);width:1.15em}
+#kitchen .pot-story :focus-visible{outline:3px solid var(--gold)}
+#practice-foot button.pot-pick:hover,#practice-foot .pot-action{background:var(--gold)}
+#kitchen #pot-question:focus{outline:none}
+#kitchen .pot-link{text-decoration:underline;font-size:.94rem;padding:0}
+#practice-foot .pot-answer{width:100%;line-height:1.45;font-size:clamp(1.04rem,1.4vw,1.18rem)}
+#recipe,#stories{padding:clamp(2rem,4vw,3.3rem) 0 0;margin-bottom:1rem}
+.recipe-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+#kitchen :is(#cook-title,#story-title){font-size:clamp(3rem,6.2vw,5rem);color:var(--ink)}
+#kitchen :is(#cook-title,#story-title) em{color:var(--ox)}
+#servings{display:flex;border:2px solid var(--sea)}
+#servings button{padding:0 .92rem;display:grid;place-items:center;color:var(--sea);min-width:52px;min-height:52px;font:850 1.6rem/1 var(--print-display)}
+#servings button+button{border-left:1px solid var(--sea)}
+#servings [aria-pressed=true]{color:#fffce8;background:var(--sea)}
+#portion-note{color:#564836;font-size:1rem;line-height:1.45}
+#kitchen .prep{display:grid;grid-template-columns:40% 1fr;gap:5%;margin:1.4rem 0 1.1rem;padding:1.2rem 0;border-block:1.6px solid var(--ink)}
+.still-life{display:flex;margin-bottom:.86rem}
+.still-life img{width:25%;height:auto;object-fit:cover;aspect-ratio:1/1}
+#ingredients{list-style:none}
+#ingredients li{display:flex;justify-content:space-between;gap:1.1rem;padding:.76rem 0;border-bottom:1px dotted #745a3d;font-size:clamp(.92rem,1.35vw,1.05rem);line-height:1.22}
+#ingredients b{align-self:center;white-space:nowrap}
+#kitchen .steps{counter-reset:steplist;list-style:none;display:grid;gap:.9rem}
+.steps li{padding-left:2.75rem;position:relative;font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.5}
+.steps li:before{counter-increment:steplist;content:counter(steplist,decimal-leading-zero);font:900 1.6rem/1 var(--print-display);position:absolute;left:0;color:var(--ox)}
+#kitchen .fridge{line-height:1.46;font-size:.95rem;background-color:#eddeba;padding:1rem;margin-top:1.1rem}
+#kitchen .fridge a{display:inline;font-size:inherit}
+#kitchen #print-meal{background:var(--sea);color:var(--light);padding:.77rem 1rem}
+#stories{border-top:2px solid;margin-top:1.2rem;margin-bottom:2.2rem;padding-bottom:1.4rem}
+#stories details{padding:.5rem 0;border-bottom:1px solid}
+#kitchen summary{font-size:clamp(1.14rem,1.9vw,1.45rem);line-height:1.27;padding:.62rem 0}
+#stories summary::marker{color:var(--ox)}
+#stories details p{max-width:64ch;padding-bottom:.6rem;font-size:1.05rem;line-height:1.56}
+#stories details a{font-size:.92rem;color:var(--sea);margin-right:1.1em}
+@media(max-width:780px){
+ #kitchen{width:min(94%,36rem)}
+ #kitchen .menu{gap:0 .79rem}
+ #kitchen .menu a{font-size:.9rem}
+ #kitchen .menu a:first-child{font-size:.72rem}
+ .pot-story{grid-template-columns:1fr}
+ .pot-story:before{inset:0 0 auto;height:clamp(157px,27svh,247px);border-right:none;border-bottom:2px solid #1e1916}
+ #kitchen .pot-story figure{position:relative;display:flex;flex-direction:column;height:clamp(157px,27svh,247px);width:100%;margin:0;transform:none;box-shadow:none;background:transparent;padding:0;justify-content:center;align-items:center}
+ #kitchen #pot-picture{height:84%;width:auto;max-width:85%;border:5px solid #ffefd6;box-shadow:1px 5px 15px #2618178c;transform:rotate(-3deg)}
+ #kitchen figcaption{display:block;background:#191c1b;color:#fff4d4;padding:6px 9px;font-size:.66rem;position:absolute;bottom:0;left:0}
+ #kitchen figcaption span{color:var(--gold)}
+ #kitchen :is(h1,#cook-title,#story-title){font-size:clamp(3.15rem,13vw,4rem)}
+ .pot-story section{padding:1.25rem .98rem .4rem}
+ #practice{margin-top:1rem;padding-top:.8rem}
+ #practice h2{font-size:clamp(1.18rem,5.54vw,1.44rem)}
+ #practice-foot button.pot-pick,#practice-foot .pot-action{min-height:50px}
+ .k-label{font-size:.74rem}
+ .recipe-head{gap:.5rem;margin-bottom:1rem}
+ #kitchen .prep{grid-template-columns:1fr;gap:1.64rem}
+ #stories details p{font-size:1rem}
+}
+@media(max-width:360px){#kitchen .menu a:first-child{font-size:.67rem}#kitchen .menu a{font-size:.83rem}#kitchen .menu{gap:0 .6rem}}
+@media print{
+ .print-masthead,.iw-up,.iw-tools,.menu,#stories,.pot-story,#servings,.still-life,#kitchen .menu,#kitchen #servings{display:none!important}
+ body.print-site{background:white}
+ #kitchen{width:100%;max-width:none}
+ #recipe{padding:0}
+ #kitchen #cook-title{font-size:30pt}
+ #kitchen .prep{grid-template-columns:36% 1fr;gap:4%}
+ #kitchen :is(#ingredients li,.steps li,.fridge){font-size:10pt}
+ #kitchen .fridge a{display:none}
+ #kitchen #recipe:after{content:"The Psychology of Jamaicans  /  Adapted from Grace Foods • Storage guidance from the UK Food Standards Agency";font:9pt/1.2 var(--print-mono)}
+}

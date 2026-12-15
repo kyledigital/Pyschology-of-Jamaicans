@@ -1,29 +1,61 @@
-window.ROOTS = {
-  "sources": {
-    "fragment": [
-      "Smithsonian NMAI · Griddle fragment 23/8780",
-      "https://americanindian.si.edu/collections-search/object/NMAI_254295"
-    ],
-    "village": [
-      "Jamaica National Heritage Trust · Taíno life",
-      "https://www.jnht.gov.jm/history_pre_columbian.php"
-    ],
-    "cotton": [
-      "JIS · Remembering the Taínos",
-      "https://jis.gov.jm/remembering-the-tainos/"
-    ],
-    "food": [
-      "Jamaica 55 · Culinary heritage",
-      "https://jamaica55.gov.jm/culinary/culinary-heritage/"
-    ],
-    "identity": [
-      "Smithsonian · Taíno identity today",
-      "https://americanindian.si.edu/explore/exhibitions/item?id=966"
-    ],
-    "coast": [
-      "Latin American Antiquity · Excavations at Maima",
-      "https://www.cambridge.org/core/journals/latin-american-antiquity/article/jamaican-taino-settlement-configuration-at-the-time-of-christopher-columbus/AE417F7D917635FF7DDD99E18828F2FC"
-    ]
-  },
-  "checked": "15 Dec 2026"
-};
+// Editorial records. Places are anchors on the illustrated sheets, never surveyed routes.
+window.ROOTS = (() => {
+ const sources = {
+  fragment:['Smithsonian NMAI · Griddle fragment 23/8780','https://americanindian.si.edu/collections-search/object/NMAI_254295'],
+  village:['Jamaica National Heritage Trust · Taíno life','https://www.jnht.gov.jm/history_pre_columbian.php'],
+  cotton:['JIS · Remembering the Taínos','https://jis.gov.jm/remembering-the-tainos/'],
+  food:['Jamaica 55 · Culinary heritage','https://jamaica55.gov.jm/culinary/culinary-heritage/'],
+  identity:['Smithsonian · Taíno identity today','https://americanindian.si.edu/explore/exhibitions/item?id=966'],
+  coast:['Latin American Antiquity · Excavations at Maima','https://www.cambridge.org/core/journals/latin-american-antiquity/article/jamaican-taino-settlement-configuration-at-the-time-of-christopher-columbus/AE417F7D917635FF7DDD99E18828F2FC'],
+  seville:['Jamaica National Heritage Trust · Seville, p. 1 (PDF)','https://www.jnht.com/documents/emancipation-article.pdf#page=1'],
+  kal:['Kalinago Barana Autê · Community experiences','https://kalinagodominica.dm/barana-aute/'],
+  law:['Dominica · 2015 amendment, p. 2 (PDF)','https://dominica.gov.dm/laws/2015/Carib%20Reserve%20%28Amendment%29%20Act%2C%202015.pdf#page=2'],
+  port:['International Review of Social History · Kingston, 1770–1815','https://www.cambridge.org/core/journals/international-review-of-social-history/article/slaves-and-slavery-in-kingston-17701815/A7E958558A63A7DC296C3892960B09ED'],
+  voyage:['SlaveVoyages · Transatlantic database','https://www.slavevoyages.org/'],
+  exile:['Parks Canada · Jamaican Maroons in Nova Scotia','https://parks.canada.ca/lhn-nhs/ns/halifax/culture/histoire-history/marrons-maroons'],
+  cane:['NYPL · Historical print of cane cutting in Jamaica','https://old-digitalcollections.nypl.org/items/510d47da-7461-a3d9-e040-e00a18064a99'],
+  sam:['Jamaica Information Service · Samuel Sharpe','https://jis.gov.jm/heroes/samuel-sharpe/'],
+  strike:['National Library of Jamaica · The strike','https://www.nlj.gov.jm/labourday/samsharpe.html'],
+  freedom:['JIS · Emancipation','https://jis.gov.jm/information/emancipation-stalwarts/'],
+  india:['JIS · Indian Arrival Day','https://jis.gov.jm/india-hails-jamaica-for-honouring-diaspora-contribution/'],
+  ship:['The National Archives UK · Windrush passengers','https://www.nationalarchives.gov.uk/education/resources/the-empire-windrush/empire-windrush-caribbean-migration/'],
+  sound:['Notting Hill Carnival · Sound systems','https://nhcarnival.org/sound-systems'],
+  horn:['UNESCO · Maroon heritage of Moore Town','https://ich.unesco.org/en/lists?RL=00053'],
+  study:['TRAMIL · Jamaican ethnomedicinal survey (2015)','https://pubmed.ncbi.nlm.nih.gov/25929450/'],
+  tea:['UWI Mona · West Indian Medical Journal (2014), p. 27 (PDF)','https://www.mona.uwi.edu/fms/wimj/system/files/article_pdfs/hoo_fung_et_al-cadmium_in_bush_teas.pdf#page=2'],
+  who:['WHO · Evidence and safety in traditional medicine','https://www.who.int/news-room/questions-and-answers/item/traditional-medicine'],
+  grass:['Kew · Lemon grass','https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A396896-1/general-information'],
+  marble:['Jamaica Gleaner · Memories of play at break','https://mobile.jamaicagleaner.com/20090103/ent/ent3.php'],
+  ring:['Jamrock Museum · Jamaican games','https://www.jamrockmuseum.com/heritage/games-of-jamaica-from-street-corners-to-national-pride/'],
+  cinema:['BFI · The Harder They Come (1972)','https://www.bfi.org.uk/film/f1aa1035-2202-5bda-8e24-6a25934bf33e/the-harder-they-come'],
+  threads:['Threads of Us · Cast and filmmakers','https://www.threadsofusfilm.com/'],
+  film:['Jamaica Star · Kingston screenings (2026)','https://jamaica-star.com/article/entertainment/20261202/award-winning-film-threads-us-set-homecoming']
+ };
+ // id, time, short label, map region, places, heading, story, limits, citations, related
+ const timeline=[
+ ['white-marl','800–1500 CE','White Marl','sea',['White Marl'],'A meal leaves a trace','Archaeologists can learn about meals from what people left behind. A piece of a griddle from White Marl, St Catherine, survives in a museum collection. Taíno cooks baked cassava bread on griddles.','The museum gives a broad date range. The fragment alone cannot tell us which meal someone cooked.',['fragment','food','identity'],['#objects','Inspect the griddle']],
+ ['shore','1494','First encounter','sea',['North coast'],'People were here','In May 1494, on his second Atlantic voyage, Christopher Columbus reached Jamaica’s north coast. Taíno families already lived here, growing food, fishing and making pottery.','The pin marks a region. Accounts differ about the precise landing point.',['coast','village'],['yard-time.html?game=sail','Sail towards the coast']],
+ ['maima','1503–04','Maima','sea',['Maima'],'When the ships failed','Two of Columbus’s ships could no longer sail. While his crew waited for rescue near St Ann’s Bay, people in the nearby Taíno village of Maima supplied them with food.','Archaeologists have studied the village alongside written accounts from the Spanish expedition.',['coast'],['yard-time.html?game=village','Explore daily life']],
+ ['seville','1509','Sevilla la Nueva','sea',['Seville'],'A colony beside a village','Spanish settlers founded Sevilla la Nueva near Maima. Forced labour and disease devastated Taíno communities. In 1513 the Spanish crown allowed the Esquivel family to bring enslaved Africans here.','Colonial records describe population loss. Across the Caribbean, people still affirm Taíno identity.',['seville','identity','coast'],['heritage.html#roots','See more family histories']],
+ ['kingston','1770–1808','Kingston','ocean',['Bight of Biafra','Kingston'],'A port in the slave trade','Slave traders forced captive Africans across the Atlantic to Kingston. The Bight of Biafra was one of several regions people were taken from. Some people who landed here were sold on to other colonies.','This line connects one region with the port. It cannot tell us a person’s hometown or the course of a particular ship.',['port','voyage'],['#case-horn','Explore the abeng']],
+ ['exile','1796–1800','Maroon exile','ocean',['Trelawny Town','Nova Scotia','Sierra Leone'],'Exile across an ocean','In 1796 British authorities forcibly removed more than 500 Maroons from Trelawny Town to Nova Scotia. They petitioned to leave. In 1800 most moved to Sierra Leone.','This was the exile of a free community after the Second Maroon War. A small group remained in Nova Scotia.',['exile'],['culture.html#moore','Meet a different Maroon community']],
+ ['strike','1831–32','Strike','sea',['St James'],'What if we stop work?','Samuel Sharpe, an enslaved Baptist leader, helped organise a refusal to work after Christmas. The strike grew into a rebellion. Colonial authorities executed Sharpe in 1832.','The uprising helped build pressure for abolition. Full emancipation in Jamaica came on 1 August 1838.',['sam','strike','freedom'],['yard-time.html?game=cane','Read a field worker’s story']],
+ ['arrival','1845','Indenture','sea',['Old Harbour Bay'],'A landing in St Catherine','On 10 May 1845 the first group of indentured workers from India arrived at Old Harbour Bay. They came to work on sugar estates after emancipation.','Indenture bound people to labour contracts. It had a different legal history from slavery. Only the landing is marked.',['india','freedom'],['heritage.html?parish=st-catherine','Explore the parish census']],
+ ['windrush','1948','Windrush','ocean',['Kingston','Tilbury'],'A ticket to Britain','Passengers boarded the Empire Windrush at Kingston and several other ports. The ship reached Tilbury in England in June 1948. Caribbean people had already been making lives in Britain before this crossing.','The line links two ports. There were other stops, and the people aboard came from many places.',['ship'],['#time-bass','Follow the sound systems']],
+ ['bass','1973','Sound systems','ocean',['Jamaica','London'],'A sound travels','In 1973 London’s Notting Hill Carnival officially brought in sound systems rooted in Jamaican reggae culture. An island way of gathering around music became part of a British street festival.','This is a cultural connection. It does not trace a passenger or a specific set of speakers.',['sound'],['culture.html#year-1973','Hear the 1973 selection']],
+ ['kalinago','Today','Kalinago','sea',['Dominica'],'Bread across the water','At Kalinago Barana Autê in Dominica, Kalinago guides share cassava bread making and canoe building. The bread may feel familiar to Jamaicans. These are distinct living traditions.','Older accounts use “Carib”. In 2015 Dominica renamed the Carib Reserve Act the Kalinago Territory Act. Dominica is a different island from the Dominican Republic.',['kal','law'],['#case-canoe','Inspect a canoe']]
+ ].map(([id,date,label,region,places,title,body,note,refs,next])=>({id,date,label,region,places,title,body,note,refs,next}));
+ const cases=[
+ ['griddle','Griddle','White Marl · St Catherine','What belongs on this flat surface?',['Cassava bread','Stored water','A cotton bed'],0,'Taíno cooks used griddles for cassava bread. A flat surface gives bread room to spread. A deep pot holds water.','The Smithsonian lists a fragment, no. 23/8780, dated 800–1500 CE. The whole form here is imagined.',['fragment','food']],
+ ['pot','Pottery','Jamaica · Taíno households','What could a deep vessel keep for later?',['A message across a valley','Water or grain','A bed above the floor'],1,'Taíno households used pottery for cooking and storage. The high sides here suggest a container rather than a griddle.','This illustration shows one possible shape. No particular excavated pot is shown.',['village']],
+ ['hammock','Hammock','Jamaica · Taíno households','Which crop provided fibre for woven hammocks?',['Cassava','Sweet potato','Cotton'],2,'Taíno weavers turned cotton into hammocks. Cassava and sweet potato were food crops.','A familiar English word, hammock, also traces back to a Taíno word.',['cotton','food']],
+ ['canoe','Canoe','Dominica · Kalinago today','Where can a Kalinago boat builder introduce this craft?',['White Marl, Jamaica','Kalinago Barana Autê, Dominica','Tilbury, England'],1,'Kalinago Barana Autê hosts canoe demonstrations in Dominica. White Marl is the Jamaican site associated with the griddle fragment.','The community also offers a cassava bread experience. The canoe here is symbolic.',['kal']],
+ ['horn','Abeng','Moore Town · Portland','What can an abeng carry across the hills?',['A message','A harvest','A passenger'],0,'In Moore Town’s Maroon tradition the abeng is a side-blown horn for communication across distance.','UNESCO also describes collective landholding and governance. There is no imitation of a community signal here.',['horn']]
+ ].map(([id,label,place,prompt,options,answer,why,note,refs])=>({id,label,place,prompt,options,answer,why,note,refs}));
+ const plants=[
+ ['cerasee','Cerasee','Momordica charantia','What name did your family give it?','A Jamaican bush-tea study lists cerasee under this scientific name. One purpose of writing down both names is to keep a family word alongside the researcher’s record.','The researchers measured cadmium in samples from part of central Jamaica. They did not test whether cerasee cured an illness.',['tea']],
+ ['grass','Fever grass','Cymbopogon citratus','Two names for the same grass','The Jamaican researchers call it fever grass. Kew calls the same species lemon grass and describes its scent. A name can hold a memory of smell or use.','A name that mentions fever is not evidence of a treatment. The Jamaican study examined samples of bush teas.',['tea','grass']],
+ ['ginger','Ginger','Zingiber officinale','Does this belong in the kitchen or the tea cup?','Both. The UWI paper includes ginger among the plants Jamaicans use in bush teas. A household can remember a plant as both a food and part of a care tradition.','A survey records what people say they use. It cannot establish an effective dose or prove safety for an individual.',['tea','study']]
+ ].map(([id,label,latin,title,body,note,refs])=>({id,label,latin,title,body,note,refs}));
+ return {checked:'15 Dec 2026',sources,timeline,cases,plants};
+})();

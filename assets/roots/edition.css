@@ -23,7 +23,7 @@ main summary{font:bold .85rem/1.5 var(--mono);cursor:pointer;padding:.85rem 0}
 .root-bar b{margin-right:auto;color:var(--hot)}
 .root-bar a,.quick a{display:inline-flex;min-height:44px;align-items:center}
 .opener{display:grid;grid-template-columns:55fr 45fr;border:2px solid var(--ink);background:var(--print-grain) 0 0/4px 4px,var(--ochre)}
-.shore{position:relative;display:grid;align-items:end;background:none center/cover;overflow:hidden;border-right:2px solid var(--ink)}
+.shore{position:relative;display:grid;align-items:end;background:url(bay.svg) center/cover;overflow:hidden;border-right:2px solid var(--ink)}
 .shore img{display:block;width:100%;height:auto}
 .edition{position:absolute;bottom:0;left:0;padding:.6rem .85rem;background:var(--ink);color:var(--light)}
 .opening{display:flex;flex-flow:column;justify-content:center;padding:clamp(1.4rem,3.3vw,3.4rem);gap:1.3rem}

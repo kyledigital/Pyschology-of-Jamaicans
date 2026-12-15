@@ -35,7 +35,7 @@
 .games-menu a:last-child img{object-position:50% 27%}
 .games-menu a:is([aria-current],:hover) b{color:var(--hot);text-decoration:underline}
 .games-menu small{font-weight:480}
-.game-art{background:none center/cover}
+.game-art{background:url('bay.svg') center/cover}
 #scene[data-part=cane] .game-art{background:none}
 #scene[data-part=receipt]{background:#c14b28;display:grid;place-items:center}
 .bill{transform:rotate(-5deg);background:var(--light);padding:5% 6%;width:68%;color:var(--ink);font:600 clamp(.78rem,1.6vw,1.36rem)/1.25 var(--mono);box-shadow:10px 15px 0 #3e251a88}
@@ -92,14 +92,14 @@
 #scene button.prop:disabled{opacity:1}
 #scene[data-part=cane][data-light="1"] img{filter:brightness(.91) saturate(.9) sepia(.15);object-position:15% 65%;width:120%;height:120%;left:-18%;top:-5%}
 #scene[data-part=cane][data-light="3"] img{filter:sepia(.34) saturate(1.45) brightness(.9);width:135%;height:135%;left:-2%;top:-35%}
-#scene[data-part=receipt]{background:#91644c none center/cover}
+#scene[data-part=receipt]{background:#91644c url(artwork/bench.webp) center/cover}
 #scene .bill{background:linear-gradient(100deg,#0001,transparent 30% 80%,#5e372715),var(--print-grain) 0 0/3px 4px,#fff6dd;box-shadow:0 2px 2px #28130599,4px 7px 9px #180b02a0,6px 15px 28px #2815056e;font-size:3.3cqw;padding:5% 6%;width:61%;transform:rotate(-7deg);line-height:1.22}
 #scene .bill small{letter-spacing:.2em;font:600 .76em var(--mono);border-bottom:1px dashed;margin-bottom:.42em;padding-bottom:.48em}
 .bill:before,.bill:after{content:'';position:absolute;height:1cqw;width:100%;left:0;background:linear-gradient(45deg,#f8ecd0 50%,transparent 51%) 0 0/1cqw 1cqw;bottom:99.8%}
 .bill:after{transform:rotate(180deg);top:99.8%}
 #scene .bill strong{font-size:1.2em;display:block;transform:rotate(-3deg);margin:0 auto;border:1.5px solid;text-align:center;padding:.13em .08em;color:#80332a}
 #scene .seascape{background:#147c83}
-.seascape:before{content:'';position:absolute;inset:0 0 43%;background:none center 60%/cover}
+.seascape:before{content:'';position:absolute;inset:0 0 43%;background:url(artwork/coast.webp) center 60%/cover}
 #scene .seascape canvas{position:absolute;inset:0;pointer-events:none;touch-action:pan-y;cursor:default}
 .lanes{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-around;padding:1.45% 2%;width:53%;border:1px solid #fff5ce77;background:#061a1ada;border-radius:99px}
 .lanes i{position:relative;width:4.1cqw;aspect-ratio:1;border-radius:100%;display:grid;place-items:center}
