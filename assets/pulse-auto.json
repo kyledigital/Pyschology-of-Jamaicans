@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-15T05:38:22-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 15
+  },
+  {
    "at": "2026-12-14T01:44:39-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -30,6 +39,41 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-15",
+   "source": "https://jamaica-gleaner.com/article/letters/20261215/letter-day-who-watches-over-our-children-when-we-cannot",
+   "topics": [
+    "Children & family"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "https://jamaica-gleaner.com/article/letters/20261215/protecting-children-should-be-priority",
+   "topics": [
+    "Children & family",
+    "Safety & justice"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "https://jamaica-gleaner.com/article/letters/20261215/reggae-girlz-and-local-football-development",
+   "topics": [
+    "Sports",
+    "Arts & culture"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "https://jamaica-gleaner.com/article/letters/20261215/holiday-give-every-family-way-back-school",
+   "topics": [
+    "Schools & training",
+    "Children & family"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-14",
    "source": "https://jamaica-gleaner.com/article/letters/20261214/letter-day-who-owns-road-dr-chang",
@@ -121,6 +165,86 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/pm-says-106b-has-been-spent-in-response-to-melissa-to-date/",
+   "date": "2026-12-14",
+   "topics": [
+    "Weather & recovery",
+    "Government"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/majority-of-melissa-diaspora-aid-has-been-distributed-terrelonge/",
+   "date": "2026-12-14",
+   "topics": [
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/bobby-frays-life-and-career-being-celebrated/",
+   "date": "2026-12-14",
+   "topics": [
+    "Sports"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/senator-encourages-public-to-support-staying-alive-to-see-2027-campaign/",
+   "date": "2026-12-14",
+   "topics": [
+    "Safety & justice",
+    "Government"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/nrsc-renews-call-for-increased-breathalyser-use/",
+   "date": "2026-12-14",
+   "topics": [
+    "Safety & justice",
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/st-elizabeth-motorist-dies-after-collision-with-cow/",
+   "date": "2026-12-14",
+   "topics": [
+    "Transport & roads"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/speid-focuses-on-positives-following-heavy-defeat-in-florida/",
+   "date": "2026-12-14",
+   "topics": [
+    "Sports"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/dedicated-festival-venue-to-accommodate-major-entertainment-events-in-mobay/",
+   "date": "2026-12-14",
+   "topics": [
+    "Arts & culture"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/wall-of-fame-honour-for-adam-stewart/",
+   "date": "2026-12-14",
+   "topics": [
+    "Work & business"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/mayor-optimistic-st-james-would-continue-to-record-fewer-murders/",
+   "date": "2026-12-14",
+   "topics": [
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/culture-minister-says-petition-to-the-king-opens-important-dialogue-on-countrys-history/",
+   "date": "2026-12-14",
+   "topics": [
+    "Arts & culture"
+   ]
+  },
   {
    "source": "https://nationwideradiojm.com/chronic-law-trial-date-provisionally-set-pending-suppression-of-evidence-ruling/",
    "date": "2026-12-13",
