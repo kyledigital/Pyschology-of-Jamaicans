@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-16T02:45:55-05:00",
+   "at": "2026-12-16T16:33:34-05:00",
    "sources": [
     "Nationwide 90FM",
-    "JIS"
+    "JIS",
+    "The Gleaner"
    ],
-   "added": 8
+   "added": 15
   },
   {
    "at": "2026-12-15T07:59:17-05:00",
@@ -190,6 +191,115 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/its-on-damion-crawford-tells-constituents-hell-challenge-mark-golding-for-pnp-presidency/",
+   "date": "2026-12-16",
+   "topics": [
+    "Government"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/130-athletes-participate-in-jadco-anti-doping-workshop/",
+   "date": "2026-12-16",
+   "topics": [
+    "Sports"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/glenmuir-need-no-special-motivation-for-historic-issa-olivier-shield-clash-mullings/",
+   "date": "2026-12-16",
+   "topics": [
+    "Schools & training"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/govt-confirms-an-aircraft-made-an-emergency-landing-in-jamaica/",
+   "date": "2026-12-16",
+   "topics": [
+    "Public services"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/salvadoran-military-plane-diverted-to-jamaica-for-emergency-assistance/",
+   "date": "2026-12-16",
+   "topics": [
+    "Health care"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/former-police-commissioner-commends-authorities-for-drop-in-murders/",
+   "date": "2026-12-16",
+   "topics": [
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/flow-foundation-conducts-outreach-for-senior-citizens-and-children/",
+   "date": "2026-12-16",
+   "topics": [
+    "Children & family",
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/govt-spends-j84b-on-hurricane-melissa-recovery-as-rebuilding-efforts-continue/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/senator-morris-dixon-urges-jamaicans-to-embrace-continuous-upskilling/",
+   "date": "2026-12-16",
+   "topics": [
+    "Work & business",
+    "Schools & training"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/finance-ministry-restores-45-1-million-spent-on-custom-clearance-by-odpem/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery",
+    "Public services"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/st-mary-residents-urged-to-show-kindness-to-vulnerable-this-christmas/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/nwc-to-tackle-nrw-in-135-biillion-capital-investment-as-part-of-five-year-tariff-application/",
+   "date": "2026-12-16",
+   "topics": [
+    "Water & sanitation"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/govt-lauds-diaspora-for-ongoing-hurricane-melissa-support/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/minister-vaz-hails-jcaa-for-keeping-skies-safe/",
+   "date": "2026-12-16",
+   "topics": [
+    "Transport & roads",
+    "Bills & prices"
+   ]
+  },
+  {
+   "source": "https://jis.gov.jm/black-river-hospital-receives-2-1m-in-medical-equipment/",
+   "date": "2026-12-16",
+   "topics": [
+    "Health care"
+   ]
+  },
   {
    "source": "https://jis.gov.jm/restoration-grant-programme-leveraging-digital-payment-technology/",
    "date": "2026-12-15",
