@@ -418,7 +418,8 @@
     else reading = travelView(c,inputs,results);
     message(c,inputs,results,reading);
     ledger(c,inputs,results);
-    for (const input of document.querySelectorAll('#guide input[type=number],#target')) {
+    window.dispatchEvent(new CustomEvent('family-budget-update',{detail:{income:c.income,results,areas:sides.map(side=>area(side).name)}}));
+    for (const input of document.querySelectorAll('#guide input[type=number]:not(.scenario input),#target')) {
       const invalid = !input.disabled && !input.validity.valid;
       input.setAttribute('aria-invalid',String(invalid));
       let note = $(input.id+'-error');
@@ -505,7 +506,7 @@
   $('unavailable').hidden = true;
   $('guide').addEventListener('change',e=>{
     const el = e.target;
-    if (!el.matches('select')) return;
+    if (!el.matches('select')||el.closest('.scenario')) return;
     const [kind,side] = el.id.split('-');
     if (kind==='area') changeArea(side);
     else if (el.id==='destination' || el.id==='route-destination') changeDestination(el.value);
@@ -515,16 +516,17 @@
     changed();
     if (['destination','route','area'].includes(kind)) drive();
   });
-  $('guide').addEventListener('input',e=>{if (e.target.matches('input[type=number], #target')) changed();});
+  $('guide').addEventListener('input',e=>{if (!e.target.closest('.scenario') && e.target.matches('input[type=number], #target')) changed();});
   $('guide').addEventListener('click',e=>{
-    if (e.target.closest('a[href="#sources"]')) $('sources').open = true;
+    const jump=e.target.closest('a[href^="#"]');
+    if (jump && $(jump.hash.slice(1))?.tagName==='DETAILS') $(jump.hash.slice(1)).open=true;
     const button = e.target.closest('button');
     if (!button) return;
     if (button.dataset.view) {
       showPriority(button.dataset.view); changed();
     } else if (button.id==='reset') {
       $('school-buses').open = $('sources').open = false;
-      start(new URLSearchParams());
+      window.dispatchEvent(new Event('life-reset'));start(new URLSearchParams());
       history.replaceState(null,'',location.pathname);
       $('area-a').focus();
       $('copy-status').textContent = 'Back to the original examples. Your figures have been cleared.';
@@ -551,9 +553,17 @@
     }).observe($('compare'));
   }
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) render();});
+  addEventListener('hashchange',()=>{
+    const dest=$(location.hash.slice(1));
+    if (dest?.tagName==='DETAILS' && !dest.open) {
+      dest.open=true;
+      dest.scrollIntoView({behavior:'instant'});
+    }
+  });
   addEventListener('pageshow',e=>{if(e.persisted) render();});
-  if (['#compare','#homes','#buses','#schools','#budget','#sources'].includes(location.hash)) {
-    if (location.hash==='#sources') $('sources').open = true;
+  if (['#compare','#homes','#buses','#schools','#budget','#sources','#car-tool','#child-tool','#housing','#childcare'].includes(location.hash)) {
+    const dest=$(location.hash.slice(1));
+    if(dest.tagName==='DETAILS')dest.open=true;
     requestAnimationFrame(() => $(location.hash.slice(1)).scrollIntoView({behavior:'instant'}));
   }
 })();

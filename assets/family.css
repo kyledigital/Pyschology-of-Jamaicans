@@ -15,7 +15,7 @@ a:hover,.link:hover{text-decoration-thickness:2px;color:#a33a24}
 .skip:focus{position:fixed;top:12px;left:12px;background:var(--paper);z-index:90;padding:12px}
 .frame{width:min(91%,1200px);margin-inline:auto}
 header,footer{background:var(--ink);color:var(--paper)}
-.masthead-inner,#logo,header nav,footer .frame,.chapters,.key,.next,.stage-row,.bill-top{display:flex;align-items:center}
+.chapters,.key,.next,.stage-row,.bill-top{display:flex;align-items:center}
 .masthead-inner{gap:32px;min-height:72px}
 #logo{gap:10px;font:var(--display);font-size:1.44rem;line-height:.85;text-transform:uppercase;text-decoration:none}
 #logo svg{width:44px}

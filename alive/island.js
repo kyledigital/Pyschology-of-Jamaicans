@@ -44,7 +44,7 @@ function present(view,kicker,content,overlay='',active='',focus=''){
  if(focus){
   $(focus)?.focus({preventScroll:true});
   if(!switching)$('content').scrollTop=y;
-  if(short.matches && switching)window.scrollTo({top:0,behavior:'instant'});
+  if(switching)$('scene').scrollIntoView({block:'start',behavior:'instant'});
  }
  for(const [name,p] of parishPaths)p.classList.toggle('picked',active===name);
 }

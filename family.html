@@ -11,28 +11,34 @@
   <link rel="canonical" href="https://jamaicanpsychology.kylehector.com/family.html">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/field-guide.css">
   <link rel="stylesheet" href="assets/css/window.css">
   <link rel="stylesheet" href="assets/family.css">
   <script defer src="assets/motion.js"></script>
   <script defer src="assets/js/window.js"></script>
   <script defer src="assets/family-data.js"></script>
   <script defer src="assets/family-model.js"></script>
-  <script defer src="assets/family.js"></script>
-<link rel="stylesheet" href="/assets/dates.css"></head>
-<body>
-<a class="skip" href="#compare">Skip to comparison</a>
-<header>
-  <div class="masthead-inner frame">
-    <a id="logo" href="pulse.html" aria-label="Jamaica Pulse">
-      <svg viewBox="0 0 66 55" aria-hidden="true"><path fill="#ffbe43" d="M3 30a30 30 0 0 1 60 0Z"/><path fill="none" stroke="#9ee1d2" stroke-width="4" d="M1 36q8-4 16 0t16 0t16 0t16 0M1 44q8-4 16 0t16 0t16 0t16 0M1 52q8-4 16 0t16 0t16 0t16 0"/></svg>
-      <span>Jamaica<br>Pulse</span>
-    </a>
-    <nav aria-label="Explore Jamaica Pulse">
-      <a href="./">Home</a><a href="pulse.html">Pulse</a><a href="life-costs.html">What life costs</a><a href="people.html#lens-education">Study &amp; aid</a>
-    </nav>
-  </div>
-</header>
+  <script defer src="assets/life-family.js"></script>
+  <script defer src="assets/family.js"></script><script defer src="assets/family-transfer.js"></script>
+<link rel="stylesheet" href="/assets/dates.css"><link rel="stylesheet" href="assets/life-family.css"></head>
+<body class="print-site family-book" id="top">
+<a class="print-skip" href="#compare">Skip to comparison</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation" class="guide-nav">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html"><span class="fg-long">Jamaica&nbsp;</span>Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+      <a class="masthead-buy" href="index.html#buy">Get the book</a>
+    </div>
+  </header>
 <main>
+  <nav class="life-ribbon frame" aria-label="Family guide tools"><a href="life-toolkit.html">Life Toolkit</a><a href="#compare">Areas</a><a href="#budget">My budget</a><a href="#car-tool">Car costs</a><a href="#child-tool">Baby costs</a></nav>
   <div class="hero frame">
     <div class="heading">
       <p class="eyebrow edition">The family guide</p>
@@ -48,7 +54,7 @@
       <p><a href="https://jutc.gov.jm/bus-routes-guide/">JUTC routes &amp; fares</a> · <a href="https://moey.gov.jm/quick_resources/schools-directory/">Ministry school directory</a> · <a href="people.html#household">Household calculator</a></p>
     </div>
     <div id="guide" hidden>
-      <details class="date-slip"><summary>Sample budgets · Bus times through 15 Dec 2026</summary><div><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_19Ax.pdf">JUTC 19Ax</a> · Greater Portmore to UWI Back Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_508.pdf">JUTC 508</a> · Old Harbour to UWI Front Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="#compare">Rent examples</a> · Asking rents from individual listings checked 13 Dec 2026. Dates vary by advert. These examples do not measure typical rent or availability.</p></div></details><section id="compare" aria-label="Compare two areas" tabindex="-1">
+      <details class="date-slip"><summary>Example only · Past timetables ended 15 Dec 2026</summary><div><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_19Ax.pdf">JUTC 19Ax</a> · Greater Portmore to UWI Back Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="https://jutc.gov.jm/wp-content/uploads/jutc-schedules/Schedule_508.pdf">JUTC 508</a> · Old Harbour to UWI Front Gate. Weekdays, 26 Aug to 15 Dec 2026. Publication date unavailable. Check JUTC before travelling.</p><p><a href="#compare">Rent examples</a> · Asking rents from individual listings checked 13 Dec 2026. Dates vary by advert. These examples do not measure typical rent or availability.</p></div></details><section id="compare" aria-label="Compare two areas" tabindex="-1">
         <div class="choose">
           <label class="area a"><span><i>A</i>First area</span><select id="area-a"></select></label>
           <label class="area b"><span><i>B</i>Second area</span><select id="area-b"></select></label>
@@ -82,7 +88,7 @@
         <div class="sr" id="announce" role="status" aria-atomic="true"></div>
       </section>
       <nav class="chapters" aria-label="Jump to details">
-        <a href="#homes">Rents</a><a href="#buses">Bus routes</a><a href="#schools">Schools</a><a href="#budget">My budget</a><a href="#sources">Sources</a>
+        <a href="#homes">Rents</a><a href="#buses">Bus routes</a><a href="#schools">Schools</a><a href="#budget">My budget</a><a href="#car-tool">Car costs</a><a href="#child-tool">Baby costs</a><a href="#sources">Sources</a>
       </nav>
       <div id="summary" aria-hidden="true"></div>
       <section class="chapter" id="homes" aria-labelledby="homes-h">
@@ -135,18 +141,57 @@
           <h2 id="budget-h"><span>04</span> My budget</h2>
           <p>Use monthly Jamaican dollars. Blank costs stay out of the total. Your figures stay in this tab and are left out of shared links.</p>
         </div>
-        <div class="household">
+        <div id="carried" role="status" hidden></div><div class="household">
           <div class="common">
             <h3>Same for both homes</h3>
             <label>Monthly take-home pay<input id="income" type="number" placeholder="Optional" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"></label>
-            <label>Food, bills and other expenses<input id="basics" type="number" placeholder="Optional" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"></label>
+            <label>Food, bills, debt minimums and other shared expenses<input id="basics" type="number" placeholder="Optional" min="0" max="1000000000" step="1" inputmode="numeric" autocomplete="off"></label>
             <p>Include shared expenses once. Put any difference in utilities, school fees or other local costs under each area.</p>
           </div>
           <div class="pair" id="budget-inputs"></div>
         </div>
         <div id="ledger"></div>
+        <div class="scenario-links"><b>Try this budget with</b><a href="#car-tool">A car</a><a href="#child-tool">A baby</a><a href="money-life.html#budget">Monthly planner</a><a href="#housing">NHT housing</a><a href="#childcare">Childcare</a></div>
         <div class="next"><a href="#compare">Back to comparison</a><a href="people.html#household">Compare renting and buying</a></div>
       </section>
+      <section id="car-tool" class="scenario chapter" aria-labelledby="car-title">
+ <div class="life-number"><b>05 &nbsp; / &nbsp; <a href="life-toolkit.html">Life Toolkit</a></b><a href="#child-tool">Plan for a baby</a></div>
+ <div class="life-head"><svg viewBox="0 0 84 80" aria-hidden="true" fill="#201c17" stroke="#201c17" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><circle fill="#579d91" stroke="none" cx="42" cy="40" r="38"/><path fill="#d65738" d="M5 58V43L13 39 22 22H59L71 39 79 44V58Z"/><path d="M21 38L27 27H39V38ZM44 27H56L63 38H44Z" fill="#fff2c7"/><path fill="#ffd256" d="M61 45H77V51H61Z"/><path d="M8 49H54M12 55H76"/><circle cx="21" cy="58" r="9"/><circle cx="62" cy="58" r="9"/><circle cx="21" cy="58" r="3" fill="#fff1ca"/><circle cx="62" cy="58" r="3" fill="#fff1ca"/></svg><div><h2 id="car-title">Can I afford <em>this car?</em></h2><p>Compare your current travel with a cash purchase or two loan quotes. School travel stays in the budget.</p></div></div>
+ <div class="life-base">
+ <label>Use this family budget<select id="car-side"><option value="0">Area A</option><option value="1">Area B</option></select></label>
+ <div><p id="car-budget-status"></p><p class="life-source">Example only until edited. Sample rents and past travel costs. Unfilled household costs are excluded.</p></div>
+ <div><button type="button" class="trial" id="car-sample">Use sample budget</button><a href="#budget">Edit my budget</a></div>
+ </div>
+ <div class="life-cols"><div class="life-editor" id="car-figures" tabindex="-1">
+ <div class="life-sub"><b>Example only · J$</b><button type="button" id="car-reset">Reset car figures</button></div>
+<div class="life-grid"><label>First quote<select id="car-kind"><option>New quote</option><option>Used quote</option><option selected>Example</option></select></label><label>Vehicle price<input id="car-price" type="number" autocomplete="off" value="3000000" min="1" max="1000000000" step="1" required inputmode="numeric"></label><label>Deposit<input id="car-deposit" type="number" autocomplete="off" value="600000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Term in months<input id="car-term" type="number" autocomplete="off" value="60" min="1" max="360" step="1" required inputmode="numeric"></label><label>Fixed annual rate · %<input id="car-apr" type="number" autocomplete="off" value="12" min="0" max="100" step="0.01" required inputmode="decimal"></label><label>Compare over · months<input id="car-horizon" type="number" autocomplete="off" value="60" min="1" max="360" step="1" required inputmode="numeric"></label></div><h3>Another quote</h3><p>Optional. Add a price to compare two loans.</p><div class="life-grid"><label>Second price<input id="car-second" type="number" autocomplete="off" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="Optional"></label><label>Deposit<input id="car-second-deposit" type="number" autocomplete="off" value="0" min="0" max="1000000000" step="1" inputmode="numeric"></label><label>Term in months<input id="car-second-term" type="number" autocomplete="off" value="60" min="1" max="360" step="1" inputmode="numeric"></label><label>Fixed annual rate · %<input id="car-second-apr" type="number" autocomplete="off" value="12" min="0" max="100" step="0.01" inputmode="decimal"></label></div><h3>Shared costs</h3><div class="life-grid"><label>One-time fees<input id="car-fees" type="number" autocomplete="off" value="100000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Insurance per year<input id="car-insurance" type="number" autocomplete="off" value="180000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Fuel per month<input id="car-fuel" type="number" autocomplete="off" value="25000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Upkeep per month<input id="car-maintenance" type="number" autocomplete="off" value="10000" min="0" max="1000000000" step="1" required inputmode="numeric"></label></div><label class="test-rate"><input id="car-stress" type="checkbox"><span><b>Test a price rise</b> Add 20% to running costs and 2 percentage points to each loan rate.</span></label><a class="to-results" href="#car-results">See comparison</a></div>
+ <div><div id="car-results" class="life-table" role="region" aria-label="Transport options" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+ <div class="life-edit"><a href="#car-figures">Edit figures</a><a href="#car-tool">Change area</a><a href="#top">Top</a></div></div></div><details class="life-notes"><summary>How to read the loans</summary>
+ <p>Use a nominal annual fixed rate for each quote. Confirm the rate and fees with the provider. This example uses equal monthly payments and interest on the outstanding balance. A longer loan can mean smaller instalments and more interest overall.</p>
+ <p>Paid to date includes upfront costs, instalments paid and running costs over the selected period. Debt remaining is the unpaid principal at that point. Future scheduled payments include future interest. These figures are estimates and do not give a settlement quote.</p>
+ <p>Both vehicles use the same fees and running costs. The car replaces adult travel and connections. The comparison assumes fixed costs and does not test your savings, account for resale or depreciation, or add taxes or other unentered charges.</p>
+ <p>Use <a href="https://boj.org.jm/banksmartja/compare/?category=fees" target="_blank" rel="noopener noreferrer">Bank of Jamaica’s BankSmartJA</a> to check fee information. Check dates and terms directly. Examples are fictional and offer no financial advice.</p></details>
+ <div class="next"><a href="#budget">Change household costs</a><a href="#child-tool">Plan for a baby</a></div></section>
+<section id="child-tool" class="scenario chapter" aria-labelledby="child-title">
+ <div class="life-number"><b>06 &nbsp; / &nbsp; <a href="life-toolkit.html">Life Toolkit</a></b><a href="#car-tool">Compare cars</a></div>
+ <div class="life-head"><svg viewBox="0 0 84 80" aria-hidden="true" fill="#201c17" stroke="#201c17" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><circle fill="#df784c" stroke="none" cx="42" cy="40" r="38"/><path fill="#ffd154" d="M12 38A27 27 0 0 1 39 11V38Z"/><path d="M36 13Q24 19 23 37M39 37L19 22M60 38L68 22H78" fill="none"/><path fill="#fcf0c8" d="M12 37H67Q64 58 40 58T12 37Z"/><path fill="#247069" d="M14 43H65L61 50H18Z"/><circle cx="25" cy="61" r="8"/><circle cx="54" cy="61" r="8"/><circle cx="25" cy="61" r="3" fill="#ffcc51"/><circle cx="54" cy="61" r="3" fill="#ffcc51"/></svg><div><h2 id="child-title">A baby’s <em>first year</em></h2><p>See how buying essentials, arranging childcare and taking time off change your budget. This starts from your original household costs, independently of the car comparison.</p></div></div>
+ <div class="life-base">
+ <label>Use this family budget<select id="child-side"><option value="0">Area A</option><option value="1">Area B</option></select></label>
+ <div><p id="child-status"></p><p class="life-source">Example only until edited. Sample rents and past travel costs. Unfilled household costs are excluded.</p></div>
+ <div><button type="button" class="trial" id="child-sample">Use sample budget</button><a href="#budget">Edit my budget</a></div>
+ </div>
+ <div class="life-cols"><div class="life-editor" id="child-figures" tabindex="-1">
+ <div class="life-sub"><b>Example only · J$</b><button type="button" id="child-reset">Reset baby figures</button></div>
+<div class="life-grid"><label>One-time items<input id="child-upfront" type="number" autocomplete="off" value="80000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Childcare per month<input id="child-care" type="number" autocomplete="off" value="30000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Nappies & food per month<input id="child-supplies" type="number" autocomplete="off" value="18000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Extra travel per month<input id="child-transport" type="number" autocomplete="off" value="5000" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Other costs per month<input id="child-other" type="number" autocomplete="off" value="0" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Ongoing pay cut per month<input id="child-income-loss" type="number" autocomplete="off" value="0" min="0" max="1000000000" step="1" required inputmode="numeric"></label></div><h3>Time off</h3><p>Only count extra income lost while on leave.</p><div class="life-grid"><label>Extra loss per month<input id="child-leave-loss" type="number" autocomplete="off" value="0" min="0" max="1000000000" step="1" required inputmode="numeric"></label><label>Months off in year one<input id="child-leave-months" type="number" autocomplete="off" value="0" min="0" max="12" step="1" required inputmode="numeric"></label></div><a class="to-results" href="#child-results">See comparison</a></div>
+ <div><div id="child-results" class="life-table" role="region" aria-label="First year" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+ <div class="life-edit"><a href="#child-figures">Edit figures</a><a href="#child-tool">Change area</a><a href="#top">Top</a></div></div></div><details class="life-notes"><summary>What the first year includes</summary>
+ <p>Upfront items count once. Recurring costs and the ongoing pay change start in month one and continue for 12 months. Time off starts in month one. The typical month shows the ongoing budget after time off ends, even if that falls in year two.</p>
+ <p>Include only new costs. Leave out childcare already in your area budget. The numbers are fictional examples. This tool gives no medical or financial advice.</p></details>
+ <details class="life-notes" id="childcare"><summary>Check childcare with the Early Childhood Commission</summary>
+ <p>Start with the <a href="https://ecc.gov.jm/sigle-teacher-page-2/" target="_blank" rel="noopener noreferrer">Early Childhood Commission list</a>. Confirm registration and certification with the Commission. Ask the centre about vacancies, ages accepted, hours, one-time charges, tuition and how often you pay. A listing alone cannot confirm a place.</p></details>
+ <details class="life-notes" id="housing"><summary>Check housing options with NHT</summary>
+ <p>Read the National Housing Trust’s <a href="https://www.nht.gov.jm/contributions" target="_blank" rel="noopener noreferrer">contribution guidance</a> and <a href="https://nht.gov.jm/loans/" target="_blank" rel="noopener noreferrer">housing loan options</a>. Confirm eligibility and conditions with NHT. The calculator assumes no benefit or approval.</p></details>
+ <div class="next"><a href="#budget">Change household costs</a><a href="life-toolkit.html">All tools</a></div></section>
       <details id="sources">
         <summary>How we know</summary>
         <div class="notes">
@@ -160,7 +205,19 @@
       </details>
     </div>
   </div>
-</main>
-<footer><div class="frame"><a href="./">The Psychology of Jamaicans</a><a href="pulse.html">Jamaica Pulse</a><a href="opportunities.html">Find an opportunity</a></div></footer>
+<nav class="life-ribbon frame" aria-label="Related tools"><a href="life-toolkit.html">All tools</a><a href="life-costs.html">What life costs</a><a href="people.html#lens-education">Study &amp; aid</a><a href="opportunities.html">Find an opportunity</a></nav></main>
+  <footer class="print-footer">
+    <div class="print-wrap print-footer-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <p>An independent project by Kyle Hector</p>
+      <nav aria-label="Footer navigation">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

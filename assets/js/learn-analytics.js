@@ -42,9 +42,9 @@
       const changed=choice!==next; choice=next;
       try { localStorage.setItem(key,next); } catch (_) {}
       panel.hidden=true;
-      if (next==='yes') { if(changed) load(); settings.focus(); }
+      if (next==='yes') { if(changed) load(); settings.focus({preventScroll:true}); }
       else if (loaded) { window['ga-disable-G-2BVS6WDHG5']=true; location.reload(); }
-      else settings.focus();
+      else settings.focus({preventScroll:true});
     }
     for(const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]) { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.addEventListener('click',()=>choose(value)); panel.append(b); }
     settings.addEventListener('click',()=>{panel.hidden=false;panel.focus();}); aside.append(settings,panel); document.body.append(aside);

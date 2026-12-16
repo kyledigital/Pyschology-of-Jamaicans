@@ -1,0 +1,15 @@
+/* The page owns vertical scroll. A long story must not end in an internal scroll box. */
+body.with-story main #scene{flex:0 0 auto;height:auto;max-height:none;align-items:stretch}
+body.with-story main #scene #detail,body.with-story main #scene #detail #content{position:relative;inset:auto;height:auto;max-height:none;overflow:visible;overscroll-behavior:auto;min-width:0;touch-action:pan-y pinch-zoom}
+body.with-story #content{overflow-wrap:anywhere}
+body.with-story #content .crumb:first-child{margin-right:3rem}
+body.with-story #content :is(button,select,a){scroll-margin:1.4rem}
+@media(min-width:761px){
+ body.with-story main #scene #waters{position:sticky;top:0;align-self:flex-start;height:clamp(450px,73svh,800px);min-width:0}
+ body.with-story main #scene #detail{width:clamp(352px,37vw,580px);flex:none}
+}
+#sheet[open]{overflow:auto;max-height:85dvh;touch-action:pan-y pinch-zoom}
+#sheet[open] header{position:sticky;top:0;z-index:4}
+.exit-line{padding-top:1rem;margin-top:1.2rem;border-top:2px solid;display:flex;justify-content:space-between;gap:.5rem}
+.exit-line>*{padding:.7rem;font-weight:750}
+.exit-line button{background:var(--ink);color:var(--cream)}

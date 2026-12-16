@@ -8,7 +8,7 @@ const svg='http://www.w3.org/2000/svg', clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const xy=([lon,lat])=>[(lon+78.5)*640,(18.65-lat)*610];
 const parishPaths=new Map(),pins=new Map();
 const point=id=>xy(sites[id].geometry.coordinates);
-let field,guide,ready=false,mapMoved=false;
+let book,field,guide,ready=false,mapMoved=false;
 let motion=!reduced.matches,level='land',selected='',clock='auto',center=[768,328],zoom=1,scale=1;
 const timeFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Jamaica',hour:'numeric',minute:'2-digit'});
 const links=sources=>sources.map(([name,url,date])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a><small>'+date+'</small>').join('');
@@ -166,9 +166,9 @@ function showLayer(next,override){
 }
 for(const b of all('[data-layer]'))b.onclick=()=>{
  if(['protect','change'].includes(b.dataset.layer)){
-  special(b.dataset.layer==='protect'?'protected':'projects');if(short.matches)reveal();return
+  special(b.dataset.layer==='protect'?'protected':'projects');reveal();return
  }
- if(selected&&!sites[selected]?.layers.includes(b.dataset.layer))closeStory();if(short.matches)window.scrollTo({top:0,behavior:'instant'});
+ if(selected&&!sites[selected]?.layers.includes(b.dataset.layer))closeStory();
  showLayer(b.dataset.layer);
  if(sites[selected])renderPlace(selected,false);
 };
@@ -182,22 +182,37 @@ function openStory(key,html,focus=true){
  root.classList.add('with-story');root.classList.toggle('park-on',key==='holywell'||key==='protected');
  $('content').innerHTML=html;
  $('content').insertAdjacentHTML('beforeend','<button type="button" class="copy-view crumb">Copy this view</button>');
-$('content').scrollTop=0;if(short.matches&&focus)window.scrollTo({top:0,behavior:'instant'});
+$('content').scrollTop=0;
  for(const [name,path] of parishPaths)path.classList.toggle('selected',key===name);
  for(const [id,b] of pins)b.setAttribute('aria-pressed',String(id===key));
- if(focus)$('close-story').focus({preventScroll:true});
+ if(focus){
+ $('close-story').focus({preventScroll:true});
+ if(ready&&!sheet.open)reveal()
+}
+$('content').insertAdjacentHTML('beforeend','<div class="exit-line"><button data-island>Back to island</button><a href="#places">Browse places</a></div>');
  $('status').textContent=$('content').querySelector('h2')?.textContent||'';
 }
+let returnItem;
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,a,path');
+ if(el&&!sheet.open&&!el.closest('#detail') && (!selected || el.closest('#places')))returnItem=el
+},true);
 function closeStory(){
+ panMode(false);
+ const had=!!selected;
+
  queueMicrotask(route);
  guide?.clear();
- const back=selected==='tour'?$('journey'):pins.get(selected);field.leave();if(short.matches)window.scrollTo({top:0,behavior:'instant'});
+ const back=selected==='tour'?$('journey'):pins.get(selected);field.leave();
  story.hidden=true;selected='';$('content').replaceChildren();
  root.classList.remove('with-story','park-on');
  for(const p of parishPaths.values())p.classList.remove('selected');
  for(const b of pins.values())b.setAttribute('aria-pressed','false');
  home();
- if(story.contains(document.activeElement)||document.activeElement===document.body)(back||$('find')).focus({preventScroll:true});
+ if(had){
+ const el=returnItem?.isConnected && returnItem.offsetWidth ? returnItem : (back||$('browse-map'));
+ el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});returnItem=null
+}
 }
 $('close-story').onclick=closeStory;
 const rootLink='<button class="crumb" data-island>Jamaica</button>';
@@ -207,7 +222,7 @@ function showParish(name){
  const box=parishPaths.get(name).getBBox();
  const ids=Object.keys(sites).filter(id=>sites[id].parish===name||sites[id].also===name);
  openStory(name,rootLink+'<div class="stamp">Parish guide</div><h2>'+name+'</h2>'+
- ids.map(listItem).join('')+guide.parish(name)+
+ book.parish(name)+(ids.length?'<h3>On the map</h3>'+ids.map(listItem).join(''):'')+guide.parish(name)+
  '<p class="caption">The gold tint shows the parish. This is a partial guide to Jamaica.</p><button class="crumb" data-open="info">About these boundaries</button>');
  center=[box.x+box.width/2,box.y+box.height/2];zoom=name==='Kingston'?5:short.matches?3.6:2.9;drawCamera();
 }
@@ -253,7 +268,7 @@ function changes(key){
 }
 function protection(top){
  const piece=(id,tag,bio,lead)=>'<div class="protected-line"><button data-place="'+id+'"><img alt="" src="assets/'+sites[id].icon+'.svg"><span>'+tag+'<b>'+sites[id].place+'</b></span></button><p>'+bio+'</p><small>'+lead+'</small></div>';
- openStory('protected',top+'<h2>Places we protect</h2>'+
+ openStory('protected',top+'<h2>Places we protect</h2><button class="pb-all" data-shelf="protected">Browse protected places by parish</button>'+
  piece('holywell','National park · Gold outline','The Jamaica Conservation and Development Trust manages Blue and John Crow Mountains National Park. Native trees grow here for forest restoration.','Holywell sits inside the park. Map outline adapted from OpenStreetMap.')+
  piece('morass','Ramsar wetland · Point','Young fish shelter in the shallows. Ramsar lists NEPA as the main authority, with no single designated manager.','The 2021 national protected area order has its own map. The dot locates the Ramsar wetland.')+
  piece('harmony','Urban park · Public access','The Urban Development Corporation runs this waterfront park. Public use alone tells us nothing about a nature designation.','Separate hours for the park and beach.')+
@@ -274,12 +289,14 @@ function browse(){
  $('browse-map').onclick=e=>{e.preventDefault();$('list-name').focus({preventScroll:true});$('places').scrollIntoView({block:'start'})};
 }
 function reveal(){
+ if(short.matches&&selected){window.scrollBy({top:story.getBoundingClientRect().top-Math.min(120,innerHeight*.16),behavior:'instant'});return}
  $('scene').scrollIntoView({block:'start',behavior:'instant'})
 }
+let renderedSearch=location.search;
 function route(){
  if(!ready||root.classList.contains('street-mode'))return;
  let data={};
- if(selected==='explore')data=guide.state();
+ if(selected==='collection')data=book.state();else if(selected==='explore')data=guide.state();
  else if(selected==='tour')data={view:'tour',step:root.dataset.stage,sample:$('sample')?.value};
  else if(selected==='projects')data={view:'projects',project:root.dataset.project};
  else if(sites[selected])data={place:selected,layer:level==='land'?undefined:level};
@@ -297,14 +314,21 @@ function route(){
  const url=new URL(location.href);
  url.search='';
  for(const [k,v] of Object.entries(data))if(v!=null)url.searchParams.set(k,v);
- if(url.href!==location.href)history.replaceState(null,'',url)
+ if(!sheet.open && (selected || mapMoved || level!=='land')&&url.search!==location.search)url.hash='';
+ renderedSearch=url.search;
+ if(url.href!==location.href){
+  const old=new URL(location.href);
+  const changed=['view','place','parish','collection','landmark','beach','lens'].some(k=>url.searchParams.get(k)!==old.searchParams.get(k));
+  if(changed&&selected&&!sheet.open&&!old.searchParams.has('beach')&&!old.searchParams.has('lens'))history.pushState({atlas:true},'',url);
+  else history.replaceState({atlas:true},'',url)
+ }
 }
 function boot(){
  const p=new URLSearchParams(location.search), v=p.get('view'),id=p.get('place'),lay=p.get('layer');
  if(['day','dusk','night'].includes(p.get('time'))){clock=p.get('time');renderTime()}
  if(v==='street')return;
  if(Object.hasOwn(notes,lay))showLayer(lay);
- if(Object.hasOwn(sites,id))renderPlace(id);
+ if(book.restore(p)){}else if(Object.hasOwn(sites,id))renderPlace(id);
  else if(questions.some(([k])=>k===v))special(v,p.get('project'));
  else if(v==='tour'){
   field.tour(clamp(parseInt(p.get('step'),10)||0,0,5));
@@ -398,7 +422,7 @@ function openSheet(id,record){
      const value=norm(input.value);
      const ids=Object.keys(sites).filter(id=>[sites[id].place,sites[id].area,sites[id].type,sites[id].parish,id==='holywell'?'Blue and John Crow Mountains National Park':''].some(s=>norm(s).includes(value)));
      const par=parishes.filter(p=>norm(p.name).includes(value));
-     const extra=guide.search(value,norm);
+     const extra=book.search(value,norm)+guide.search(value,norm);
      $('results').innerHTML=extra+(ids.length?'<div class="stamp">Place stories</div>'+ids.map(listItem).join(''):'')+(par.length?'<div class="stamp">Parish map</div><div class="parishes">'+par.map(p=>'<button data-parish="'+p.name+'">'+p.name+'</button>').join('')+'</div>':'')+(!extra&&!par.length&&!ids.length?'<p role="status">No match. Try a town, parish or service.</p>':'');
    };
    input.oninput=filter;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('results').querySelector('button, a[href]')?.click()}};filter();
@@ -442,10 +466,28 @@ document.addEventListener('keydown',e=>{
 });
 field=window.attachFieldGuide({$,all,root,short,sheet,links,refs,showLayer,openStory,openSheet,closeStory,xy,frame:(v,z)=>{center=v;zoom=z;drawCamera()}});
 guide=window.attachIsland({$,all,root,short,sea,sheet,parishPaths,xy,refs,openStory,showLayer,home});
+book=window.attachParishBook({$,parishPaths,openStory,home,showLayer,rootLink,sheet,route});
 showLayer('land');home();browse();boot();ready=true;
+if(location.hash==='#collections'||location.hash==='#coverage')requestAnimationFrame(()=>$(''+location.hash.slice(1))?.scrollIntoView());
+if(selected&&!sheet.open&&!location.hash)reveal();
+addEventListener('popstate',()=>{
+ if(root.classList.contains('street-mode'))return;
+ const anchor=$(location.hash.slice(1));
+ if(anchor&&location.search===renderedSearch){
+  requestAnimationFrame(()=>anchor.scrollIntoView());
+  return
+ }
+ ready=false;
+ if(sheet.open)sheet.close();
+ closeStory();showLayer('land');boot();
+ renderedSearch=location.search;
+ queueMicrotask(()=>{ready=true});
+ if(anchor)requestAnimationFrame(()=>{anchor.focus({preventScroll:true});anchor.scrollIntoView({behavior:'instant'})});
+ else if(selected&&!sheet.open)reveal();
+});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,a,path');
- if(!b)return;
+ if(!b||b.matches('a[href]')&&!b.href.includes('/alive/arcade.html')&&!b.href.includes('/alive/taxi.html'))return;
  if(b.dataset.build)changes(b.dataset.build);
  if(b.closest('#index-rows,.hill-run')||b.matches('[data-place],[data-parish],[data-build],#open-parish,[data-special]'))reveal();
  if(b.matches('.copy-view')){
