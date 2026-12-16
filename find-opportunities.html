@@ -13,9 +13,9 @@
  <link rel="stylesheet" href="assets/life-tools.css">
  <script defer src="assets/motion.js"></script>
  <script defer src="assets/js/window.js"></script>
- <link rel="stylesheet" href="assets/next-move.css">
-<script defer src="assets/jobs-register.js"></script>
-<script defer src="assets/board.js"></script>
+ <link rel="stylesheet" href="assets/next-move.css?v=2">
+<script defer src="assets/jobs-register.js?v=2"></script>
+<script defer src="assets/board.js?v=2"></script>
 </head>
 <body class="print-site">
 <a class="print-skip" href="#main">Skip to content</a>
@@ -36,13 +36,15 @@
 <label>Search roles<input id="query" type="search" placeholder="Role, place or skill" maxlength="70" autocomplete="off"></label>
 <label>Where<select id="where"><option value="">Any location</option><option value="local">In Jamaica</option><option value="remote">Remote from Jamaica</option></select></label>
 <label>Field<select id="role"><option value="">All fields</option><option value="paid">Paid media</option><option value="content">Content &amp; marketing</option><option value="creative">Creative</option><option value="web">Web development</option><option value="support">Digital support</option><option value="infrastructure">Infrastructure</option><option value="growth">Business development</option></select></label>
-<label>Job type<select id="type"><option value="">Any contract</option><option value="full">Full-time</option><option value="temporary">Temporary</option><option value="unlisted">Type unlisted</option></select></label>
-<label>Hours<select id="hours"><option value="">Any schedule</option><option value="overlap">Jamaica daytime confirmed</option><option value="shift">Flexible shifts</option><option value="unknown">Not stated</option></select></label>
+<label>Job type<select id="type"><option value="">All types</option><option value="full">Full-time</option><option value="temporary">Temporary</option><option value="part">Part-time</option><option value="contract">Contract</option><option value="intern">Internship</option><option value="unlisted">Unlisted</option></select></label>
+<label>Hours<select id="hours"><option value="">All hours</option><option value="overlap">JA daytime</option><option value="shift">Flexible shifts</option><option value="unknown">Not stated</option></select></label>
 </form>
 <div class="ledger-head"><strong id="count" role="status"></strong><button type="button" id="clear">Reset filters</button></div>
-<p id="board-date" class="hint"></p><div id="openings"></div>
-<details><summary>Where these jobs come from</summary><p>A small manual selection from employer career pages, public hiring feeds and official vacancy circulars. A worldwide opening must explicitly accept worldwide applications and include Jamaica as a work country. Confirmation of individual eligibility rests with the employer.</p>
-<p>We hide filled roles when identified, expired deadlines and entries over seven days since review. Jobs may close between checks. Daytime means a published schedule overlapping 9 am to 5 pm in Jamaica. Flexible shifts carry no guarantee of daytime hours. Check the original before applying.</p>
+<p id="board-date" class="hint" role="status">Checking the latest job list…</p><div id="openings"></div>
+<details><summary>Where these jobs come from</summary>
+<p>We check <a href="https://jobs.smartrecruiters.com/Sutherland">Sutherland</a> and <a href="https://job-boards.greenhouse.io/canonical">Canonical</a> every morning. We review up to 18 recent matching posts per employer in selected fields. This covers only part of the job market.</p>
+<p>Local listings need a Jamaican worksite. Remote roles need worldwide wording and Jamaica as a work country. We screen for location restrictions, but the employer confirms eligibility. Daytime means a stated overlap with 9 am to 5 pm in Jamaica.</p>
+<p>First posted is the employer’s publication date. Checked is when we last found the role listed. Jobs can close at any time. We remove missing roles after a successful check and hide feed listings older than yesterday. Government circulars are checked manually and expire at their review date or deadline, whichever comes first.</p>
 <p>Search runs in this tab. Only the filter choices appear in the link. We accept no applications, CVs, fees or paid placement.</p></details>
 <p class="trails"><a href="next-move.html">Build a skill</a><a href="opportunities.html">Training &amp; business support</a><a href="https://www.lmis.gov.jm/">Labour Market Information System</a></p>
 </main>

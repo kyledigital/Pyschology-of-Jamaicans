@@ -1,27 +1,82 @@
 (()=>{
- const $=id=>document.getElementById(id),keys=['where','role','type','hours'],{active,checked}=window.workBoard;
- const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ const $=id=>document.getElementById(id),keys=['where','role','type','hours'],data=window.workBoard;
+ const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Jamaica'});
  const option=(key,v)=>[...$(key).options].find(o=>o.value===v)?.textContent;
  const params=new URLSearchParams(location.search);
  keys.forEach(k=>{if(option(k,params.get(k)))$(k).value=params.get(k)});
  const board=$('openings');
  $('job-filters').onsubmit=e=>e.preventDefault();
+ function node(tag,content,cls){
+  const el=document.createElement(tag);
+  if(content)el.textContent=content;
+  if(cls)el.className=cls;
+  return el
+ }
+ function link(url,title,cls){
+  const a=node('a',title,cls);a.href=url;return a
+ }
+ function card(j){
+  const article=node('article','','opening'),main=node('div'),meta=node('dl'),actions=node('div');
+  article.id=j.id;article.tabIndex=-1;
+  main.append(node('span',j.employer,'folio'),node('h2',j.title));
+  if(j.brief)main.append(node('p',j.brief));
+  main.append(node('p',j.basis,'basis'));
+  const fact=(key,value)=>meta.append(node('dt',key),node('dd',value));
+  fact('Location',(j.where==='remote'?'Remote · ':'')+j.place);
+  fact('Type',option('type',j.type)+(j.term?' · '+j.term:j.fullTime&&j.type!=='full'?' · Full-time':''));
+  if(j.hours!=='unknown')fact('Hours',option('hours',j.hours));
+  if(j.pay)fact('Pay',j.pay);
+  if(j.deadline)fact('Deadline',date(j.deadline));
+  if(j.feed)fact('Check posting',j.hours==='unknown'?'Pay, hours and deadline':'Pay and deadline');
+  else if(j.hours==='unknown')fact('Hours','Check notice');
+  if(j.published)fact('First posted',date(j.published));
+  fact('Checked',date(j.checked)+(j.feed?'':' · manual'));
+  const apply=link(j.url,j.feed?'View & apply':'How to apply · PDF','ink');
+  apply.setAttribute('aria-label',apply.textContent+' · '+j.title);
+  const share=link('#'+j.id,'Link to role','perma');share.setAttribute('aria-label','Link to role · '+j.title);
+  actions.append(apply,share);
+  article.append(main,meta,actions);return article
+ }
+ function markShared(){
+  for(const card of board.querySelectorAll('.opening'))card.classList.toggle('is-linked','#'+card.id===location.hash)
+ }
+ window.addEventListener('hashchange',markShared);
  function display(){
-  const all=active(),terms=$('query').value.trim().toLowerCase().split(/\s+/);
+  if(!data.loaded)return;
+  const all=data.active(),terms=$('query').value.trim().toLowerCase().split(/\s+/);
   const query=new URLSearchParams();
   for(const key of keys)if($(key).value)query.set(key,$(key).value);
-  history.replaceState(null,'',location.pathname+(query.size?'?'+query:'')+location.hash);
-  const rows=all.filter(j=>keys.every(k=>!$(k).value||$(k).value===j[k]||k==='type'&&$(k).value==='full'&&j.id==='su-744000167479509')&&terms.every(t=>[j.title,j.brief,j.place,j.employer,option('role',j.role),option('where',j.where)].join(' ').toLowerCase().includes(t)));
+  const search=query.size?'?'+query:'';
+  if(search!==location.search)history.replaceState(null,'',location.pathname+search+location.hash);
+  const rows=all.filter(j=>keys.every(k=>!$(k).value||$(k).value===j[k]||k==='type'&&$(k).value==='full'&&j.fullTime)&&
+   terms.every(t=>[j.title,j.brief,j.place,j.employer,option('role',j.role),option('where',j.where)].join(' ').toLowerCase().includes(t)));
   $('count').textContent=rows.length+' of '+all.length+' checked openings';
-  $('board-date').textContent='Latest manual check · '+(checked?date(checked):'Unavailable')+' · Jamaica time. Confirm availability at source.';
-  board.innerHTML=rows.map(j=>`<article class="opening" id="${j.id}" tabindex="-1"><div><span class="folio">${j.employer}</span><h2>${j.title}</h2><p>${j.brief}</p><p class="basis">${j.basis}</p></div><dl>
-    <dt>Location</dt><dd>${j.where==='remote'?'Remote · ':''}${j.place}</dd><dt>Type</dt><dd>${option('type',j.type)}${j.term?' · '+j.term:j.id==='su-744000167479509'?' · Full-time':''}</dd>
-    <dt>Hours</dt><dd>${option('hours',j.hours)}</dd><dt>Pay</dt><dd>${j.pay||'Not disclosed'}</dd><dt>Deadline</dt><dd>${j.deadline?date(j.deadline):'Not stated'}</dd><dt>Checked</dt><dd>${date(j.checked)}</dd></dl>
-    <div><a class="ink" href="${j.url}" aria-label="${j.title} · original application details">${j.deadline?'How to apply · PDF':'View &amp; apply'}</a><a class="perma" href="#${j.id}">Link to role</a></div></article>`).join('')||`<div class="notice"><h2>${all.length?'No verified match':'Due for a fresh check'}</h2><p>${all.length?'No posting in this selection matches every filter. Try another field or schedule.':'The last checks have expired. We’ll show jobs here after the next employer review.'}</p><a href="skills-jamaica.html">Explore skills instead</a></div>`;
+  const status=['Daily employer checks',...data.dates.map(date),...data.issues];
+  if(data.completedAt)status.push(new Date(data.completedAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Jamaica'})+' Jamaica time');
+  const manual=all.filter(j=>!j.feed).length;
+  if(manual)status.push(manual+' manually checked '+(manual===1?'notice':'notices'));
+  $('board-date').textContent=status.join(' · ')+'. Confirm availability before applying.';
+  const parts=rows.map(card);
+  if(location.hash&&!rows.some(j=>'#'+j.id===location.hash)){
+   parts.unshift(node('p',all.some(j=>'#'+j.id===location.hash)?'Reset the filters to see this posting.':'That posting is no longer in the checked list.','notice'))
+  }
+  if(!rows.length){
+   const box=node('div','','notice');
+   box.append(node('h2',all.length?'No verified match':'No checked openings'),
+    node('p',all.length?'Try another field or schedule.':data.issues.length?'Some sources are unavailable. Check again later.':'There are no current matches in this selection.'),
+    link('skills-jamaica.html','Explore skills instead'));
+   parts.push(box)
+  }
+  const focus=document.activeElement,previous=focus?.closest('.opening')?.id;
+  board.replaceChildren(...parts);markShared();
+  if(previous)$(previous)?.querySelector(focus.classList.contains('perma')?'.perma':'.ink')?.focus({preventScroll:true})
  }
  $('job-filters').oninput=()=>{if(location.hash)history.replaceState(null,'',location.pathname);display()};
  $('clear').onclick=()=>{$('job-filters').reset();history.replaceState(null,'',location.pathname);display();$('query').focus()};
- display();const target=$(location.hash.slice(1));
- if(target)target.scrollIntoView();else if(location.hash)board.insertAdjacentHTML('afterbegin','<p class="notice">That posting is outside this selection or needs rechecking.</p>');
+ data.ready.then(()=>{
+  display();
+  if(location.hash)($(location.hash.slice(1))?.closest('.opening')||board.querySelector('.notice'))?.scrollIntoView();
+  window.addEventListener('jobs-ready',display)
+ });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)display()});
 })();

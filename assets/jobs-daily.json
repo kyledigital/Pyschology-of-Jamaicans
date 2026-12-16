@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "attempted": "2026-12-16",
+  "sources": {
+    "Sutherland": {
+      "checked": "2026-12-16",
+      "jobs": [
+        {
+          "id": "su-744000167479509",
+          "title": "Applications Processing Associate- Full Time/ Temporary",
+          "role": "support",
+          "place": "Kingsland, Manchester",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167479509-applications-processing-associate-full-time-temporary",
+          "type": "temporary",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2026-12-16"
+        },
+        {
+          "id": "su-744000167305408",
+          "title": "Patient Scheduling Associate - Radiology",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167305408-patient-scheduling-associate-radiology",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-15"
+        },
+        {
+          "id": "su-744000167299414",
+          "title": "Banking Support Associate",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167299414-banking-support-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-15"
+        },
+        {
+          "id": "su-744000167253480",
+          "title": "Insurance Claims Representative-Notice and Proof",
+          "role": "support",
+          "place": "Mandeville, Manchester",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167253480-insurance-claims-representative-notice-and-proof",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-15"
+        },
+        {
+          "id": "su-744000166548768",
+          "title": "Auto Loan Collections and Customer Service Associate",
+          "role": "support",
+          "place": "Portmore, St. Catherine",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000166548768-auto-loan-collections-and-customer-service-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-10"
+        },
+        {
+          "id": "su-744000166525628",
+          "title": "Technical Merchant Banking Support Associate",
+          "role": "support",
+          "place": "Portmore, St. Catherine",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000166525628-technical-merchant-banking-support-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-10"
+        },
+        {
+          "id": "su-744000166475659",
+          "title": "Manager - Customer Experience",
+          "role": "support",
+          "place": "Kingston",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000166475659-manager-customer-experience",
+          "type": "full",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2026-12-10"
+        },
+        {
+          "id": "su-744000165327478",
+          "title": "Insurance Transaction Customer Service Associate",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000165327478-insurance-transaction-customer-service-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-04"
+        },
+        {
+          "id": "su-744000164560761",
+          "title": "Auto Loans Collections Associate",
+          "role": "support",
+          "place": "Mandeville, Manchester",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000164560761-auto-loans-collections-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-01"
+        },
+        {
+          "id": "su-744000164387929",
+          "title": "Insurance Claims Representative",
+          "role": "support",
+          "place": "Kingsland",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000164387929-insurance-claims-representative",
+          "type": "full",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2026-11-30"
+        },
+        {
+          "id": "su-744000159967629",
+          "title": "Escalations Specialist - Snr Associate",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000159967629-escalations-specialist-snr-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "su-744000155364417",
+          "title": "Banking & Retail Customer Service positions.",
+          "role": "support",
+          "place": "Kingston",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000155364417-banking-retail-customer-service-positions-",
+          "type": "contract",
+          "fullTime": false,
+          "hours": "shift",
+          "published": "2026-10-13"
+        },
+        {
+          "id": "su-744000134349603",
+          "title": "Collections Operations Specialist",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000134349603-collections-operations-specialist",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-06-25"
+        },
+        {
+          "id": "su-744000133749276",
+          "title": "Customer Service and Technical Banking Support Associates (ONSITE)",
+          "role": "support",
+          "place": "Portmore",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000133749276-customer-service-and-technical-banking-support-associates-onsite-",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-06-23"
+        },
+        {
+          "id": "su-744000125231738",
+          "title": "Banking, Insurance and Customer Service Associate",
+          "role": "support",
+          "place": "Red Hills Road",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000125231738-banking-insurance-and-customer-service-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-05-07"
+        }
+      ],
+      "partial": false
+    },
+    "Canonical": {
+      "checked": "2026-12-16",
+      "jobs": [
+        {
+          "id": "ca-6448444",
+          "title": "Associate Linux Support Engineer",
+          "role": "support",
+          "place": "Worldwide",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
+          "type": "full",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2025-02-10"
+        },
+        {
+          "id": "ca-5150422",
+          "title": "Web Engineer - JS, TS, Flutter",
+          "role": "web",
+          "place": "Worldwide",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/5150422",
+          "type": "unlisted",
+          "fullTime": false,
+          "hours": "unknown",
+          "published": "2023-10-11"
+        },
+        {
+          "id": "ca-4981245",
+          "title": "Marketing Associate",
+          "role": "content",
+          "place": "Worldwide",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/4981245",
+          "type": "full",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2023-04-08"
+        },
+        {
+          "id": "ca-3798310",
+          "title": "Technical Author (multiple roles and seniority levels)",
+          "role": "content",
+          "place": "Worldwide",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/3798310",
+          "type": "full",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2022-05-16"
+        },
+        {
+          "id": "ca-2456563",
+          "title": "Cloud Support Engineer",
+          "role": "support",
+          "place": "Worldwide",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/2456563",
+          "type": "unlisted",
+          "fullTime": false,
+          "hours": "unknown",
+          "published": "2020-11-19"
+        }
+      ],
+      "partial": false
+    }
+  },
+  "completedAt": "2026-12-16T17:25:13-05:00"
+}

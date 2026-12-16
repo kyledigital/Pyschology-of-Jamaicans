@@ -55,8 +55,9 @@
 #job-filters label,.move :is(select,input){min-width:0;max-width:100%}
 .ledger-head{background:var(--gold);padding:.12rem .85rem;justify-content:space-between}
 .opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) auto;gap:clamp(1rem,3vw,3rem);padding:1.5rem 0;border-bottom:1px solid;align-items:start;font-size:1rem}
-.opening:target,.move .notice{background:var(--print-white);padding:1rem;border-left:4px solid var(--red)}
+.opening:target,.opening.is-linked,.move .notice{background:var(--print-white);padding:1rem;border-left:4px solid var(--red)}
 .move .opening h2{font-size:clamp(1.85rem,3vw,2.8rem);margin-block:.3rem .75rem}
+.opening h2,.opening dd{overflow-wrap:anywhere}
 .opening dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .8rem}
 .opening dt{align-self:baseline}
 .opening dd{font-weight:680;line-height:1.3}
@@ -144,4 +145,5 @@
  .move .cost{font-size:.91rem}
  .move .folio,#job-filters label{font-size:.72rem}
  #job-filters :is(input,select){padding:.5rem .35rem}
+ #job-filters label:nth-child(2),#job-filters label:nth-child(3){grid-column:1/-1}
 }

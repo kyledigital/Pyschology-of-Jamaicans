@@ -1,0 +1,54 @@
+name: Life Toolkit daily jobs
+on:
+  schedule:
+    - cron: '17 12 * * *'  # 07:17 in Jamaica
+    - cron: '17 16 * * *'  # retry missed or incomplete checks
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/jobs.py'
+      - '.github/scripts/test_jobs.py'
+      - '.github/workflows/jobs.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: toolkit-daily-jobs
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test eligibility, expiry and outage handling
+        run: python3 .github/scripts/test_jobs.py
+      - name: Check both employers without credentials
+        env:
+          RUN_SLOT: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [[ "$RUN_SLOT" == '17 16 * * *' ]] && python3 .github/scripts/jobs.py --fresh; then
+            echo 'Both checks already completed today.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 .github/scripts/jobs.py >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Update only the job snapshot and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/jobs-daily.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Check Life Toolkit job listings",branch:"main",sha:$sha,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+      - name: Flag incomplete checks for retry or review
+        run: python3 .github/scripts/jobs.py --fresh
