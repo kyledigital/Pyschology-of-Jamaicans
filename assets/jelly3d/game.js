@@ -77,6 +77,7 @@ function nextOrder(initial=false){
  choose('van','Go to van',t.jelly?'“Water and the jelly in a bag, please.”':'“Just the coconut water, please.”')
 }
 function start(practiceMode){
+ window.LearnAnalytics?.record("game_start", {mode:practiceMode?"practice":"timed"});
  mode='play';free=practiceMode;anim=null;tipEnd=0;sequence=served=missed=score=streak=0;remaining=60;
  practice.hidden=true;pause.disabled=false;$('overlay').hidden=true;txt('pause','Pause');
  nextOrder(true);prev=realLast=performance.now();action.focus({preventScroll:true});draw()
