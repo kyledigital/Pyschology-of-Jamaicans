@@ -2,12 +2,12 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-16T01:22:31-05:00",
+   "at": "2026-12-16T02:45:55-05:00",
    "sources": [
-    "JIS",
-    "The Gleaner"
+    "Nationwide 90FM",
+    "JIS"
    ],
-   "added": 9
+   "added": 8
   },
   {
    "at": "2026-12-15T07:59:17-05:00",
@@ -238,6 +238,67 @@
    "date": "2026-12-15",
    "topics": [
     "Health care"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/jamaica-college-crowned-issa-burger-king-under-16-champion/",
+   "date": "2026-12-15",
+   "topics": [
+    "Transport & roads",
+    "Children & family"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/auditor-general-stands-by-odpem-hurricane-melissa-donations-report-more-findings-coming/",
+   "date": "2026-12-15",
+   "topics": [
+    "Weather & recovery",
+    "Public finances"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/auditor-general-rejects-odpems-claim-it-was-never-formally-sent-final-audit-report/",
+   "date": "2026-12-15",
+   "topics": [
+    "Public finances"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/pm-holness-govt-to-revise-public-procurement-act/",
+   "date": "2026-12-15",
+   "topics": [
+    "Public finances",
+    "Government"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/pm-land-issues-affecting-rollout-of-container-homes-for-some-melissa-victims/",
+   "date": "2026-12-15",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/1-4-million-visitors-expected-this-winter-tourist-season/",
+   "date": "2026-12-15",
+   "topics": [
+    "Work & business"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/johnson-smith-calls-for-stronger-regional-cooperation-to-combat-transnational-crime/",
+   "date": "2026-12-15",
+   "topics": [
+    "Safety & justice"
+   ]
+  },
+  {
+   "source": "https://nationwideradiojm.com/jamalco-workers-stage-demonstration-over-suspension-of-wage-talks/",
+   "date": "2026-12-15",
+   "topics": [
+    "Work & business",
+    "Bills & prices"
    ]
   },
   {
