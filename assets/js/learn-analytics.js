@@ -48,8 +48,25 @@
     }
     for(const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]) { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.addEventListener('click',()=>choose(value)); panel.append(b); }
     settings.addEventListener('click',()=>{panel.hidden=false;panel.focus();}); aside.append(settings,panel); document.body.append(aside);
-    document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]'); if(!a)return; const u=new URL(a.href,location.href); if(u.origin===location.origin && u.pathname==='/excerpt.html') record('book_sample_open');},true);
+    document.addEventListener('click',e=>{
+      const a=e.target.closest?.('a[href]'); if(!a || choice!=='yes')return;
+      const u=new URL(a.href,location.href); if(u.origin!==location.origin || u.pathname!=='/excerpt.html')return;
+      // A same-tab navigation can cancel GA's queued request. Carry only a
+      // short-lived marker to the destination; send the existing event there.
+      if(e.button===0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (!a.target || a.target==='_self')) {
+        try { sessionStorage.setItem('lj-sample-open',String(Date.now())); return; } catch (_) {}
+      }
+      record('book_sample_open');
+    },true);
   }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount,{once:true});
   if(choice==='yes') load();
+  if(cleanPath==='/excerpt.html') {
+    try {
+      const pending=Number(sessionStorage.getItem('lj-sample-open'));
+      sessionStorage.removeItem('lj-sample-open');
+      if(choice==='yes' && pending>0 && Date.now()-pending>=0 && Date.now()-pending<30000) record('book_sample_open');
+    } catch (_) {}
+  }
 })();
+
