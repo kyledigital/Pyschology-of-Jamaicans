@@ -136,6 +136,7 @@ export function storyteller(library,page){
     .replace(/\b(boston beach)\b/,'boston bay beach');
   const aid=support(t);
   if(aid)chat('');
+  if(!aid&&/\b(folklore|duppy|duppies|rolling calf|river mumma|three foot horse|anancy stories|anansi stories)\b/.test(t))return reply('Yuh hear the chain too? Pick a night story, or catch Anancy trying to get a free mango.',[['Rolling Calf','/folklore.html#calf'],['River Mumma','/folklore.html#comb'],['Three-foot Horse','/folklore.html#horse'],['Anancy and Tiger','/folklore.html#mango']]);
   const around=!aid&&tour(page,t);
   if(around)chat('');
   const direct=aid||around||chat(t);

@@ -1,0 +1,35 @@
+#main{color:#201c17;padding:16px 0 48px}#main a{color:inherit;text-underline-offset:4px;font-weight:700}
+.folkbar,.folkhead,#shelf,#answers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.folkbar,.folkhead p,#teller,#result,#miss-lou b{font:600 13px/1.5 var(--print-mono);text-transform:uppercase}
+.folkbar{border-bottom:2px solid;padding-bottom:10px}.folkhead{justify-content:space-between;padding:19px 0}
+#main button,summary{background:#ffcf4f;color:#171814;cursor:pointer;font:800 15px var(--print-body);border:2px solid #201c17;min-height:46px;padding:9px 14px}
+#main :focus-visible{outline:3px solid #d54a30;outline-offset:3px}#main #moves{margin-left:auto;background:transparent}
+#main h1,#main h2{font:900 clamp(56px,8vw,126px)/.91 var(--print-display);margin:0;text-transform:uppercase;letter-spacing:-.025em}
+#main em{font:italic 400 1em/.9 var(--print-serif);color:#146061;text-transform:none}
+#shelf{gap:0;margin-bottom:14px}#main #shelf button{flex:1;padding:10px 5px;background:#fff7df;font-size:14px}#main #shelf [aria-pressed=true]{background:#153735;color:#ffdb60}
+#stage,#miss-lou{display:grid;grid-template-columns:1fr 1fr;border:2px solid;box-shadow:5px 5px #191915;background:#fff7df;scroll-margin-top:88px}
+.scene{position:relative;min-height:410px;background:#102831;overflow:hidden}.scene svg{position:absolute;width:100%;height:100%}
+.telling,#miss-lou>div{padding:clamp(20px,3vw,49px);align-self:center}
+#main h2{font-size:clamp(38px,4.1vw,79px);margin:13px 0}
+#main p:not(.folkhead p){font-size:clamp(16px,1.2vw,21px);line-height:1.5;margin:13px 0}#teller,#result{color:#983819}
+#answers{margin:10px 0 18px}#answers button{flex:1}#answers button:disabled{background:#e8dbc6;opacity:1;cursor:auto}#answers .right:disabled{background:#14423b;color:white}
+#finish{border-block:1px solid;padding:14px 0;margin-bottom:14px}#next-tale{display:block;margin:14px 0 0}
+#main small,#source{display:block;font-size:13px;margin:6px 0}#miss-lou{background:#ffcf4f;margin:28px 0}
+#film{aspect-ratio:16/9;background:radial-gradient(circle,#296162,#0c2528);display:grid;place-items:center}#film iframe{width:100%;height:100%;border:0}
+
+[hidden]{display:none!important}
+#stage{position:relative;padding:11px;grid-template-columns:1.18fr 1fr;background:#fff2ca;isolation:isolate;overflow:hidden;box-shadow:2px 3px #fff3ce,3px 5px #211913,5px 8px #fff3ce,7px 10px #17120c}
+#picture,.leaf{position:relative;touch-action:pan-y;min-height:395px;cursor:pointer;border:3px solid #161812;background:#0e292f;overflow:hidden}
+.leaf{position:absolute;inset:11px auto 11px 11px;width:53%;z-index:3;pointer-events:none;min-height:0;background-size:cover;background-position:center;box-shadow:10px 6px 18px #160f0d70}
+#art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#folio,#sfx{position:absolute;background:#ffcd43;bottom:12px;left:12px;border:2px solid #141611;box-shadow:3px 3px #15141a;font:700 12px var(--print-mono);padding:6px 10px}
+#sfx{top:10%;bottom:auto;left:5%;transform:rotate(-9deg);font:italic 900 clamp(29px,4vw,68px)/1 var(--print-display);background:none;border:0;box-shadow:none;color:#ffd44c;-webkit-text-stroke:1.5px #161511;text-shadow:3px 4px #15141a}
+.animate #sfx{animation:pow .4s ease-out}@keyframes pow{from{transform:scale(.7) rotate(-20deg)}}
+.telling{padding:24px 6%;border-left:1px solid #bcb28e;box-shadow:inset 12px 0 20px -19px #15120d;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+#main #caption{font-size:clamp(18px,1.48vw,25px);font-weight:600;outline:none}
+#main .turner{display:flex;margin:14px 0 5px;gap:8px}
+#main #back{background:transparent}#back:disabled{opacity:.4}#forward{flex:1}
+#main #play-story{background:#153735;color:#ffda67;padding:13px;margin-top:10px;text-align:center}
+@media(max-width:960px){#main #shelf button{flex:1 0 33%}.folkbar{font-size:11px;gap:7px}#main #moves{font-size:12px;padding:4px 7px}}
+@media(max-width:800px){#stage,#miss-lou{grid-template-columns:1fr}.folkhead{gap:5px;padding:14px 0}.folkhead p{font-size:10px;margin:0}.folkbar a:nth-child(3){display:none}#main #shelf button{font-size:12px;padding:6px 3px;min-height:46px}.telling{padding:14px 7px 7px;box-shadow:none;border:none}#main h2{margin:6px 0}#main #caption{font-size:16px;margin:7px 0}#stage{padding:6px}#picture,.leaf{aspect-ratio:1.51;min-height:0}.leaf{inset:6px auto auto 6px;width:calc(100% - 12px)}#teller,#folio{font-size:11px}#answers{margin:8px 0}#answers button{padding:7px}#film button{max-width:95%}#stage{scroll-margin-top:102px}}
+@media(prefers-reduced-motion:reduce){#sfx{animation:none!important}}

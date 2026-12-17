@@ -23,6 +23,7 @@
   const facts=new Map(library.map(f=>[f.id,f]));
   // Quiet placements only. Keep playable surfaces, checkout, form fields and the reader clear.
   const spots={
+    folklore:['#miss-lou p','archive bird dance'],
     index:['#book-signing|.atlas-copy p|.hero-description','archive bird note gold'],
     events:['#scope|.guide-note p','boat dance gold bass sorrel'],
     culture:['.year-type p|.studio','dance bass archive boat'],

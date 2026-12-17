@@ -1,5 +1,6 @@
 // Editorial prompts only. No location, form fields, chat or analytics input.
 const entries=`
+folklore|Yuh hear that chain? Mi have six stories and one lantern.|Meet Rolling Calf|Listen for the chain, then guess what’s following Della.|folklore.html#calf|Watch Miss Lou|Hear Miss Lou in the National Library’s archive.|folklore.html#miss-lou
 index|Mi minding the front door. Book first or one quick detour?|Read a chapter|Try Chapter 24. Think of the last promise you wished you had in writing.|excerpt.html#chapter-24|Play a game|Find a cartridge and tap Play. Mi will wait till the round done.|alive/arcade.html
 book|Mi dog-ear one page. Don’t tell Kyle.|Try the sample|Start with trust, contracts and receipts. Who would you trust on a handshake?|excerpt.html#chapter-24|See buying options|Here’s where Kyle keeps the Volume One options.|book.html#buy
 pulse|Mi can show yuh what changed. First, check the date.|Check the headlines|Open the reporting behind the mood. A headline can’t speak for everybody.|people.html#today|Check prices|Follow one basket across months. Watch the date on the index.|life-costs.html#prices
