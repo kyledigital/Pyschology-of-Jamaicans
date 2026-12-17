@@ -2,13 +2,12 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-17T09:31:46-05:00",
+   "at": "2026-12-17T15:40:17-05:00",
    "sources": [
-    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 12
+   "added": 9
   },
   {
    "at": "2026-12-16T22:02:17-05:00",
@@ -227,6 +226,89 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/bellevue-hospital-to-benefit-from-proceeds-of-kingston-city-marathon/",
+   "date": "2026-12-17",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-17T15:16:36-05:00",
+   "headline": "Bellevue Hospital to Benefit from Proceeds of Kingston City Marathon"
+  },
+  {
+   "source": "https://jis.gov.jm/mediation-act-takes-effect-to-boost-community-conflict-resolution/",
+   "date": "2026-12-17",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-17T15:11:13-05:00",
+   "headline": "Mediation Act Takes Effect to Boost Community Conflict Resolution"
+  },
+  {
+   "source": "https://jis.gov.jm/containerised-houses-could-become-part-of-building-culture/",
+   "date": "2026-12-17",
+   "topics": [
+    "Arts & culture",
+    "Homes & land"
+   ],
+   "published": "2026-12-17T13:23:02-05:00",
+   "headline": "Containerised Houses Could Become Part of Building Culture"
+  },
+  {
+   "source": "https://jis.gov.jm/families-displaced-by-hurricane-melissa-receive-houses-in-shrewsbury-westmoreland/",
+   "date": "2026-12-17",
+   "topics": [
+    "Weather & recovery",
+    "Children & family"
+   ],
+   "published": "2026-12-17T13:11:27-05:00",
+   "headline": "Families Displaced by Hurricane Melissa Receive Houses in Shrewsbury, Westmoreland"
+  },
+  {
+   "source": "https://jis.gov.jm/opportunities-in-cariforum-eu-economic-partnership-agreement-highlighted-at-workshop/",
+   "date": "2026-12-17",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-17T13:03:33-05:00",
+   "headline": "Opportunities in CARIFORUM-EU Economic Partnership Agreement Highlighted at Workshop"
+  },
+  {
+   "source": "https://jis.gov.jm/work-intensifies-to-improve-operational-capacity-of-rural-school-bus-programme/",
+   "date": "2026-12-17",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-17T12:59:13-05:00",
+   "headline": "Work Intensifies to Improve Operational Capacity of Rural School Bus Programme"
+  },
+  {
+   "source": "https://jis.gov.jm/photos-coffee-farmers-in-cedar-valley-get-help-from-jacra/",
+   "date": "2026-12-17",
+   "topics": [
+    "Food & farming"
+   ],
+   "published": "2026-12-17T11:19:24-05:00",
+   "headline": "PHOTOS: Coffee Farmers in Cedar Valley Get Help from JACRA"
+  },
+  {
+   "source": "https://jis.gov.jm/jtb-opens-new-hospitality-desk-at-nmia/",
+   "date": "2026-12-17",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-17T11:13:09-05:00",
+   "headline": "JTB Opens New Hospitality Desk at NMIA"
+  },
+  {
+   "source": "https://jis.gov.jm/building-at-maverley-primary-to-be-named-in-honour-of-former-principal/",
+   "date": "2026-12-17",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-17T11:00:33-05:00",
+   "headline": "Building at Maverley Primary to Be Named in Honour of Former Principal"
+  },
   {
    "source": "https://jis.gov.jm/transport-minister-urges-motorists-to-drive-with-greater-care-following-fatal-st-ann-crash/",
    "date": "2026-12-17",
