@@ -4,6 +4,9 @@
  background:var(--dots),#f4eacc;color:var(--ink);min-height:100svh
 }
 .quiz .print-masthead{background:var(--ink);border-color:var(--gold)}
+/* The privacy control belongs after the quiz, away from answer D and Next. */
+body.quiz .lj-analytics{position:static;margin:0 auto 1rem;width:min(94%,77rem);max-width:none;text-align:right}
+body.quiz .lj-analytics section{position:fixed;z-index:2147483000;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:min(28rem,calc(100vw - 2rem));text-align:left}
 #main{width:min(94%,77rem);margin:auto;line-height:1.4}
 #main :is(h1,h2,h3,p,figure){margin:0}
 #main [hidden],#main .copied:empty{display:none!important}
