@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-17T09:31:46-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 12
+  },
+  {
    "at": "2026-12-16T22:02:17-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -47,6 +56,33 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-17",
+   "source": "https://jamaica-gleaner.com/article/letters/20261217/letter-day-jamaica-must-maintain-what-it-builds",
+   "topics": [
+    "Transport & roads",
+    "Public finances"
+   ],
+   "tone": "hope"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "https://jamaica-gleaner.com/article/letters/20261217/compassion-must-embrace-both-lives",
+   "topics": [
+    "Safety & justice",
+    "Children & family"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "https://jamaica-gleaner.com/article/letters/20261217/revisit-jamaicas-abortion-laws",
+   "topics": [
+    "Health care",
+    "Safety & justice"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-16",
    "source": "https://jamaica-gleaner.com/article/letters/20261216/letter-day-fire-hydrant-failures-raise-wider-safety-concerns",
@@ -191,6 +227,93 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/transport-minister-urges-motorists-to-drive-with-greater-care-following-fatal-st-ann-crash/",
+   "date": "2026-12-17",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-17T08:50:43-05:00",
+   "headline": "Transport Minister Urges Motorists to Drive with Greater Care Following Fatal St. Ann Crash"
+  },
+  {
+   "source": "https://nationwideradiojm.com/pm-historic-low-in-murders-in-2026-is-a-major-achievement/",
+   "date": "2026-12-17",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-17T08:45:10-05:00",
+   "headline": "PM: Historic low in murders in 2026 is a major achievement"
+  },
+  {
+   "source": "https://nationwideradiojm.com/pm-report-people-suspected-of-collecting-multiple-melissa-benefits-to-moca/",
+   "date": "2026-12-17",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ],
+   "published": "2026-12-17T08:41:52-05:00",
+   "headline": "PM: Report people suspected of collecting multiple Melissa benefits to MOCA"
+  },
+  {
+   "source": "https://nationwideradiojm.com/jcf-threatening-someone-online-is-a-crime/",
+   "date": "2026-12-17",
+   "topics": [
+    "Safety & justice",
+    "Technology"
+   ],
+   "published": "2026-12-17T08:32:57-05:00",
+   "headline": "JCF: threatening someone online is a crime"
+  },
+  {
+   "source": "https://nationwideradiojm.com/vaz-says-next-batch-of-school-buses-will-be-new-and-fit-for-jamaica/",
+   "date": "2026-12-17",
+   "topics": [
+    "Transport & roads",
+    "Schools & training"
+   ],
+   "published": "2026-12-17T08:26:29-05:00",
+   "headline": "Vaz says next batch of school buses will be new and fit for Jamaica"
+  },
+  {
+   "source": "https://nationwideradiojm.com/tourism-industry-projected-to-recover-fully-from-melissa-by-the-end-of-2027-bartlett/",
+   "date": "2026-12-17",
+   "topics": [
+    "Work & business",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-17T08:23:00-05:00",
+   "headline": "Tourism industry projected to recover fully from Melissa by the end of 2027 – Bartlett"
+  },
+  {
+   "source": "https://nationwideradiojm.com/some-st-andrew-residents-to-have-water-distribution-schedule-adjusted/",
+   "date": "2026-12-17",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-17T08:16:16-05:00",
+   "headline": "Some St Andrew residents to have water distribution schedule adjusted"
+  },
+  {
+   "source": "https://nationwideradiojm.com/pnp-diaspora-region-wants-govt-to-halt-ai-data-centre-plans/",
+   "date": "2026-12-17",
+   "topics": [
+    "Technology",
+    "Government"
+   ],
+   "published": "2026-12-17T08:14:44-05:00",
+   "headline": "PNP Diaspora Region wants gov’t to halt AI data centre plans"
+  },
+  {
+   "source": "https://nationwideradiojm.com/new-mediation-act-now-in-effect/",
+   "date": "2026-12-17",
+   "topics": [
+    "Safety & justice",
+    "Government"
+   ],
+   "published": "2026-12-17T08:08:28-05:00",
+   "headline": "New Mediation Act now in effect"
+  },
   {
    "source": "https://nationwideradiojm.com/foreign-aircraft-that-made-emergency-landing-in-jamaica-departs-after-repairs/",
    "date": "2026-12-16",
