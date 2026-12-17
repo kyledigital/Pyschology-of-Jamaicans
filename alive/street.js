@@ -26,6 +26,8 @@
   el.hidden=false;body.classList.add('street-mode');
   $('full-guide').href='?view=towns&town='+p.id;
   $('city-title').textContent=p.name;$('parish-title').textContent=p.parish+' · Illustration';
+  $('street-note').innerHTML=window.photoTrail?.town(p.id,true)||'';
+  $('street-note').hidden=!$('street-note').childElementCount;
   const keys=Object.keys(names).filter(k=>p.places.some(r=>r.kind===k));
   $('stops').innerHTML=keys.map(k=>`<button data-stop="${k}" tabindex="-1" aria-label="${names[k]}"><img src="assets/town-${k}.svg" alt=""></button>`).join('');
   $('stops-list').innerHTML=keys.map(k=>`<button data-stop="${k}">${names[k]}</button>`).join('');

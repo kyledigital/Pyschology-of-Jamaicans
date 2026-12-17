@@ -22,7 +22,7 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
  function parish(p){
   const b=parishes[p];if(!b)return '';
   const total=fill('all',p).filter(d=>!d.proposal).length;
-  return `<div class="pb-local" style="--tone:${b.ink}">${art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
+  return `<div class="pb-local" style="--tone:${b.ink}">${window.photoTrail?.parish(p)||art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
   ${strip('Two places to start')}${b.picks.map(k=>row(byId.get(k),themes[byId.get(k).c[0]][0])).join('')}
   <button class="pb-all" data-shelf="all" data-area="${p}">All ${total} records in ${p}</button>
   <div class="pb-wrap">${keys.map((c,i)=>grid[p][i]?topic(c,p):'').join('')}</div></div>`
@@ -36,15 +36,16 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
  }
  function detail(d,c,p){
   const k=d.c.includes(c)?c:d.c[0],b=parishes[d.p[0]];
+  const photo=window.photoTrail?.place(d.id);
   state={landmark:d.id};
   if(c&&(c==='all'||d.c.includes(c)))state.collection=c;
   if(p&&d.p.includes(p))state.parish=p;
   const another=fill(k,p||d.p[0]).filter(x=>x.id!==d.id&&!x.proposal).slice(0,3);
   present(`${strip(d.kind)}<h2>${esc(d.name)}</h2><div class="pb-wrap">${d.p.map(parishButton).join('')}</div>
-   ${art(themes[k][2],b.ink)}${d.note?`<p class="lead">${esc(d.note)}</p>`:''}
+   ${photo||art(themes[k][2],b.ink)}${d.note?`<p class="lead">${esc(d.note)}</p>`:''}
    <div class="pb-access"><b>Can I visit?</b><p>${esc(d.access||'Current entry, right of access, hours and fees are unverified. Check with the site manager before travelling.')}</p></div>
    ${d.story?`<button class="pb-all" data-place="${d.story}">${({holywell:'Explore Holywell on the map',morass:'Compare the Ramsar wetland',bob:'Read the access evidence',winnifred:'Read the access evidence',harmony:'Open the park story'})[d.story]}</button>`:''}
-   <p class="caption">Gold marks ${d.p.length>1?'related parishes':'the parish'}. It does not mark an entrance or trace the site. The illustration represents a theme.</p>
+   <p class="caption">Gold marks ${d.p.length>1?'related parishes':'the parish'}. It does not mark an entrance or trace the site.${photo?'':' The illustration represents a theme.'}</p>
    <div class="pb-cite">${strip('Sources checked · '+checked)}${d.s.map(ref=>`<a href="${esc(links[ref][1])}">${esc(links[ref][0])}</a>`).join('')}</div>
    <div class="pb-wrap">${d.c.map(t=>topic(t,p||'',(p?p+' · ':'')+themes[t][0])).join('')}${p?topic('all',p,'All of '+p):''}</div>
    ${another.length?'<h3>Keep exploring</h3>'+another.map(x=>row(x)).join(''):''}`,d.p,k)

@@ -264,6 +264,7 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   // An explicit hint always works. On ordinary visits the spider can skip a page.
   function start(){
+    if(page==='alive')import('./guide.js').then(({guide})=>guide({page,mount,container,modal,motion,badge}));
     const chance=saved.length===library.length ? .22 : saved.length ? .58 : .75;
     if(!directed()&&((!saved.length&&['events','index'].includes(page))||Math.random()<chance))hideStory();
     follow();

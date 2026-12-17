@@ -315,6 +315,7 @@ function route(){
  url.search='';
  for(const [k,v] of Object.entries(data))if(v!=null)url.searchParams.set(k,v);
  if(!sheet.open && (selected || mapMoved || level!=='land')&&url.search!==location.search)url.hash='';
+ if(url.hash.startsWith('#photo-')&&!$(url.hash.slice(1)))url.hash='';
  renderedSearch=url.search;
  if(url.href!==location.href){
   const old=new URL(location.href);
@@ -374,7 +375,7 @@ function renderPlace(id,focus=true){
  const change='<section class="change"><h3>What’s changing?</h3><b class="tag">'+s.status+'</b><p>'+s.change+'</p></section>';
  openStory(id,rootLink+' / <button class="crumb" data-parish="'+s.parish+'">'+s.parish+'</button>'+
  '<div class="story-art"><img src="assets/'+s.icon+'.svg" alt=""></div><div class="stamp">'+s.type+' · '+s.area+'</div><h2>'+s.place+'</h2><p class="lead">'+lead+'</p>'+visual+
- (coast(id)?coastButton(id):'')+(level==='change'?change:'')+'<h3>What makes it special?</h3><p>'+s.special+'</p><p>'+s.access+'</p>'+
+ (coast(id)?coastButton(id):'')+(level==='change'?change:'')+(window.photoTrail?.nearby(id)||'')+'<h3>What makes it special?</h3><p>'+s.special+'</p><p>'+s.access+'</p>'+
  (level!=='change'?change:'')+'<p class="caption">'+s.gap+'</p>'+extra+refs([...s.sources,s.locator])+(id==='spanish'?field.housing():'')+bookends(id),focus);
  if(focus){center=point(id);zoom=short.matches?2.7:2;drawCamera()}
 }
@@ -422,7 +423,7 @@ function openSheet(id,record){
      const value=norm(input.value);
      const ids=Object.keys(sites).filter(id=>[sites[id].place,sites[id].area,sites[id].type,sites[id].parish,id==='holywell'?'Blue and John Crow Mountains National Park':''].some(s=>norm(s).includes(value)));
      const par=parishes.filter(p=>norm(p.name).includes(value));
-     const extra=book.search(value,norm)+guide.search(value,norm);
+     const extra=book.search(value,norm)+guide.search(value,norm)+(window.photoTrail?.search(value,norm)||'');
      $('results').innerHTML=extra+(ids.length?'<div class="stamp">Place stories</div>'+ids.map(listItem).join(''):'')+(par.length?'<div class="stamp">Parish map</div><div class="parishes">'+par.map(p=>'<button data-parish="'+p.name+'">'+p.name+'</button>').join('')+'</div>':'')+(!extra&&!par.length&&!ids.length?'<p role="status">No match. Try a town, parish or service.</p>':'');
    };
    input.oninput=filter;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('results').querySelector('button, a[href]')?.click()}};filter();
@@ -472,6 +473,7 @@ if(location.hash==='#collections'||location.hash==='#coverage')requestAnimationF
 if(selected&&!sheet.open&&!location.hash)reveal();
 addEventListener('popstate',()=>{
  if(root.classList.contains('street-mode'))return;
+ if(location.hash.startsWith('#frame-')&&location.search===renderedSearch)return;
  const anchor=$(location.hash.slice(1));
  if(anchor&&location.search===renderedSearch){
   requestAnimationFrame(()=>anchor.scrollIntoView());

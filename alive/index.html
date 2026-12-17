@@ -17,6 +17,7 @@
 <script defer src="data/section.js"></script>
 <script defer src="data/lens.js"></script>
 <script defer src="data/guide.js"></script>
+<script defer src="field-notes.js"></script>
 <script defer src="field.js"></script>
 <link rel="stylesheet" href="island.css">
 <script defer src="data/services.js"></script>
@@ -29,6 +30,7 @@
 <script defer src="street-art.js"></script>
 <script defer src="street.js"></script>
 <script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/doors.css"><link rel="stylesheet" href="parish-book.css"><link rel="stylesheet" href="collections.css"><script defer src="/assets/finds/trail.js" data-page="alive"></script>
+<link rel="stylesheet" href="field-notes.css">
 </head>
 <body>
 <a href="#layers" class="skip">Jump to map layers</a>
@@ -65,9 +67,10 @@
 </div>
 <div id="city-menu"><span>Visit</span><div id="stops-list"></div></div>
 <div id="city-record" aria-live="polite"></div>
+<div id="street-note" hidden></div>
 <p class="stage-note">Illustrated streets and movement. Use the listed addresses for directions.</p>
 </section>
-<nav class="atlas-skip" aria-label="Island shortcuts"><a href="/">Home</a><a href="#places">Browse places</a><a href="#collections">Collections</a></nav><section id="scene" aria-labelledby="title">
+<nav class="atlas-skip" aria-label="Island shortcuts"><a href="/">Home</a><a href="#places">Browse places</a><a href="#field-notes">Field Notes</a><a href="#collections">Collections</a></nav><section id="scene" aria-labelledby="title">
   <div id="waters">
     <svg class="wake" width="100%" height="100%" aria-hidden="true"><defs><pattern id="ripple" width="219" height="115" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 22q6-4 14-1t14 0m30 61q5-3 11-1t10 0m86-24q6 2 13 0m-70-43h7m6 89h18M27 66h3m48-32h4M189 9h5m6 77h3"/><path d="M14 27h7M169 62h6"/></g></pattern></defs><path fill="url(#ripple)" d="M0 0H5000V3000H0Z"/></svg>
     <div id="camera">
@@ -106,6 +109,12 @@
    <button data-layer="change" aria-pressed="false"><img src="assets/build.svg" alt=""><span>What’s Changing</span></button>
  </nav>
 </main>
+<section id="field-notes" tabindex="-1" aria-labelledby="fn-title">
+  <header><div><span class="fn-kicker">Jamaica Alive · Photography by Kyle Hector</span><h2 id="fn-title">Field <em>Notes</em></h2></div>
+    <a class="fn-journal" href="https://fieldnotes.kylehector.com/journal/">Browse the journal</a></header>
+  <div id="fn-frame"></div>
+  <div id="fn-roll" role="group" aria-label="Choose a photograph"></div>
+</section>
 <section tabindex="-1" id="places" aria-labelledby="list-name">
  <div class="atlas-index">
   <div>

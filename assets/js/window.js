@@ -19,6 +19,7 @@
  mast.classList.add('iw-on');
  const topics=[
   ['Explore','Jamaica Alive','alive/','wetland','parishes places map town hospitals post office wildlife beach access villages forest land'],
+  ['Explore','Field Notes · Kyle Hector','alive/#field-notes','assets/finds/anancy.svg','photography photos album journal stories'],
   ['People','Find my MP','politics.html#portrait-book','populated','member parliament constituency representative politician parties politics government faces jlp pnp'],
   ['Daily','What life costs','life-costs.html','market-basket','basket price index inflation food cost of living bills'],
   ['Daily','Life Toolkit','life-toolkit.html','assets/images/jamaican-road.svg','learn jamaica life toolkit next move training job money'],
@@ -88,8 +89,17 @@
   ['Play','Lunch Rush','alive/lunch.html','jamaica-plate','game lunch'],
   ['Play','How Yardie are you?','jamaican.html','assets/images/schoolyard/2.jpg','how jamaican are you yadie quiz game culture guess who music cards shabba toots tiger super cat yellowman history first prime minister miss lou ska old school games dandy shandy'],
   ['Play','Film night','jamaican.html#film','assets/images/yard/camera.jpg','quiz movie game cards jamaican cinema jimmy cliff'],
-  ['Culture','Anancy’s finds','play.html#finds','assets/finds/anancy.svg','spider discoveries easter egg nuggets stamps collection'],
-  ['Play','Island Passport','play.html','journal','games stamps']
+  ['Culture','Ask Anansi','alive/#ask-anansi','assets/finds/anancy.svg','anancy ansi spider tips help guide shortcuts mute'],
+  ['Culture','Anancy’s finds','play.html#finds','assets/finds/anancy.svg','anansi spider discoveries easter egg nuggets stamps collection'],
+  ['Play','Island Passport','play.html','journal','games stamps'],
+  ...[
+   ['Reggae Falls','reggae-falls','reggae-falls-560','St Thomas Johnson River'],
+   ['Gordon Town','in-search-of-water','trail-480','St Andrew'],
+   ['Ward Avenue, Mandeville','when-the-dust-settles','dust-480','Manchester'],
+   ['YS Falls','the-weight-of-water','ys-falls-lightroom-480','St Elizabeth'],
+   ['Mona Reservoir','mona-reservoir','mona-reservoir-640','St Andrew print'],
+   ['Hanover coast','hanover-coast','hanover-coast-640','Hanover print']
+  ].map(([name,id,image,terms])=>['Explore',name,'alive/#frame-'+id,'alive/assets/field-notes/'+image+'.webp','field notes photos '+terms+' '+id.replaceAll('-',' '),'Field Notes · Kyle Hector'])
  ];
  const urlPic=id=>id.startsWith('assets/')?'/'+id:({water:'/assets/images/mona-overhead-kyle-hector-720.webp',cover:'/assets/images/volume-1.jpg',author:'/assets/images/kyle-hector-signing-reader-view.jpg',book:'/assets/images/reading-room.jpg',events:'/assets/events-night.svg',journal:'/assets/play-journal.svg'}[id]||('/'+(/^(town|around|populated|roadworks|wetland|doctor|mango|stall)/.test(id)?'alive/assets/':'assets/images/')+id+'.svg'));
  const dialog=node('dialog','iw-search');
@@ -110,7 +120,7 @@
   status.textContent=quick?'Start here':found.length?found.length+' match'+(found.length===1?'':'es'):'No match. Try a shorter name or another topic.';
   results.replaceChildren(...shown.map(([t,title,path,img,words,detail])=>{
    const a=node('a');a.href='/'+path;
-   const picture=node('span','iw-pic');const pic=new Image();pic.loading='lazy';pic.alt='';pic.src=urlPic(img);picture.append(pic);
+   const picture=node('span','iw-pic');const pic=new Image();pic.loading='lazy';pic.alt='';pic.src=img.startsWith('alive/assets/')?'/'+img:urlPic(img);picture.append(pic);
    const copy=node('span');copy.append(node('small','',detail||t),node('b','',title));
    a.append(picture,copy);a.addEventListener('click',()=>dialog.close());return a
   }));

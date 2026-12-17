@@ -78,3 +78,60 @@ h2{font:900 clamp(31px,7vw,39px)/.98 var(--display);letter-spacing:-.014em;text-
 @keyframes peek{0%,100%{transform:rotate(9deg)}35%{transform:translateY(-5px) rotate(-13deg)}72%{transform:rotate(14deg)}}
 @keyframes collect{from{opacity:.1;transform:translateY(-12px) rotate(-14deg) scale(.84)}}
 @keyframes press{from{opacity:0;transform:rotate(3deg) scale(1.7)}}
+
+/* The hanging guide sits outside the reading column. Only the spider and
+   paper catch taps. The corner and thread never block navigation. */
+:host([data-guiding]) .spider{opacity:0;pointer-events:none}
+:host([data-guiding]) .spider:focus{opacity:1}
+.ask-line{display:flex;justify-content:center;padding:1.25rem 0}
+.ask{background:var(--sun);color:var(--ink);border:1.5px solid var(--ink);padding:2px 15px 2px 8px;box-shadow:2px 2px var(--ink);font-weight:800;min-height:46px;display:inline-flex;align-items:center;gap:6px}
+.ask:hover{background:var(--oat)}
+.ask img{width:40px;transform:rotate(-7deg)}
+.guide{--fall:53px;position:fixed;z-index:3200;top:max(var(--edge,0px),env(safe-area-inset-top,0px));right:env(safe-area-inset-right,0px);width:min(410px,100vw);pointer-events:none;isolation:isolate}
+.cobweb{display:block;position:absolute;right:0;top:0;width:144px;height:94px;color:#201e19;filter:drop-shadow(0 0 1.2px #fff6d6) drop-shadow(0 1px 0 #fff2d0)}
+.pendulum{position:absolute;right:60px;top:59px;width:0;transform-origin:50% 0;z-index:2}
+.pendulum i{display:block;position:absolute;top:0;left:-1px;width:2px;height:var(--fall);background:#231f19;box-shadow:1px 0 0 #fff2d0;transform-origin:top center}
+.friend{position:absolute;pointer-events:auto;width:94px;left:-47px;top:calc(var(--fall) - 21px);transform-origin:50% 22%;border-radius:50%}
+.friend img{width:100%;filter:drop-shadow(0 2px 0 #fff1c8) drop-shadow(0 3px 2px #09141955)}
+.friend:hover img,.friend:focus-visible img{transform:rotate(-8deg)}
+.tip{position:relative;pointer-events:auto;margin:86px 104px 0 auto;width:fit-content;max-width:calc(100% - 116px);background:var(--sun);border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink),0 10px 20px #160e1224;transform-origin:100% 40px;border-radius:3px}
+.tip::after{content:'';width:15px;height:15px;background:var(--sun);position:absolute;right:-9px;top:33px;transform:rotate(45deg);border:solid var(--ink);border-width:2px 2px 0 0}
+.tip .dismiss{position:absolute;right:0;top:0;width:44px;height:44px;color:var(--ink);display:grid;place-content:center;font:500 24px/1 Arial;z-index:2}
+.tip button:is(:hover,:focus-visible){text-decoration:underline}
+.tease{display:grid;gap:4px;width:100%;padding:12px 40px 13px 14px;background:radial-gradient(#743f161a .8px,transparent 1px) 0 0/4px 4px}
+.tease .code{font-size:11px;letter-spacing:.12em}
+.tease .code::before{content:"";display:inline-block;width:23px;height:8px;margin-right:6px;background:repeating-linear-gradient(115deg,var(--pepper) 0 3px,transparent 3px 5px)}
+.tease strong{font:900 25px/.99 var(--display);text-transform:uppercase;text-wrap:balance}
+.full .tip{width:290px}
+.advice{background:radial-gradient(#713e170c .7px,transparent 1px) 0 0/4px 4px,var(--oat);padding:12px 14px 2px;border-top:1.5px solid var(--ink);max-height:calc(90vh - 180px);max-height:calc(97dvh - var(--edge,0px) - 188px);overflow-y:auto}
+.advice p{font-size:16px;line-height:1.38}
+.advice .go{width:100%;margin:12px 0 2px}
+.more{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.more button{min-height:44px;padding:4px 1px;color:var(--teal);font:600 12px/1.2 var(--mono);text-decoration:underline;text-underline-offset:3px}
+.more .quiet{color:#60422d}
+@media(max-width:395px){
+  .guide{--fall:43px}
+  .tip{margin:76px 84px 0 auto;max-width:calc(100% - 96px)}
+  .friend{width:74px;left:-37px;top:calc(var(--fall) - 16px)}
+  .pendulum{right:46px}.cobweb{right:-14px}
+  .tease strong{font-size:23px}
+  .advice{padding:11px 11px 2px}
+}
+@media(max-height:470px){
+  .guide{--fall:12px}
+  .tip{margin-top:12px}.pendulum{top:38px}.cobweb{top:-21px}
+  .advice{max-height:calc(100dvh - var(--edge,0px) - 121px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .animated .cobweb{animation:spin-web .33s ease-out both;transform-origin:top right}
+  .animated .pendulum{animation:sway 1.54s .17s ease-in-out both}
+  .animated .pendulum i{animation:unspool .94s .17s both}
+  .animated .friend{animation:drop .94s .17s both}
+  .animated .tip{animation:hello .32s .86s cubic-bezier(.25,.72,.28,1.2) both}
+}
+@keyframes spin-web{from{opacity:0;transform:scale(.15)}}
+@keyframes sway{0%{transform:rotate(19deg)}40%{transform:rotate(-9deg)}68%{transform:rotate(5deg)}86%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
+@keyframes unspool{0%{transform:scaleY(0)}55%{transform:scaleY(1.24)}76%{transform:scaleY(.91)}100%{transform:scaleY(1)}}
+@keyframes drop{0%{opacity:0;transform:translateY(calc(-1 * var(--fall))) scale(.45) rotate(-17deg)}24%{opacity:1}55%{transform:translateY(calc(.24 * var(--fall))) rotate(11deg)}76%{transform:translateY(calc(-.09 * var(--fall))) rotate(-5deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes hello{from{opacity:0;transform:scale(.7) rotate(4deg)}}
+@media print{.guide,.ask-line{display:none}}

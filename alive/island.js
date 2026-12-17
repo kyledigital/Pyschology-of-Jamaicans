@@ -60,6 +60,7 @@ function showTown(id,filter='all',item,focus=''){
  const rows=found.map(p=>`<details data-service="${place.places.indexOf(p)}" class="service" ${selected===p?'open':''}><summary><img src="assets/${p.kind==='other'?'town':'town-'+p.kind}.svg" alt=""><span>${p.name}<small>${p.address}</small></span></summary><div><p>${p.note}</p><small>${source(p)}</small></div></details>`).join('');
  present('towns','Town guide',`<div class="g-title"><h2>${place.name}</h2><button class="crumb" data-parish="${parishName}">${parishName}</button></div>
  <button class="street-story" data-street="${place.id}">${picture('around-town')}<b>See ${place.name} in motion</b></button>
+ ${window.photoTrail?.town(place.id)||''}
  <div class="town-outings"><a href="../market.html?town=${place.id}#eat">${['mandeville','kingston','harmony','ocho-rios','negril','port-antonio'].includes(place.id)?'Food in '+place.name:'Jamaican food stops'}</a><a href="../events.html${['kingston','negril','harmony','portmore'].includes(place.id)?'?town='+encodeURIComponent(place.name):''}">What’s on</a></div><div class="g-pair">${select('town-picker','Town',menu,place.id)}${select('service-picker','Find',Object.entries(kinds),kind)}</div>
  <div class="g-stamp">${found.length} ${found.length===1?'listing':'listings'} · ${place.name} · Partial guide</div>
  ${rows||`<p>We haven’t verified this service here. Other towns with records are marked on the map.</p>${button('Show all services','towns','data-town="'+place.id+'"','action')}`}
