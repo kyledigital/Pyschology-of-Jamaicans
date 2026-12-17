@@ -179,7 +179,8 @@ function panel(title,small,btn,tip){
  $('call').textContent=title;$('state').textContent=small;$('start').textContent=btn;$('tip').textContent=tip;$('banner').hidden=false;$('pause').disabled=true;release();$('start').focus({preventScroll:true})
 }
 function finish(){
- phase='over';gold=juice=streak=0;shield=false;const fresh=score>best;best=max(best,score);
+ phase='over';gold=juice=streak=0;shield=false;const fresh=score>best;
+  window.YardFinale?.("patty",fresh?2:score?1:0);best=max(best,score);
  try{localStorage.setItem('patty-dash-best',String(best))}catch{}
  panel(fresh?'New best!':'Lunch break!',score+' points · Round '+roundNo,'Play again','You scored '+score+'. '+(fresh?'That’s your best run yet.':'Your best on this device is '+best+'.'))
 }

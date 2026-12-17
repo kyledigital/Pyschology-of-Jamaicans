@@ -75,7 +75,8 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
   if(balls.length===1&&!finished)balls=rack();
   const feedback=shotPts?'Knocked out '+shotPts+'! ':'No score. ';
   say(feedback+(finished?(players===1?'Round complete. '+points[0]+' points.':points[0]===points[1]?'Tie game!':'Player '+(points[0]>points[1]?1:2)+' wins!'):players>1?'Player '+(turn%2+1)+' takes the next flick.':shotPts?'Try another angle.':'Line up the dotted path.'));
-  if(finished)stamp();sync()
+  if(finished)stamp();
+  if(finished)window.YardFinale?.("marbles",players===2?1:points[0]?2:0);sync()
  }
  function fire(){
   if(active)return;if(finished){clean(players);return}

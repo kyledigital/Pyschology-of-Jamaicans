@@ -106,6 +106,7 @@ function report(win){
  $('title').innerHTML=win?'Toll <em>paid!</em>':s.cash<0?'Flat <em>broke!</em>':'Time <em>up!</em>';
  $('summary').innerHTML=s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.passed+' ignored stops · '+s.perfect+' perfect<br>'+(win?'J$'+s.cash+' left + J$'+Math.floor(s.secs)*12+' time bonus':s.cash<0?'Your fines cost more than the trip.':'Try a little more gas between tolls.');
  sound(win?[392,494,587,784]:[300,210,130]);mode('end')
+  window.YardFinale?.("toll",win?2:0);
 }
 function step(dt){
  const held=[...presses.values()],item=s.items[s.index];

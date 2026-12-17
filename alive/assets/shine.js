@@ -243,7 +243,8 @@
  }
  function advance(){
   if(stageIndex<2){stageIndex++;offer(stageIndex===1);return}
-  sheet(practice?'Practice · Three stops':'Three stops · Shift complete','J$'+total+' in tips',earnings.map(r=>'<div class="row"><b>'+r.place+'</b><span>'+r.pct+'%</span><span>J$'+r.cash+'</span></div>').join('')+'<p>'+(total===600?'Three spotless windscreens!':total?'Aim for three spotless windscreens for J$600.':'Try Practice to clean with no clock.')+'</p>',true);
+
+  if(!practice)window.YardFinale?.("shine",total===600?2:total?1:0);sheet(practice?'Practice · Three stops':'Three stops · Shift complete','J$'+total+' in tips',earnings.map(r=>'<div class="row"><b>'+r.place+'</b><span>'+r.pct+'%</span><span>J$'+r.cash+'</span></div>').join('')+'<p>'+(total===600?'Three spotless windscreens!':total?'Aim for three spotless windscreens for J$600.':'Try Practice to clean with no clock.')+'</p>',true);
  }
  function reset(){stageIndex=0;total=0;earnings=[];offer(false)}
  $('practice').onclick=()=>{

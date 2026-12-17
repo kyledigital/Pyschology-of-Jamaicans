@@ -78,6 +78,7 @@
   slip();
  }
  function finish(won){
+  window.YardFinale?.("tax",won?2:0);
   cancelAnimationFrame(frame);setMode(won?'won':'lost');
   $('slip').replaceChildren();$('serving').textContent=won?'043':'OUT';
   $('ticket-title').textContent=won?'Receipt issued':'Closed for lunch';

@@ -94,6 +94,7 @@ function results(){
  const stars=final?Math.round(s.ratings.reduce((a,b)=>a+b,0)/4):rating;
  const name=names[stops.indexOf(s.phase)],next=stops[stops.indexOf(s.phase)+1];
  const continuing=s.full&&!final;
+  if(!continuing)window.YardFinale?.("river-boss",stars>=4?2:stars>=2?1:0);
  write('caption',final?'Guest review · Full tour':name+' · Guest review');
  write('review',['','Still afloat','New on the river','Nice trip!','Great host!','Five-star captain!'][stars]);
  write('total','★'.repeat(stars)+'☆'.repeat(5-stars));

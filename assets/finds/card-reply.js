@@ -225,9 +225,12 @@
   function show(anchor,win,theme='yard',options={}) {
     if (!anchor?.parentNode) return;
     clear();
+    // In Arcade, leave turn-by-turn hints to the game. Keep deliberate quiz reveals.
+    const arcade=typeof window.YardFinale==='function';
+    if(arcade && !options.finale && !['yard','passport'].includes(theme))return;
     const light=options.brief;
     const host=anchor.closest('dialog[open]') || document.body;
-    const quiet=muted(), reply=voice(theme,win,options);
+    const quiet=arcade||muted()||options.finale, reply=voice(theme,win,options);
     if (!quiet) {
       sticker=document.createElement('div');
       sticker.className='jr-note '+(win?'jr-cheer':'jr-catch')+(light?' jr-brief':'');

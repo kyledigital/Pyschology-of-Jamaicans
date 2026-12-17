@@ -68,6 +68,7 @@ function end(blocked,focus){
  const winner=blocked?(a===b?null:a<b?0:1):turn;
  done=true;pass=false;if(winner!==null)wins[winner]++;
  match=wins.includes(2);
+  if(match)window.YardFinale?.("domino",winner===0?2:0);
  headline=winner===null?'Tie hand':(winner?'Miss Val wins':'You win')+(match?' the match!':' the hand!');
  note=blocked?'Blocked! You have '+a+' dots, Miss Val has '+b+'.':winner?'Miss Val played her last tile.':'You cleared your hand!';
  draw(focus)

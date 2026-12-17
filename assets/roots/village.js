@@ -118,6 +118,7 @@ export async function begin(ui,aborted){
  }
  function pause(end=false){
   if(paused)return;
+  if(end)window.YardFinale?.('taino',1);
   paused=true;clear();menu.classList.toggle('end',end);
   $('v-content').innerHTML=end?'<small>9 / 9 · Island Passport</small><h2>Evening in the village</h2><p>The day ends in a cotton hammock. You planted three mounds, carried water and baked cassava bread.</p><a href="village-notes.html#time-maima">What happened at Maima?</a>':'<small>Taíno daily life · 3D</small><h2>Paused</h2><p>Walk with the left stick or WASD. Drag to look, or turn with the arrow keys. Press E to act and C to switch camera. Tap Face goal if you lose your way.</p>';
   $('resume').textContent=end?'Keep exploring':'Resume';menu.showModal();$('resume').focus()

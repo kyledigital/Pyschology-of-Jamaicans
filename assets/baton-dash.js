@@ -15,6 +15,7 @@
  function finish(){
   s.finished=true;$('pause').disabled=true;
   const clean=s.passes.filter(p=>p>0).length;
+  window.YardFinale?.("baton-dash",3-rank());
   const headline=['Gold for the yard!','Silver today','Bronze today'][rank()-1];
   tone(rank()===1?850:425,.32);
   sheet('Baton Dash · '+(auto?'Auto stride':'Manual stride'),headline,

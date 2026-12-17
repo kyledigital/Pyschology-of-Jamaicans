@@ -126,7 +126,8 @@
    const right=notes[progress];
    lives--;stats();bonus=false;draw(progress+1);
    controls(lives?'retry':'lost',lives?'Try this round':'Play again');
-   window.YardReply?.show($('hint'),false,'riddim',{brief:true});
+  if(!lives)window.YardFinale?.("riddim",0);
+   window.YardReply?.show($('hint'),false,'riddim',{brief:true,finale:!lives&&!!window.YardFinale});
    say(lives?'Pull up!':'Set finished','You played '+labels[k]+'. Next was '+(right+1)+' · '+labels[right]+'.');
    return
   }
@@ -134,7 +135,8 @@
   if(progress===notes.length){
    const points=notes.length*10+(bonus?50:0),win=notes.length===10;
    score+=points;stats();controls(win?'won':'clear',win?'Play again':'Next round');
-   window.YardReply?.show($('hint'),true,'riddim',{brief:true});
+  if(win)window.YardFinale?.("riddim",2);
+   window.YardReply?.show($('hint'),true,'riddim',{brief:true,finale:win&&!!window.YardFinale});
    say(win?'You ran the sound!':'Big tune!','+'+points+' points'+(bonus?' including the 50 bonus.':'.'));
   }else say((k+1)+' · '+labels[k],progress+' of '+notes.length+' correct. Keep going.')
  }

@@ -147,7 +147,8 @@ function pause(){
  setMode('paused');show('On a break','Signal the Plane','Your apron is on hold.','Resume',practice?'Finish practice':'End shift',true)
 }
 function finish(){
- view(-1);setMode('done');if(!practice&&score>best){best=score;try{localStorage.setItem(key,best)}catch{}}
+ view(-1);setMode('done');
+  if(!practice)window.YardFinale?.("signal-the-plane",!sent?0:late||missed?1:2);if(!practice&&score>best){best=score;try{localStorage.setItem(key,best)}catch{}}
  refresh();show(score+' points',practice?'Practice complete':'Shift complete',sent+' sent · '+(sent-late)+' on time · '+late+' late · '+missed+' missed'+(practice?'':' · Best '+best),'Play again',practice?'Start shift':'Practice',false);audio(490,.53)
 }
 $('resume').onclick=()=>{

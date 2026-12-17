@@ -155,6 +155,7 @@
     if(done){
       setScene(['Jamaica · Five stops','assets/play-finish.svg','An island, sea and a trail of stars.'],days);
       heading.textContent='All five stamps!';
+  if(how==='move')window.YardFinale?.("passport",picks.every((c,j)=>c===deck[j][5])?2:1);
       const album=create('div',null,'album');
       deck.forEach(([caption,,,,,,url],j)=>album.append(link(stops[j][1]+'  ·  '+caption,url)));
       activity.append(create('p','Open a story or choose a stamp to revisit its clue.'),album,

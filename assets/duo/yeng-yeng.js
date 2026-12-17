@@ -64,7 +64,8 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   if(!s.picked){s.picked=true;s.age=0;say('Bag secured · Find '+names[s.idx]);return}
   const fee=earn(s);
   if(s.done===3){
-   ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();menu=false});return
+
+  window.YardFinale?.("yeng-yeng",s.total>960?2:1);ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();menu=false});return
   }
   s.idx=(s.idx+1)%meals.length;s.bonus=s.damage=s.chain=0;
   say('J$'+fee+' · Next up, '+meals[s.idx][0],1.55)

@@ -40,7 +40,8 @@ function resume(){prev=performance.now();mode(paused)}
 function finish(){
  old=best;best=best?Math.min(best,s.time):s.time;
  try{localStorage.setItem(key,String(best))}catch{}
- mode('done');$('label').textContent=old&&s.time<old?'New personal best':'Finish  /  Jamaica';
+
+  window.YardFinale?.("bobsled",old&&s.time<old?2:s.hits?0:1);mode('done');$('label').textContent=old&&s.time<old?'New personal best':'Finish  /  Jamaica';
  $('result').textContent=s.time.toFixed(2)+' s';
  $('report').textContent='Best '+best.toFixed(2)+' s · Peak '+Math.round(s.peak*3.6)+' km/h · '+(s.hits?s.hits+' wall hit'+(s.hits===1?'':'s'):'Clean run');
  $('retry').focus({preventScroll:true})

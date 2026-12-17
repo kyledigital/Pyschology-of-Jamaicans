@@ -457,6 +457,7 @@ function yardRecap(badge,counts,hits,story){
   }
   function finish(move){
     const hits=score(),pct=Math.round(hits*100/size);
+  if(!state.sample&&move)window.YardFinale?.("yardie",pct===100?2:pct>=50?1:0);
 
     const counts=topics.map(topic=>state.hand.reduce((sum,q,i)=>sum+Number(q.category===topic&&q.answer===state.picks[i]),0));
     const oldRank=Math.round(hits*6/size);

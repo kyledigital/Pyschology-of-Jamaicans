@@ -277,6 +277,7 @@ function display(title,details,action){
  modal.showModal();
 }
 function end(win){
+  window.YardFinale?.("bank",win?2:0);
  phase='end';cancelAnimationFrame(frame);$('#pause').disabled=true;
  draw();
  const score=stage*100+(win?Math.ceil(seconds*10):0);

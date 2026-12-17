@@ -91,6 +91,7 @@ async function play(){
    });
  }
  function finish(){
+  window.YardFinale?.("footsteps",1);
    try{localStorage.setItem('jp-steps-v1:'+key,'1')}catch{}
    const next=keys.find(id=>id!==key&&!done(id))||keys[(keys.indexOf(key)+1)%7];
    sheet('What really happened','<div class="historical">'+photo(key)+'<div><strong>'+h.name+'</strong><small>AI illustration</small></div></div><p>'+d.after+'</p><div class="refs"><a href="'+h.bio+'" target="_blank" rel="noopener">JIS biography</a>'+(d.extra?'<a href="'+d.extra[1]+'" target="_blank" rel="noopener">'+d.extra[0]+'</a>':'')+'<a href="/alive/?landmark='+h.landmark+'">'+h.place+' on the map</a></div><p class="pride">'+d.pride+'</p><div class="answers"><a class="yes" href="'+page(next)+'">Next · '+chapters[next].name+'</a><a href="heroes.html">All seven stories</a><a href="'+page(key)+'">Play again</a><a href="roots.html#heroes-quiz">Quiz me</a></div><p class="fine">Your role and the tasks were fictional. '+(done(key)?progress()+' of 7 stories complete on this device.':'Progress saving unavailable.')+'</p>','end','Jamaica · The historical record');

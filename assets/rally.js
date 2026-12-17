@@ -17,7 +17,8 @@ if(lesson){
    $('road-answer').hidden=false;
    $('reason').textContent=(i===1?'Right! ':'It’s the municipal corporation. ')+'The local authority looks after parochial roads. The NWA maintains main roads. Check the road class first.';
    $('reason').focus();
-   window.YardReply?.show($('reason'),i===1,'road',{brief:true});
+  window.YardFinale?.("potholes-lesson",i===1?2:0);
+   window.YardReply?.show($('reason'),i===1,'road',{brief:true,finale:!!window.YardFinale});
  });
  $('replay').onclick=()=>{window.YardReply?.clear();$('lesson').hidden=true;$('audio').hidden=false;start()};
 }
@@ -105,7 +106,8 @@ function report(win){
  $('title').innerHTML=win?(road?'Rims <em>intact!</em>':'Toll <em>paid!</em>'):(road?'Flat <em>tyre!</em>':(s.cash<0?'Broke <em>again!</em>':'Time <em>up!</em>'));
  $('summary').innerHTML=road?s.index+' of 26 stretches · '+s.tyres+' tyres left<br>'+(win?'Your mechanic just cancelled lunch.':'The road has claimed another rim.'):
   s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.perfect+' perfect checks'+(win?' · J$'+Math.floor(s.secs)*10+' time bonus':'')+'<br>'+(win?(s.tickets?'That was an expensive shortcut.':'Clean licence. Keep the change.'):(s.cash<0?'The fines ate your lunch money.':'You could have taken the old road.'));
- if(lesson){askRoad();return}sound(win?[392,494,587,784]:[300,210,130]);mode('end');
+ if(lesson){askRoad();return}
+  window.YardFinale?.("potholes",win?2:0);sound(win?[392,494,587,784]:[300,210,130]);mode('end');
 }
 function step(dt){
  const l=[...presses.values()].includes(0),r=[...presses.values()].includes(1);

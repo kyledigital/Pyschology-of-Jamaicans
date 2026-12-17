@@ -63,6 +63,7 @@ function next(){
 function stop(end){
  cancelAnimationFrame(raf);
  state=end?'over':'paused';
+  if(end)window.YardFinale?.("lunch",score>best?2:served?1:0);
  if(end){
   best=Math.max(score,best);
   try{localStorage.setItem('lunchBest',String(best))}catch{}

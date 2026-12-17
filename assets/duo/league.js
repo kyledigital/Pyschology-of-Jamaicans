@@ -69,7 +69,8 @@ export function league(ui,game,solo,drawMatch){
  function finish(msg){
   const {state,board,note}=msg;
   const p=state.players[side],q=state.players[1-side],win=state.result.winner;
-  const headline=win<0?'Draw':win===side?'You win!':'Rival wins!';
+
+  window.YardFinale?.("online",win<0?1:win===side?2:0);const headline=win<0?'Draw':win===side?'You win!':'Rival wins!';
   const result=v=>ride?drops(v.done)+' · '+dollars(v.total):v.points+' points';
   const mine=board.find(v=>v.mine);
   const info=note||(!mine?'Match finished':'Rank #'+mine.place+' · '+(ride?'Best '+drops(mine.drops):mine.rating+' rating'));

@@ -92,7 +92,8 @@
  function finish(){
   window.YardReply?.clear();
   playing=false;$('value1').textContent=points;$('pause').disabled=true;
-  sheet('Market Rush · '+(timed?'75 second sprint':'Free play'),current===6?'Sold out!':'Market closed',
+
+  window.YardFinale?.("market-rush",current===6?2:current?1:0);sheet('Market Rush · '+(timed?'75 second sprint':'Free play'),current===6?'Sold out!':'Market closed',
    `<div class="row">Orders served <b>${current} / 6</b></div><div class="row">Clean orders <b>${(points-current*100)/25}</b></div><div class="row">Points <b>${points} / 750</b></div><p>${points===750?'Six perfect baskets.': 'Each order earns 25 extra points if you skip Hint and Undo.'}</p>`,true)
  }
  function tick(dt){

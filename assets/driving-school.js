@@ -62,7 +62,8 @@ function report(done){
  stop();s.mode=done?'done':'paused';
  $('pause').disabled=done;set('pause',done?'Pause':'Resume');
  $('continue').hidden=done;
- set('result-label',done?'Coast road · Practice complete':'Driving school');
+
+  if(done)window.YardFinale?.("driving",s.score===100?2:s.score>=60?1:0);set('result-label',done?'Coast road · Practice complete':'Driving school');
  set('result',done?`${s.score} / 100 points`:'Paused');
  const tips=[];
  if(s.clean<3)tips.push('Start braking sooner.');

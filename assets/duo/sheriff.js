@@ -134,7 +134,8 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   if(duel()){p.total=Math.max(0,p.total-80);ui.say((isOnline?'':p===players[0]?'Left · ':'Right · ')+why,.45);sendProgress('score')}
   else{if(ui.choice>0)life--;ui.say(why,.52)}
   if(why==='Time up')signal('bad');else fx.miss();
-  if(life<=0){phase='over';ui.finish('Out of chances','<p>You scored <strong>'+fmt(p)+'</strong> points. Try Easy for unlimited chances, or play again at this pace.</p>','Try again',start)}
+  if(life<=0){phase='over';
+  window.YardFinale?.("sheriff",0);ui.finish('Out of chances','<p>You scored <strong>'+fmt(p)+'</strong> points. Try Easy for unlimited chances, or play again at this pace.</p>','Try again',start)}
  }
  function shoot(i,x,y,keyboard=false,side=0){
   if(!ui.active||$('overlay').open||!['wait','live'].includes(phase))return;
@@ -240,6 +241,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   ui.say('Tie · Quick draw!',1.6)
  }
  function result(title){
+  window.YardFinale?.("sheriff",duo?1:['You win!','Case closed!'].includes(title)?2:0);
   phase='over';signal('win');
   const [p,q]=players;
   const score=isOnline?'You '+fmt(p)+' · Rival '+fmt(rival):duo?'Left '+fmt(p)+' · Right '+fmt(q):fmt(p)+' points · Best '+best('sheriff'+ui.choice,p.total).toLocaleString();

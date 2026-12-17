@@ -134,6 +134,7 @@ crew.forEach((b,i)=>{
 $('start').onclick=begin;
 const endButtons=[['Play again',begin],['Change crew',menu]];
 function wrap(){
+  window.YardFinale?.("fishing",g.mode?(g.count>=2?2:g.count?1:0):g.bank>=6500?2:0);
  if(g.mode){sheet(names[g.mode],g.mode===1?'Back for lunch':g.count>=2?'Club champions':'Back at the dock',
  line(g.mode===1?'Fish released':'Marlin tagged',g.count)+line('Longest fish',g.best+' cm')+'<p>Every fish went back in the water.</p>',endButtons);return}
  const success=g.bank>=6500;
@@ -434,7 +435,8 @@ function frame(dt){
   g.travel+=dt;
   if(phase==='travel'&&g.travel>(motion?.85:.1))idle();
   if(phase==='incident'&&g.travel>1.4){
-   g.phase='done';sheet('Fictional ending · Far edge','The boat is lost','<p>A U.S. air strike sinks Pearl’s boat. A passing crew brings everyone home. Today’s catch and the family’s way to earn are gone.</p>'+line('Previously taken home',money(g.bank)),endButtons)
+
+  window.YardFinale?.("boat",1);g.phase='done';sheet('Fictional ending · Far edge','The boat is lost','<p>A U.S. air strike sinks Pearl’s boat. A passing crew brings everyone home. Today’s catch and the family’s way to earn are gone.</p>'+line('Previously taken home',money(g.bank)),endButtons)
   }
   return
  }

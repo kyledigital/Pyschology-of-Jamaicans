@@ -39,6 +39,7 @@ game({keys,rules,options,setup(ui){
  }
  function finish(winner,how){
   const win=winner===a,draw=winner===null;
+  window.YardFinale?.("fight-night",win?2:draw?1:0);
   if(win)wins++;
   const crown=win&&level===2;
   if(crown)best('champ',best('champ')+1);

@@ -3,6 +3,7 @@
  const $=id=>document.getElementById(id), art=BusPrint;
  const names=['You','Marva','Junior'], panel=$('paper');
  const stamps=new Set();
+ let finaleShown=false;
  let stock, pile, hands, tickets, current, transfer, ended, history, waiting, mode, last, moves, result, keyboard, sound;
  const motion=()=>!document.documentElement.classList.contains('quiet');
  const top=()=>pile.at(-1);
@@ -135,7 +136,7 @@
   history.push(last+' · '+place(c));
   if(!hand.length){
     result=!current?'You caught the last bus!':names[current]+' caught the bus!';
-    ended=true
+    finaleShown=false;ended=true
   }
   transfer=false;
   if(c.n!==6&&!ended)current=(current+1)%3;
@@ -217,6 +218,7 @@
    copy.textContent='The current trip ends here.'
   } else {
    $('heading').textContent=result;
+  if(!finaleShown){finaleShown=true;window.YardFinale?.('last-bus',!hands[0].length?2:hands[0].length===1?1:0)}
    copy.innerHTML=`<div class="win">${art.face(top())}</div>Final stop · ${place(top())}<br>${moves} turns · ${hands[0].length} cards left in your hand.`;
   }
   panel.showModal();

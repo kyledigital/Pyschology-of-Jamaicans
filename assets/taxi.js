@@ -187,7 +187,8 @@
  }
  function finish(){
   const r=run;
-  show('over');write($('hornKey'),'Space');fx(r.won?'win':'slow');
+  show('over');write($('hornKey'),'Space');
+  window.YardFinale?.("taxi",r.stalled?0:r.won?2:1);fx(r.won?'win':'slow');
   const key='taxi-best-'+shift+(route.id==='kingston'?'':'-'+route.id);
   const settlement=r.stalled?null:TaxiGarage.settle(runID,r.net);
   let best=null;

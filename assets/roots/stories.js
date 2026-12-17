@@ -25,7 +25,8 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
     if(!quiet())$(right).animate([{transform:'translateY(0)'},{transform:'translateY(-9px)'},{transform:'none'}],{duration:320});
     say((right===item?'That fits. ':'Look at the '+names[right].toLowerCase()+'. ')+lesson);
     if(i===stages.length-1){
-     stamp();control.innerHTML='<a class="solid" id="next" href="roots.html#time-maima">See what happened at Maima</a>'+button('retry','Play again');$('retry').onclick=()=>village(0,true)
+
+  window.YardFinale?.("village",1);stamp();control.innerHTML='<a class="solid" id="next" href="roots.html#time-maima">See what happened at Maima</a>'+button('retry','Play again');$('retry').onclick=()=>village(0,true)
     }else{control.innerHTML=button('next',stages[i+1][0],true);$('next').onclick=()=>village(i+1,true)}
     window.YardReply?.show($('news'),right===item,'roots',{still:quiet()});
     focus('next');
@@ -78,7 +79,8 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
    head('An imagined voice · Enslaved worker',branch?'What I can promise':'What I hear',branch?'I sit beside her. I cannot promise that we will be safe. I can promise to share what I hear and come home to her.':'Some want to stop work together. Others say little. I cannot tell whether silence means fear or agreement. I will tell my sister that much.');
    options(['Open the historical record'],()=>cane(4))
   }else{
-   head('Historical record','What followed','Samuel Sharpe helped organise a strike against unpaid labour. The 1831 rebellion spread. Colonial authorities executed him in May 1832. Full emancipation in Jamaica came in 1838.');
+
+  window.YardFinale?.("cane",1);head('Historical record','What followed','Samuel Sharpe helped organise a strike against unpaid labour. The 1831 rebellion spread. Colonial authorities executed him in May 1832. Full emancipation in Jamaica came in 1838.');
    control.innerHTML=button('choice0','Return to the conversation');$('choice0').onclick=()=>{cane(0);focus('choice0')};
    say('What can a record of the strike tell us? Whose private fears and decisions might never have been written down?')
   }
@@ -94,7 +96,8 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
    $('terms').textContent=i?'Paint included · Both agree':'Labour only? Paint extra?';$('price').textContent=i?'J$8,000 agreed':'J$2,000 extra?';
    say(i?'You both have the same terms on your phones. Would that message feel like courtesy or distrust?':'You expected the paint to be included. Your neighbour thought you had it already. What could you have asked before work began?');
    control.innerHTML='<a class="solid" id="read" href="excerpt.html#chapter-24">Trust, Contracts, and Receipts</a>'+button('retry','Compare the other choice');
-   $('retry').onclick=()=>{deal();focus('choice'+(1-i))};focus('read')
+
+  window.YardFinale?.("receipt",1);$('retry').onclick=()=>{deal();focus('choice'+(1-i))};focus('read')
   })
  }
  if(game==='village')village();else if(game==='cane')day();else deal()
