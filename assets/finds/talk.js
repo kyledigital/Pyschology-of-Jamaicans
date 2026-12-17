@@ -1,4 +1,5 @@
 // Answers come from this edition. No prompts, keystrokes or history leave the page.
+import {tour,local} from './local.js';
 import {supportDesk} from '../support/chat.js';
 import {friend} from './friend.js';
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’\.]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\bsaint\b/g,'st').trim();
@@ -135,7 +136,9 @@ export function storyteller(library,page){
     .replace(/\b(boston beach)\b/,'boston bay beach');
   const aid=support(t);
   if(aid)chat('');
-  const direct=aid||chat(t);
+  const around=!aid&&tour(page,t);
+  if(around)chat('');
+  const direct=aid||around||chat(t);
   if(direct){question=null;scope=null;next=direct.another;return direct}
   if(/\b(mood reader|whats trending|trending today|in the news|latest news|what is happening today|whats happening today|country mood)\b/.test(t)){
    const edition=window.Daily?.snapshot();
@@ -238,6 +241,7 @@ export function storyteller(library,page){
   const tokens=t.split(' ').filter(s=>s.length>=3&&!has('want how what where when tell about today find get can you show please take look another know jamaica your see here any give have got coming site best might could would with the are this that should from need let like why was time good how much who really',s));
   const choices=topics.filter(d=>!d.path.endsWith('#ask-anansi')&&tokens.length&&tokens.every(w=>has(clean(d.title+' '+d.words),w))).slice(0,3);
   if(choices.length)return reply('These pages look close. See if one of them is your thread.',choices.map(d=>[d.title,'/'+d.path]));
+  if(local(page))return reply('Mi miss that one. Try one of these, or ask for a joke.',[],[...local(page).choices.map(c=>c[0]),'Find support','Quiz me']);
   return reply('Mi miss that one. Give me a place name, ask for a saying, or tell me what kind of help you need.',[],['Find support','Emancipation Park','Slang of the Day','Quiz me']);
  };
 }

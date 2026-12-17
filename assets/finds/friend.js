@@ -9,6 +9,17 @@ const proverbs=[
  ['Every mikkle mek a mukkle.','A little here, a little there. Count the small things and see how much you’ve done.',JIS],
  ['Nanny goat neber scratch him back till him see wall.','Have something to lean on before you take a chance. Even mi test the thread before mi swing.',library]
 ];
+const house={
+ island:['Mi ask for a pin. Dem send a location. Mi still can’t fix mi shirt.','Mi seh “meet me by the big tree.” Mi get back a picture of a forest.','The shortcut so short, we reach back where we start.'],
+ shelves:['Mi give the controller to mi little cousin. Now mi have to book an appointment.','Mi seh one last game. Mi never specify which day.','Eight thumbs and the game still telling me “tap here”.'],
+ kitchen:['Granny say add a little. Mi ask how much. She look at me like mi fail maths.','Mi ask who want the last dumpling. Four people who full just get hungry.','Mi wash one plate and turn round. The sink have a whole new shift.'],
+ work:['Mi put web developer on mi CV. The interview get awkward fast.','Dem ask if mi can multitask. Mi knitting, typing and eating the evidence.','Mi apply for a remote job. Dem ask where mi based. Top right corner.'],
+ paper:['Mi join a book club. Everybody reach chapter ten. Mi still defending the title.','Mi use a receipt as a bookmark. Now mi know exactly how much that chapter cost.','Mi lend out one book. It touring more parishes than the author.'],
+ water:['Mi plan to wash the car. Rain fall. Mi taking full credit.','Mi carry umbrella all week. Rain wait till mi lend it out.','Mi ask for a little drizzle. The sky hear “refill”.'],
+ lime:['Mi tell the crew seven sharp. At eight somebody ask which seven.','Everybody in the group chat ready. Nobody leave home yet.','Mi dress up for the lime. Then somebody text “so what’s the plan?”'],
+ money:['Mi balance the books. Put the thick one underneath.','Mi receipt so long the cashier start rolling it like a diploma.','Mi find money in mi pocket. Finally, a refund from laundry.']
+};
+const houseKey={index:'paper',book:'paper',arcade:'shelves',jamaican:'shelves',play:'shelves',alive:'island','public-space':'island',water:'water',market:'kitchen','one-table':'kitchen',events:'lime','carnival-signal':'lime','life-toolkit':'work','next-move':'work','skills-jamaica':'work','find-opportunities':'work',opportunities:'work','life-costs':'money','tax-history':'money','money-life':'money',family:'road',culture:'culture',politics:'politics',slang:'yard',roots:'paper',heritage:'paper','village-notes':'paper',pulse:'island',people:'island'};
 const jokes={
  road:[
  'Conductor say “One more!” Mi put in one foot. Him say, “Boss, the rest haffi take the next bus.”',
@@ -43,14 +54,18 @@ const civic=['Who picks the Senate?','Find my MP','Poll or result?','Politics jo
 const response=(say,links=[],ideas=words,another=null)=>({say,links,ideas,another});
 const options=['Taxi joke','Yard joke','Music joke','Politics joke'];
 export function friend(clean,page){
- let line=0,wordIndex=today,waiting,previous,used=new Set(),sayings=0,topic='',punchline=false;
+ let line=0,wordIndex=today,waiting,previous,sayings=0,topic='',punchline=false;
  const pick=p=>p[Math.floor(Math.random()*p.length)];
  function laugh(kind=''){
    topic=kind;
-   const deck=jokes[kind]||Object.values(jokes).flat();
-   if(deck.every(j=>used.has(j)))for(const j of deck)used.delete(j);
-   const line=pick(deck.filter(j=>!used.has(j)&&j!==previous));
-   previous=line;used.add(line);punchline=true;
+   const deck=house[kind]||jokes[kind]||Object.values(jokes).flat();
+   const key='jp-laugh-v1-'+kind;
+   let recent=[];
+   try{const a=JSON.parse(sessionStorage.getItem(key));if(Array.isArray(a))recent=a.slice(1-deck.length)}catch{}
+   const available=deck.filter((j,i)=>!recent.includes(i)&&j!==previous);
+   const line=pick(available.length?available:deck.filter(j=>j!==previous));
+   if(page!=='support')try{sessionStorage.setItem(key,JSON.stringify([...recent,deck.indexOf(line)].slice(1-deck.length)))}catch{}
+   previous=line;punchline=true;
    return response(line,[],['Another joke','That never funny','Jamaican saying','Quiz me'],()=>laugh(kind));
  }
  function proverb(row){
@@ -86,7 +101,7 @@ export function friend(clean,page){
     return response('Fair. Mi hear the crickets too. Pick the next topic, or put me out of comedy and ask for a saying.',[],[...options,'Jamaican saying']);
    }
    if(/\b(jokes?|make me laugh|funny|mek mi laugh|crack me up)\b/.test(t)){
-     const genre=/politic|parliament|election/.test(t)?'politics':/road|taxi|bus/.test(t)?'road':/yard|family|food|house/.test(t)?'yard':/culture|music|dance|domino/.test(t)?'culture':/another|more/.test(t)?topic:page==='politics'&&!used.size?'politics':page==='culture'&&!used.size?'culture':'';
+     const genre=/politic|parliament|election/.test(t)?'politics':/road|taxi|bus/.test(t)?'road':/yard|family|food|house/.test(t)?'yard':/culture|music|dance|domino/.test(t)?'culture':/another|more/.test(t)&&topic?topic:houseKey[page]||'';
      return laugh(genre);
    }
    punchline=false;

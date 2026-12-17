@@ -1,4 +1,5 @@
 // The visitor initiates every conversation.
+import {local} from './local.js';
 import {moment,visits,claimVisit} from "./visits.js";
 import {actor,web} from './silk.js';
 const hash='#ask-anansi', preference='jp-anansi-quiet';
@@ -57,7 +58,7 @@ function el(tag,cl,text){
  if(text)n.textContent=text;
  return n;
 }
-export function guide({page,mount,container,modal,motion,badge,library,collect}){
+export function guide({page,canCollect=true,mount,container,modal,motion,badge,library,collect}){
  const home=page==='index'&&document.getElementById('book-signing');
  const foot=el('div','');foot.dataset.askAnansi='';
  const footer=document.querySelector('body > footer');
@@ -257,7 +258,7 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
      if(label==='Hidden story')continue;
      choice(label,()=>send(label,true));
    }
-   if(page!=='support'&&page!=='slang'&&(first||list.includes('Hidden story'))){
+   if(canCollect&&page!=='support'&&page!=='slang'&&(first||list.includes('Hidden story'))){
      choice('Hidden story',()=>{chat.close();collect()});
      if(first&&home){
        const [n,title,name]=dailyPick;
@@ -285,10 +286,14 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
  function intro(){
    epoch++;busy=false;answer=null;input.value='';log.replaceChildren();
    q('form button').disabled=false;
-   const [msg,options]=greet[page]||['Mi know a few shortcuts. Want a story, a place to explore or a quick game?',['Explore Jamaica','Show me games','Quiz me','Tell me a joke']];
+   const info=local(page);
+   const [msg,options]=greet[page]||(info&&[info.msg,['Tell me a joke']])||['Mi know a few shortcuts. Want a story, a place to explore or a quick game?',['Explore Jamaica','Show me games','Quiz me','Tell me a joke']];
    const prompt=moment(page);
    const here=prompt?.[0]&&scrollY>80;
-   addMessage(here?prompt[1]:msg);suggest(here?[...new Set([...prompt.slice(3),...options])].slice(0,5):options,true);scroll.scrollTop=0;
+   const picks=info?info.choices.map(c=>c[0]):[];
+   const list=here?[...prompt.slice(3),...picks,...options]:[...picks,...options];
+   addMessage(here?prompt[1]:(info&&scrollY>80?info.msg:msg));
+   suggest([...new Set(list)].slice(0,6),true);scroll.scrollTop=0;
  }
  async function send(value,chip=false){
    const text=value.trim().slice(0,220);if(!text||busy)return;

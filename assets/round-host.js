@@ -40,14 +40,74 @@ const notes={
  passport:['activity','yardie taino','','Five stamps. Which story stays with you?','Five for five! Mi running out of ink.']
 };
 const pick=xs=>xs[Math.floor(Math.random()*xs.length)];
+// Three house lines per game. Keep the history chapters reflective.
+const banter={
+ 'jelly-king':['Mi ask fi one jelly. Why mi get a straw and a promise?','Mi bring mi own cup. Ignore the size of the bucket.','Save mi a spoon. Mi nah fight the coconut again.'],
+ taxi:['One more? Driver, mi already sitting pon somebody!','Mi pay one fare. All eight legs belong to me.','“Right yah so” is a bus stop. Ask anybody.'],
+ 'signal-the-plane':['Mi suitcase gone Miami. Mi still deh yah.','Eight little shoes and dem charge mi overweight.','Window seat, please. Mi web need a view.'],
+ 'last-bus':['Conductor seh move up. Into the engine?','Mi save yuh a seat. Somebody save it harder.','Driver, mi ring the bell from two stop back!'],
+ 'yeng-yeng':['Mi never eat the fries. Count dem again.','The bag lighter? Must be the breeze.','Tell the customer the gravy reach first.'],
+ 'river-boss':['Mi did ask for a raft. Who give mi a piece of bamboo?','Mi float already. Mi just come fi the scenery.','Eight feet. One foot massage. We negotiating.'],
+ yardie:['Who teach yuh that? Don’t tell mi. Mi want guess.','Mi auntie woulda answer before the question finish.','Put down the phone. Mi know yuh granny deh pon the line.'],
+ bobsled:['Tell mi again why we leave the sunshine?','Mi order shaved ice. Who put mi in it?','Eight socks and mi toe dem still cold.'],
+ 'fight-night':['Mi in yuh corner. Way, way in the corner.','Mi only come fi ring the bell. Leave mi out of this.','Mi can hold the towel. Nobody seh spar.'],
+ online:['Friendly match, how the group chat so quiet?','Mi nah pick sides. Who bring snacks?','Both of unnu seh the other one lucky. Interesting.'],
+ sheriff:['Everybody have an alibi. Even the horse.','Mi see everything. Mi memory cost one patty.','Mi hat too big? Good. Nobody see mi blink.'],
+ footsteps:['Whose courage would you tell someone about?','What did that choice cost the community?','Which moment would you want to see through other eyes?'],
+ 'potholes-lesson':['Check the road class before yuh send the complaint.','Mi count the holes. You check who maintains the road.','Road name alone can’t tell yuh who fixes it.'],
+ 'baton-dash':['Mi bring eight running shoes. Nobody pick mi.','Pass the baton, not the whole conversation!','Mi could run anchor. If the track have corners fi hide.'],
+ patty:['Mi only bite the corner. The other corner was like that.','Crumbs pon mi shirt? Circumstantial evidence.','Who put the cocoa bread on a separate flight?'],
+ fishing:['Mi hear the fish dem telling a different story.','Show mi with one hand how big it was.','Mi bring the bammy. How we looking?'],
+ boat:['What would the crew need before going back out?','Who else depends on a safe landing?','How could the community help the crew recover?'],
+ riddim:['Mi was on beat. The beat move.','Selector, mind the web pon the turntable!','Mi neighbour know the tune now too.'],
+ 'sheriff-story':['What did the second witness notice?','Which clue changed the story for you?','What would you double-check before deciding?'],
+ duel:['Tempo swear him never blink. Mi saw two.','Mi watching the cue with all eight eyes.','Even the breeze waiting for the signal.'],
+ toll:['Mi have exact change. Gimme ten minutes.','How the toll reach before mi find mi pocket?','Mi counting coins. You just watch the road.'],
+ marbles:['That pretty blue one? Mi did lend yuh that.','We playing for keeps? Mi need that in writing.','Mi draw a perfect ring. Till somebody step in it.'],
+ domino:['Knock softer. Mi rent this table.','Miss Val shuffle like she vex with the table.','Who turn off the fan? Mi need to hear who pass.'],
+ shine:['Do the inside too? Mi look like a whole car wash?','Mi reflection owe mi a tip.','Clean glass and now everybody see mi business.'],
+ lunch:['A little more gravy. Mi will tell yuh when.','Mi say small rice. Mi never say small chicken.','Is who order salad and eat out mi festival?'],
+ driving:['Mi indicate with one hand. Seven still free.','Mi driving from the back seat again? Sorry.','Give a bligh. Mi might be crossing.'],
+ 'market-rush':['Weigh the yam again. Take yuh thumb off first.','Mi come fi thyme. How mi leave with pumpkin?','Scallion in the bag? Then we can talk.'],
+ potholes:['That one have a parish of its own.','Mi see two fish in that last pothole.','Who put a road round mi swimming pool?'],
+ tax:['Mi photocopy the photocopy. Just in case.','Which window? The one that just close?','Mi bring a pen. Guard it with yuh life.'],
+ bank:['Mi hold the line. You go find a working pen.','Mi know everybody in the queue by first name now.','Mi ticket number looking like a phone number.'],
+ sail:['What might the people on shore have seen?','Whose account of that landing would you look for?','What changed on the coast after those ships arrived?'],
+ cane:['Who controlled the crop, and who did the work?','What might a plantation ledger leave out?','Whose names would you want to recover?'],
+ receipt:['Which detail would settle a disagreement?','What would a second copy protect?','Who needs to keep a record of the agreement?'],
+ taino:['Which task needed the most cooperation?','What would you ask someone who lived here?','Which skill would take you longest to learn?'],
+ village:['Which detail would you sketch from memory?','What connected the village to the sea?','What would you want to learn from a maker here?'],
+ passport:['Mi passport full. Mi never leave the verandah.','No visa needed. Just bring curiosity.','Customs asking why mi suitcase full of stories.']
+};
 const voice=[
- ['Mi keeping your spot.','One more go?','Mi never see a thing. Promise.'],
- ['Another round?','Come mek we try something else.','Mi have another one fi yuh.'],
- ['Big up yuhself!','Who seh Tom fool?','Well played, boss!']
+ ['Mi never see a thing. All eight eyes closed.','Blame the Wi-Fi. Mi backing yuh story.','We calling that one warm-up, agreed?','Mi can distract the crowd while yuh try again.','Nobody recording. Start fresh.','Mi woulda done better. Good thing we can’t prove it.'],
+ ['Yuh saving the fancy part for later?','Mi see the little style yuh sneak in.','Yuh playing it cool. Mi watching.','Something tell mi yuh have another gear.','Mi nearly clap. Then mi remember mi holding juice.','Yuh warming up nicely. Mi getting nervous.'],
+ ['Who seh Tom fool?','Mi always knew yuh could do it. Since just now.','Mi teach yuh well. Don’t correct mi in public.','Save some glory fi the rest of us!','Yuh want a trophy or a big up on the radio?','Mi taking half the credit. Moral support.']
 ];
+const recent=new Map();
+function chooseLine(id,grade,main){
+ const key='jp-banter-v1:'+id;
+ let past=recent.get(id)||[];
+ if(!recent.has(id))try{
+   const saved=JSON.parse(sessionStorage.getItem(key));
+   if(Array.isArray(saved))past=saved.slice(-6);
+ }catch{}
+ const special=[main,...banter[id]].filter(Boolean);
+ const pool=quiet.has(id)?special:[...special,...voice[grade]];
+ const fresh=xs=>xs.filter(line=>!past.includes(line));
+ while(!fresh(pool).length)past=past.slice(1);
+ const local=fresh(special);
+ const line=pick(local.length && (past.length<2 || Math.random()<.7)?local:fresh(pool));
+ return {line,remember(){
+   const used=[...past,line].slice(-6);
+   recent.set(id,used);
+   try{sessionStorage.setItem(key,JSON.stringify(used))}catch{}
+ }};
+}
+
 const quiet=new Set(['footsteps','sail','boat','cane','receipt','taino','village']);
 const key='jp-brief-visits-v1', rest='jp-arcade-rest-v1';
-let card,watch,previous='',lastGame='',ticket=0;
+let card,watch,lastGame='',ticket=0;
 function clear(){
  ticket++;watch?.disconnect();card?.remove();card=null;
 }
@@ -64,7 +124,7 @@ function render(id,grade){
  const ids=options.split(' '),next=pick(ids.filter(n=>n!==lastGame))||ids[0];
  const [name,path]=routes[next];
  const main=lines[grade]||lines[1];
- const line=main===previous&&!quiet.has(id)?pick(voice[grade]):main;
+ const {line,remember}=chooseLine(id,grade,main);
  const box=document.createElement('aside');
  box.setAttribute('aria-label','Anancy after the round');
  box.className='yard-finale';
@@ -93,7 +153,7 @@ function render(id,grade){
  else if(id==='lunch')host.closest('.till').after(box);
  else host.after(box);
  if(!box.getClientRects().length){clear();return}
- previous=line;if(!support)lastGame=next;
+ remember();if(!support)lastGame=next;
  if(support)try{sessionStorage.setItem(key,'1')}catch{}
  watch=new MutationObserver(()=>{if(!box.isConnected||!box.getClientRects().length||host.hidden)clear()});
  for(let e=box.parentElement;e;e=e.parentElement)watch.observe(e,{attributes:true,attributeFilter:['open','hidden','class'],childList:true});
