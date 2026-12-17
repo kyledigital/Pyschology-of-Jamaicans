@@ -10,6 +10,7 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
   ['Evening','Rest above the ground','Find the woven object made with cotton.',['mound','hammock','pot'],'hammock','Taíno weavers worked cotton into hammocks. The English word we use today also has Taíno roots.']
  ];
  function village(i=0,move=false){
+  window.YardReply?.clear();
   const [time,title,question,objects,right,lesson]=stages[i];
   hud(time,(i+1)+' / 4');
   head('Taíno daily life · Imagined day',title,question);
@@ -26,6 +27,7 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
     if(i===stages.length-1){
      stamp();control.innerHTML='<a class="solid" id="next" href="roots.html#time-maima">See what happened at Maima</a>'+button('retry','Play again');$('retry').onclick=()=>village(0,true)
     }else{control.innerHTML=button('next',stages[i+1][0],true);$('next').onclick=()=>village(i+1,true)}
+    window.YardReply?.show($('news'),right===item,'roots',{still:quiet()});
     focus('next');
    }
   }

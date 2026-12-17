@@ -20,6 +20,7 @@
  document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=islandArt.svg(el.dataset.art));
  let dispose;
  function init(){
+  window.YardReply?.clear();
   dispose?.();dispose=null;
   const q=new URLSearchParams(location.search).get('game');
   const game=Array.from(pick.options).some(o=>o.value===q)?q:'marbles';

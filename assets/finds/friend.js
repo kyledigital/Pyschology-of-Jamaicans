@@ -64,8 +64,8 @@ export function friend(clean,page){
    const another=()=>word((i+1)%cuts.length);
    if(reveal){
     waiting=undefined;
-    const lead=n<0?'':n===right?'Who seh Tom fool? You get it! ':'Good try. ';
-    return response(lead+'“'+term+'” here means “'+choices[right]+'”. '+note,[['Open the word card',path]],['Another word','Jamaican saying','Quiz me'],another);
+    const lead=n<0?'':n===right?['Who seh Tom fool? ','Cho, mi cyaan trick yuh! ','Right pon di money! '][i%3]:['Dat one tie up mi tongue too. ','A likkle twist deh so. ','Pull up! Hear it again. '][i%3];
+    return { ...response(lead+'“'+term+'” here means “'+choices[right]+'”. '+note,[['Open the word card',path]],['Another word','Jamaican saying','Quiz me'],another), grade:n<0?null:n===right };
    }
    waiting=i;
    return response((i===today?'Today’s word':'From the deck')+' · '+term+(/[!?]$/.test(term)?' ':'. ')+'“'+sample+'” What does it mean here?',[[i===today?'Slang of the Day':'Play this word',path]],[...choices,'Tell me the meaning'],another);

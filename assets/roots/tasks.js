@@ -16,7 +16,7 @@ export function challenge(s,quiet,finish){
  const btn=(text,action,parent=area,cl='')=>{const b=make('button',cl,text,parent);b.type='button';b.onclick=()=>action(b);return b};
  const group=()=>make('div','answers','');
  const state=()=>{const out=make('div','proof','');out.setAttribute('aria-live','polite');return out};
- const warn=t=>{msg.textContent=t};
+ const warn=t=>{msg.textContent=t;if(!t)window.YardReply?.clear();else if(!/^(Pick two|Take one)/.test(t))window.YardReply?.show(msg,false,'roots',{still:quiet})};
  const miss=(b,text)=>{b.classList.add('miss');warn(text);setTimeout(()=>b.classList.remove('miss'),700)};
  const commit=fn=>btn('Check',fn,area,'check');
  if(kind==='tally'||kind==='divide'){

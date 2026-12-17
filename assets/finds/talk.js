@@ -182,7 +182,7 @@ export function storyteller(library,page){
     question=null;next=quiz;
     streak=won?streak+1:0;
     const praise=won?(streak>1?streak+' straight! '+(streak===2?'Wait. Who coaching you?':streak===3?'Mi going to need a harder question.':streak===7?'You sweep the whole deck!':'Mi have to clap with all eight legs.') : roll(['Right! Who tip you off?','Sharp! Mi better hide the answer sheet.','Respect. You catch me fair and square.'])):'A little twist in the thread! It’s '+correct+'.';
-    return reply(praise+' '+story.text,[[story.credit,story.url],[story.action,story.path]],['Another question','Tell me a joke','Show me photos']);
+    return { ...reply(praise+' '+story.text,[[story.credit,story.url],[story.action,story.path]],['Another question','Tell me a joke','Show me photos']), grade:n<0?null:won };
    }
    if(/^(a |the )?[\w]+$/.test(t)&&!/^(stop|bye|reset|cancel|play|menu|help|hi|games|book|photos|joke|quiz|events|map|slang|water|beaches)$/.test(t))return reply('Pick one of these, or ask me for a hint.',[],[...answers,'Give me a hint']);
    question=null;

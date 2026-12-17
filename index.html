@@ -16,6 +16,8 @@
   <script defer src="assets/js/jamaica-food-prices.js"></script>
   <script defer src="assets/js/price-preview.js"></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
+  <link rel="stylesheet" href="assets/css/island-window.css">
+  <script defer src="assets/js/island-window.js"></script>
   <link rel="stylesheet" href="assets/css/market.css">
   <script defer src="assets/js/market.js"></script>
   <link rel="stylesheet" href="assets/css/island-guide.css?water">
@@ -87,20 +89,45 @@
  <span><b>Arcade</b><small>Market Rush &amp; Baton Dash</small></span></a>
  </nav><nav class="picks" aria-label="Quick picks"><a href="life-toolkit.html">Life Toolkit</a><a href="/slang.html">Slang of the Day <b data-word></b></a><a href="/support.html">Welfare &amp; support</a><a href="/pulse.html">Everyday life</a><a href="/life-costs.html">Food costs</a></nav></div>
     <section id="jamaica-alive" class="isle-atlas" aria-labelledby="isle-alive-title">
- <a class="atlas-link" href="/alive/" aria-labelledby="isle-alive-title isle-alive-label isle-alive-open">
+ <div class="atlas-link island-window">
   <div class="atlas-copy">
-   <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
+   <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">14 parishes</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>Explore 22 towns across 14 parishes. Find a library, roadworks or a crocodile habitat.</p>
-   <span id="isle-alive-open">Explore the island</span>
+   <p>Pick a pin or explore <a href="/alive/?collection=all">219 places</a> and <a href="/alive/?view=pinlist&amp;pins=towns">22 towns</a>.</p>
+   <div class="island-actions"><a id="isle-alive-open" href="/alive/">Explore the island</a>
+    <button id="isle-shuffle" type="button" hidden aria-controls="isle-discovery"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M7 7h0m5 5h0m5 5h0M7 17h0M17 7h0"/></svg>Surprise me</button>
+   </div>
+   <div id="isle-discovery" aria-live="polite" aria-atomic="true">
+    <a href="/alive/?landmark=heroes">
+     <img src="/alive/assets/stops/2.webp" alt="" width="88" height="88" loading="lazy">
+     <span><small>Island find · Kingston</small><strong>National Heroes Park</strong><span>Horses once raced on the grounds of this memorial park.</span></span>
+    </a>
+   </div>
   </div>
-  <div class="atlas-view" aria-hidden="true">
+  <div class="atlas-view" role="group" aria-label="Six featured places on an illustrated map">
+    <a href="/alive/" aria-label="Open the full illustrated atlas" class="isle-full">
     <img class="atlas-land" loading="lazy" src="/alive/assets/land.webp" alt="" width="3072" height="1408">
+    </a>
     <img class="atlas-cloud" loading="lazy" src="/alive/assets/cloud.svg" alt="">
     <img class="atlas-bird" loading="lazy" src="/alive/assets/doctor-bird.svg" alt="" width="500" height="368">
-    <span class="atlas-town">Montego Bay</span><span class="atlas-hills">Holywell</span>
+    <svg class="isle-boat" aria-hidden="true" viewBox="0 0 70 62"><path d="M1 54h57m-46 5h32" stroke="#fff6da" stroke-width="2"/><path fill="#fff5da" stroke="#163d40" stroke-width="2" d="M33 46V5L7 46Z"/><path d="M37 42V13L58 42Z" fill="#f96c40"/><path d="M5 47h60l-10 7H15Z" fill="#153e42"/><path d="M32 5H17l15-5" fill="#f14926"/></svg>
+    <a class="isle-pin" href="/alive/?landmark=harmony" style="--x:24%;--y:16%;--paint:#ffd467" aria-label="Harmony Beach Park, Montego Bay"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="ivory" d="M4 12Q13-3 27 16L4 12Z"/><path d="M15 14l-3 10m-8 2q4-4 8 0t8 0t8 0M11 13q3-7 7-8l2 10" /></svg><b>Harmony Beach</b></a>
+    <a class="isle-pin" href="/alive/?landmark=dunns-river-falls-and-park" style="--x:51%;--y:22%;--paint:#9ee3ea" aria-label="Dunn’s River Falls and Park"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff9de" d="M5 6h20v5h-4v8q7 2 5 6H6q-2-5 5-6v-8H5Z"/><path d="M11 11h10m-6 0v8m3-8v5"/></svg><b>Dunn’s River</b></a>
+    <a class="isle-pin" href="/alive/?landmark=nonsuch" style="--x:81%;--y:45%;--paint:#ffad80" aria-label="Athenry Gardens and Nonsuch Caves"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefd2" d="M3 25 7 12l7-6 9 2 4 8 2 9Z"/><path fill="currentColor" d="m10 25 2-9 4-3 5 3 1 9Z"/></svg><b>Nonsuch Caves</b></a>
+    <a class="isle-pin below" href="/alive/?view=wild&amp;habitat=wetland" style="--x:32%;--y:56%;--paint:#b9df88" aria-label="Black River wetland wildlife"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 22Q4 8 27 5Q26 25 10 23" fill="#fff6cc"/><path d="M5 27l16-15m-7 6v-5m0 5h5"/></svg><b>Black River</b></a>
+    <a class="isle-pin below" href="/alive/?landmark=may-pen-clock-tower" style="--x:49%;--y:63%;--paint:#ffd467" aria-label="May Pen Clock Tower"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fffbde" d="M9 27V10l7-7 7 7v17Z"/><circle cx="16" cy="15" r="5"/><path d="M16 12v3h2M6 27h20"/></svg><b>May Pen</b></a>
+    <a class="isle-pin below" href="/alive/?landmark=portmore" style="--x:66%;--y:64%;--paint:#b9df88" aria-label="Portmore Resilience Park development"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="ivory" d="m5 20 8-16 8 16Z"/><path d="M13 20v7m-7 0h21m-8-4h8m-7 0v4m6-4v4m-6-8h7"/></svg><b>Portmore</b></a>
+    <small id="isle-caption">Illustration · approximate locations</small>
   </div>
- </a>
+ </div>
+ <nav class="isle-trails" aria-label="Explore Jamaica Alive by theme">
+  <a href="/alive/?collection=beaches&amp;pins=beaches">Beaches</a>
+  <a href="/alive/?collection=history&amp;pins=history">Heritage</a>
+  <a href="/alive/?collection=protected&amp;pins=protected">Nature</a>
+  <a href="/alive/?view=wild">Wildlife</a>
+  <a href="/alive/?view=pinlist&amp;pins=build">Developments</a>
+  <a href="/alive/#field-notes">Field Notes</a>
+ </nav>
   <nav class="pulse-switchboard" aria-label="Interactive Jamaica"><a href="people.html"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 12H8L13 5 19 19 24 2 29 12H40"/></svg>Mood Reader</a><a href="people.html#people"><svg viewBox="0 0 35 22" aria-hidden="true"><path d="M2 20V17Q2 13 8 13T14 17V20ZM10 20V14Q10 9 17 9T24 14V20ZM21 20V17Q21 13 27 13T33 17V20Z"/><circle cx="17" cy="4" r="3"/><circle cx="7" cy="8" r="2.5"/><circle cx="28" cy="8" r="2.5"/></svg>Population</a><a href="play.html"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 2H23V22H3ZM7 18H19M13 5L15 8L18 9L16 11L16 15L13 13L10 15L10 11L8 9L11 8Z"/></svg>Island Passport</a><a href="jamaican.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M18.5 12A6.5 6.5 0 0 1 12 18.5"/></svg>How Jamaican are you?</a><a href="/alive/arcade.html#playday"><svg viewBox="0 0 38 24" aria-hidden="true"><path d="M12 4H26Q31 4 33 10L36 19Q36 24 31 21L25 16H13L7 21Q2 24 2 19L5 10Q7 4 12 4ZM9 10H17M13 6V14M24 11h3M28 8h3"/></svg>Island Arcade</a><a href="family.html"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M1 12 16 2 31 12M6 10V24H26V10M13 24V15H19V24"/></svg>Family guide</a></nav><nav class="guide-shortcuts" aria-label="Island guide"><a href="pulse.html#guide">Plan a day</a><a href="alive/?view=towns">Town guide</a><a href="events.html">What’s on · Events</a><a href="market.html#eat">Where to eat</a><a href="market.html">Market day</a><a href="life-costs.html#food-shop">Supermarkets</a><a href="life-costs.html#fuel">Gas prices</a><a href="water.html">Water Watch</a></nav>
  <div class="map-by"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div><details class="atlas-credits"><summary>Illustrated map credits</summary>
    Coast adapted from <a href="https://www.geoboundaries.org/api/current/gbOpen/JAM/ADM1/">geoBoundaries</a>, Wambacher and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.

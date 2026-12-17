@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 import {cuts,day,today} from './daily-words.js';
-import {salute,clearParty} from './finds/salute.js';
+const clearParty=(reset=true)=>reset?window.YardReply?.clear():window.YardReply?.stop();
 const colors=['#ffc344','#ff8b66','#8cdac9','#ffbd31','#ff958f','#b5aceb','#efbe4e'];
 
 let current=cuts.findIndex(row=>row[0]===new URLSearchParams(location.search).get('word'));
@@ -63,15 +63,16 @@ function deal(){
   const el=document.createElement('button');
   el.innerHTML='<b aria-hidden="true">'+'ABC'[j]+'</b>'+o;
   el.onclick=()=>{
-   $('salute').hidden=j!==answer;
+
    $('verdict').textContent=j===answer?'Right on the money':'You picked “'+o+'”';
    $('meaning').textContent=opts[answer];
    $('note').textContent=note;
    $('side').textContent='Side B / The meaning';
    $('puzzle').hidden=true;$('answer').hidden=false;
+   window.YardReply?.show($('verdict'),j===answer,'slang',{before:true,id:cuts[current][0]});
    panel.classList.add('reveal');$('result').focus({preventScroll:true});
    if($('next').getBoundingClientRect().bottom>innerHeight)$('answer').scrollIntoView({block:'nearest'});
-   if(j===answer)salute();
+
   };
   return el;
  }));

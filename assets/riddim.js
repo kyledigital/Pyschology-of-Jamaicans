@@ -105,6 +105,7 @@
   notes.push(k)
  }
  function begin(){
+  window.YardReply?.clear();
   if(matchMedia('(max-width:760px), (max-height:565px) and (orientation:landscape)').matches)
    document.querySelector('.console').scrollIntoView({block:'nearest'});
   enableAudio();
@@ -125,6 +126,7 @@
    const right=notes[progress];
    lives--;stats();bonus=false;draw(progress+1);
    controls(lives?'retry':'lost',lives?'Try this round':'Play again');
+   window.YardReply?.show($('hint'),false,'riddim',{brief:true});
    say(lives?'Pull up!':'Set finished','You played '+labels[k]+'. Next was '+(right+1)+' · '+labels[right]+'.');
    return
   }
@@ -132,6 +134,7 @@
   if(progress===notes.length){
    const points=notes.length*10+(bonus?50:0),win=notes.length===10;
    score+=points;stats();controls(win?'won':'clear',win?'Play again':'Next round');
+   window.YardReply?.show($('hint'),true,'riddim',{brief:true});
    say(win?'You ran the sound!':'Big tune!','+'+points+' points'+(bonus?' including the 50 bonus.':'.'));
   }else say((k+1)+' · '+labels[k],progress+' of '+notes.length+' correct. Keep going.')
  }

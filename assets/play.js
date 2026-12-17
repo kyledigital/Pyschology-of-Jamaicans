@@ -131,6 +131,7 @@
     }
   }
   function render(how) {
+    window.YardReply?.clear();
     const {trip,active:i,picks}=state;
     const count=picks.filter(n=>n!==null).length;
     const deck=trips[trip], done=i===days;
@@ -184,6 +185,7 @@
         note.id='meaning';recap.id='verdict';
         heading.setAttribute('aria-describedby','verdict meaning progress');
         activity.append(recap,note);
+        if(how==='stamp')window.YardReply?.show(recap,choice===answer,'passport',{previous:count===1?0:undefined,id:'pass-'+trip+'-'+i});
         const next=button(count===days?'See my five stamps':'Next stop','next',()=>{
           let pos=i;
           for(let pass=0;pass<days;pass++){pos=(pos+1)%days;if(picks[pos]===null)break}
@@ -202,7 +204,7 @@
       heading.focus({preventScroll:true});
       if(matchMedia('(max-width:760px)').matches) $('passport').scrollIntoView({block:'start'});
       else if(heading.getBoundingClientRect().top<0)heading.scrollIntoView({block:'center'});
-      if(how==='stamp'||done)celebrate($('postcard').querySelector('.cancel'));
+      if(done)celebrate($('postcard').querySelector('.cancel'));
     }
   }
   $('album').onclick=()=>go(days);

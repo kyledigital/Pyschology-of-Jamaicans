@@ -81,12 +81,13 @@
     b.addEventListener('click',e=>{
       keyboard=e.detail===0;
       if(canPlay(c))playCard(i)
-      else if(live())$('note').textContent=match?'Choose a raised card with a gold edge.':tickets[0]?'Choose Transfer or Draw one.':'Choose Draw one.'
+      else if(live()){window.YardReply?.show($('note'),false,'move',{brief:true,still:!motion()});$('note').textContent=match?'Choose a raised card with a gold edge.':tickets[0]?'Choose Transfer or Draw one.':'Choose Draw one.'}
     });
     return b;
   }));
  }
  function deal(){
+  window.YardReply?.clear();
   clearTimeout(waiting);
   stock=shuffle(Array.from({length:36},(_,k)=>({i:Math.floor(k/12),n:1+(k%6)})));
   hands=names.map(()=>stock.splice(0,6));
@@ -122,6 +123,8 @@
  function playCard(index){
   const hand=hands[current], c=hand[index];
   if(!c||(!fits(c)&&!(tickets[current]&&transfer)))return;
+  const yourTurn=current===0;
+  if(yourTurn)window.YardReply?.clear();
   const start=(current?from(current).lastElementChild:from(0).children[index]).getBoundingClientRect();
   const ticket=transfer&&!fits(c), refill=!tickets[current]&&same(c);
   if(ticket)tickets[current]=false;
@@ -139,10 +142,13 @@
   tone(c.n===6||ended);
   render();
   fly(art.face(c),start,$('discard').getBoundingClientRect());
-  if(ended){openPanel('end');return}
+  if(ended){openPanel('end');window.YardReply?.show($('copy'),current===0,'bus',{still:!motion()});return}
+  const call=c.n===6?'move':refill?'refill':ticket?'transfer':moves===1?'firstRide':null;
+  if(yourTurn&&call)window.YardReply?.show($('note'),true,call,{brief:true,still:!motion()});
   focusPlay();schedule();
  }
  function drawOne(){
+  if(!current)window.YardReply?.clear();
   const hand=hands[current], before=current;
   if(hand.some(fits))return;
   if(!stock.length&&pile.length>1)stock=shuffle(pile.splice(0,pile.length-1));
@@ -175,6 +181,7 @@
   if(current&&!panel.open&&!ended&&!document.hidden)waiting=setTimeout(computer,850);
  }
  function openPanel(next){
+  window.YardReply?.clear();
   clearTimeout(waiting);mode=next;
   const copy=$('copy');
   copy.replaceChildren();
@@ -222,7 +229,7 @@
  $('deck').onclick=$('draw').onclick=e=>{
    keyboard=e.detail===0;
    if(!live())return;
-   if(hands[0].some(fits))$('note').textContent='You have a match. Play a raised card.';
+   if(hands[0].some(fits)){window.YardReply?.show($('note'),false,'move',{brief:true,still:!motion()});$('note').textContent='You have a match. Play a raised card.'}
    else drawOne();
  };
  $('pass').onclick=e=>{
@@ -243,6 +250,7 @@
  $('collection').onclick=()=>openPanel('pack');
  $('reset').onclick=()=>openPanel(ended?'end':'reset');
  $('close').onclick=()=>panel.close();
+ panel.addEventListener('close',()=>window.YardReply?.clear());
  $('deal').onclick=e=>{keyboard=e.detail===0;panel.close();deal();tone()};
  panel.addEventListener('close',schedule);
  document.addEventListener('visibilitychange',schedule);

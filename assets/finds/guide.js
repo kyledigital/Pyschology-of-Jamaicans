@@ -292,6 +292,7 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
  }
  async function send(value,chip=false){
    const text=value.trim().slice(0,220);if(!text||busy)return;
+   window.YardReply?.stop();
    busy=true;const token=epoch;
    if(!chip)input.value='';
    q('form button').disabled=true;
@@ -310,6 +311,10 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
    }
    if(token!==epoch)return;
    const line=addMessage(result.say,result.links,false,result.area);
+   if(typeof result.grade==='boolean'&&chat.open&&!muted&&motion()){
+     const celebrate=()=>{if(token===epoch&&chat.open&&line===log.lastElementChild)window.YardReply?.chat(chat,result.grade)};
+     if(window.YardReply)celebrate();else import('./card-reply.js').then(celebrate).catch(()=>{});
+   }
    suggest(result.ideas);
    chat.classList.remove('thinking');busy=false;q('form button').disabled=false;
    if(chip&&chat.open){line.tabIndex=-1;line.focus({preventScroll:true})}
@@ -326,7 +331,20 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
    if(chat.open||modal.open||document.querySelector('dialog[open]'))return;
    back=button||document.querySelector('.iw-trigger, #find')||actorBtn||ask;
    roaming?.stop?.();park();sync();
-   if(!log.childElementCount)intro();
+   if(!log.childElementCount){
+     const aside=button?.closest?.('.jr-note');
+     if(aside){
+       const nod=aside.dataset.gesture;
+       const hello=nod==='dance'?'Mi did a dance too soon. Bet yuh cyaan catch mi next one.':
+         nod==='wink'?'Yuh catch mi fair and square. Best two outta three?':
+         nod==='steady'?'Tek a breather. Want a saying, a joke or another try?':
+         'Mi trick yuh once an’ start boast already. Want a rematch?';
+       addMessage(hello); suggest(['Quiz me','Jamaican saying','Tell me a joke']);
+     } else intro();
+   }
+   if(!container.querySelector('.jr-sheet')){
+     const css=el('link','jr-sheet');css.rel='stylesheet';css.href='/assets/finds/card-reply.css';container.append(css);
+   }
    chat.showModal();fit();
    if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
  }
@@ -343,6 +361,7 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
    if(e.target===chat&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))chat.close();
  };
  chat.onclose=()=>{
+   window.YardReply?.stop();
    if(location.hash===hash)history.replaceState(history.state,'',location.pathname+location.search);
    if(back?.isConnected&&!modal.open&&!document.querySelector('dialog[open]'))back.focus({preventScroll:true});
  };

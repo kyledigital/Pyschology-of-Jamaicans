@@ -3,12 +3,13 @@
  const $=id=>document.getElementById(id);
  function quiz(key,right,good,retry){
   const field=$(key+'-feedback'),buttons=[...document.querySelectorAll('[name="'+key+'"]')];
-  const clear=()=>{field.textContent='';buttons.forEach(b=>b.parentElement.classList.remove('correct','retry'))};
+  const clear=()=>{window.YardReply?.clear();field.textContent='';buttons.forEach(b=>b.parentElement.classList.remove('correct','retry'))};
   buttons.forEach(b=>b.onchange=clear);
   $(key+'-check').onclick=()=>{
    const b=buttons.find(b=>b.checked);clear();
    if(!b){field.textContent='Choose an answer first.';return}
-   const ok=b.value===right;b.parentElement.classList.add(ok?'correct':'retry');field.textContent=ok?good:retry
+   const ok=b.value===right;b.parentElement.classList.add(ok?'correct':'retry');field.textContent=ok?good:retry;
+   window.YardReply?.show(field,ok,'study');
   };
   $(key+'-reset').onclick=()=>{buttons.forEach(b=>b.checked=false);clear();buttons[0].focus({preventScroll:true})}
  }

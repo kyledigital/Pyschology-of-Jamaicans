@@ -1,0 +1,86 @@
+/* Only the homepage fold-out. Other atlas spreads still use atlas-entry.css. */
+#jamaica-alive .island-window {grid-template-columns: 42fr 58fr}
+#jamaica-alive .island-window .atlas-copy{padding:clamp(22px,2.6vw,42px) 0 clamp(22px,2.6vw,42px) clamp(22px,3vw,48px)}
+#jamaica-alive .island-window #isle-alive-title{margin:.56rem 0 .62rem}
+#jamaica-alive .island-window .atlas-copy p{margin:0 0 .85rem}
+.island-window .atlas-copy a{color:inherit;text-underline-offset:3px;font-weight:700}
+.island-actions{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+#jamaica-alive .island-window #isle-alive-open{background:#f8c74e;color:var(--navy);box-shadow:3px 3px var(--navy);text-decoration:none}
+#jamaica-alive .island-window #isle-alive-open:is(:hover,:focus-visible){color:var(--sand);background:var(--navy);box-shadow:3px 3px #f8c74e}
+#isle-shuffle:not([hidden]){display:inline-flex;gap:8px;align-items:center;min-height:44px;background:none;color:var(--navy);border:0;padding:0;font:700 .92rem/1 var(--print-body);text-underline-offset:4px;text-decoration:underline;cursor:pointer}
+#isle-shuffle svg{width:1.46rem;transform:rotate(-14deg)}
+#isle-discovery{position:relative;margin-top:1.35rem;border-top:1px solid #133e4361;padding-top:1rem}
+#isle-discovery a{display:flex;align-items:center;gap:clamp(12px,1.3vw,20px);text-decoration:none;font:500 clamp(.92rem,1vw,1rem)/1.34 var(--print-body)}
+#isle-discovery strong{display:block;font:750 clamp(1rem,1.4vw,1.4rem)/1.11 var(--print-body);margin:.24rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#isle-discovery small,#isle-caption{display:block;font:700 .68rem/1.35 var(--print-mono);text-transform:uppercase;letter-spacing:.045em;color:var(--teal)}
+#isle-discovery a>img{width:clamp(68px,6.3vw,90px);height:auto;flex:none;background:#ffeaa7;box-shadow:0 0 0 1px #173b41,3px 4px #183c45;object-fit:cover;border:3px solid #fff7dc;transform:rotate(-4deg)}
+#isle-discovery a:is(:hover,:focus-visible) strong,#isle-shuffle:hover{color:#086653;text-decoration-thickness:2px}
+#isle-reply{display:flex;gap:8px;align-items:center;font:italic 600 1rem/1.2 var(--print-serif);margin-top:10px}
+#isle-reply img{width:34px;height:auto}
+#jamaica-alive .island-window .atlas-view{overflow:visible}
+#jamaica-alive .island-window .atlas-view .atlas-bird{width:22%;top:-7%;right:4%}
+#jamaica-alive .island-window .atlas-view .atlas-cloud{left:5%;bottom:10%;width:19%}
+.isle-full{position:absolute;inset:0}
+.isle-boat{position:absolute;width:7%;bottom:24%;left:11%;pointer-events:none}
+#isle-caption{position:absolute;right:5%;bottom:5%;font-size:clamp(.56rem,.74vw,.68rem);text-align:right;color:#16454b;letter-spacing:.015em}
+.isle-pin{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;transform:translate(-50%,-50%);height:46px;width:46px;border-radius:50%;color:#123839;z-index:1;text-decoration:none}
+.isle-pin svg{background:var(--paint);border:2px solid currentColor;box-shadow:0 0 0 2px var(--sand),0 4px 0 1px #163a40;border-radius:50%;width:clamp(29px,2.9vw,42px);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.isle-pin b{position:absolute;bottom:calc(100% + 4px);left:50%;width:max-content;transform:translateX(-50%);font:700 clamp(.69rem,.99vw,.92rem)/1.1 var(--print-body);border:1px solid var(--navy);background:var(--sand);padding:.26rem .42rem;box-shadow:2px 2px #133738;color:var(--navy)}
+.isle-pin.below b{bottom:auto;top:calc(100% + 6px)}
+.isle-pin:is(:hover,:focus-visible){z-index:3;color:#0a292a}
+.isle-pin:is(:hover,:focus-visible) svg{transform:scale(1.13);background:#fff}
+.isle-pin:is(:hover,:focus-visible) b{background:#ffce42}
+.island-window :focus-visible,.isle-trails a:focus-visible{outline:3px solid #9e3006;outline-offset:3px}
+.isle-trails{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;background:#fff3d2;border:solid var(--navy);border-width:0 1px 1px}
+.isle-trails a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 .55rem;border-right:1px solid #16373840;color:var(--navy);font:700 clamp(.85rem,1.2vw,1.04rem)/1.2 var(--print-body);text-decoration:none;min-height:48px}
+.isle-trails a:last-child{border-right:0}
+.isle-trails a:hover,.isle-trails a:focus-visible{background:#ffd15c;outline-offset:-4px}
+#jamaica-alive .island-window.after-sunset{background:radial-gradient(#02273717 .65px,transparent .9px) 0 0/4px 4px,linear-gradient(101deg,#f9eed2 12%,#ffDEA5 38%,#eb9264 52%,#31606f 79%,#173753)}
+.after-sunset .atlas-land{filter:brightness(.69) saturate(.72) hue-rotate(25deg)}
+.after-sunset .atlas-cloud{filter:brightness(.81)}
+.after-sunset #isle-caption{color:#fff3ce}
+.isle-light{position:absolute;border-radius:50%;width:3px;height:3px;background:#fffacf;box-shadow:0 0 4px 2px #ffb830,6px 2px 2px #ffd14e,-5px 3px 1px #ffdf69,4px 6px 3px #fff4c5;pointer-events:none}
+body.looping .isle-boat{animation:isle-sail 9s ease-in-out infinite alternate}
+body.looping .isle-pin svg{transition:transform .16s}
+body.looping #isle-discovery.alternate a>img{animation:isle-stamp .39s ease-out}
+body.looping #isle-shuffle:hover svg{transform:rotate(18deg)}
+body:not(.looping) #jamaica-alive .island-window .atlas-bird{transition:none;transform:none}
+@keyframes isle-sail{from{transform:translate(-30%,4%) rotate(-4deg)}to{transform:translate(55%,-8%) rotate(6deg)}}
+@keyframes isle-stamp{0%{transform:rotate(12deg) scale(.84)}60%{transform:rotate(-6deg) scale(1.05)}}
+@media(max-width:1040px){
+ #isle-caption{bottom:-4%}
+ .isle-pin b{padding:.2rem .3rem}
+}
+@media(min-width:801px) and (max-width:955px), (min-width:376px) and (max-width:420px){
+ #jamaica-alive .island-window #isle-alive-open{padding:.82rem .76rem;font-size:.84rem}
+ #isle-shuffle:not([hidden]){font-size:.84rem;gap:6px}
+ .island-actions{gap:14px}
+}
+@media(max-width:800px){
+ #jamaica-alive .island-window{grid-template-columns:100%;padding-bottom:24px}
+ #jamaica-alive .island-window .atlas-copy{padding:22px 22px 0}
+ #jamaica-alive .island-window .atlas-view{margin-top:26px}
+ #jamaica-alive .island-window.after-sunset{background:linear-gradient(#fff3d3,#ffdea4 calc(100% - min(42vw,265px) - 78px),#ee9968 calc(100% - min(42vw,265px) - 32px),#193c54 93%)}
+ .isle-trails{display:grid;grid-template-columns:repeat(3,1fr)}
+ .isle-trails a{min-width:0;border-bottom:1px solid #16373838;padding:0 .2rem;font-size:clamp(.72rem,3vw,.9rem)}
+ #isle-caption{bottom:-5%;font-size:.56rem}
+}
+@media(max-width:530px){
+ #jamaica-alive .island-window .atlas-view{margin-top:20px}
+ .isle-pin b{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .isle-pin:is(:hover,:focus-visible) b{clip-path:none;width:max-content;height:auto;overflow:visible}
+ .isle-pin svg{width:28px}
+ .isle-pin{width:44px;height:44px}
+ #isle-caption{right:0;width:100%;text-align:center;font-size:.56rem;bottom:-10%}
+ #isle-discovery a{font-size:.85rem}
+ #isle-discovery small{font-size:.62rem}
+}
+@media(max-width:375px){
+ #jamaica-alive .island-window .atlas-copy{padding:20px 15px 0}
+ #jamaica-alive .island-window #isle-alive-title{font-size:11.7vw}
+ #jamaica-alive .island-window #isle-alive-open,#isle-shuffle:not([hidden]){font-size:.8rem}
+ #jamaica-alive .island-window #isle-alive-open{padding:.8rem .62rem}
+ #isle-shuffle:not([hidden]){gap:5px}
+ .island-actions{gap:14px}
+ #isle-caption{bottom:-10%}
+}

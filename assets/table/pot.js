@@ -22,6 +22,7 @@
   if(focus){q.focus({preventScroll:true});quiz.scrollIntoView({block:'nearest'})}
  }
  function deal(focus=true){
+  window.YardReply?.clear();
   const [picture,question,answers,good,after,note]=prompts[step];
   show(picture);
   document.querySelector('.pot-story section>.pot-link').hidden=false;
@@ -36,6 +37,7 @@
      $('pot-stage').textContent=done?hits+' of 4 right · Round complete':'Step '+(step+1)+' · '+(ok?'Got it':'In this pot');
      const next=make('button',done?'Try again':'Next step',done?'pot-link':'pot-action');next.type='button';
      feet.replaceChildren(make('p',note,'pot-answer'));
+     window.YardReply?.show(feet.firstElementChild,ok,'pot',{before:true,previous:step===0?0:undefined,last:done?4:0});
      if(done){
       document.querySelector('.pot-story section>.pot-link').hidden=true;
       const recipe=make('a','Set the table','pot-action');recipe.href='#recipe';

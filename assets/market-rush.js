@@ -47,6 +47,7 @@
   newOrder()
  }
  function newOrder(){
+  window.YardReply?.clear();
   limit=Math.floor(current/2)+2;
   order=current===0?[0,1]:Array.from({length:limit},()=>Math.floor(Math.random()*masses.length));
   required=order[0];goal=order.reduce((n,i)=>n+masses[i],0);
@@ -75,12 +76,13 @@
   if(items[i].disabled)return;
   playing=true;$('mode').disabled=true;$('pause').disabled=false;
   cart.push(i);tone(300+i*65);sync();
+  if($('feedback').dataset.type)window.YardReply?.show($('feedback'),!$('serve').disabled,'market',{brief:true});
   if(items[i].disabled)($('serve').disabled?$('undo'):$('serve')).focus({preventScroll:true})
  }
  $('hint').onclick=()=>{
   clean=false;sync('Try '+order.map(i=>names[i]).join(' + ')+'.');tone(340)
  };
- $('undo').onclick=()=>{cart.pop();clean=false;sync();tone(200);items[required].focus({preventScroll:true})};
+ $('undo').onclick=()=>{window.YardReply?.clear();cart.pop();clean=false;sync();tone(200);items[required].focus({preventScroll:true})};
  $('mode').onclick=()=>{timed=!timed;reset()};
  $('serve').onclick=()=>{
   points+=clean?125:100;current++;tone(870,.27);
@@ -88,6 +90,7 @@
   newOrder();items[required].focus({preventScroll:true})
  };
  function finish(){
+  window.YardReply?.clear();
   playing=false;$('value1').textContent=points;$('pause').disabled=true;
   sheet('Market Rush · '+(timed?'75 second sprint':'Free play'),current===6?'Sold out!':'Market closed',
    `<div class="row">Orders served <b>${current} / 6</b></div><div class="row">Clean orders <b>${(points-current*100)/25}</b></div><div class="row">Points <b>${points} / 750</b></div><p>${points===750?'Six perfect baskets.': 'Each order earns 25 extra points if you skip Hint and Undo.'}</p>`,true)

@@ -17,8 +17,9 @@ if(lesson){
    $('road-answer').hidden=false;
    $('reason').textContent=(i===1?'Right! ':'It’s the municipal corporation. ')+'The local authority looks after parochial roads. The NWA maintains main roads. Check the road class first.';
    $('reason').focus();
+   window.YardReply?.show($('reason'),i===1,'road',{brief:true});
  });
- $('replay').onclick=()=>{$('lesson').hidden=true;$('audio').hidden=false;start()};
+ $('replay').onclick=()=>{window.YardReply?.clear();$('lesson').hidden=true;$('audio').hidden=false;start()};
 }
 function askRoad(){
  mode('end');

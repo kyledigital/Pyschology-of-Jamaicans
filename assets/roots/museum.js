@@ -13,7 +13,7 @@
   if(!e.target.matches('button'))return;
   $('supper').hidden=true;$('trace').hidden=false;
   $('trace').innerHTML=`<p><b>${e.target.textContent==='Cassava'?'Yes, cassava!':'It’s cassava.'}</b> Taíno cooks made bread with it. A griddle fragment from White Marl takes us back to 800–1500 CE.</p><a class="solid" href="#case-griddle">See the griddle</a> <button id="again">Try again</button>${proof(['fragment','food'],'The plate is a modern pairing. The fragment does not identify a specific dish.')}`;
-  $('trace').focus({preventScroll:true});reveal($('trace'));$('again').onclick=()=>{$('trace').hidden=true;$('supper').hidden=false;$('bite').firstElementChild.focus({preventScroll:true})};
+  window.YardReply?.show($('trace').firstElementChild,e.target.textContent==='Cassava','roots');$('trace').focus({preventScroll:true});reveal($('trace'));$('again').onclick=()=>{window.YardReply?.clear();$('trace').hidden=true;$('supper').hidden=false;$('bite').firstElementChild.focus({preventScroll:true})};
  };
  let idx=0;
  $('eras').max=last;
@@ -54,6 +54,7 @@
   for(const b of $(parent).children)b.setAttribute('aria-pressed',b.dataset.item===item.id);
  }
  function museum(c,save=false){
+   window.YardReply?.clear();
   currentObject=c;
   const i=cases.indexOf(c),choice=tried.get(c.id),done=tried.has(c.id);
   if(save)mark('case',c.id);
@@ -87,7 +88,7 @@
    };
    $('repeat').onclick=()=>{tried.delete(c.id);museum(c);$('object').querySelector('button').focus({preventScroll:true})}
   }else for(const b of $('object').querySelectorAll('.choices button'))b.onclick=()=>{
-   tried.set(c.id,+b.value);museum(c);$('result').focus({preventScroll:true});reveal($('result'));
+   tried.set(c.id,+b.value);museum(c);window.YardReply?.show($('result'),+b.value===c.answer,'roots',{before:true});$('result').focus({preventScroll:true});reveal($('result'));
    if(tried.size===cases.length)window.dispatchEvent(new CustomEvent('yardstamp',{detail:'roots'}));
   }
  }

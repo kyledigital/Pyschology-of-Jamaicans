@@ -46,6 +46,7 @@ async function play(){
    if($('distance').textContent!==metres)$('distance').textContent=metres;
  }
  function resume(){
+   window.YardReply?.clear();
    if(panel.open)panel.close();
    mode='walking';$('hud').hidden=false;
    pace.hidden=aided||key!=='bogle'||phase!==1;
@@ -60,6 +61,7 @@ async function play(){
    if(!action.disabled&&document.activeElement===document.body&&!matchMedia('(pointer:coarse)').matches)action.focus({preventScroll:true});
  }
  function sheet(title,body,type='pause',label){
+   window.YardReply?.clear();
    mode=type;world?.pause();
    $('hud').hidden=true;
    inner.innerHTML='<div class="sheet '+type+'"><div class="eyeline">'+(label||d.name+' · '+d.date)+'</div><h2 id="title" tabindex="-1">'+title+'</h2>'+body+'</div>';
@@ -82,6 +84,7 @@ async function play(){
    challenge(s,quiet,()=>{
      $('puzzle').inert=true;
      $('feedback').textContent=s[7];$('feedback').className='resolved';
+     window.YardReply?.show($('feedback'),true,'roots',{still:quiet});
      const go=$('leave');go.className='yes';go.textContent=phase===2?'What really happened?':'Continue the journey';
      go.onclick=()=>{phase++;if(phase===3)finish();else resume()};
      go.focus({preventScroll:true});go.scrollIntoView({block:'nearest'});

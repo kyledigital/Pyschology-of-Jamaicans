@@ -53,6 +53,7 @@
    return copy;
  }
  function ask(focus=false){
+   window.YardReply?.clear();
    if(round===0){deck=shuffle(roster);score=0}
    const h=deck[round];
    tab.textContent='Read stories';tab.href=address(current);
@@ -81,7 +82,8 @@
     <div class="nh-links"><button type="button" class="nh-more">${end?'Play again':'Next question'}</button>
       <a href="${address(h)}">Read the profile</a>${bio(h)}</div>`;
    const feedback=gallery.querySelector('.nh-feedback');
-   feedback.querySelector('button').focus({preventScroll:true});
+   window.YardReply?.show(feedback.querySelector('p'),correct,'roots',{before:true});
+   feedback.querySelector('.nh-more').focus({preventScroll:true});
    if(feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest',behavior:'instant'});
  }
  function render(comingBack=false){

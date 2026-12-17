@@ -146,6 +146,7 @@ if(scenario){
     b.addEventListener('click',()=>{
       choices.forEach(other=>other.setAttribute('aria-pressed',other===b));
       id('reading').textContent=(scenario.correct===key?'You caught it. ':'Another reading. ')+scenario.answer+' The exact time is still open.';
+      window.YardReply?.show(id('reading'),scenario.correct===key,'signal');
     });
     id('meanings').append(b);return b
   });

@@ -3,6 +3,7 @@
 <head>
 <link rel="stylesheet" href="/assets/css/learn-analytics.css"><script defer src="/assets/js/learn-analytics.js"></script><script src="/assets/motion.js" defer></script>
   <meta charset="UTF-8"/>
+<link rel="stylesheet" href="/assets/finds/card-reply.css"><script defer src="/assets/finds/card-reply.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <link rel="canonical" href="https://learnjamaica.com/decode.html">
 <title>Jamaican Signal Decoder | The Psychology of Jamaicans</title>
@@ -663,11 +664,12 @@
       gestureNote.hidden = true;
       revealPanel.hidden = false;
       card.classList.add("is-revealed");
-      revealStatus.textContent = isCorrect ? "You caught it" : "Most people miss this";
+      revealStatus.textContent = isCorrect ? "You caught it" : "Another reading";
       revealChoice.textContent = pickedText;
       revealAnswer.textContent = scenario.answer;
       revealExplanation.textContent = scenario.explanation;
       revealSignal.textContent = scenario.signal;
+      window.YardReply?.show(revealStatus.parentElement, isCorrect, 'signal');
       scorePill.textContent = `${state.score} signals caught`;
       if (statusInstruction) {
         statusInstruction.textContent = "Stay with the reveal. The hidden meaning is the real payoff.";
@@ -675,7 +677,7 @@
 
       scheduleStackHeightSync();
       card.querySelector("[data-advance]")?.focus({ preventScroll: true });
-      card.scrollIntoView({ behavior: scrollStyle(), block: "nearest" });
+      revealPanel.scrollIntoView({ behavior: "instant", block: "start" });
     }
 
     function handleChoice(choice) {
@@ -792,6 +794,7 @@
     }
 
     function advanceScenario() {
+      window.YardReply?.clear();
       if (!state.locked) return;
 
       if (state.currentIndex === scenarios.length - 1) {
