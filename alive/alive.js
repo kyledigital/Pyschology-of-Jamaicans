@@ -8,7 +8,7 @@ const svg='http://www.w3.org/2000/svg', clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const xy=([lon,lat])=>[(lon+78.5)*640,(18.65-lat)*610];
 const parishPaths=new Map(),pins=new Map();
 const point=id=>xy(sites[id].geometry.coordinates);
-let book,field,guide,ready=false,mapMoved=false;
+let book,field,guide,mapGuide,ready=false,mapMoved=false;
 let motion=!reduced.matches,level='land',selected='',clock='auto',center=[768,328],zoom=1,scale=1;
 const timeFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Jamaica',hour:'numeric',minute:'2-digit'});
 const links=sources=>sources.map(([name,url,date])=>'<a href="'+url+'" target="_blank" rel="noopener">'+name+'</a><small>'+date+'</small>').join('');
@@ -98,6 +98,7 @@ function drawCamera(){
    pin.classList.toggle('tight',w<710);
    pin.classList.toggle('quiet',zoom>1&&selected!==id&&!(selected==='projects'&&root.dataset.project===id));
  }
+ mapGuide?.sync({w,h,cx,cy,center,scale,zoom});
 }
 new ResizeObserver(drawCamera).observe(sea);
 let drag,swiped=false;
@@ -159,6 +160,7 @@ function showLayer(next,override){
    };
  }
  $('status').textContent=notes[level][0];
+ mapGuide?.sync();
  for(const [id,pin]of pins){
    pin.classList.toggle('secondary',level!=='land'&&!sites[id].layers.includes(level));
    pin.querySelector('small').hidden=level!=='change';
@@ -179,6 +181,7 @@ function openStory(key,html,focus=true){
  if(key!=='tour')field.leave();
  if(key!=='explore')guide?.clear();
  selected=key;story.hidden=false;$('locator').hidden=true;
+ mapGuide?.sync();
  root.classList.add('with-story');root.classList.toggle('park-on',key==='holywell'||key==='protected');
  $('content').innerHTML=html;
  $('content').insertAdjacentHTML('beforeend','<button type="button" class="copy-view crumb">Copy this view</button>');
@@ -246,23 +249,32 @@ const board=[
  ['Ministry · 2025 address, p. 13','https://megid.gov.jm/wp-content/uploads/2021/11/Matthew-Samuda-SD-2025-Final-designed.pdf#page=13','27 May 2025'],
  ['Finance Ministry · interim report, p. 45','https://www.mof.gov.jm/wp-content/uploads/Fiscal-Policy-Paper-FY-2026-27-Interim-Report-As-Presented-002.pdf#page=45','Nov 2026']]]
 ];
+const recent=[
+ ['stadium','1962','Stadium built','8 Dec 2026','Plans reported','The ministry outlined a redevelopment for the National Stadium. Its construction timetable is a target. No handover is confirmed here.','Stadium','Planned',[['stadium','23 Aug 2022'],['redevelopment','8 Dec 2026']],'National Stadium, Independence Park','St. Andrew','independence-park'],
+ ['portmore','Earlier','Dust Bowl','11 Dec 2026','Limited access','Some features opened for evening visits while construction continued. Full opening still needs confirmation.','Portmore park','Partial opening',[['sc','11 Dec 2026']],'Portmore Resilience Park','St. Catherine','portmore'],
+ ['harbour','Segment two','Planning','24 Jul 2026','Agreement signed','Funding supports feasibility studies and design work on segment two. This does not confirm construction or a public opening.','Waterfront','Design funding',[['harbour','24 Jul 2026']],'Kingston Harbour Walk','Kingston']
+];
+for(const r of recent){
+ r[8]=r[8].map(([id,date])=>[...window.PARISH_BOOK.links[id],date]);board.push(r)
+}
 function changes(key){
  const row=board.find(d=>d[0]===key)||board[0];
  const [id,when,from,then,to,detail,topic,status,sources]=row;
- const s=sites[id],place=s?.place||(id==='lots'?'Cherry Gardens':'Rio Cobre plant');
+ const s=sites[id],place=s?.place||row[9]||(id==='lots'?'Cherry Gardens':'Rio Cobre plant'),area=s?.parish||row[10]||'St. Catherine';
  const tabs=board.map(([k,,,,,,topic])=>'<button data-build="'+k+'" aria-pressed="'+(k===id)+'">'+topic+'</button>').join('');
  const statusLine='<ol class="progress-track"><li><small>'+when+'</small>'+from+'</li><li><small>'+then+'</small>'+to+'</li></ol>';
  const link=s?'<button class="crumb" data-place="'+id+'">Visit '+s.tag+'</button>':id==='lots'?field.housing():'<a class="crumb" href="../water.html#rio-cobre">Read the plant timeline</a>';
- const more='<button class="action" data-guide="roads" data-area="'+(s?.parish||'St. Catherine')+'">Check road work in '+(s?.parish||'St. Catherine')+'</button>';
- openStory('projects',rootLink+'<div class="stamp">What’s changing · Six reports</div><h2>Promises &amp; progress</h2><div class="build-switch" role="group" aria-label="Project topic">'+tabs+'</div>'+
- '<div class="project-story"><img alt="" src="assets/'+(s?.icon||'build')+'.svg"><div><span class="tag">'+status+'</span><h3>'+place+'</h3></div></div>'+(s?'':'<small>Parish shown · exact footprint unverified</small>')+statusLine+'<p>'+detail+'</p>'+refs(sources)+link+more,false);
+ const more='<button class="action" data-guide="roads" data-area="'+area+'">Check road work in '+area+'</button>';
+ const related=row[11]?'<button class="crumb" data-entry="'+row[11]+'">Explore this landmark</button>':row[9]?'':link;
+ openStory('projects',rootLink+'<div class="stamp">What’s changing · '+board.length+' reports</div><h2>Promises &amp; progress</h2><div class="build-switch" role="group" aria-label="Project topic">'+tabs+'</div>'+
+ '<div class="project-story"><img alt="" src="assets/'+(s?.icon||'build')+'.svg"><div><span class="tag">'+status+'</span><h3>'+place+'</h3></div></div>'+(s?'':'<small>Parish shown · exact footprint unverified</small>')+statusLine+'<p>'+detail+'</p>'+refs(sources)+related+more,false);
  $('content').querySelector('[data-build][aria-pressed="true"]').focus({preventScroll:true});
  root.dataset.project=id;
  for(const [k,p]of pins)p.setAttribute('aria-pressed',String(k===id));
  if(s){center=point(id);zoom=short.matches?2.6:1.9}else{
-  const box=parishPaths.get('St. Catherine').getBBox();
+  const box=parishPaths.get(area).getBBox();
   center=[box.x+box.width/2,box.y+box.height/2];zoom=2.4;
-  parishPaths.get('St. Catherine').classList.add('selected')
+  parishPaths.get(area).classList.add('selected')
  }
  drawCamera();
 }
@@ -280,6 +292,8 @@ function browse(){
  function list(key){
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===key)));
   $('index-rows').innerHTML=topics[key].map(listItem).join('')+(key==='live'||key==='all'?'<button class="place-row" data-guide="towns" data-town="mandeville"><img src="assets/town.svg" alt=""><span>Mandeville<small>Manchester · Town guide</small></span></button>':'');
+  const action={all:['all','Explore all places'],beach:['beaches','Open the beach guide'],protect:['protected','All protected records']}[key];
+  $('index-rows').insertAdjacentHTML('afterbegin',action?'<button class="pb-all" data-shelf="'+action[0]+'">'+action[1]+'</button>':'<button class="pb-all" data-guide="towns">All town guides</button>');
  }
  filters.forEach(b=>b.onclick=()=>list(b.dataset.topic));
  list('all');
@@ -304,6 +318,7 @@ function route(){
  else if(selected)data={view:selected};
  else if(level!=='land')data={layer:level};
  if(clock!=='auto')data.time=clock;
+ Object.assign(data,mapGuide.params());
  if(sheet.open&&sheet.dataset.panel==='beach'){
   data.beach=GUIDE.beaches[$('sheet').querySelector('[data-bay][aria-pressed=true]')?.dataset.bay]?.id;
   data.day=$('bay').querySelector('[data-day][aria-pressed=true]')?.dataset.day;
@@ -329,7 +344,7 @@ function boot(){
  if(['day','dusk','night'].includes(p.get('time'))){clock=p.get('time');renderTime()}
  if(v==='street')return;
  if(Object.hasOwn(notes,lay))showLayer(lay);
- if(book.restore(p)){}else if(Object.hasOwn(sites,id))renderPlace(id);
+ if(mapGuide.read(p)||book.restore(p)){}else if(Object.hasOwn(sites,id))renderPlace(id);
  else if(questions.some(([k])=>k===v))special(v,p.get('project'));
  else if(v==='tour'){
   field.tour(clamp(parseInt(p.get('step'),10)||0,0,5));
@@ -429,6 +444,17 @@ function openSheet(id,record){
    input.oninput=filter;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('results').querySelector('button, a[href]')?.click()}};filter();
  }
  if(['beach','lens'].includes(id))box.insertAdjacentHTML('beforeend','<button type="button" class="copy-view crumb">Copy this view</button>');
+ if(['ask','find'].includes(id)&&document.querySelector('[data-ask-anansi]')){
+   const chat=document.createElement('button');
+   chat.className='row';chat.type='button';chat.id='atlas-chat';
+   chat.innerHTML='<img width="42" height="40" src="/assets/finds/anancy.svg" alt=""> Ask Anansi';
+   chat.setAttribute('aria-haspopup','dialog');
+   chat.onclick=()=>{
+     sheet.close();
+     document.dispatchEvent(new CustomEvent('ask-anansi',{detail:$(id)}));
+   };
+   if(id==='find')$('results').before(chat);else box.append(chat);
+ }
  sheet.showModal();sheet.scrollTop=0;
  if(id==='find')$('query').focus();
 }
@@ -468,6 +494,7 @@ document.addEventListener('keydown',e=>{
 field=window.attachFieldGuide({$,all,root,short,sheet,links,refs,showLayer,openStory,openSheet,closeStory,xy,frame:(v,z)=>{center=v;zoom=z;drawCamera()}});
 guide=window.attachIsland({$,all,root,short,sea,sheet,parishPaths,xy,refs,openStory,showLayer,home});
 book=window.attachParishBook({$,parishPaths,openStory,home,showLayer,rootLink,sheet,route});
+mapGuide=window.attachMapGuide({$,book,board,sites,closeStory,openStory,showLayer,home,route,parish:showParish,project:key=>special('projects',key),selected:()=>selected,level:()=>level});
 showLayer('land');home();browse();boot();ready=true;
 if(location.hash==='#collections'||location.hash==='#coverage')requestAnimationFrame(()=>$(''+location.hash.slice(1))?.scrollIntoView());
 if(selected&&!sheet.open&&!location.hash)reveal();

@@ -1,176 +1,378 @@
-// Anansi knows which page is open, never a visitor's history or answers.
-// An in-page target starts with # or . and a destination starts with /.
-const tips={
-  alive:[['Look a little closer', 'Pick a photograph. I’ll show you one detail Kyle caught, then you can follow the story.', 'Explore Field Notes','#field-notes'],
-    ['Skip the map?', 'I know a shortcut. Browse the place names and pick a stop from the list.', 'Browse places','#places']],
+// The visitor initiates every conversation.
+import {moment,visits} from "./visits.js";
+import {actor,web} from './silk.js';
+const hash='#ask-anansi', preference='jp-anansi-quiet';
+const markup=`
+   <div class="silk docked waiting">
+    ${web}
+    <div class="swing"><i></i>
+      <div class="rider"><button type="button" class="friend" aria-haspopup="dialog" aria-label="Ask Anansi" title="Ask Anansi">${actor}</button></div>
+    </div>
+    <div hidden class="speech">
+     <button type="button" class="banter" aria-haspopup="dialog"><strong></strong><small>Chat with me</small></button>
+     <button type="button" class="hush" aria-label="Dismiss greeting">×</button>
+    </div>
+   </div>`;
+function weave(scene){
+   // Give each spoke and each cross-thread its own drawing time.
+   let order=0;
+   for(const path of scene.querySelectorAll('.cobweb path')){
+     const strokes=path.getAttribute('d').match(/M[^M]+/g);
+     for(const d of strokes){
+       const strand=path.cloneNode(false);
+       strand.setAttribute('d',d);
+       strand.setAttribute('pathLength','1');
+       strand.style.setProperty('--start',(order<7?order*.09:.59+(9-order)*.22)+'s');
+       strand.style.setProperty('--draw',order<7?'.34s':'.47s');
+       path.before(strand);order++;
+     }
+     path.remove();
+   }
+}
+const lines=[
+ 'Psst! You come fi read, or fi try beat mi?',
+ 'Just one game. Who reads books anyway?',
+ 'Bet you can’t get my first question right.',
+ 'You still here? Good. Mi have a joke for you.'
+];
+const greet={
+ support:['What do you need help with? No name, ID or address needed.',['Somewhere to sleep','Food assistance','Help with money','School costs','University funding']],
+ slang:['Mi bet you know a saying that start with “One-one”. Want to trade?',['Jamaican saying','Another word','Tell me a joke']],
+ people:['One headline doesn’t speak for everybody. Want to check the stories behind it?',['Mood Reader','Poll or result?','Find support']],
+ roots:['Seven heroes. Eight legs. Mi can carry one story extra. Where we starting?',['National Heroes','Play hero stories','Heroes quiz']],
+ heritage:['Pick a name and mi will show you where the story happened.',['Nanny','Paul Bogle','National Heroes']],
+ index:['Kyle busy signing books, so mi in charge. What you feel like doing?',['Just one game','Slang of the Day','Tell me a joke','Quiz me','Find support','Read a sample']],
+ alive:['Mi know a shortcut across the island. Give me a parish or a place.',['Portland beaches','Emancipation Park','Show me photos']],
+ culture:['One foot in the dance, one in the kitchen. Six left. Where next?',['Who ran the year?','Slang of the Day','Jamaican saying','Food','Music joke']],
+ arcade:['Eight legs and mi still lose the bike race. Your turn!',['Yeng Yeng','Jelly King','Quiz me']],
+ book:['Let’s turn a page. Or you want to hear one of my stories first?',['Read a sample','Get the book','Tell me a fact']],
+ events:['You bring the crew. Mi know where the calendar deh.',['What’s on','Find a beach','Music']],
+ jamaican:['How you feel about one warm-up question?',['Quiz me','Meet the crew','Tell me a joke']],
+ politics:['Mi bring questions. You bring the receipts. What should we check?',['Find my MP','Poll or result?','Who picks the Senate?','Politics joke','Election clock']],
+ 'life-toolkit':['Ready for the next move? Mi have a few shortcuts.',['Find support','Find jobs','Car costs','Household calculator']],
+ market:['Mi hear somebody say gizzada. You saving one for me?',['Gizzada','Food prices','Quiz me']]
 };
-const lastKey='jp-anansi-visit',offKey='jp-anansi-quiet',pause=8*60*60*1000;
-const hash='#ask-anansi';
-export function guide({page,mount,container,modal,motion,badge}){
-  if(!tips[page])return;
-  const foot=document.createElement('div');
-  foot.dataset.askAnansi='';
-  const end=document.querySelector('body > main');
-  const footer=document.querySelector('body > footer');
-  if(footer)footer.before(foot);
-  else if(end)end.after(foot);
-  else document.body.append(foot);
-  const place=mount(foot);
-  place.innerHTML='<div class="ask-line"><button type="button" class="ask">'+badge+'Ask Anansi</button></div>';
-  const ask=place.querySelector('.ask');
-  const box=document.createElement('aside');
-  box.className='guide';
-  box.hidden=true;
-  box.setAttribute('aria-label','Anansi’s tips');
-  box.innerHTML=`
-    <svg aria-hidden="true" class="cobweb" viewBox="0 0 144 94" fill="none" stroke-linejoin="round" stroke-linecap="round">
-      <g stroke="currentColor" stroke-width="1.5">
-        <path d="M144 0H1M144 0 12 23M144 0 32 48M144 0 84 59M144 0 109 79M144 0 132 92M144 0V93"/>
-        <path d="M26 0Q38 10 29 20Q55 24 48 41Q79 35 84 59Q100 51 115 66Q123 57 134 73Q139 61 144 66M62 0Q72 7 66 14Q83 17 78 28Q100 25 103 40Q116 33 124 45Q130 40 137 50Q141 41 144 45M100 0Q105 4 101 7Q112 9 109 15Q121 13 122 22Q129 18 133 25Q138 21 140 27Q141 23 144 23"/>
-      </g>
-      <g fill="#ffcc4c" stroke="currentColor"><circle cx="84" cy="59" r="3"/><circle cx="29" cy="20" r="2"/><circle cx="124" cy="45" r="2.2"/></g>
-    </svg>
-    <div class="pendulum"><i></i><button type="button" class="friend" aria-label="Anansi’s next tip">${badge}</button></div>
-    <div class="tip">
-      <button type="button" class="dismiss" aria-label="Dismiss Anansi">×</button>
-      <button type="button" class="tease" aria-expanded="false"><span class="code">Anansi</span><strong></strong></button>
-      <div class="advice" hidden>
-        <div aria-live="polite" aria-atomic="true"><p></p><a class="go"></a></div>
-        <div class="more"><button type="button" class="another">Next tip</button><button type="button" class="quiet"></button></div>
-      </div>
-    </div>`;
-  container.append(box);
-  const q=s=>box.querySelector(s),tease=q('.tease'),advice=q('.advice'),cta=q('.go'),quiet=q('.quiet');
-  let pos=0,more=[],back=null,timer,retire,auto=false,muted=false,storage=true;
-  const visible=el=>el&&el.getClientRects().length>0;
-  const blocked=()=>document.hidden||document.fullscreenElement||modal.open||document.querySelector('dialog[open], [aria-modal="true"]:not([hidden]),.lj-analytics section:not([hidden])');
-  function preferences(){
-    try{muted=localStorage.getItem(offKey)==='1';return Number(localStorage.getItem(lastKey))||0}
-    catch{storage=false;return 0}
-  }
-  function prep(){
-    const extra=[['My secret stash','Spot me hiding on a page? Tap me to collect a story. Four finds earn you a postcard.','Visit my finds','/play.html#finds'],
-      ['One more adventure?', 'Spin through the arcade. There’s always time for a quick round.', 'Go to the Arcade','/alive/arcade.html'],
-      ['What’s cooking?', 'Pick a month and see which fruits are in season in Jamaica.', 'Visit Market Day','/market.html#season']];
-    const local=page==='alive'&&window.photoTrail?.tip();
-    more=[...(local?[local]:[]),...tips[page],...extra].filter(t=>t[3][0]==='/'?
-      location.pathname!==t[3].split('#')[0]:
-      visible(document.querySelector(t[3])));
-    pos=0;
-  }
-  function paint(){
-    const [title,copy,label,dest]=more[pos];
-    q('strong').textContent=title;
-    q('.advice p').textContent=copy;
-    cta.textContent=label;
-    cta.href=dest.startsWith('/')||dest.startsWith('#')?dest:document.querySelector(dest)?.href||'#saved-count';
-    quiet.hidden=!storage;
-    quiet.textContent=muted?'Resume visits':'Mute visits';
-    quiet.title='Automatic visits on this browser';
-  }
-  function expand(value){
-    clearTimeout(retire);
-    box.classList.toggle('full',value);
-    advice.hidden=!value;
-    tease.setAttribute('aria-expanded',String(value));
-    if(value)auto=false;
-    else retire=setTimeout(()=>{if(!box.matches(':focus-within,:hover'))close(false)},13000);
-  }
-  function align(){
-    if(box.hidden)return;
-    const edge=document.querySelector('body > header')?.getBoundingClientRect().bottom||0;
-    box.style.setProperty('--edge',edge>0&&edge<innerHeight/4?Math.ceil(edge)+'px':'0px');
-  }
-  function open(invited){
-    clearTimeout(timer);
-    if(modal.open)return;
-    if(box.hidden)back=document.activeElement===foot?ask:document.activeElement;
-    prep();preferences();paint();
-    auto=!invited;
-    box.classList.toggle('animated',!!motion());
-    box.hidden=false;
-    document.querySelector('[data-anancy]')?.setAttribute('data-guiding','');
-    align();
-    expand(invited);
-    if(invited&&back&&back!==document.body)tease.focus({preventScroll:true});
-    if(storage)try{localStorage.setItem(lastKey,String(Date.now()))}catch{}
-  }
-  function close(restore){
-    clearTimeout(retire);
-    box.hidden=true;
-    document.querySelector('[data-anancy]')?.removeAttribute('data-guiding');
-    if(restore&&back&&back.isConnected&&back!==document.body)back.focus({preventScroll:true});
-    if(location.hash===hash)history.replaceState(history.state,'',location.pathname+location.search);
-  }
-  function next(){
-    pos=(pos+1)%more.length;paint();expand(true);
-  }
-  q('.dismiss').onclick=()=>close(true);
-  q('.friend').onclick=()=>advice.hidden?expand(true):next();
-  q('.another').onclick=next;
-  tease.onclick=()=>expand(advice.hidden);
-  quiet.onclick=()=>{
-    muted=!muted;
-    try{if(muted)localStorage.setItem(offKey,'1');else localStorage.removeItem(offKey)}
-    catch{storage=false}
-    document.dispatchEvent(new Event('anansi-preference'));
-    paint();
-  };
-  cta.onclick=e=>{
-    const [,,,dest,mode]=more[pos];
-    if(dest.startsWith('/')){close(false);return}
-    e.preventDefault();
-    const el=document.querySelector(dest);
-    if(!visible(el)){prep();paint();return}
-    close(false);
-    if(mode==='open'){el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'instant'});el.click();return}
-    if(mode==='detail')el.querySelector('.fn-spot[aria-expanded="false"]')?.click();
-    if(mode==='click')el.click();
-    if(el.tabIndex<0&&!el.hasAttribute('tabindex'))el.tabIndex=-1;
-    el.focus({preventScroll:true});
-    el.scrollIntoView({block:mode&&mode!=='detail'?'start':'center',behavior:motion()?'smooth':'instant'});
-    if(motion())el.animate?.([{outline:'3px solid #ffc53e',outlineOffset:'5px'},{outline:'3px solid transparent',outlineOffset:'8px'}],{duration:1350});
-  };
-  ask.onclick=()=>{open(true);back=ask;tease.focus({preventScroll:true})};
-  document.addEventListener('keydown',e=>{
-    if(box.hidden)return;
-    if(e.key==='Escape'){close(true);return}
-    if(!e.composedPath().includes(box)&&auto)close(false);
-  });
-  function outside(e){
-    if(!box.hidden&&!e.composedPath().includes(box)&&!e.composedPath().includes(ask))close(false);
-  }
-  document.addEventListener('pointerdown',outside,true);
-  document.addEventListener('focusin',outside,true);
-  window.addEventListener('pagehide',()=>{clearTimeout(timer);if(!box.hidden)close(false)});
-  window.addEventListener('scroll',align,{passive:true});
-  window.addEventListener('resize',align);
-  function onHash(){
-    if(location.hash===hash)open(true);
-    else if(!box.hidden)close(false);
-  }
-  window.addEventListener('hashchange',onHash);
-  window.addEventListener('storage',e=>{if(e.key===offKey&&!box.hidden){preferences();if(muted)close(false);else paint()}});
-  // No surprise visits during a game, on a deep link, at checkout, while
-  // navigating with the keyboard, or when consent or a dialog needs attention.
-  function visit(){
-    const last=preferences();
-    if(!storage||muted||!motion()||Date.now()-last<pause||location.hash||blocked()||
-      document.activeElement!==document.body||innerHeight<480||innerWidth<315)return;
-    const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.height>0};
-    if([...document.querySelectorAll('#buy,[data-ask-anansi],#game,iframe:focus')].some(inView))return;
-    open(false);
-  }
-  function start(){
-    if(location.hash===hash){open(true);return}
-    if(location.hash||['jamaican','family','money-life','next-move','play','alive','book','one-table'].includes(page))return;
-    // Give a first-time visitor time to choose analytics preferences. At most
-    // one short visit per eight hours, no profile and no network calls.
-    const schedule=()=>{clearTimeout(timer);timer=setTimeout(visit,8500)};
-    schedule();
-    const consent=document.querySelector('.lj-analytics section:not([hidden])');
-    consent?.addEventListener('click',()=>{if(box.hidden)schedule()},{once:true});
-  }
-  if(container.hidden)container.getRootNode().querySelector('link').addEventListener('load',start,{once:true});
-  else start();
+function el(tag,cl,text){
+ const n=document.createElement(tag);n.className=cl;
+ if(text)n.textContent=text;
+ return n;
+}
+export function guide({page,mount,container,modal,motion,badge,library,collect}){
+ const home=page==='index'&&document.getElementById('book-signing');
+ const foot=el('div','');foot.dataset.askAnansi='';
+ const footer=document.querySelector('body > footer');
+ if(footer)footer.before(foot);else document.body.append(foot);
+ const row=mount(foot);
+ row.innerHTML='<div class="ask-line"><button type="button" aria-haspopup="dialog" class="ask">'+badge+'Ask Anansi</button></div>';
+ const ask=row.querySelector('.ask');
+ const chat=el('dialog','talk');
+ chat.setAttribute('aria-labelledby','chat-name');
+ chat.innerHTML=`
+  <header><div class="avatar">${actor}</div>
+    <div><span class="byline">Your island guide</span><h2 id="chat-name">Ask Anansi</h2></div>
+    <button type="button" class="shut" aria-label="Close chat" autofocus>×</button>
+  </header>
+  <section class="scroll" tabindex="0" aria-label="Conversation">
+    <div class="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="ideas" role="group" aria-label="Quick replies"></div>
+  </section>
+  <form autocomplete="off">
+    <input type="text" placeholder="Ask a question or try a topic" aria-label="Message Anansi" maxlength="220" enterkeyhint="send" autocomplete="off" name="message" required>
+    <button type="submit">Send</button>
+  </form>
+  <div class="actions-line">
+   <button class="again" type="button">Replay drop</button>
+   <button class="quiet" type="button">Mute visits</button>
+   <button class="clear-chat" type="button">Start over</button>
+  </div>
+  <div class="privacy">Chat stays on this page. Keep personal details private.</div>`;
+ container.append(chat);
+ const q=s=>chat.querySelector(s),log=q('.log'),ideas=q('.ideas'),scroll=q('.scroll'),input=q('input');
+ let scene,frame,retire,observer,actorBtn,invite,answer,busy=false,step=0,epoch=0,back;
+ const conversationStarters=[
+   [1,'Whose victory pose is this?','Independence Park'],
+   [0,'Who’s looking up in New Kingston?','Emancipation Park'],
+   [5,'Which garden has a road running through it?','Castleton Botanical Gardens']
+ ];
+ const dailyPick=conversationStarters[Math.floor((Date.now()-18000000)/86400000)%conversationStarters.length];
+ let muted=false;
+ const preferenceRead=()=>{try{muted=localStorage.getItem(preference)==='1'}catch{}};
+ preferenceRead();
+ const again=q('.again');
+ const quiet=q('.quiet');
+ const paint=()=>{
+   quiet.textContent=muted?'Resume visits':'Mute visits';
+   quiet.setAttribute('aria-pressed',String(muted));
+   again.hidden=!home||!!document.getElementById('anancy');
+   again.textContent=motion()&&!muted?'Replay drop':'Play drop once';
+   chat.classList.toggle('playful',motion()&&!muted);
+ };
+ let arrival,finish,roaming;
+ function park(){
+   clearTimeout(arrival);clearTimeout(finish);clearTimeout(retire);
+   if(!scene)return;
+   scene.classList.remove('welcome','arriving','climbing','once');
+   scene.classList.add('docked');
+   invite.hidden=true;
+ }
+ function climb(){
+   if(!scene||!scene.classList.contains('arriving'))return;
+   clearTimeout(retire);
+   if(invite.matches(':focus-within')){retire=setTimeout(climb,1500);return}
+   invite.hidden=true;
+   scene.classList.remove('welcome','arriving');
+   scene.classList.add('climbing');
+   finish=setTimeout(park,1340);
+ }
+ function sync(){
+   paint();
+   if(!motion()||muted)roaming?.cancel?.();
+   if(!scene)return;
+   const hidden=!!document.getElementById('anancy');
+   frame.hidden=hidden;
+   scene.classList.toggle('still',!motion()||muted);
+   if(hidden||muted||!motion())park();
+ }
+ function drop(forced=false){
+   if(!scene||frame.hidden)return;
+   park();sync();
+   if((!motion()||muted)&&!forced||chat.open||modal.open)return;
+   scene.classList.remove('docked','waiting');
+   if(forced&&(!motion()||muted))scene.classList.add('once');
+   void scene.offsetWidth;
+   scene.classList.add('arriving','welcome');
+   invite.querySelector('strong').textContent=lines[step++%lines.length];
+   invite.hidden=false;
+   retire=setTimeout(climb,7280);
+ }
+ if(home){
+   frame=el('div','');
+   frame.dataset.webDrop='';
+   frame.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;isolation:isolate';
+   if(getComputedStyle(home).position==='static')home.style.position='relative';
+   home.append(frame);
+   const host=mount(frame);
+   host.innerHTML=markup;
+   scene=host.querySelector('.silk');
+   actorBtn=scene.querySelector('.friend');invite=scene.querySelector('.speech');
+   invite.querySelector('.hush').onclick=()=>{actorBtn.focus({preventScroll:true});climb()};
+   invite.querySelector('.banter').onclick=()=>open(actorBtn);
+   actorBtn.onclick=()=>open(actorBtn);
+   weave(scene);
+   scene.querySelector('.cobweb').addEventListener('click',()=>{
+     if(motion()&&!muted)drop();else open(actorBtn);
+   });
+   sync();
+   // A new reader sees just the cover and author. One visit, after a real scroll.
+   let travelled=false;
+   const consent=document.querySelector('.lj-analytics section');
+   function checkPosition(){
+     clearTimeout(arrival);
+     if(document.hidden||!travelled||!scene.classList.contains('waiting'))return;
+     if(location.hash||chat.open||modal.open||document.querySelector('dialog[open]')||consent&&!consent.hidden)return;
+     if(scrollY<Math.max(54,Math.min(96,innerHeight*.105)))return;
+     const r=home.getBoundingClientRect();
+     const room=Math.min(innerHeight-52,r.bottom)-Math.max(0,r.top);
+     if(room<Math.min(296,r.height*.65,innerHeight*.7))return;
+     arrival=setTimeout(()=>{
+       if(document.hidden||chat.open||modal.open||document.querySelector('dialog[open]')||location.hash||consent&&!consent.hidden)return;
+       stopWaiting();
+       scene.classList.remove('waiting');
+       trackCorner();
+       if(motion()&&!muted)drop();
+     },240);
+   }
+   function trackCorner(){
+     if(scene.classList.contains('waiting'))return;
+     const r=home.getBoundingClientRect();
+     // Stay on the photograph even when the masthead has scrolled away.
+     frame.style.top=Math.max(0,Math.min(2-r.top,r.height-310))+'px';
+   }
+   function scrolled(){
+     travelled=true;
+     if(scene.classList.contains('waiting'))checkPosition();
+     else trackCorner();
+   }
+   function stopWaiting(){
+     clearTimeout(arrival);
+     observer?.disconnect();
+     document.removeEventListener('visibilitychange',checkPosition);
+   }
+   if(consent&&'MutationObserver' in window){
+     observer=new MutationObserver(checkPosition);
+     observer.observe(consent,{attributeFilter:['hidden']});
+   }
+   document.addEventListener('visibilitychange',checkPosition);
+   window.addEventListener('scroll',scrolled,{passive:true});
+   window.addEventListener('resize',()=>{checkPosition();trackCorner()});
+ }
+ function addMessage(text,links=[],mine=false,area=''){
+   const line=el('div',mine? 'line mine':'line his');
+   const who=el('span','speaker',mine?'You':'Anansi');
+   const body=el('p','words',text);
+   line.append(who,body);
+   if(links.length){
+     const group=el('div','sources');
+     for(const [label,path] of links){
+       if(!/^(?:\/(?!\/)|https?:\/\/)/.test(path)&&!/^tel:(?:119|211|\+1(?:876|888)\d{7})$/.test(path))continue;
+       const a=el('a','',label);a.href=path;
+       const hero=window.nationalHeroes?.find(h=>path==='/roots.html#hero-'+h.id);
+       if(hero){
+         const portrait=new Image(44,44);portrait.src='/'+hero.picture;portrait.alt='';
+         a.prepend(portrait);a.className='snap';
+       }
+       if(path.startsWith('/alive/#frame-')){
+         const key=path.split('#frame-')[1];
+         const photo={'reggae-falls':'reggae-falls-560','in-search-of-water':'trail-480','when-the-dust-settles':'dust-480','the-weight-of-water':'ys-falls-lightroom-480','mona-reservoir':'mona-reservoir-640','hanover-coast':'hanover-coast-640'}[key];
+         if(photo){
+           const art=new Image(57,44);art.src='/alive/assets/field-notes/'+photo+'.webp';art.alt='';
+           a.prepend(art);a.className='snap';
+         }
+       }
+       if(a.protocol==='tel:')a.className='dial';
+       else if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';a.className='credit';a.textContent='Source · '+label}
+       else if(page==='support'&&a.pathname===location.pathname&&a.hash){
+         a.addEventListener('click',e=>{
+           if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+           e.preventDefault();
+           back=document.getElementById('chosen');
+           chat.close();
+           document.dispatchEvent(new CustomEvent('support-choice',{detail:{id:a.hash.slice(1),area}}));
+         });
+       }else a.addEventListener('click',()=>chat.close());
+       group.append(a);
+     }
+     line.append(group);
+   }
+   log.append(line);
+   while(log.children.length>18)log.firstChild.remove();
+   return line;
+ }
+ function suggest(list,first=false){
+   ideas.replaceChildren();
+   const choice=(label,on)=>{
+     const chip=el('button','chip',label);chip.type='button';chip.onclick=on;ideas.append(chip);
+   };
+   for(const label of list){
+     if(label==='Hidden story')continue;
+     choice(label,()=>send(label,true));
+   }
+   if(page!=='support'&&page!=='slang'&&(first||list.includes('Hidden story'))){
+     choice('Hidden story',()=>{chat.close();collect()});
+     if(first&&home){
+       const [n,title,name]=dailyPick;
+       const teaser=el('button','teaser');teaser.type='button';
+       const art=new Image(78,70);art.src='/alive/assets/stops/'+n+'.webp';art.alt='';
+       const label=el('span','',title);
+       label.prepend(el('b','byline','Anansi’s pick · Illustrated'));
+       teaser.append(art,label);
+       teaser.onclick=()=>send('Tell me about '+name,true);
+       ideas.append(teaser);
+     }
+     if(page==='alive'){
+       const extra=window.photoTrail?.tip();
+       if(extra&&extra[3]?.startsWith('#'))choice(extra[0],()=>{
+         const piece=document.getElementById(extra[3].slice(1));
+         if(!piece)return send('Show me photos',true);
+         chat.close();const spot=piece.querySelector('.fn-spot');
+         if(spot?.getAttribute('aria-expanded')==='false')spot.click();
+         piece.scrollIntoView({block:'center',behavior:motion()?'smooth':'instant'});
+         spot?.focus({preventScroll:true});
+       });
+     }
+   }
+ }
+ function intro(){
+   epoch++;busy=false;answer=null;input.value='';log.replaceChildren();
+   q('form button').disabled=false;
+   const [msg,options]=greet[page]||['Mi know a few shortcuts. Want a story, a place to explore or a quick game?',['Explore Jamaica','Show me games','Quiz me','Tell me a joke']];
+   const prompt=moment(page);
+   const here=prompt?.[0]&&scrollY>80;
+   addMessage(here?prompt[1]:msg);suggest(here?[...new Set([...prompt.slice(3),...options])].slice(0,5):options,true);scroll.scrollTop=0;
+ }
+ async function send(value,chip=false){
+   const text=value.trim().slice(0,220);if(!text||busy)return;
+   busy=true;const token=epoch;
+   if(!chip)input.value='';
+   q('form button').disabled=true;
+   addMessage(text,[],true);ideas.replaceChildren();scroll.scrollTop=scroll.scrollHeight;
+   chat.classList.add('thinking');
+   let result;
+   try{
+     if(!answer) {
+       const {storyteller}=await import('./talk.js');
+       if(token!==epoch)return;
+       answer=storyteller(library,page);
+     }
+     result=await answer(text);
+   }catch{
+     result={say:'One of my threads came loose. Try the map or look inside the book.',links:[['Jamaica Alive','/alive/'],['Read a sample','/excerpt.html#chapter-24']],ideas:['Quiz me','Tell me a joke']};
+   }
+   if(token!==epoch)return;
+   const line=addMessage(result.say,result.links,false,result.area);
+   suggest(result.ideas);
+   chat.classList.remove('thinking');busy=false;q('form button').disabled=false;
+   if(chip&&chat.open){line.tabIndex=-1;line.focus({preventScroll:true})}
+   scroll.scrollTop=Math.max(0,Math.min(scroll.scrollHeight-scroll.clientHeight,line.offsetTop-8));
+ }
+ function fit(){
+   const v=window.visualViewport;
+   if(!v||!chat.open)return;
+   chat.classList.toggle('low',v.height<490);
+   chat.style.setProperty('--vh',v.height+'px');
+   chat.style.setProperty('--vt',v.offsetTop+'px');
+ }
+ function open(button){
+   if(chat.open||modal.open||document.querySelector('dialog[open]'))return;
+   back=button||document.querySelector('.iw-trigger, #find')||actorBtn||ask;
+   roaming?.stop?.();park();sync();
+   if(!log.childElementCount)intro();
+   chat.showModal();fit();
+   if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+ }
+ ask.onclick=()=>open(ask);
+ const headerAsk=document.getElementById('ask-guide');
+ if(headerAsk){headerAsk.hidden=false;headerAsk.onclick=()=>open(headerAsk)}
+ roaming=visits({page,mount,markup,weave,allowed:()=>motion()&&!muted&&!chat.open&&!modal.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches,speak:(prompt,prior)=>{open(prior===document.body?ask:prior);if(chat.open)send(prompt,true)}});
+ q('.shut').onclick=()=>chat.close();
+ q('.clear-chat').onclick=()=>{intro();chat.classList.remove('thinking');q('.shut').focus({preventScroll:true})};
+ q('form').onsubmit=e=>{e.preventDefault();send(input.value)};
+ chat.onkeydown=e=>e.stopPropagation();
+ chat.onclick=e=>{
+   const r=chat.getBoundingClientRect();
+   if(e.target===chat&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))chat.close();
+ };
+ chat.onclose=()=>{
+   if(location.hash===hash)history.replaceState(history.state,'',location.pathname+location.search);
+   if(back?.isConnected&&!modal.open&&!document.querySelector('dialog[open]'))back.focus({preventScroll:true});
+ };
+ again.onclick=()=>{
+   back=actorBtn;chat.close();observer?.disconnect();scene.classList.remove('waiting');
+   home.scrollIntoView({block:'center',behavior:'instant'});
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{frame.style.top=Math.max(0,2-home.getBoundingClientRect().top)+'px';drop(true)}));
+ };
+ quiet.onclick=()=>{
+   muted=!muted;
+   try{if(muted)localStorage.setItem(preference,'1');else localStorage.removeItem(preference)}catch{}
+   sync();document.dispatchEvent(new Event('anansi-preference'));
+ };
+ document.addEventListener('ask-anansi',e=>open(e.detail));
+ window.visualViewport?.addEventListener('resize',fit);
+ window.visualViewport?.addEventListener('scroll',fit);
+ window.addEventListener('storage',e=>{if(e.key===preference||e.key===null){preferenceRead();sync()}});
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
+ document.addEventListener('click',e=>{
+   if(e.target.closest?.('.loop-control,#animation,.motion'))requestAnimationFrame(()=>{
+     sync();
+     if(scene&&!scene.classList.contains('waiting')&&motion()&&!muted&&!location.hash&&!frame.hidden&&frame.getBoundingClientRect().bottom>0)drop();
+   });
+ },true);
+ function follow(){
+   sync();
+   if(location.hash===hash)open(document.getElementById('friend')||undefined);
+   else if(chat.open)chat.close();
+ }
+ window.addEventListener('hashchange',follow);
+ if(container.hidden)container.getRootNode().querySelector('link').addEventListener('load',follow,{once:true});
+ else follow();
 }

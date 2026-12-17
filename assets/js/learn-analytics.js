@@ -1,72 +1,137 @@
 (() => {
-  // Staging candidate: keep unpublished until real network and GA4 checks pass.
-  const key = 'lj-analytics-consent-v1';
-  let choice = null;
-  try { choice = localStorage.getItem(key); } catch (_) {}
-  if (choice !== 'yes' && choice !== 'no') choice = null;
-  const allowedPaths = new Set(["/alive/arcade.html","/alive/bank.html","/alive/baton-dash.html","/alive/bobsled.html","/alive/catch.html","/alive/domino.html","/alive/driving-school.html","/alive/fight-night.html","/alive/index.html","/alive/jelly-king.html","/alive/last-bus.html","/alive/lunch.html","/alive/market-rush.html","/alive/potholes.html","/alive/riddim.html","/alive/river-boss.html","/alive/sheriff-story.html","/alive/sheriff.html","/alive/shine.html","/alive/signal-the-plane.html","/alive/tax.html","/alive/taxi.html","/alive/toll.html","/alive/yeng-yeng.html","/book.html","/carnival-signal.html","/culture.html","/decode.html","/events.html","/excerpt.html","/family.html","/heritage.html","/index.html","/jamaican.html","/life-costs.html","/market.html","/one-table.html","/opportunities.html","/patty.html","/people.html","/play.html","/politics.html","/public-space.html","/pulse.html","/roots.html","/slang.html","/thank-you.html","/village-notes.html","/water.html","/yard-time.html"]);
-  const pathname = location.pathname === '/index.html' ? '/' : location.pathname;
-  const cleanPath = pathname === '/' || allowedPaths.has(pathname) ? pathname : '/';
-  const cleanLocation = 'https://learnjamaica.com' + cleanPath;
-  const layer = window.dataLayer = window.dataLayer || [];
-  // Google expects arguments objects for consent commands, not plain arrays.
-  function gtag(){ layer.push(arguments); }
-  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  let loaded = false;
-  function load() {
-    if (loaded || choice !== 'yes') return;
-    loaded = true;
-    gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    layer.push({clean_location:cleanLocation});
+  'use strict';
+  if(window.LearnAnalytics)return;
+  const key='lj-analytics-consent-v1', pendingKey='lj-sample-open';
+  // Generated exclusively from known, measured public documents. No fallback to Home.
+  const allowedPaths=new Set(["/alive/arcade.html","/alive/bank.html","/alive/baton-dash.html","/alive/bobsled.html","/alive/catch.html","/alive/domino.html","/alive/driving-school.html","/alive/fight-night.html","/alive/","/alive/jelly-king.html","/alive/last-bus.html","/alive/lunch.html","/alive/market-rush.html","/alive/potholes.html","/alive/riddim.html","/alive/river-boss.html","/alive/sheriff-story.html","/alive/sheriff.html","/alive/shine.html","/alive/signal-the-plane.html","/alive/tax.html","/alive/taxi.html","/alive/toll.html","/alive/yeng-yeng.html","/book.html","/carnival-signal.html","/culture.html","/decode.html","/events.html","/excerpt.html","/family.html","/find-opportunities.html","/heritage.html","/","/jamaican.html","/life-costs.html","/life-toolkit.html","/market.html","/next-move.html","/one-table.html","/opportunities.html","/patty.html","/people.html","/play.html","/politics.html","/public-space.html","/pulse.html","/roots.html","/skills-jamaica.html","/slang.html","/village-notes.html","/water.html","/yard-time.html"]);
+  const path=location.pathname.replace(/\/index\.html$/,'/');
+  if(!allowedPaths.has(path))return;
+  const clean='https://learnjamaica.com'+path;
+  const layer=window.dataLayer=window.dataLayer||[];
+  const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  function gtag(){layer.push(arguments)}
+  gtag('consent','default',{...denied});
+  function saved(){
+    try{
+      const value=localStorage.getItem(key);
+      return value==='yes'||value==='no'?value:null;
+    }catch{return null}
+  }
+  let choice=saved(),loaded=false,shift=null;
+  const consented=()=>loaded&&choice==='yes';
+  function emit(name,fields={}){
+    if(consented())layer.push({event:'lj_'+name,clean_location:clean,...fields});
+  }
+  function load(){
+    if(loaded||choice!=='yes')return;
+    loaded=true;
+    // No campaign values are currently approved. Do not forward queries, referrers or hashes.
+    gtag('set',{page_location:clean,page_referrer:'',send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('consent','update',{...denied,analytics_storage:'granted'});
+    layer.push({clean_location:clean});
     layer.push({'gtm.start':Date.now(),event:'gtm.js'});
     const script=document.createElement('script');
-    script.async=true; script.referrerPolicy='no-referrer';
+    script.async=true;script.referrerPolicy='no-referrer';
     script.src='https://www.googletagmanager.com/gtm.js?id=GTM-NN4TJJ78';
     document.head.appendChild(script);
-    layer.push({event:'lj_page_view',clean_location:cleanLocation});
+    emit('page_view');
   }
-  const allowedEvents=new Set(['book_sample_open','game_start']);
-  function record(name, extra={}) {
-    if (choice !== 'yes' || !allowedEvents.has(name)) return;
-    const event={event:'lj_'+name,clean_location:cleanLocation};
-    if ((name==='game_start'||name==='game_complete') && cleanPath==='/alive/jelly-king.html') { event.game_key='jelly_king'; if (['timed','practice'].includes(extra.mode)) event.game_mode=extra.mode; }
-    layer.push(event);
+  function record(name,detail){
+    if(!consented())return;
+    if(path==='/alive/jelly-king.html'){
+      const mode=detail?.mode;
+      if(mode!=='timed'&&mode!=='practice')return;
+      if(name==='game_start'&&!shift){
+        shift=mode;emit(name,{game_key:'jelly_king',game_mode:mode});
+      }else if(name==='game_finish'&&shift===mode){
+        shift=null;
+        if(detail.end==='timeout'&&mode==='timed'||detail.end==='manual'&&mode==='practice')
+          emit(name,{game_key:'jelly_king',game_mode:mode,finish_kind:detail.end});
+      }
+    }else if(path==='/jamaican.html'&&['quiz_complete','quiz_share_intent'].includes(name)){
+      if(!['yardie','film','who','mix'].includes(detail?.pack))return;
+      emit(name,{quiz_key:'how_yardie',pack_key:detail.pack});
+    }
   }
   window.LearnAnalytics=Object.freeze({record});
-  function mount() {
-    const aside=document.createElement('aside'); aside.className='lj-analytics'; aside.setAttribute('aria-label','Privacy');
-    const settings=document.createElement('button'); settings.type='button'; settings.textContent='Analytics settings';
-    const panel=document.createElement('section'); panel.setAttribute('aria-label','Analytics preferences'); panel.tabIndex=-1; panel.hidden=choice!==null;
-    const message=document.createElement('p'); message.textContent='Optional Google Analytics helps us understand which pages and games are used. If you allow it, Google uses cookies and pseudonymous browser and session identifiers and records basic visits and interactions. We do not send names, contact details, or URL query strings. You can decline or change your choice at any time using Analytics settings.'; panel.append(message);
-    function choose(next) {
-      const changed=choice!==next; choice=next;
-      try { localStorage.setItem(key,next); } catch (_) {}
-      panel.hidden=true;
-      if (next==='yes') { if(changed) load(); settings.focus({preventScroll:true}); }
-      else if (loaded) { window['ga-disable-G-2BVS6WDHG5']=true; location.reload(); }
-      else settings.focus({preventScroll:true});
+  function takeMarker(){
+    try{
+      const marker=Number(sessionStorage.getItem(pendingKey));
+      sessionStorage.removeItem(pendingKey);
+      return marker>0&&Date.now()>=marker&&Date.now()-marker<30000;
+    }catch{return false}
+  }
+  function change(next){
+    choice=next;
+    if(next==='yes'){load();return}
+    takeMarker();shift=null;
+    if(loaded){
+      window['ga-disable-G-2BVS6WDHG5']=true;
+      gtag('consent','update',{...denied});
+      loaded=false;
+      location.reload();
     }
-    for(const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]) { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.addEventListener('click',()=>choose(value)); panel.append(b); }
-    settings.addEventListener('click',()=>{panel.hidden=false;panel.focus();}); aside.append(settings,panel); document.body.append(aside);
+  }
+  function mount(){
+    const aside=document.createElement('aside');aside.className='lj-analytics';aside.setAttribute('aria-label','Privacy');
+    const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics settings';
+    const panel=document.createElement('section');panel.setAttribute('aria-label','Analytics preferences');panel.tabIndex=-1;panel.hidden=choice!==null;
+    const message=document.createElement('p');
+    message.textContent='Optional Google Analytics uses cookies and browser identifiers to count visits, sample opens, game and quiz activity, share attempts and selected link clicks. Your answers, scores, searches and budget figures stay out of these events. You can decline or change your choice in Analytics settings.';
+    panel.append(message);
+    for(const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]){
+      const b=document.createElement('button');b.type='button';b.textContent=label;
+      b.addEventListener('click',()=>{
+        try{localStorage.setItem(key,value)}catch{}
+        panel.hidden=true;change(value);settings.focus({preventScroll:true});
+      });
+      panel.append(b);
+    }
+    settings.addEventListener('click',()=>{panel.hidden=false;panel.focus()});
+    aside.append(settings,panel);document.body.append(aside);
+    if(path==='/alive/jelly-king.html'){
+      const dock=()=>{
+        const nav=document.querySelector('#arcade-nav');
+        if(!nav)return;
+        settings.title='Analytics settings';settings.setAttribute('aria-label','Analytics settings');
+        settings.innerHTML='<svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1 18 4v6Q18 17 10 21 2 17 2 10V4Z"/><path d="M6 11l3 3 5-6"/></svg>';
+        settings.style.minWidth='40px';
+        nav.append(settings);
+        const style=document.createElement('style');
+        style.textContent='#arcade-nav:has([title="Analytics settings"]){gap:5px;padding-inline:8px}#arcade-nav:has([title="Analytics settings"]) .an-motion{min-width:0;font-size:12px;gap:4px}@media(max-width:375px),(max-height:540px) and (orientation:landscape){#arcade-nav:has([title="Analytics settings"]) .an-home{font-size:16px;white-space:nowrap}#arcade-nav:has([title="Analytics settings"]) .an-motion{font-size:10px;white-space:nowrap}#arcade-nav:has([title="Analytics settings"]) .an-motion:before{display:none}}';
+        document.head.append(style);
+      };
+      if(document.readyState==='complete')dock();else document.addEventListener('DOMContentLoaded',dock,{once:true});
+    }
+    function reconcile(){
+      const next=saved();if(next===choice)return;
+      panel.hidden=next!==null;change(next);
+    }
+    window.addEventListener('storage',e=>{if(e.key===key||e.key===null)reconcile()});
+    window.addEventListener('pageshow',e=>{if(e.persisted)reconcile()});
     document.addEventListener('click',e=>{
-      const a=e.target.closest?.('a[href]'); if(!a || choice!=='yes')return;
-      const u=new URL(a.href,location.href); if(u.origin!==location.origin || u.pathname!=='/excerpt.html')return;
-      // A same-tab navigation can cancel GA's queued request. Carry only a
-      // short-lived marker to the destination; send the existing event there.
-      if(e.button===0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (!a.target || a.target==='_self')) {
-        try { sessionStorage.setItem('lj-sample-open',String(Date.now())); return; } catch (_) {}
+      if(!consented()||e.defaultPrevented||e.button!==0)return;
+      const a=e.target.closest?.('a[href]');
+      if(!a||a.getRootNode()!==document||a.closest('#anancy,[data-anancy],#ask-anansi,.fn-spot,.fn-answer,[data-anansi],.find-help'))return;
+      let u;try{u=new URL(a.href,location.href)}catch{return}
+      if(u.origin===location.origin){
+        if(u.pathname==='/excerpt.html'&&path!=='/excerpt.html'){
+          if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self')){
+            try{sessionStorage.setItem(pendingKey,String(Date.now()));return}catch{}
+          }
+          emit('book_sample_open');
+        }else if(u.pathname==='/find-opportunities.html'&&path!=='/find-opportunities.html'){
+          emit('opportunities_click',{content_key:'job_board'});
+        }
+      }else if(path==='/find-opportunities.html'&&a.matches('#openings .opening a.ink')&&
+        ['https://osc.gov.jm','https://jobs.smartrecruiters.com','https://job-boards.greenhouse.io'].includes(u.origin)){
+        emit('job_outbound',{content_key:'employer_posting'});
+      }else if(path==='/alive/'&&a.matches('a.fn-journal,a.fn-read')&&u.origin==='https://fieldnotes.kylehector.com'){
+        emit('field_notes_outbound',{content_key:'field_notes'});
       }
-      record('book_sample_open');
-    },true);
+    });
   }
-  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount,{once:true});
-  if(choice==='yes') load();
-  if(cleanPath==='/excerpt.html') {
-    try {
-      const pending=Number(sessionStorage.getItem('lj-sample-open'));
-      sessionStorage.removeItem('lj-sample-open');
-      if(choice==='yes' && pending>0 && Date.now()-pending>=0 && Date.now()-pending<30000) record('book_sample_open');
-    } catch (_) {}
-  }
+  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
+  load();
+  if(takeMarker()&&path==='/excerpt.html')emit('book_sample_open');
 })();
-

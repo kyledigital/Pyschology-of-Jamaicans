@@ -100,7 +100,7 @@ function voices(){
   const detail=A?.voices?.find(a=>a.source===v.source)?.note;
   $('controls').innerHTML=sel('Account',all.map(x=>x.topic+' · '+x.location),index)+switcher;
   display({tint:'voices',scope:v.place,period:v.date,channel:v.kind+' · '+label,parish:v.parish,page:(index+1)+' of '+all.length,
-   body:`<div class="voice-tag"><span class="tone t-${v.tone}">${daily.names[v.tone]}</span> · ${v.topic}</div><h2>${v.location}</h2><p class="large">${v.voice}</p><strong>${v.speaker}</strong><small>${v.automatic?'Automatic label · Read in ':v.kind+' · Paraphrased from '}${cite(v.source,v.publisher)}</small>${detail?'<small>'+detail+'</small>':''}`,
+   body:`<div class="voice-tag"><span class="tone t-${v.tone}"><span aria-hidden="true">${daily.faces[v.tone]}</span> ${daily.names[v.tone]}</span> · ${v.topic}</div><h2>${v.location}</h2><p class="large">${v.voice}</p><strong>${v.speaker}</strong><small>${v.automatic?'Automatic label · Read in ':v.kind+' · Paraphrased from '}${cite(v.source,v.publisher)}</small>${detail?'<small>'+detail+'</small>':''}`,
    context:`<p>One published perspective. <button data-panel="polls">See opinion polls</button></p>`,
    notes:`<div class="sources">${cite(v.source,'Read the original · '+iso(v.date))}<a href="alive/?view=towns">Find a town</a></div>`});
   return;

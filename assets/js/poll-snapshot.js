@@ -71,7 +71,12 @@
         const n = el('div','nm-number nm-'+row.ink);
         const val = el('b','',row.values[col]);
         val.append(el('small','','%'));
-        n.append(val,el('span','',row.title));
+        const label=el('span','',row.title);
+        if(index===0&&row.ink!=='unknown'){
+          const face=el('i','nm-expression',row.ink==='sky'?'🙂':'😟');
+          face.setAttribute('aria-hidden','true');label.prepend(face);
+        }
+        n.append(val,label);
         numbers.append(n);
       });
       target.append(numbers, meter(rows,col));
@@ -80,6 +85,10 @@
     const note = leaders ? 'Both bars use the same 0–100% scale.' :
       'The report leaves '+rows.at(-1).values[0]+' points unclassified.';
     target.append(el('p','nm-hint',note));
+    if(index===0){
+      const link=el('a','nm-stories','See what people are talking about now');
+      link.href='/people.html#today';target.append(link);
+    }
   }
 
   pages.forEach((page,i)=>{

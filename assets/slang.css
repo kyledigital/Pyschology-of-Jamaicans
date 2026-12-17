@@ -51,3 +51,27 @@ footer{margin:20px 0;gap:2px;font-size:13px}#meaning{font-size:35px}.issue{paddi
  body>header nav:has(.arcade-tab) button{order:1}
  body>header nav:has(.arcade-tab) a:not(.logo){order:2}
 }
+
+.spoken{display:grid;grid-template-columns:clamp(60px,9vw,104px) 1fr;gap:clamp(14px,1.5vw,24px);align-items:center;margin:20px 0}
+.spoken #example{margin:0}
+.spoken img{display:block;width:100%;height:auto;transform:rotate(-3deg);border:2px solid #191d21;box-shadow:3px 3px #191d21}
+@media(max-width:500px){.spoken #example{font-size:clamp(18px,5.05vw,23px)}.spoken{margin:14px 0}}
+
+
+#salute:not([hidden]){display:flex;align-items:center;gap:10px;margin:-6px 0 9px}
+#friend{position:relative;display:block;width:clamp(55px,6vw,74px);flex-shrink:0;transform-origin:50% 0}
+#friend svg{display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 0 #cfa873)}
+#quip{position:relative;background:var(--gold);border:2px solid;box-shadow:2px 3px var(--ink);padding:9px 13px;border-radius:14px 14px 14px 0;font-size:clamp(16px,1.53vw,21px);letter-spacing:-.04em;line-height:1.08;transform:rotate(-2deg)}
+#pull-up{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:500;contain:strict}
+#pull-up i{position:absolute;width:8px;height:15px;box-shadow:0 1px 0 #0003;top:0;left:0}
+#pull-up .flag{width:24px;height:12px}
+#pull-up .spark{width:18px;height:18px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+@media(prefers-reduced-motion:no-preference){
+ .moving .reveal #friend{animation:big-up .87s cubic-bezier(.2,.75,.24,1) both}
+ .moving .reveal #quip{animation:talk-up .42s .32s ease-out both}
+ @keyframes talk-up{from{opacity:0;transform:scale(.6) rotate(6deg)}65%{transform:scale(1.1) rotate(-3deg)}}
+ @keyframes big-up{0%{opacity:0;transform:translateY(-65px) rotate(-28deg) scale(.3)}42%{opacity:1;transform:translateY(6px) rotate(12deg) scale(1.11)}68%{transform:translateY(-4px) rotate(-9deg)}}
+}
+
+
+body .lj-analytics:has(section[hidden]){position:static;margin:.65rem auto 1.5rem;width:min(93%,1110px);max-width:none;text-align:right}

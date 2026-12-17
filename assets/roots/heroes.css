@@ -1,0 +1,87 @@
+/* A portrait album shared by Our Roots and the parish histories. */
+#main #heroes{--book-ink:#211d18;--paper:#fff4d8;--gold:#f9c747;--pine:#103f3a;--stamp:#933620;margin-block:clamp(2rem,4vw,4rem);scroll-margin-top:8px;border-top:2px solid var(--book-ink);padding-top:14px;color:var(--book-ink);font-family:var(--print-body)}
+.rail:has(a[href="#heroes"]){flex-wrap:wrap}
+.nh-head,.nh-base,.nh-links,.nh-count{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.nh-head{margin-bottom:18px;align-items:flex-end}
+.nh-head span,.nh-name span,.nh-pic span,.nh-base,.nh-count,#heroes summary,.nh-toggle,.nh-cast span{font:650 .8rem/1.25 var(--print-mono);text-transform:uppercase;letter-spacing:.045em}
+.nh-head span{color:var(--stamp)}
+#main #heroes h2{font:900 clamp(2.75rem,5.25vw,4.65rem)/.99 var(--print-display);letter-spacing:-.02em;text-transform:uppercase;margin-top:6px}
+#main #heroes h2 em{font:italic 400 1em/1 var(--print-serif);letter-spacing:-.025em;text-transform:none;color:var(--stamp)}
+#main .nh-toggle,#main #heroes button.nh-more{display:inline-flex;align-items:center;justify-content:center;min-height:46px;flex:none;background:var(--gold);color:var(--book-ink);border:2px solid;padding:10px 17px;box-shadow:3px 3px var(--book-ink);text-decoration:none}
+#main .nh-toggle:hover,#main #heroes button.nh-more:hover{background:#fff5d2}
+.nh-cast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,14px);margin:12px 0 18px}
+#main .nh-cast a{display:flex;gap:9px;align-items:center;text-decoration:none;position:relative;border-bottom:2px solid #95876a;text-align:center;padding:0 0 8px;justify-content:flex-start;min-height:46px}
+.nh-cast img{display:block;width:clamp(38px,3.6vw,50px);aspect-ratio:1;height:auto;border-radius:50%;border:1px solid var(--book-ink)}
+#main .nh-cast a[aria-current]{border-color:var(--stamp);box-shadow:0 3px var(--stamp);color:var(--stamp)}
+#main .nh-cast a:hover{text-decoration:underline}
+.nh-cast a[aria-current] img{outline:2px solid var(--stamp);outline-offset:2px}
+.nh-panel,.nh-question{background:var(--print-grain) 0 0/4px 4px,var(--pine);color:var(--paper);border:2px solid var(--book-ink)}
+.nh-panel{display:grid;grid-template-columns:min(34%,414px) 1fr;grid-template-rows:auto 1fr;align-items:stretch;padding:clamp(18px,2.6vw,38px);gap:0 clamp(26px,4vw,62px);background-image:repeating-linear-gradient(-45deg,#fff1ae08 0 1px,transparent 1px 9px)}
+.nh-pic{grid-row:1/3;align-self:center;position:relative;width:100%;max-width:350px;justify-self:center;transform:rotate(-2deg);padding:10px;background:var(--paper);box-shadow:4px 5px #10221c}
+.nh-pic img{display:block;width:100%;height:auto;aspect-ratio:1}
+.nh-pic span{position:absolute;left:10px;bottom:10px;background:var(--book-ink);color:var(--gold);padding:7px 10px}
+.nh-name{align-self:end;margin-top:clamp(3px,1vw,22px)}
+.nh-name span{color:var(--gold);display:flex;gap:9px;align-items:center}
+.nh-name span:before{content:'';display:inline-block;width:30px;height:12px;background:repeating-linear-gradient(115deg,var(--gold) 0 4px,transparent 4px 7px)}
+#main #heroes h3{color:inherit;font:900 clamp(2.7rem,5vw,4.6rem)/.96 var(--print-display);letter-spacing:-.013em;text-wrap:balance;text-transform:uppercase;margin:10px 0 0}
+.nh-copy{display:flex;flex-direction:column;justify-content:space-between;padding-top:17px}
+#main #heroes p{font:520 clamp(1rem,1.45vw,1.25rem)/1.43 var(--print-body);max-width:58ch}
+.nh-links{flex-wrap:wrap;justify-content:start;gap:5px 24px;border-top:1px solid #f5eace77;margin-top:20px;padding-top:9px}
+#main #heroes .nh-links a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:1rem;color:var(--paper);line-height:1.25}
+#main #heroes .nh-links .nh-visit{color:var(--gold)}
+#main #heroes .nh-links .nh-play{padding:8px 14px;margin:4px 0;background:var(--gold);color:#16271e;font-weight:850;text-decoration:none}
+.nh-visit svg{flex:none}
+.nh-base{font-size:.73rem;text-transform:none;color:#584a38;letter-spacing:0;min-height:48px}
+#main .nh-next{color:var(--stamp);display:inline-flex;align-items:center;min-height:44px;flex:none;text-align:right;font-size:.86rem}
+#heroes summary{cursor:pointer;padding:14px 0;border-top:1px solid #938269}
+#main #heroes details p,#main #heroes details a{font-size:1rem;max-width:73ch;margin-bottom:10px}
+#main #heroes details a{display:block;padding:5px 0}
+#heroes details small{display:block;font-size:.84rem}
+.nh-question{padding:clamp(16px,3.8vw,50px)}
+.nh-count{color:var(--gold)}
+#main #heroes .nh-question h3{font-size:clamp(1.75rem,3vw,3.05rem);max-width:38ch;line-height:1.02;text-transform:none;margin:18px 0}
+.nh-options{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#main #heroes .nh-options button{display:flex;align-items:center;justify-content:start;gap:12px;padding:7px;color:var(--book-ink);background:var(--paper);font:800 clamp(1rem,1.4vw,1.2rem)/1.15 var(--print-body);text-align:left;cursor:pointer;border:1px solid var(--book-ink)}
+.nh-options img{width:clamp(55px,7vw,88px);height:auto;flex:none}
+#main #heroes .nh-options button:enabled:hover,#main #heroes .nh-options button.nh-right{background:var(--gold);opacity:1}
+#main #heroes .nh-options button:disabled{cursor:default;opacity:.65}
+#main #heroes .nh-feedback>p{margin-top:16px}
+.nh-feedback b,.nh-score{color:var(--gold)}
+#heroes :is(a,button,summary):focus-visible{outline:3px solid #1564ca;outline-offset:2px;box-shadow:0 0 0 6px white}
+@media(max-width:1090px){
+ #main .nh-cast a{flex-direction:column;justify-content:end}
+ .nh-cast img{width:52px}
+ .nh-cast span{font-size:.7rem}
+}
+@media(max-width:760px){
+ .nh-head{align-items:center;gap:10px;margin-bottom:12px}
+ #main #heroes h2{font-size:clamp(2rem,7.6vw,3.5rem);line-height:.97}
+ #main #heroes h2 em{display:block}
+ .nh-head span,.nh-name span,.nh-count,.nh-toggle{font-size:.69rem}
+ #main .nh-toggle{padding:9px}
+ .nh-panel{grid-template-columns:32% minmax(0,1fr);column-gap:18px;padding:16px}
+ .nh-pic{grid-row:1;padding:5px;max-width:167px}
+ .nh-pic span{font-size:.57rem;padding:3px 5px;left:5px;bottom:5px}
+ .nh-name{align-self:center;margin-top:0}
+ .nh-name span:before{display:none}
+ #main #heroes .nh-name h3{font-size:clamp(1.6rem,6.9vw,3.4rem);overflow-wrap:anywhere}
+ .nh-copy{grid-column:1/-1}
+ .nh-links{gap:0 18px;margin-top:13px;padding-top:6px}
+ #main #heroes .nh-links a{font-size:.91rem;justify-content:start}
+ .nh-cast{gap:4px;margin:10px 0 15px}
+ #main .nh-cast a{justify-content:center;padding:4px 0 6px;min-height:49px}
+ .nh-cast img{width:min(87%,54px)}
+ .nh-cast span{display:none}
+ .nh-base{font-size:.63rem;gap:6px}
+ #main .nh-next{font-size:.72rem}
+ .nh-options{grid-template-columns:1fr;gap:8px}
+ #main #heroes .nh-options button{padding:4px}
+ .nh-options img{width:46px}
+ .nh-question .nh-links{gap:6px 14px}
+}
+@media(max-width:375px){
+ .nh-head span{font-size:.59rem}
+ .nh-panel{padding:12px;gap:0 12px}
+ #main #heroes .nh-name h3{font-size:1.49rem}
+ #main .nh-toggle{padding:8px 5px}
+}

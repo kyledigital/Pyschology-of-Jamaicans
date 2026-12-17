@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v57-village';
+const version = 'patty-dash-v59-mystery';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = ['/alive/bobsled.html','/assets/ice/game.js','/assets/ice/track.js','/assets/ice/game.css','/assets/ice/tile.jpg','/alive/river-boss.html',...['banks.js','cover.jpg','crew.js','effects.js','game.css','game.js','spa.js','stops.js','water.js','world.js'].map(n=>'/assets/river/'+n),'/alive/signal-the-plane.html',...['tile.jpg','apron.js','fleet.js','shift.js','game.css'].map(n=>'/assets/tarmac/'+n),'/assets/jelly3d/asphalt.webp','/assets/jelly3d/bark.webp','/assets/jelly3d/boards.webp','/assets/jelly3d/brow.webp','/assets/jelly3d/coast.webp','/assets/jelly3d/curl0.webp','/assets/jelly3d/curl1.webp','/assets/jelly3d/fabric0.webp','/assets/jelly3d/fabric1.webp','/assets/jelly3d/fold0.webp','/assets/jelly3d/fold1.webp','/assets/jelly3d/gravel.webp','/assets/jelly3d/iris.webp','/assets/jelly3d/lash.webp','/assets/jelly3d/leaves.webp','/assets/jelly3d/skin0.webp','/assets/jelly3d/skin1.webp','/assets/jelly3d/timber.webp','/assets/jelly3d/visitor0.bin','/assets/jelly3d/visitor0.json','/assets/jelly3d/visitor1.bin','/assets/jelly3d/visitor1.json','/alive/jelly-king.html','/assets/jelly3d/stand.jpg',...['scene','produce','game','visitors'].map(n=>'/assets/jelly3d/'+n+'.js'),'/assets/jelly3d/game.css','/assets/doors.css','/assets/academy.css',...pages.flatMap(key=>[key==='patty'?game:'/alive/'+key+'.html','/assets/'+key+'.css','/assets/'+key+'.js']),
@@ -7,6 +7,7 @@ const files = ['/alive/bobsled.html','/assets/ice/game.js','/assets/ice/track.js
  '/alive/sheriff.html',...['sheriff.jpg','sheriff.css','sheriff.js','fair-audio.js','fair-samples.js','sheriff-room.js','copper-bay.js','suspects.js'].map(name=>'/assets/duo/'+name),
  ...['league.css','league.js','direct.js','boxers.js','route.js','match.js','game.css','hub.css','game.js','bike.js','streets.js','yeng-yeng.js','arena.js','fighter.js','fight-night.js','bike.jpg','ring.jpg'].map(name=>'/assets/duo/'+name),
  ...['shine','last-bus'].flatMap(key=>['/alive/'+key+'.html',...['.js','.css','-art.js'].map(ext=>'/alive/assets/'+key+ext)]),
+ ...['pearl','dre','fitz'].map(name=>'/assets/images/cast/'+name+'.webp'),
  '/alive/catch.html','/assets/cove.css','/assets/cove.js','/assets/cove-view.js','/assets/cove-life.js','/assets/cove-crew.js',
  '/assets/almond-bay.jpg','/assets/blue-water.jpg','/assets/sanctuary.jpg',
  '/alive/market-rush.html','/alive/baton-dash.html','/assets/arcade-fruits.js','/assets/relay-track.js',
@@ -62,6 +63,7 @@ for(const file of villagePack)if(!files.includes(file))files.push(file);
 // Keep the illustrated pack optional. Save the whole game on a quiz visit
 // so a random hand never depends on a partial set of cached cards.
 const quiz=[
+ '/assets/images/route-morning-720.webp',...['nia','dre','tash','roy','bev','kemar','miss-pearl'].map(name=>'/assets/images/cast/'+name+'.webp'),
  '/assets/yard-more.js',
  '/assets/schoolyard.js',
  ...Array.from({length:9},(_,i)=>'/assets/images/schoolyard/'+i+'.jpg'),

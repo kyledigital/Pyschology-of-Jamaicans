@@ -95,8 +95,8 @@
   container.innerHTML='<dialog aria-labelledby="find-name"><div class="slip"></div></dialog>';
   const modal=container.querySelector('dialog'),slip=modal.querySelector('.slip');
   function motion(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
-    try{return window.islandMotion?.current()??localStorage.getItem('jamaica-pulse-motion')!=='off'}catch{return true}
+    const fallback=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{return window.islandMotion?.current()??(fallback&&localStorage.getItem('jamaica-pulse-motion')!=='off')}catch{return fallback}
   }
   const shelf=$('finds')?mount($('finds')):null;
   function paintShelf(){
@@ -234,8 +234,11 @@
       });
       onReady(target,()=>watch.observe(button));
     }
-    button.addEventListener('click',()=>{
+    button.addEventListener('click',collect);
+  }
+  function collect(){
       read();
+      const keys=spots[page][1];
       if(!chosen){
         const pool=keys.split(' ').map(k=>facts.get(k));
         const near=pool.filter(f=>!saved.includes(f.id));
@@ -243,10 +246,12 @@
       }
       const fresh=!saved.includes(chosen.id);
       if(fresh)store([...saved,chosen.id]);
-      button.querySelector('span').textContent='Found!';
-      button.setAttribute('aria-label','Read Anancy’s story again');
+      const button=target?.querySelector('.spider');
+      if(button){
+        button.querySelector('span').textContent='Found!';
+        button.setAttribute('aria-label','Read Anancy’s story again');
+      }
       open(chosen,fresh);
-    });
   }
   function follow(){
     if(directed()){hideStory();locate()}
@@ -255,8 +260,11 @@
   function refresh(){
     read();paintShelf();
     if(chosen&&!saved.includes(chosen.id)){
-      chosen=null;target.querySelector('.spider span').textContent='Psst!';
-      target.querySelector('.spider').setAttribute('aria-label','Anancy has a hidden story');
+      chosen=null;
+      if(target){
+        target.querySelector('.spider span').textContent='Psst!';
+        target.querySelector('.spider').setAttribute('aria-label','Anancy has a hidden story');
+      }
     }
   }
   window.addEventListener('hashchange',follow);
@@ -264,9 +272,10 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   // An explicit hint always works. On ordinary visits the spider can skip a page.
   function start(){
-    if(page==='alive')import('./guide.js').then(({guide})=>guide({page,mount,container,modal,motion,badge}));
+    if(spots[page]||['support','slang'].includes(page))import('./guide.js').then(({guide})=>guide({page,mount,container,modal,motion,badge,library,collect}))
+      .catch(()=>{if(page==='index')hideStory()});
     const chance=saved.length===library.length ? .22 : saved.length ? .58 : .75;
-    if(!directed()&&((!saved.length&&['events','index'].includes(page))||Math.random()<chance))hideStory();
+    if(!directed()&&spots[page]&&page!=='index'&&((!saved.length&&page==='events')||Math.random()<chance))hideStory();
     follow();
     // The atlas measures its canvas after fonts and local map data are ready.
     if(directed()&&page==='alive'&&document.readyState!=='complete')window.addEventListener('load',()=>{

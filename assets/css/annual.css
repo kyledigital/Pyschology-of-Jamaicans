@@ -44,6 +44,7 @@
 @media(max-width:700px){
  .culture-hub .section-mast nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 .4rem;font-size:.85rem}
  .culture-hub .section-mast nav a{justify-content:center}
+ .culture-hub .section-mast nav a[href="roots.html#heroes"]{grid-column:1/-1;border-block:1px solid;margin-bottom:.4rem;font-weight:800}
  .culture-hub .section-mast nav :is(.eventtab,.quiztab){grid-column:span 2;font-size:clamp(.7rem,3.4cqw,.92rem);padding:0}
  .year-front{display:block;padding:0}
  .year-type{display:flex;flex-direction:column;padding:1rem 0 .7rem}

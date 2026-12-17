@@ -123,7 +123,14 @@ function idle(note=''){
  else act.focus({preventScroll:true})
 }
 function begin(){select(g.mode);idle();ping(392)}
-crew.forEach((b,i)=>{CoveArt.drawFace(b.querySelector('canvas'),i);b.onclick=()=>select(i)});
+crew.forEach((b,i)=>{
+ const original=b.querySelector('canvas'), photo=new Image(72,72);
+ CoveArt.drawFace(original,i);
+ photo.className='crew-portrait';photo.alt='';
+ photo.onload=()=>original.replaceWith(photo);
+ photo.src='/assets/images/cast/'+['pearl','dre','fitz'][i]+'.webp';
+ b.onclick=()=>select(i)
+});
 $('start').onclick=begin;
 const endButtons=[['Play again',begin],['Change crew',menu]];
 function wrap(){

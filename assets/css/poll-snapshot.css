@@ -166,3 +166,7 @@
   #national-mood .nm-tabs {display:none}
   #national-mood .nm-board {print-color-adjust:exact}
 }
+
+.nm-expression{font:normal 1.4rem/1 system-ui;display:block;margin:0 0 .3rem}.nm-chart .nm-stories{display:inline-flex;align-items:center;color:#ffcf55;font-size:1rem;text-decoration:underline;min-height:44px}
+
+body:has(#national-mood) .lj-analytics:has(section[hidden]){position:static;margin:1rem auto 2rem;width:92%;text-align:right;max-width:none}.nm-expression{display:inline-block;margin:0 .34rem 0 0;vertical-align:middle}

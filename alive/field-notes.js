@@ -76,7 +76,7 @@
   function pointBack(link){
     const dest=new URL(link.href);const back=new URLSearchParams();
     const here=new URLSearchParams(location.search);
-    for(const key of ['parish','collection','landmark','place','view','town','service','item','stop','zoom','time','map','layer','habitat','series','project','step','sample','trees']){
+    for(const key of ['parish','collection','landmark','place','view','town','service','item','stop','zoom','time','map','layer','habitat','series','project','step','sample','trees','pins','region','area']){
       const v=here.get(key);if(v&&/^[a-z0-9 .,\-]{1,80}$/i.test(v))back.set(key,v);
     }
     if(location.hostname==='jamaicanpsychology.kylehector.com')back.set('site','book');
@@ -170,6 +170,7 @@
     requestAnimationFrame(showHash);
   },{once:true});
   window.photoTrail={
+    mapFrames:frames.map(f=>({parish:f.parish,src:file(f),place:f.place,id:f.id})),
     // A related story, never a substitute for a photograph of the selected site.
     nearby(site){
       const f=frameFor(({holywell:'in-search-of-water',morass:'the-weight-of-water',bob:'reggae-falls'})[site]);
@@ -181,7 +182,7 @@
       </a>`;
     },
     parish:p=>frames.filter(f=>f.parish===p).map(f=>invitation(f,'photo')).join(''),
-    place:id=>frames.filter(f=>f.landmark===id).map(f=>invitation(f,'photo')).join(''),
+    place:id=>frames.filter(f=>f.landmark===id||id==='reggae-falls'&&f.id===id).map(f=>invitation(f,'photo')).join(''),
     town:(name,street=false)=>frames.filter(f=>f.town===name).map(f=>invitation(f,street?'street':'photo')).join(''),
     tip(){
       const inStreet=document.body.classList.contains('street-mode');

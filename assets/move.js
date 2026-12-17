@@ -3,7 +3,7 @@
  const params=new URLSearchParams(location.search);
  const link=([title,url])=>`<a href="${url}">${title}</a>`;
  const training=k=>link(links[k])+(k==='heart'?' · '+link(links.apply):'');
- const picture=name=>name==="clinic-icon"?'<img class="clinic" src="alive/assets/hospital.svg" alt="">':`<img src="assets/images/${name}.svg" alt="">`;
+ const picture=name=>name==="jamaican-road"?'<img src="assets/images/route-morning-720.webp" alt="">':name==="clinic-icon"?'<img class="clinic" src="alive/assets/hospital.svg" alt="">':`<img src="assets/images/${name}.svg" alt="">`;
  const match=id=>id?'<a hidden data-job="'+id+'"></a>':'';
  function updateJobs(){
   const jobs=window.workBoard.active();

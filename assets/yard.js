@@ -37,7 +37,7 @@
   artAlias['six-love']='dominoes';
   const artId=c=>c.art||artAlias[c.id]||c.id;
   const isPrint=c=>!!c.art||extras.includes(c)||c.id==='koffee'||!!artAlias[c.id];
-  const scene=c=>/^school[0-8]$/.test(c.art)?'assets/images/schoolyard/'+c.art.slice(-1)+'.jpg':/^yard[0-6]$/.test(c.art)?'assets/images/crew/'+c.art.slice(-1)+'.jpg':artId(c)==='dominoes'?'assets/images/crew/7.jpg':artId(c)==='patty'?'assets/images/crew/8.jpg':isPrint(c)?'assets/images/yard/'+artId(c)+'.jpg':'assets/images/jamaican-'+scenes[c.category]+'.svg';
+  const scene=c=>/^school[0-8]$/.test(c.art)?'assets/images/schoolyard/'+c.art.slice(-1)+'.jpg':/^yard[0-6]$/.test(c.art)?'assets/images/crew/'+c.art.slice(-1)+'.jpg':artId(c)==='dominoes'?'assets/images/crew/7.jpg':artId(c)==='patty'?'assets/images/crew/8.jpg':isPrint(c)?'assets/images/yard/'+artId(c)+'.jpg':scenes[c.category]==='road'?'assets/images/route-morning-720.webp':'assets/images/jamaican-'+scenes[c.category]+'.svg';
   const descriptions={
     tiger:'A singer in a striped suit and dark glasses holding a microphone',toots:'A smiling singer with a bandanna and dark glasses',
     shabba:'A deejay with a high flat top, dark shades and a gold chain',yellowman:'A deejay with a pale afro, tinted glasses and a mesh vest',
@@ -190,14 +190,41 @@
     if(q.route&&q.routeLabel)row.append(link(q.routeLabel,q.route));
     return row;
   }
+  // Replace the element itself. Even a cached, slow or failed portrait
+  // cannot bleed through the next card or its accessibility tree.
+  function freshScene(){
+    const img=new Image(410,410);img.id='scene';img.alt='';img.hidden=true;
+    $('scene').replaceWith(img);return img;
+  }
+  const motionAllowed=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.islandMotion?.current()&&Element.prototype.animate;
+  let party;
+  function celebrate(from){
+    if(!motionAllowed())return;
+    party?.remove();
+    const layer=party=make('div',null,'yard-burst');
+    layer.setAttribute('aria-hidden','true');document.body.append(layer);
+    const rect=from.getBoundingClientRect(),x=rect.left+rect.width/2,y=Math.max(62,Math.min(innerHeight-64,rect.top+rect.height/2));
+    const flights=Array.from({length:innerWidth<600?38:64},(_,i)=>{
+      const bit=make('i',null);layer.append(bit);
+      const dx=(Math.random()-.5)*Math.min(innerWidth,780),rise=65+Math.random()*175,spin=(Math.random()-.5)*1050;
+      const frames=Array.from({length:19},(_,j)=>{
+        const t=j/18;
+        return {transform:'translate3d('+(x+dx*t)+'px,'+(y-4*rise*t*(1-t)+t*t*235)+'px,0) rotate('+spin*t+'deg) scaleY('+(.65+.35*Math.cos(13*t+i))+')',opacity:Math.min(1,5*(1-t))};
+      });
+      return bit.animate(frames,{duration:950+Math.random()*650,delay:Math.random()*115,fill:'both'}).finished;
+    });
+    Promise.allSettled(flights).then(()=>layer.remove());
+  }
   function picture(q,answered){
-    const img=$('scene');
-    img.onerror=()=>{img.hidden=true;stage.classList.add('no-art');$('caption').textContent='Use the written clue'};
-    img.hidden=false;
-    img.alt=answered&&mode==='who'?'Illustration of '+q.choices[q.answer]:descriptions[artId(q)]||'';
-    img.src=scene(q);
-    $('caption').textContent=isPrint(q)?'AI illustration':'Jamaica Pulse illustration';
-    $('side').textContent=mode==='who'?(answered?q.choices[q.answer]:'Who am I?'):mode==='film'?'Film night':q.category;
+    const img=freshScene();
+    stage.classList.toggle('mystery',!answered);
+    if(answered){
+      img.onerror=()=>{if(img.isConnected){img.hidden=true;stage.classList.add('no-art');$('caption').textContent='Illustration unavailable'}};
+      img.alt=mode==='who'?'Illustration of '+q.choices[q.answer]:descriptions[artId(q)]||'';
+      img.hidden=false;img.src=scene(q);
+    }
+    $('caption').textContent=answered?(isPrint(q)?'AI illustration':'Jamaica Pulse illustration'):'Pick to reveal';
+    $('side').textContent=mode==='who'?(answered?q.choices[q.answer]:'Who am I?'):mode==='film'?'Film night':answered?q.category:'Yard cards';
     $('track').textContent=number(state.index+1);
   }
   function count(){
@@ -207,6 +234,8 @@
     $('grooves').replaceChildren(...hand.map((q,i)=>make('i',null,picks.length>i?(picks[i]===q.answer?'hit':'learned'):i===index?'current':'')));
   }
   function render(move=true){
+    party?.remove();
+    stage.querySelector('.face').getAnimations?.().forEach(a=>a.cancel());
     const {index,hand,picks}=state;
     if(index===hand.length){finish(move);return}
     const q=hand[index],answered=picks.length>index;
@@ -217,6 +246,15 @@
     const choices=answers(q,state.order[index],n=>{
       if(index!==state.index||state.picks.length!==index||state.hand[index]!==q)return;
       state.picks.push(n);collect(q);render();
+      if(state.picks.length===size)window.LearnAnalytics?.record('quiz_complete',{pack:mode});
+      if(motionAllowed()){
+        stage.querySelector('.face').animate([
+          {transform:'perspective(900px) rotateY(88deg) scale(.94)'},
+          {transform:'perspective(900px) rotateY(-5deg) scale(1.02)',offset:.76},
+          {transform:'perspective(900px) rotateY(0) scale(1)'}
+        ],{duration:460,easing:'ease-out'});
+        if(n===q.answer)celebrate($('response'));
+      }
     });
     const assist=button('Take a 50/50','help',event=>{
       state.assists.set(index,shuffled(state.order[index].filter(n=>n!==q.answer))[0]);narrow();
@@ -231,7 +269,6 @@
     if(state.assists.has(index))narrow();
     panel.replaceChildren(title,choices,assist);
     if(move){focusTitle(title,['place']);showChoices();pop(choices)}
-    if(hand[index+1]){const next=new Image();next.src=scene(hand[index+1])}
   }
   function reveal(q,n,move){
     const correct=q.answer===n;
@@ -260,18 +297,23 @@
   }
   // Practice is scoped to its own card. It never consumes a draw, changes
   // the score, spends a hint or sends a key press to the scored round.
-  function practice(q){
+  function practice(q,thumb){
     const part=make('div',null,'practice');
     function ask(move=false){
+      thumb.replaceChildren();thumb.className='sealed-thumb';
       const order=shuffled(q.choices.map((_,i)=>i));
       const pick=n=>{
         if(!part.isConnected)return;
+        const art=new Image(60,60);art.alt='';art.src=scene(q);
+        art.onerror=()=>{art.hidden=true};
+        thumb.className='open-thumb';thumb.replaceChildren(art);
         const label=make('p',n==null?'The answer':n===q.answer?'Right on!':'Now you know','practice-result');
         const answer=make('strong',q.choices[q.answer]);
         label.tabIndex=-1;label.append(answer);
         part.replaceChildren(label,markedChoices(q,order,n),make('p',q.note),reference(q),button('Try again','study-link',()=>ask(true)));
         label.focus({preventScroll:true});
-        if(label.getBoundingClientRect().top<0)label.scrollIntoView({block:'start',behavior:'instant'})
+        if(label.getBoundingClientRect().top<0)label.scrollIntoView({block:'start',behavior:'instant'});
+        if(n===q.answer)celebrate(label);
       };
       const opts=answers(q,order,pick);
       opts.setAttribute('aria-label',q.question);
@@ -284,10 +326,10 @@
     if(collection.has(q.id))return;
     collection.set(q.id,q);$('album').hidden=false;
     $('peek').querySelector('span').textContent=collection.size;
-    const details=make('details',null,'entry'),label=make('summary',null),thumb=new Image();
-    thumb.alt='';thumb.loading='lazy';thumb.src=scene(q);
-    label.append(thumb,make('span',q.choices[q.answer]));
-    details.append(label,make('strong',q.question),practice(q));
+    const details=make('details',null,'entry'),label=make('summary',null),thumb=make('span',null);
+    thumb.setAttribute('aria-hidden','true');
+    label.append(thumb,make('span',q.question));
+    details.append(label,practice(q,thumb));
     $('collection').prepend(details);
   }
   $('peek').onclick=()=>{
@@ -298,10 +340,10 @@
   function study(){
     const subject=$('subject').value;
     const items=modes.yardie.filter(q=>q.category===subject).map(q=>{
-      const details=make('details',null,'entry'),label=make('summary',null),thumb=new Image(76,76);
-      thumb.alt='';thumb.loading='lazy';thumb.src=scene(q);
+      const details=make('details',null,'entry'),label=make('summary',null),thumb=make('span',null);
+      thumb.setAttribute('aria-hidden','true');
       label.append(thumb,make('span',q.question));
-      details.append(label,practice(q));
+      details.append(label,practice(q,thumb));
       details.addEventListener('toggle',()=>{
         if(!details.open)return;
         const bottom=details.getBoundingClientRect().bottom;
@@ -343,6 +385,8 @@ function yardType(hits,counts){
  const a=types[best[0]+1];
  return ['Yard Crossover',a[1],'Your strongest lanes tied: '+best.map(i=>topics[i]).join(' / ')+'.',a[3]];
 }
+  // The existing player index stays the same across all four packs.
+  const portrait=rank=>'assets/images/cast/'+['nia','dre','tash','roy','bev','kemar','miss-pearl'][rank]+'.webp';
 function resultMark(rank){
  const hue=['#f7a862','#ed8463','#91c9ad','#ffe07e','#acc4ec','#ffe07e','#eeb0b4'][rank]||'#ffe07e';
  const stamps=['EXPLORE','LISTEN','REMEMBER','TASTE','PLAY','CONNECT','STORY'];
@@ -369,11 +413,30 @@ function yardRecap(badge,counts,hits,story){
  return wrap;
 }
 
-  $('lineup').onclick=()=>{
+  function showCast(look){
+    const portraits=look==='portraits';
+    document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===look)));
     $('cast').replaceChildren();
-    types.forEach(([role,name,story,art])=>{const item=make('li',null),img=new Image(119,119);img.src='assets/images/crew/'+art+'.jpg';img.alt='';item.append(img,make('strong',role),make('span',name));$('cast').append(item)});
-    $('characters').showModal();$('characters').scrollTop=0
+    types.forEach(([role,name,,art])=>{
+      const item=make('li',null),img=new Image(119,119);
+      img.alt='';
+      if(portraits)img.onerror=()=>{img.onerror=null;img.src='assets/images/crew/'+art+'.jpg'};
+      img.src=portraits?portrait(art):'assets/images/crew/'+art+'.jpg';
+      item.append(img,make('strong',role),make('span',name));$('cast').append(item);
+    });
+  }
+  document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>showCast(b.dataset.look));
+  $('lineup').onclick=()=>{
+    showCast('portraits');$('characters').showModal();$('characters').scrollTop=0;
   };
+  if(location.hash==='#crew')$('lineup').click();
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#crew'&&!$('characters').open)$('lineup').click();
+    else if(location.hash!=='#crew'&&$('characters').open)$('characters').close();
+  });
+  $('characters').addEventListener('close',()=>{
+    if(location.hash==='#crew')history.replaceState(history.state,'',location.pathname+location.search);
+  });
   async function saveCard(file,hits,pct,name,badge,pack,size,counts){
     const img=new Image();img.src=file;
     await Promise.all([img.decode(),document.fonts.ready]);
@@ -385,7 +448,7 @@ function yardRecap(badge,counts,hits,story){
       c.textAlign='center';c.fillStyle=col;c.fillText(s,540,y,958);
     };
     rect(0,0,1080,1920,cream);rect(20,20,1040,1880,ink);c.translate(0,220);
-    type('JAMAICA PULSE   /   YARD CARDS   •   0'+(Math.round(6*hits/size)+1),83,32,cream,true);
+    type('JAMAICA PULSE   /   YARD CARDS   •   '+name.toUpperCase(),83,32,cream,true);
     if(size===10){
       rect(273,107,534,534,gold);c.drawImage(img,280,114,520,520);
       type(badge.toUpperCase(),719,76,cream);
@@ -417,10 +480,12 @@ function yardRecap(badge,counts,hits,story){
     const [badge,name,story,rank]=size===10?yardType(hits,counts):
       [hits<=2?'Culture Tourist':mode==='film'?'Yard Film Buff':mode==='who'?'Face Finder':'Yard Mix Explorer',players[oldRank][1],
        hits<=2?'Every card gives you another story to take home.':'That’s your result for '+pack.trim()+'; try the main round to see your five lanes.',oldRank];
-    const file=resultMark(rank);
+    const file=portrait(rank);
     stage.className='set final';$('progress').hidden=true;
-    const img=$('scene');img.alt='';img.hidden=false;img.src=file;
-    $('side').textContent=badge;$('track').textContent=number(rank+1);$('caption').textContent='Yard result mark';
+    const img=freshScene();img.alt='Portrait of '+name+', a fictional Yard character';img.hidden=false;
+    img.onerror=()=>{img.onerror=null;img.alt='';img.src=resultMark(rank);$('caption').textContent='Yard result mark'};
+    img.src=file;
+    $('side').textContent=badge;$('track').textContent=number(rank+1);$('caption').textContent=name+' · AI illustration';
     $('badge').hidden=false;$('score').textContent=hits+' / '+size;$('raw').textContent='Correct answers · '+pack;
     $('badge').firstElementChild.textContent=state.sample?'Sample result · Just for fun':'Your culture quiz score';
     const title=make('h2',badge),line=make('p',story,'note');
@@ -448,6 +513,7 @@ function yardRecap(badge,counts,hits,story){
       copied.textContent='Card ready. For a tappable Instagram Story link, add a link sticker.';
     });
     const share=button('Share result','secondary',async()=>{
+      if(!state.sample)window.LearnAnalytics?.record('quiz_share_intent',{pack:mode});
       try{
         const files=resultFile&&navigator.canShare?.({files:[resultFile]})?[resultFile]:undefined;
         if(navigator.share){await navigator.share(files?{files,text:message}:{title:'How Yardie Are You?',text:message});return}

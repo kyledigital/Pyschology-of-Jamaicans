@@ -47,7 +47,7 @@
    $('lens-panel').innerHTML=`<div class="cr-deck">
     <div class="cr-picture">${print(key,'lens-ink')}<div class="cr-stamp">${sub} · Illustration</div></div>
     <div class="cr-facts"><div class="cr-flag">Measured facts &nbsp; / &nbsp; ${row.period||'Date unavailable'}</div>
-      <h2>${row.title}</h2><p>${valid?row.lead:''}</p>
+      <h2>${row.title}</h2><p>${valid?row.lead:''}</p>${key==='welfare'?'<p><a href="/support.html">Find help with food, shelter or PATH</a></p>':key==='education'?'<p><a href="/support.html#award">Compare funding for school or university</a></p>':''}
       <div class="cr-plot"><div class="cr-unit">${row.unit}</div>${plot}</div>
     </div></div>
     <div class="cr-evidence"><span>${row.scope||'Scope unavailable'}</span>${valid?row.sources.map(anchor).join(' '):''}${row.link?anchor(row.link):''}</div>
@@ -93,7 +93,7 @@
    if(hash==='compare-places'){ location.replace('family.html'); return; }
    const key=hash.startsWith('lens-')?hash.slice(5):'';
    const isLens=Object.hasOwn(lenses,key)||window.studyGuide?.accepts(key);
-   const active=isLens||['','country','household','reactions','anancy'].includes(hash);
+   const active=isLens||['','today','country','household','reactions','anancy'].includes(hash);
    root.hidden=!active;base.hidden=active;
    document.querySelector('.skip').href=active?'#lens':'#controls';
    document.body.classList.toggle('country-open',active);

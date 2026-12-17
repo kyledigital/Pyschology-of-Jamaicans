@@ -1,18 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
-// Editorial examples. Index of correct option varies with each word.
-const cuts=[
- ['walk-good','Walk good','Bus a come. Mi see yuh tomorrow. Walk good!',['Hurry up','Take care','Watch your step'],1,'It’s a warm send-off. You can say it to somebody driving home, too.'],
- ['criss','Criss','A who press yuh shirt? It look criss!',['It looks sharp','It needs a wash','It looks expensive'],0,'Here it’s a compliment. In another conversation, “everything criss” can mean everything is fine.'],
- ['nuff','Nuff','We need another pot. Nuff people a come.',['Important','Hungry','A lot of'],2,'Nuff tells you how many to cook for. You’ll hear the same idea in “nuff respect”.'],
- ['bashment','Bashment','Save mi a dance at di bashment tonight.',['The party','The rehearsal','The bus stop'],0,'Here it’s an event. You can also hear bashment used to describe something exciting.'],
- ['rhaatid','Rhaatid!','Rhaatid! A you sing so?',['Quiet down','Wow!','Sing again'],1,'The surprise is in the voice. It could be delight or disbelief.'],
- ['blabba','Blabba mout','Don’t tell him yet. Him a blabba mout.',['A late arrival','A storyteller','Someone who talks too much'],2,'The speaker wants to keep a secret. The clue is who they would leave out of the conversation.'],
- ['whappen','Wha’appen?','Wha’appen, bredren? Long time mi nuh see yuh.',['What’s up?','Where is it?','What time is it?'],0,'Among friends this can be a greeting. Nobody has to be in trouble.']
-];
+import {cuts,day,today} from './daily-words.js';
+import {salute,clearParty} from './finds/salute.js';
 const colors=['#ffc344','#ff8b66','#8cdac9','#ffbd31','#ff958f','#b5aceb','#efbe4e'];
-const day=new Date(Date.now()-5*3600000).toISOString().slice(0,10);
-const today=Math.floor(Date.parse(day)/86400000)%cuts.length;
+
 let current=cuts.findIndex(row=>row[0]===new URLSearchParams(location.search).get('word'));
 if(current<0)current=today;
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -49,18 +40,20 @@ $('hear').onclick=()=>{
 };
 window.addEventListener('pagehide',()=>window.speechSynthesis?.cancel());
 islandMotion.bind($('motion'),on=>{
- document.body.classList.toggle('moving',on);
+ document.body.classList.toggle('moving',on);if(!on)clearParty(false);
  $('motion').setAttribute('aria-pressed',String(on));$('motion').textContent=on?'Motion on':'Motion off';
 });
 const pathFor=()=>location.pathname+'?word='+cuts[current][0];
 const panel=document.querySelector('.press');
 function deal(){
+ clearParty();
  const [,word,example,opts,answer,note]=cuts[current];
  panel.classList.remove('reveal');
  $('stamp').textContent=current===today?'Editorial pick · '+new Date(day).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'Editorial archive';
  $('word').textContent=word;
  $('word').style.fontSize=word.length>9?'min(15cqw,8svh)':'';
  $('serial').textContent='JP / 0'+(current+1);
+ $('speaker').src='assets/images/cast/'+['miss-pearl','nia','roy','kemar','tash','bev','dre'][current]+'.webp';
  $('example').textContent='“'+example+'”';
  $('side').textContent='Side A / The clue';
  $('sleeve').innerHTML=ink(current);
@@ -70,6 +63,7 @@ function deal(){
   const el=document.createElement('button');
   el.innerHTML='<b aria-hidden="true">'+'ABC'[j]+'</b>'+o;
   el.onclick=()=>{
+   $('salute').hidden=j!==answer;
    $('verdict').textContent=j===answer?'Right on the money':'You picked “'+o+'”';
    $('meaning').textContent=opts[answer];
    $('note').textContent=note;
@@ -77,6 +71,7 @@ function deal(){
    $('puzzle').hidden=true;$('answer').hidden=false;
    panel.classList.add('reveal');$('result').focus({preventScroll:true});
    if($('next').getBoundingClientRect().bottom>innerHeight)$('answer').scrollIntoView({block:'nearest'});
+   if(j===answer)salute();
   };
   return el;
  }));

@@ -127,6 +127,7 @@ function act(){
  }
 }
 function finish(){
+ window.LearnAnalytics?.record('game_finish',{mode:free?'practice':'timed',end:remaining===0?'timeout':'manual'});
  mode='done';anim=null;
  txt('practice','Practice');
  if(!free&&score>best){best=score;try{localStorage.setItem(store,String(best))}catch{}}

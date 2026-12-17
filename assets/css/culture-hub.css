@@ -154,3 +154,11 @@
   .controls label{font-size:.64rem}
 }
 @media(prefers-reduced-motion:reduce){.animated .vinyl{transition:none}}
+
+.talk-pair,.food-pair{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:6%;container-type:inline-size;margin:1.3rem 0}
+.talk-pair img,.food-pair img{width:100%;height:auto;display:block;border:2px solid var(--print-ink);box-shadow:4px 4px var(--print-gold);transform:rotate(-3deg)}
+.talk-pair h2{font-size:17cqw;line-height:.93;margin:0}
+.talk-pair h2 em{display:block}
+.food-pair{grid-template-columns:22% minmax(0,1fr);gap:5%}
+.food-pair img{transform:rotate(3deg);box-shadow:4px 4px var(--print-ink)}
+.food-pair h2{font-size:12cqw;margin:0}

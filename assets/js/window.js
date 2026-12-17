@@ -2,35 +2,36 @@
 (()=>{
  const q=(s,root=document)=>root.querySelector(s),all=(s,root=document)=>[...root.querySelectorAll(s)];
  const mast=q('.masthead-inner')||q('body>header:has(#logo)');
- if(!mast)return;
- const node=(tag,cl='',txt='')=>{const e=document.createElement(tag);e.className=cl;e.textContent=txt;return e};
- const lens='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>';
- const trigger=node('button','iw-trigger');trigger.type='button';trigger.innerHTML=lens+'<span>Find</span>';trigger.setAttribute('aria-label','Find anything on the site');trigger.setAttribute('aria-haspopup','dialog');
- const tools=node('div','iw-tools'),control=q('.loop-control',mast);
- if(control)tools.append(control);
- else if(!q('#animation,.motion')&&window.islandMotion){
-  const toggle=node('button','loop-control');toggle.type='button';
-  toggle.setAttribute('aria-label','Background motion');
-  window.islandMotion.bind(toggle,enabled=>{toggle.textContent=enabled?'Motion on':'Motion off';toggle.setAttribute('aria-pressed',String(enabled))});
-  tools.append(toggle);
- }
- tools.append(trigger);
- mast.insertBefore(tools,q('.masthead-buy,#animation',mast));
- mast.classList.add('iw-on');
  const topics=[
   ['Explore','Jamaica Alive','alive/','wetland','parishes places map town hospitals post office wildlife beach access villages forest land'],
+  ['Explore','Worth a stop','alive/?collection=stops','alive/assets/stops/0.webp','famous landmarks monuments independence park emancipation park redemption song usain bolt history statues heritage'],
+  ['Explore','Beach guide','alive/?pins=beaches','alive/assets/stops/15.webp','beaches seashore seven mile negril treasure beach swimming access coast'],
+  ['Explore','Resort areas','alive/?pins=resorts','alive/assets/stops/5.webp','resorts places to stay Jamaica Tourist Board official hotel list holidays'],
+  ['Explore','New developments','alive/?pins=build','alive/assets/stops/14.webp','projects stadium waterfront park construction portmore new buildings'],
   ['Explore','Field Notes · Kyle Hector','alive/#field-notes','assets/finds/anancy.svg','photography photos album journal stories'],
+  ['Culture','Jamaica’s National Heroes','roots.html#heroes','assets/roots/heroes/nanny.webp','seven hero heritage history national heroes portraits'],
+  ['Play','In Their Footsteps','heroes.html','assets/roots/artwork/footsteps.jpg','play games 3d national heroes role play bogle bustamante garvey sharpe manley nanny gordon'],
+  ['Culture','Our Roots','roots.html','assets/roots/artwork/meal.webp','heritage museum history taino tools'],
+  ['Culture','Out of many','heritage.html','assets/table/moore.webp','heritage ethnic origin 2011 census'],
+  ['Culture',"Nanny of the Maroons",'roots.html#hero-nanny','assets/roots/heroes/nanny.webp','national hero heroes history queen nanny maroons'],
+  ['Culture',"Samuel Sharpe",'roots.html#hero-sharpe','assets/roots/heroes/sharpe.webp','national hero heroes history sam sharpe christmas rebellion'],
+  ['Culture',"Paul Bogle",'roots.html#hero-bogle','assets/roots/heroes/bogle.webp','national hero heroes history morant bay'],
+  ['Culture',"George William Gordon",'roots.html#hero-gordon','assets/roots/heroes/gordon.webp','national hero heroes history morant bay'],
+  ['Culture',"Marcus Mosiah Garvey",'roots.html#hero-garvey','assets/roots/heroes/garvey.webp','national hero heroes history first national hero unia'],
+  ['Culture',"Norman Washington Manley",'roots.html#hero-manley','assets/roots/heroes/manley.webp','national hero heroes history premier independence constitution'],
+  ['Culture',"Sir Alexander Bustamante",'roots.html#hero-bustamante','assets/roots/heroes/bustamante.webp','national hero heroes history first prime minister busta'],
   ['People','Find my MP','politics.html#portrait-book','populated','member parliament constituency representative politician parties politics government faces jlp pnp'],
   ['Daily','What life costs','life-costs.html','market-basket','basket price index inflation food cost of living bills'],
-  ['Daily','Life Toolkit','life-toolkit.html','assets/images/jamaican-road.svg','learn jamaica life toolkit next move training job money'],
+  ['Daily','Welfare & support','support.html','assets/images/family-street.svg','need help food shelter nowhere to sleep homeless PATH tuition school fees SLB student loan uniform social assistance relief benefits bursary grants money'],
+  ['Daily','Life Toolkit','life-toolkit.html','assets/images/route-morning-720.webp','learn jamaica life toolkit next move training job money'],
   ['Daily','Find my next move','next-move.html','assets/images/jamaican-sport.svg','HEART NSTA portfolio practice career training sports creative trade business skills work'],
   ['Daily','Skills Jamaica needs','skills-jamaica.html','assets/images/skill-sun.svg','training apprenticeship official data labour trades logistics agriculture demand vacancies'],
   ['Daily','Find opportunities','find-opportunities.html','assets/images/skill-desk.svg','work vacancies employment remote Jamaica creative jobs paid media content'],
   ['Daily','Money & life decisions','money-life.html','assets/images/family-street.svg','monthly spending exercise budget calculator JSE forex investing debt bills'],
   ['Daily','Car costs','family.html#car-tool','assets/images/fuel-pump.svg','life toolkit car loan compare deposit insurance vehicle monthly payments interest'],
   ['Daily','Planning for a child','family.html#child-tool','assets/images/family-street.svg','life toolkit baby daycare childcare family child costs leave income nht housing'],
-  ['Daily','Digital skills','next-move.html#portfolio','assets/images/jamaican-road.svg','practice brief portfolio creative digital skills'],
-  ['Daily','Spot a scam','next-move.html#digital','assets/images/jamaican-road.svg','scam messages phishing bank safety'],
+  ['Daily','Digital skills','next-move.html#portfolio','assets/images/route-morning-720.webp','practice brief portfolio creative digital skills'],
+  ['Daily','Spot a scam','next-move.html#digital','assets/images/route-morning-720.webp','scam messages phishing bank safety'],
   ['Daily','Family guide','family.html','assets/images/family-street.svg','compare places areas where to live schools rent rentals commute bus buses routes fare travel childcare household housing budget greater portmore old harbour spanish town mona mandeville half way tree st catherine manchester'],
   ['Daily','Tax since 1962','tax-history.html','town-post','economy gct receipt income tax budget prime ministers'],
   ['Play','Island Arcade','alive/arcade.html','scene-baton-dash','games sports all games'],
@@ -47,7 +48,7 @@
   ['Daily','Fuel prices','life-costs.html#fuel','fuel-pump','gas diesel petrol'],
   ['Daily','Seasonal fruit','market.html#season','mango','fruit season market'],
   ['Daily','Farm prices & help','opportunities.html#opportunities','stall','agriculture farm gate crop farmer'],
-  ['Daily','Bus routes to school','people.html#lens-transport','jamaican-road','transport education student JUTC'],
+  ['Daily','Bus routes to school','people.html#lens-transport','assets/images/route-morning-720.webp','transport education student JUTC'],
   ['Daily','Household calculator','people.html#household','town','rent children home housing deposit childcare what if budget'],
   ['People','Mood Reader','people.html','around-town','news reactions country jobs trade migration'],
   ['People','Population','people.html#people','populated','birth death rate people numbers'],
@@ -64,15 +65,15 @@
   ['Culture','What’s on · Events','events.html','events','entertainment activities outings this week'],
   ['Culture','Where to eat','market.html#eat','jamaica-plate','Jamaican food restaurant jerk lunch'],
   ['Culture','Carnival Signal','carnival-signal.html','jamaican-sport','kingston road march'],
-  ['Culture','Slang of the Day','slang.html','jamaican-sound','patwa patois word daily language slang quiz'],
+  ['Culture','Slang of the Day','slang.html','assets/images/cast/miss-pearl.webp','patwa patois word daily language slang quiz'],
   ['Culture','Signal Decoder','decode.html','jamaican-yard','language situations culture'],
   ['Play','Red Light Shine','alive/shine.html','scene-shine','game wash wiper windscreen windshield devon house dunrobin car lights half way tree'],
   ['Play','Last Bus','alive/last-bus.html','scene-last-bus','game cards pack colour number transfer route'],
   ['Play','Market Rush','alive/market-rush.html','scene-market-rush','game fruit weigh scale'],
   ['Play','Baton Dash','alive/baton-dash.html','scene-baton-dash','game track sprint race relay'],
-  ['Play','Catch a Living','alive/catch.html','scene-fishing','game fishing family sea marlin'],
-  ['Play','Road Ready','alive/driving-school.html','jamaican-road','driving school practice game'],
-  ['Play','One and Ready','alive/taxi.html','jamaican-road','game probox taxi traffic driving race fleet'],
+  ['Play','Catch a Living','alive/catch.html','assets/images/cast/pearl.webp','game fishing family sea marlin'],
+  ['Play','Road Ready','alive/driving-school.html','assets/images/route-morning-720.webp','driving school practice game'],
+  ['Play','One and Ready','alive/taxi.html','assets/images/route-morning-720.webp','game probox taxi traffic driving race fleet'],
   ['Play','Toll Patrol','alive/toll.html','roadworks','game police driving'],
   ['Play','Taíno daily life','yard-time.html?game=village','assets/roots/artwork/village3d.webp','taino jamaica history 3d cassava village pottery'],
   ['Play','Jamaica Bobsled','alive/bobsled.html','assets/ice/tile.jpg','bobsleigh winter race team ice sport sled arcade game'],
@@ -87,9 +88,10 @@
   ['Play','Riddim Recall','alive/riddim.html','jamaican-sound','music game'],
   ['Play','Domino Yard','alive/domino.html','jamaican-yard','game dominoes'],
   ['Play','Lunch Rush','alive/lunch.html','jamaica-plate','game lunch'],
-  ['Play','How Yardie are you?','jamaican.html','assets/images/schoolyard/2.jpg','how jamaican are you yadie quiz game culture guess who music cards shabba toots tiger super cat yellowman history first prime minister miss lou ska old school games dandy shandy'],
+  ['Play','Meet the Yard types','jamaican.html#crew','assets/images/cast/bev.webp','yardie portraits characters crew scenes nia dre tash roy bev kemar pearl'],
+  ['Play','How Yardie are you?','jamaican.html','assets/images/cast/dre.webp','how jamaican are you yadie quiz game culture guess who music cards shabba toots tiger super cat yellowman history first prime minister miss lou ska old school games dandy shandy'],
   ['Play','Film night','jamaican.html#film','assets/images/yard/camera.jpg','quiz movie game cards jamaican cinema jimmy cliff'],
-  ['Culture','Ask Anansi','alive/#ask-anansi','assets/finds/anancy.svg','anancy ansi spider tips help guide shortcuts mute'],
+  ['Culture','Ask Anansi','index.html#ask-anansi','assets/finds/anancy.svg','anancy ansi spider tips help guide shortcuts mute chat chatbot'],
   ['Culture','Anancy’s finds','play.html#finds','assets/finds/anancy.svg','anansi spider discoveries easter egg nuggets stamps collection'],
   ['Play','Island Passport','play.html','journal','games stamps'],
   ...[
@@ -102,6 +104,23 @@
   ].map(([name,id,image,terms])=>['Explore',name,'alive/#frame-'+id,'alive/assets/field-notes/'+image+'.webp','field notes photos '+terms+' '+id.replaceAll('-',' '),'Field Notes · Kyle Hector'])
  ];
  const urlPic=id=>id.startsWith('assets/')?'/'+id:({water:'/assets/images/mona-overhead-kyle-hector-720.webp',cover:'/assets/images/volume-1.jpg',author:'/assets/images/kyle-hector-signing-reader-view.jpg',book:'/assets/images/reading-room.jpg',events:'/assets/events-night.svg',journal:'/assets/play-journal.svg'}[id]||('/'+(/^(town|around|populated|roadworks|wetland|doctor|mango|stall)/.test(id)?'alive/assets/':'assets/images/')+id+'.svg'));
+ // Share the editorial list only. Visitor queries and dynamic results stay private.
+ window.islandDestinations=topics.map(([section,title,path,,words])=>({section,title,path,words}));
+ if(!mast||!document.currentScript)return;
+ const node=(tag,cl='',txt='')=>{const e=document.createElement(tag);e.className=cl;e.textContent=txt;return e};
+ const lens='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>';
+ const trigger=node('button','iw-trigger');trigger.type='button';trigger.innerHTML=lens+'<span>Find</span>';trigger.setAttribute('aria-label','Find anything on the site');trigger.setAttribute('aria-haspopup','dialog');
+ const tools=node('div','iw-tools'),control=q('.loop-control',mast);
+ if(control)tools.append(control);
+ else if(!q('#animation,.motion')&&window.islandMotion){
+  const toggle=node('button','loop-control');toggle.type='button';
+  toggle.setAttribute('aria-label','Background motion');
+  window.islandMotion.bind(toggle,enabled=>{toggle.textContent=enabled?'Motion on':'Motion off';toggle.setAttribute('aria-pressed',String(enabled))});
+  tools.append(toggle);
+ }
+ tools.append(trigger);
+ mast.insertBefore(tools,q('.masthead-buy,#animation',mast));
+ mast.classList.add('iw-on');
  const dialog=node('dialog','iw-search');
  dialog.setAttribute('aria-labelledby','iw-title');
  dialog.innerHTML=`<div class="iw-head"><h2 id="iw-title">Find it <em>fast.</em></h2><button type="button">Close</button></div>
@@ -116,13 +135,18 @@
  function paint(){
   const terms=normal(field.value).split(' ').filter(w=>w&&!ignore.has(w)).map(w=>w.length>4&&w.endsWith('s')?w.slice(0,-1):w);
   const found=topics.filter(([t,title,path,img,words])=>(cat==='All'||cat===t)&&terms.every(w=>normal(title+' '+words+' '+t).includes(w)));
-  const quick=cat==='All'&&!terms.length,shown=quick?found.slice(0,9):found;
+  const quick=cat==='All'&&!terms.length,shown=quick?[found[0],topics.find(d=>d[1]==='Ask Anansi'),...found.slice(1,9)]:found;
   status.textContent=quick?'Start here':found.length?found.length+' match'+(found.length===1?'':'es'):'No match. Try a shorter name or another topic.';
   results.replaceChildren(...shown.map(([t,title,path,img,words,detail])=>{
    const a=node('a');a.href='/'+path;
    const picture=node('span','iw-pic');const pic=new Image();pic.loading='lazy';pic.alt='';pic.src=img.startsWith('alive/assets/')?'/'+img:urlPic(img);picture.append(pic);
    const copy=node('span');copy.append(node('small','',detail||t),node('b','',title));
-   a.append(picture,copy);a.addEventListener('click',()=>dialog.close());return a
+   a.append(picture,copy);a.addEventListener('click',event=>{
+     dialog.close();
+     if(path.endsWith('#ask-anansi')&&!event.ctrlKey&&!event.metaKey&&document.querySelector('[data-ask-anansi]')){
+       event.preventDefault();document.dispatchEvent(new Event('ask-anansi'));
+     }
+   });return a
   }));
   results.scrollTop=0;
   for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent===cat);

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Meet Jamaica’s seven National Heroes through playable historical scenes or follow the stories in reading mode.">
+<title>In Their Footsteps | Jamaica’s Seven National Heroes</title>
+<link rel="icon" href="assets/roots/marbles.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12291f"><link rel="canonical" href="https://learnjamaica.com/heroes.html">
+<link rel="stylesheet" href="assets/css/print.css">
+<link rel="stylesheet" href="assets/roots/steps.css">
+<script src="assets/motion.js" defer></script><script src="assets/roots/heroes.js" defer></script>
+<script type="module" src="assets/roots/steps.js"></script>
+</head>
+<body class="footsteps">
+<header id="mast"><a href="/roots.html#heroes" id="back">Our Roots</a><a href="heroes.html" class="stamp">In their footsteps</a><nav><a href="/alive/arcade.html">Arcade</a><a href="/">Home</a></nav></header>
+<noscript>Explore the stories of Jamaica’s National Heroes in <a href="roots.html#heroes">Our Roots</a>. The playable scenes need JavaScript.</noscript>
+<main id="select" hidden>
+<div class="intro"><div><span class="eyeline">Jamaica · Seven National Heroes</span><h1>In their <em>footsteps</em></h1></div><p>Play a neighbour, printer or dockworker in a story about one of Jamaica’s seven heroes. Choose a 3D walk or a text story.</p></div>
+<div class="playModes"><div role="group" aria-label="Play style"><a href="heroes.html" id="full">Walk in 3D</a><a href="heroes.html?read" id="light">Story mode</a></div><span id="tally" class="eyeline"></span></div>
+<div id="chapters"></div>
+<footer>Fictional roles and imagined places. Each ending takes you to the historical record. Illustrations are AI interpretations. <a href="roots.html#heroes-quiz">Try the seven-hero quiz</a></footer>
+</main>
+<main id="play" hidden aria-label="History game">
+<div id="stage"><div id="sky"></div><div id="fader"></div><div id="loading" role="status">Opening the story…</div>
+<div id="hud" hidden>
+<div id="task"><div class="eyeline" id="era"></div><h1 id="target"></h1><div id="guide"></div><div id="steps"></div></div>
+<div id="tools">
+<button id="pause" aria-label="Pause and options" title="Pause and options"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+<button id="camera" aria-label="Switch camera" title="Switch camera · C"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
+<button id="marker" aria-label="Walk to the next stop"><span id="distance"></span><i></i></button>
+<button id="pace" hidden aria-pressed="false"><span id="paceText">Walk together</span><span id="crew" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div id="stick" role="group" aria-label="Drag to walk"><div id="thumb"></div></div>
+<button id="act" type="button"></button>
+<span class="hint" id="tips"></span>
+<div id="announce" class="sr" role="status"></div>
+</div></div>
+<dialog id="panel" aria-labelledby="title"><div id="inside"></div></dialog>
+</main>
+<noscript>Turn on JavaScript to play or <a href="roots.html#heroes">visit Our Roots</a>.</noscript>
+</body></html>

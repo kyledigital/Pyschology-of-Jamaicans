@@ -127,7 +127,7 @@
  .move .hub{margin-top:1rem;margin-bottom:1.3rem}
  .move .hub h1{font-size:clamp(3.42rem,14.8vw,5.2rem);margin:.85rem 0}
  .move .hub br{display:initial}.move .hub em{white-space:nowrap}
- .move .hub figure{height:clamp(128px,37vw,190px)}
+ .move .hub figure{height:clamp(164px,52vw,310px)}
  .move .hub .go{font-size:.87rem;gap:.55rem .75rem}
  .move .hub .ink{padding:.8rem}
  .move .hub .life-copy{padding:1.1rem}

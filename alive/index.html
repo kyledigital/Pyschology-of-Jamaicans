@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcf5df">
-<link rel="canonical" href="https://jamaicanpsychology.kylehector.com/alive/">
-<meta name="description" content="Explore Jamaica from mountain to coast. Find a parish, check beach entrances and compare three Caribbean islands at one scale.">
-<title>Jamaica Alive · An illustrated island atlas | Jamaica Pulse</title>
+<link rel="canonical" href="https://learnjamaica.com/alive/">
+<meta name="description" content="Explore Jamaica’s 14 parishes through beaches, historic places, town guides and photographs by Kyle Hector.">
+<title>Jamaica Alive | Explore Jamaica’s 14 Parishes and Field Notes</title>
 <link rel="icon" href="assets/blue-hills.svg">
 <link rel="preload" as="image" href="assets/land.webp">
 <link rel="stylesheet" href="alive.css">
@@ -24,13 +24,19 @@
 <script defer src="data/conditions.js"></script>
 <script defer src="data/wild.js"></script>
 <script defer src="island.js"></script>
-<script defer src="data/parish-book.js"></script><script defer src="parish-book.js"></script><script defer src="alive.js"></script>
+<script defer src="data/parish-book.js"></script>
+<script defer src="data/stops.js"></script>
+<script defer src="parish-book.js"></script>
+<script defer src="map-guide.js"></script>
+<script defer src="alive.js"></script>
+<link rel="stylesheet" href="map-guide.css">
 <link rel="stylesheet" href="street.css">
 <link rel="stylesheet" href="field-guide.css">
 <script defer src="street-art.js"></script>
 <script defer src="street.js"></script>
 <script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/doors.css"><link rel="stylesheet" href="parish-book.css"><link rel="stylesheet" href="collections.css"><script defer src="/assets/finds/trail.js" data-page="alive"></script>
 <link rel="stylesheet" href="field-notes.css">
+<style>.parish-links{margin:1.5rem auto;border-block:1px solid var(--rule);padding:.8rem 0;line-height:1.4}.parish-links summary{padding:.5em 0;cursor:pointer;font-weight:800}.parish-links ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.2rem;list-style:none;padding:0}.parish-links a{display:block;color:inherit;font-weight:800;text-underline-offset:.15em;padding:.6rem 0}</style>
 </head>
 <body>
 <a href="#layers" class="skip">Jump to map layers</a>
@@ -126,11 +132,29 @@
   </div>
   <div>
    <div class="index-filter" role="group" aria-label="Filter the place list">
-    <button aria-pressed="true" data-topic="all">All</button><button aria-pressed="false" data-topic="beach">Beaches</button><button aria-pressed="false" data-topic="protect">Nature</button><button aria-pressed="false" data-topic="live">Town life</button>
+    <button aria-pressed="true" data-topic="all">Featured</button><button aria-pressed="false" data-topic="beach">Beaches</button><button aria-pressed="false" data-topic="protect">Nature</button><button aria-pressed="false" data-topic="live">Town life</button>
    </div>
    <div id="index-rows"></div>
   </div>
  </div>
+ <details class="parish-links"><summary>Explore all 14 parishes</summary>
+<p>Choose a parish for local landmarks, beaches and history. Check the access notes before you visit.</p>
+<ul>
+ <li><a href="?parish=Clarendon">Clarendon</a> Trace the Rio Minho from the hills towards the south coast. Take a second look at the clock in May Pen.</li>
+ <li><a href="?parish=Hanover">Hanover</a> Start at the edge of Lucea. A fort and a bathing beach tell two different stories about the same town.</li>
+ <li><a href="?parish=Kingston">Kingston</a> Walk the old city on paper, from the stage at Ward Theatre to the water around Port Royal.</li>
+ <li><a href="?parish=Manchester">Manchester</a> Mandeville sits high above the fishing coast. Compare the courthouse in town with Alligator Pond by the sea.</li>
+ <li><a href="?parish=Portland">Portland</a> Follow water through Portland. Look inside a limestone landscape at Nonsuch, then head for Fairy Hill and the story of beach access.</li>
+ <li><a href="?parish=St.%20Andrew">St. Andrew</a> Compare the garden on Old Hope Road with Cinchona up in the mountains. Different elevations, different growing conditions.</li>
+ <li><a href="?parish=St.%20Ann">St. Ann</a> Go underground at Green Grotto. Back on the coast, find out why a familiar name on a map can still mean a restricted visit.</li>
+ <li><a href="?parish=St.%20Catherine">St. Catherine</a> Read the parish through its water. Think of what an aqueduct carries and what a sheltered bight protects.</li>
+ <li><a href="?parish=St.%20Elizabeth">St. Elizabeth</a> Avenue above, wetland below. Compare the arch of Holland Bamboo with the coastal waters of Black River.</li>
+ <li><a href="?parish=St.%20James">St. James</a> Stand in Montego Bay in your imagination. The public beach park and the marine park have very different jobs.</li>
+ <li><a href="?parish=St.%20Mary">St. Mary</a> From Castleton to Port Maria, follow the line between a botanical collection and a park that remembers a person.</li>
+ <li><a href="?parish=St.%20Thomas">St. Thomas</a> A garden and a mineral spring share the name Bath. In Morant Bay the courthouse carries a different kind of history.</li>
+ <li><a href="?parish=Trelawny">Trelawny</a> Look past the courthouse in Falmouth. The landscape rises from a luminous lagoon into the folds of Cockpit Country.</li>
+ <li><a href="?parish=Westmoreland">Westmoreland</a> Travel from the coast at Bluefields to the rock below Roaring River. Then compare two protections along the Negril shore.</li>
+</ul></details>
  <section id="collections" tabindex="-1" aria-labelledby="shelf-name"></section><nav aria-label="More in Jamaica Pulse" class="atlas-more"><a href="../">Home</a><a href="../culture.html">Culture</a><a href="../pulse.html">Jamaica Pulse</a><a href="../water.html">Water Watch</a><a href="../opportunities.html">Opportunities</a><a href="arcade.html">Island Arcade</a></nav>
 </section>
 <footer><span>Jamaica time · <time id="jamaica"></time> · Illustrative sky &amp; motion</span><span>22 town guides · Partial coverage</span><button data-open="info">Sources &amp; map credits</button><span class="geocredits"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>

@@ -38,3 +38,7 @@
   .print-decoder .hero-grid { grid-template-columns: minmax(0,1fr); }
   .decoder-example { min-height: 10rem; }
 }
+
+.decoder-example .spoken-pair{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:7%;container-type:inline-size;margin:1.3rem 0}
+.spoken-pair img{display:block;width:100%;height:auto;box-shadow:4px 4px var(--print-gold);transform:rotate(-3deg)}
+.spoken-pair blockquote{margin:0;font-size:15cqw;line-height:.95}
