@@ -168,3 +168,20 @@ h3{margin:.16rem 0 .35rem;font:800 clamp(1.7rem,2.6vw,2.45rem)/1.02 var(--print-
 
 /* Once the choice is made, keep settings accessible at the foot of the programme, clear of Save. */
 .events-page .lj-analytics:has(section[hidden]){position:static;margin:.25rem 1rem .25rem auto;text-align:right}
+
+/* A date stamp for the automatic calendar, separate from the editor’s checks. */
+#daily-note{border-bottom:1px solid #29213870;padding:4px 0}
+#daily-note summary{padding:.7rem 0;min-height:44px;line-height:1.45;font:600 clamp(.79rem,1.1vw,.92rem)/1.55 var(--print-mono);color:var(--night)}
+#daily-note summary::marker{color:var(--pink)}
+#daily-note b{display:inline-block;padding:0 .48rem;color:var(--cream);background:#145551;font:600 .79rem/1.7 var(--print-mono);margin-left:.75rem}
+#daily-note.limited b{background:var(--pink)}
+#daily-note p{margin:.4rem 0 .8rem;max-width:75ch;line-height:1.55}
+#calendar-checks{white-space:pre-line;font:600 .82rem/1.6 var(--print-mono)}
+.listing .listed,.listing .seen{font:600 .8rem/1.4 var(--print-mono);color:#145551}
+.listing .seen{margin:.3rem 0}
+.listing .title,.listing .venue{overflow-wrap:anywhere}
+@media(max-width:560px){
+ #daily-note b{display:table;margin:5px 0 0 16px}
+ #daily-note summary{font-size:.75rem}
+ .listing .listed{font-size:.73rem}
+}

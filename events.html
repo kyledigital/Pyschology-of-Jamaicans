@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="assets/css/print.css">
   <link rel="stylesheet" href="assets/events.css">
   <script src="assets/events-list.js" defer></script>
+  <script src="assets/events-print.js" defer></script>
+  <script src="assets/events-daily.js" defer></script>
   <script src="assets/events.js" defer></script>
 <script defer src="/assets/offline.js"></script>
 <link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
@@ -50,6 +52,11 @@
         <button data-tab="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button>
         <button data-tab="past" aria-pressed="false">Past</button>
       </div>
+      <details id="daily-note" hidden>
+        <summary><span id="calendar-label"></span><b id="daily-count"></b></summary>
+        <p id="calendar-checks"></p>
+        <p>Selected dates from the <a href="https://www.visitjamaica.com/experiences/events/events-calendar/">Jamaica Tourist Board</a> and <a href="https://touchstonelink.com/events/list/">Touchstone Link</a>. Coverage is partial. Check the organiser’s page before heading out.</p>
+      </details>
       <div id="filters" hidden>
         <div id="type-picks" role="group" aria-label="Filter by type"></div>
         <div class="filters">
@@ -60,7 +67,7 @@
         </div>
       </div>
       <div class="subhead"><h2 id="heading">Plan a day out</h2><p id="summary" role="status"></p></div>
-      <p id="scope">Selected listings checked 11–13 Dec 2026. Original graphics and AI illustrations. Confirm times and tickets with the organiser.</p>
+      <p id="scope">Editor’s picks checked 11–13 Dec 2026. New calendar dates carry their own source. Artwork includes original prints and AI illustrations.</p>
       <p id="caution" hidden></p>
       <p id="storage" class="sr" role="status"></p>
       <section aria-labelledby="heading" id="list">
@@ -68,7 +75,7 @@
       </section>
       <aside class="guide-note">
         <h2>Before you go</h2>
-        <p>We check organiser calendars, ticket pages and Jamaica Tourist Board listings. Dates can change. A listed price does not guarantee a ticket. Free events may still require an RSVP. Saved events stay in this browser.</p>
+        <p>The daily check covers calendar listings. Our weekly picks and ticket prices are checked separately. Dates can change. A listed price does not guarantee a ticket. Free events may still require an RSVP. Saved events stay in this browser.</p>
         <a href="/alive/">Explore Jamaica Alive</a> · <a href="market.html#eat">Where to eat</a>
       </aside>
     </div>

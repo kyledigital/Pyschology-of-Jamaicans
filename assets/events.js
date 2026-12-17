@@ -1,14 +1,17 @@
 (() => {
   'use strict';
-  const events=window.PULSE_EVENTS;
+  const editorial=window.PULSE_EVENTS;
+  let events=editorial;
   if (!Array.isArray(events)||!events.length) return;
   const $=id=>document.getElementById(id);
   const tabs=[...document.querySelectorAll('[data-tab]')];
   const key='jamaica-pulse.saved-outings.v1';
-  const saved=new Set();
+  const saved=new Set(),missing=new Set();
   try {
     const ids=JSON.parse(localStorage.getItem(key)||'[]');
-    if (Array.isArray(ids)) events.forEach(e=>{if(ids.includes(e.id))saved.add(e.id)});
+    if (Array.isArray(ids)) for(const id of ids){
+      if(events.some(e=>e.id===id)||/^(jtb|ts)-[0-9a-f]{20}$/.test(id))saved.add(id);
+    }
   } catch {}
   const zone=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Jamaica',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   function now() {
@@ -32,7 +35,7 @@
     return e.start>sunday?'later':'week';
   }
   let tab='all';
-  const types=['Music','Outdoors','Art & film','Family','Stage'];
+  const types=['Music','Outdoors','Art & film','Family','Stage','Parties','Food & drink','Sport','Expos','More'];
   // Bound to the listing, independent of the view, its order and any saved state.
   const covers=new Map(Object.entries({
     '2026-12-08-Christmas tree lighting':'12.jpg',
@@ -73,7 +76,7 @@
   const original=banner.getAttribute('src');
   const bannerKeys=new Set(['week','later','weekly','saved','past']);
   function cover(icon,e){
-    const src=covers.get(e.id);
+    const src=covers.get(e.id)||(e.auto&&window.calendarPrint?.(e));
     function fallback(){
       const seed=[...e.id].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,0);
       const tile=make('div','fallback-print');
@@ -85,7 +88,7 @@
     const image=new Image(306,306);
     image.alt='';image.loading='lazy';image.decoding='async';
     image.onerror=fallback;
-    image.src=path+src;
+    image.src=src.startsWith('data:')?src:path+src;
     icon.append(image);
   }
   function make(tag,cls,str){
@@ -94,7 +97,14 @@
     if(str!=null)el.textContent=str;
     return el;
   }
-  for (const key of ['town','kind']) for (const name of [...new Set(events.map(e=>e[key]))].sort()) $(key).add(new Option(name,name));
+  function options(){
+    for(const key of ['town','kind']){
+      const select=$(key),previous=select.value;
+      select.length=1;
+      for(const name of [...new Set(events.map(e=>e[key]))].sort()) select.add(new Option(name,name));
+      if(previous&&events.some(e=>e[key]===previous))select.value=previous;
+    }
+  }
   const picks=types.map(kind=>{
     const b=make('button','',kind);
     b.onclick=()=>{$('kind').value=$('kind').value===kind?'':kind;render()};
@@ -110,6 +120,7 @@
   function listing(e,i,clock) {
     const weekly=e.start==='weekly', past=period(e,clock)==='past';
     const article=make('article','listing');
+    article.dataset.eventId=e.id;
     const icon=make('div','mark');
     icon.dataset.kind=e.kind;
     icon.setAttribute('aria-hidden','true');
@@ -130,11 +141,13 @@
     title.append(make('div','tag',e.kind+' · '+e.town),make('h3','',e.title),make('p','venue',e.venue));
     const detail=make('div','detail');
     detail.append(make('strong','',time),make('span',e.cost==='Free'?'no-fee':'',e.cost));
+    if(e.auto||e.updated||e.absent)detail.append(make('small','listed',e.absent?'Check status':e.updated?'Date changed':e.publisher));
     if(past)detail.append(make('small','',e.until||e.end<clock.today?'Past date':'Scheduled start passed'));
     const expand=make('details','story');
     const summary=make('summary','','Details & source');
     summary.setAttribute('aria-label','Details & source for '+e.title);
     expand.append(summary,make('p','',e.info));
+    if(e.checked)expand.append(make('p','seen','On the calendar · '+window.eventsDaily.label(e.checked)));
     const credit=make('a','',e.publisher);credit.href=e.url;expand.append(credit);
     if (e.title==='Jonkonnu Festival'){
       const booking=make('a','','Eventbrite');booking.href='https://www.eventbrite.com/e/kingston-creative-artwalk-jonkonnu-festival-tickets-2004833541090';expand.append(' · ',booking);
@@ -153,7 +166,7 @@
         if(saved.has(e.id))saved.delete(e.id);else saved.add(e.id);
         sync(button,e);
         let msg=e.title+(saved.has(e.id)?' saved.':' removed.');
-        try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{msg+=' Storage unavailable. Changes last for this visit.';$('caution').textContent=msg;$('caution').hidden=false;}
+        try{localStorage.setItem(key,JSON.stringify([...saved,...missing]));}catch{msg+=' Storage unavailable. Changes last for this visit.';$('caution').textContent=msg;$('caution').hidden=false;}
         $('storage').textContent=msg;
         if(tab==='saved'){
           render();
@@ -179,13 +192,14 @@
       banner.onerror=()=>{banner.onerror=null;banner.src=original};
       banner.src=art;
     }
-    const scope=events.filter(e=>(tab==='all'?period(e,clock)!=='past':tab==='saved'?saved.has(e.id):period(e,clock)===tab)
+    const scope=events.filter(e=>!e.absent||tab==='saved').filter(e=>(tab==='all'?period(e,clock)!=='past':tab==='saved'?saved.has(e.id):period(e,clock)===tab)
       && (!$('town').value||$('town').value===e.town)
       && (!$('free').checked||e.cost==='Free'));
     const filteredList=scope.filter(e=>!$('kind').value||$('kind').value===e.kind);
     $('type-picks').hidden=tab!=='all';
     $('kind').parentElement.hidden=tab==='all';
     picks.forEach((b,i)=>{
+      b.hidden=!events.some(e=>!e.absent&&e.kind===types[i]&&period(e,clock)!=='past');
       b.setAttribute('aria-pressed',String($('kind').value===types[i]));
       b.textContent=types[i]+' · '+scope.filter(e=>e.kind===types[i]).length;
     });
@@ -196,7 +210,7 @@
     $('clear').hidden=!filtered();$('saved-count').textContent=saved.size;
     tabs.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.tab===tab)));
     if(today>'2027-01-10'){
-      $('caution').textContent='This guide is over a month old. Confirm schedules and prices directly with the organiser.';
+      $('caution').textContent='The editor’s picks are over a month old. Recheck prices and regular outings.';
       $('caution').hidden=false;
     }
     const list=$('list');
@@ -227,17 +241,75 @@
   let previous=stamp();
   function refresh(){
     const next=stamp();
-    if(previous!==next){previous=next;render()}
+    if(started&&previous!==next){previous=next;if(latest)window.eventsDaily.show(latest);render()}
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
   setInterval(refresh,60000);
-  const requested=new URLSearchParams(location.search).get('town');
-  if(requested&&events.some(e=>e.town===requested)){
-    const clock=now();
-    const local=events.filter(e=>e.town===requested);
-    tab=['week','later','weekly'].find(k=>local.some(e=>period(e,clock)===k))||'week';
-    $('town').value=requested;
+  function launch(){
+    const requested=new URLSearchParams(location.search).get('town');
+    if(requested&&events.some(e=>e.town===requested)){
+      const clock=now();
+      const local=events.filter(e=>e.town===requested);
+      tab=['week','later','weekly'].find(k=>local.some(e=>period(e,clock)===k))||'week';
+      $('town').value=requested;
+    }
+    render();
+    $('filters').hidden=document.querySelector('.times').hidden=false;
   }
-  render();
-  $('filters').hidden=document.querySelector('.times').hidden=false;
+  let started=false,pending=false,attempted=0;
+  async function update(){
+    if(pending)return;
+    pending=true;attempted=Date.now();
+    const controller=new AbortController();
+    const stop=setTimeout(()=>controller.abort(),4500);
+    try{
+      const r=await fetch('assets/events-daily.json',{signal:controller.signal,cache:'no-cache'});
+      if(!r.ok)throw Error('No calendar');
+      const data=await r.json();
+      display(data);
+    }catch{
+      if(!started)display(null);
+      else{
+        display(lastGood);
+        $('calendar-label').textContent='Couldn’t refresh · check dates before travelling';
+        $('daily-note').classList.add('limited');
+      }
+    }finally{clearTimeout(stop);pending=false}
+  }
+  let latest=null,lastGood=null;
+  function display(data){
+    if(window.eventsDaily){
+      const snapshot=window.eventsDaily.combine(data,editorial);
+      latest=snapshot;
+      lastGood=data;
+      events=snapshot.cards;
+      const known=new Set(events.map(e=>e.id));
+      for(const id of missing)if(known.has(id)){saved.add(id);missing.delete(id)}
+      for(const id of saved)if(!known.has(id)){
+        if(!data||snapshot.checks.some(c=>c.issue))missing.add(id);
+        saved.delete(id);
+      }
+      window.eventsDaily.show(snapshot);
+    }
+    options();
+    previous=stamp();
+    if(!started){
+      started=true;
+      launch();
+    }else{
+      const open=[...document.querySelectorAll('.story[open]')].map(n=>n.closest('article').dataset.eventId);
+      const focus=document.activeElement,was=focus.closest('article')?.dataset.eventId;
+      render();
+      for(const a of $('list').querySelectorAll('article')){
+        if(open.includes(a.dataset.eventId))a.querySelector('details').open=true;
+        if(a.dataset.eventId===was)a.querySelector(focus.matches('button')?'button':'summary')?.focus({preventScroll:true});
+      }
+    }
+  }
+  function recheck(){
+    if(!document.hidden&&Date.now()-attempted>=3600000)update();
+  }
+  document.addEventListener('visibilitychange',recheck);
+  setInterval(recheck,3600000);
+  update();
 })();

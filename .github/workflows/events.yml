@@ -1,0 +1,55 @@
+name: Jamaica events daily
+on:
+  schedule:
+    - cron: '47 11 * * *'  # 06:47 in Jamaica
+    - cron: '47 15 * * *'  # retry missed or incomplete checks
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/events.py'
+      - '.github/scripts/test_events.py'
+      - '.github/workflows/events.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: island-calendar-daily
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test date changes, cancellations and outages
+        run: python3 .github/scripts/test_events.py
+      - name: Read Visit Jamaica RSS and Touchstone Link iCalendar
+        env:
+          RUN_SLOT: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [[ "$RUN_SLOT" == '47 15 * * *' ]] && python3 .github/scripts/events.py --fresh; then
+            echo 'Both checks already completed today.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 .github/scripts/events.py >> "$GITHUB_STEP_SUMMARY"
+            python3 .github/scripts/events.py --check
+          fi
+      - name: Update only the event snapshot and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/events-daily.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Refresh Jamaica event listings",branch:"main",sha:$sha,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+      - name: Flag incomplete checks for retry or review
+        run: python3 .github/scripts/events.py --fresh
