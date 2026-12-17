@@ -45,3 +45,9 @@ body{font-size:16px}nav{gap:14px;min-height:55px;font-size:14px}nav button,.stri
 footer{margin:20px 0;gap:2px;font-size:13px}#meaning{font-size:35px}.issue{padding:14px 0}
 }
 @media(max-width:370px){nav{gap:9px;font-size:13px}.logo{font-size:11px}.logo b{font-size:24px}.acts button{font-size:13px}h1{font-size:27px}}
+@media(max-width:510px){
+ body>header nav:has(.arcade-tab){flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+ body>header nav:has(.arcade-tab) .logo{flex-basis:calc(100% - 88px)}
+ body>header nav:has(.arcade-tab) button{order:1}
+ body>header nav:has(.arcade-tab) a:not(.logo){order:2}
+}

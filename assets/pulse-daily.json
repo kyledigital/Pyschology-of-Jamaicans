@@ -2,6 +2,12 @@
  "schema": 1,
  "checks": [
   {
+   "checked": "2026-12-16T22:01:54-05:00",
+   "feeds": 3,
+   "total": 3,
+   "status": "reviewed"
+  },
+  {
    "checked": "2026-12-11T20:53:52-05:00",
    "feeds": 4,
    "total": 4,
@@ -9,6 +15,58 @@
   }
  ],
  "news": [
+  {
+   "source": "https://nationwideradiojm.com/pm-to-order-review-of-melissa-victims-shelter-period/",
+   "date": "2026-12-16",
+   "lens": "ugly",
+   "topic": "Housing delays",
+   "place": "Shrewsbury",
+   "parish": "Westmoreland",
+   "title": "A long wait for keys",
+   "story": "Families received more than 30 temporary homes at Shrewsbury. One resident told the prime minister she had spent six months in a shelter.",
+   "limit": "The prime minister called for a review. The wait described here is one resident’s experience.",
+   "figure": "6 months",
+   "unit": "one resident’s wait"
+  },
+  {
+   "source": "https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/",
+   "date": "2026-12-16",
+   "lens": "bad",
+   "topic": "Transport",
+   "place": "Jamaica",
+   "parish": "",
+   "title": "The cost of getting around",
+   "story": "The national transport index rose faster than prices overall. Annual inflation eased to 5.2% in November.",
+   "limit": "The index covers more than bus fares. Your own travel costs can move differently.",
+   "figure": "14.7%",
+   "unit": "annual transport increase · Nov 2026"
+  },
+  {
+   "source": "https://jis.gov.jm/nht-simplifies-online-contributions-refund-application-process/",
+   "date": "2026-12-16",
+   "lens": "good",
+   "topic": "Housing",
+   "place": "Jamaica",
+   "parish": "",
+   "title": "Check your NHT record",
+   "story": "NHT Online now fills in your employer and eligible refund years. Check whether you missed an older contribution year.",
+   "limit": "Eligibility depends on your record. NHT says a local bank account is required for payment.",
+   "figure": "10+ years",
+   "unit": "of records available"
+  },
+  {
+   "source": "https://nationwideradiojm.com/glenmuir-completes-historic-schoolboy-quadruple/",
+   "date": "2026-12-16",
+   "lens": "good",
+   "topic": "Schoolboy football",
+   "place": "Glenmuir High",
+   "parish": "Clarendon",
+   "title": "Four trophies for Glenmuir",
+   "story": "Glenmuir beat St Andrew Technical 3–2 in the Olivier Shield. Orel Miller scored twice, finishing the season with 43 goals.",
+   "limit": "Rusea’s also won four titles in 1985.",
+   "figure": "4",
+   "unit": "titles in one season"
+  },
   {
    "source": "https://www.jamaicaobserver.com/2026/12/11/shows-can-anderson-hails-new-montego-bay-bypass/",
    "date": "2026-12-11",
@@ -266,6 +324,10 @@
   "https://www.jamaicaobserver.com/2026/12/05/want-christmas-benz-gle-63/": "Jamaica Observer",
   "https://www.jamaicaobserver.com/2026/11/24/melissa-took-farm-not-faith/": "Jamaica Observer",
   "https://jamaica-gleaner.com/article/news/20261204/messy-christmas-raw-sewage-floods-trench-town-roadway": "The Gleaner",
-  "https://www.jamaicaobserver.com/2026/11/15/bad-roads-hurting-south-coast-tourism/": "Jamaica Observer"
+  "https://www.jamaicaobserver.com/2026/11/15/bad-roads-hurting-south-coast-tourism/": "Jamaica Observer",
+  "https://nationwideradiojm.com/glenmuir-completes-historic-schoolboy-quadruple/": "Nationwide 90FM",
+  "https://jis.gov.jm/nht-simplifies-online-contributions-refund-application-process/": "JIS",
+  "https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/": "Jamaica Observer",
+  "https://nationwideradiojm.com/pm-to-order-review-of-melissa-victims-shelter-period/": "Nationwide 90FM"
  }
 }

@@ -33,21 +33,67 @@
   }
   let tab='all';
   const types=['Music','Outdoors','Art & film','Family','Stage'];
-  const artwork=[[/dub|satta/i,1],[/golden carpet|soto|euphoria/i,2],[/carnival|Jonkonnu/i,3],[/Holywell/i,4],[/beach|sunset/i,5],[/walkin[g] tall|city run/i,6],[/bus/i,7],[/studio|gallery|murals/i,8],[/wake the town/i,9],[/bookmarked/i,10],[/hallelujah|silk/i,11],[/christmas|winter|lights/i,12],[/mansion/i,13]];
-  const covers={'Art & film':8,Music:0,Outdoors:4,Family:12,Stage:11};
+  // Bound to the listing, independent of the view, its order and any saved state.
+  const covers=new Map(Object.entries({
+    '2026-12-08-Christmas tree lighting':'12.jpg',
+    '2026-12-11-Christmas tree lighting':'bay.svg',
+    '2026-12-12-Walking Tall':'stilts.svg',
+    '2026-12-12-Inside Barrington Watson’s studio':'studio.svg',
+    '2026-12-12-Infusion · The Glow-Up':'wheel.svg',
+    '2026-12-12-Threads of Us':'9.jpg',
+    '2026-12-12-Wake the Town':'openair.svg',
+    '2026-12-12-SATTA anniversary':'crate.svg',
+    '2026-12-13-Jonkonnu Festival':'drum.svg',
+    '2026-12-13-Downtown by bus':'7.jpg',
+    '2026-12-13-PREE Bookmarked':'10.jpg',
+    '2026-12-13-Sing Di Chorus':'0.jpg',
+    '2026-12-13-SILK · The Mirrors':'mirrors.svg',
+    '2026-12-13-Dub Club · Festival edition':'headphones.svg',
+    '2026-12-18-De Soto · Dusk Til Dawn':'dusk.svg',
+    '2026-12-19-Christmas in the Hills':'sorrel.svg',
+    '2026-12-19-Oh Hallelujah · Matinee':'11.jpg',
+    '2026-12-19-Zoo Lights · Opening night':'zoo.svg',
+    '2026-12-19-Golden Carpet':'golden.svg',
+    '2026-12-20-Seychella Beach Society':'sands.svg',
+    '2026-12-24-Seychella Winter Garden':'garden.svg',
+    '2026-12-31-Euphoria · New Year’s Eve':'midnight.svg',
+    '2027-01-30-Reggae Month':'reggae.svg',
+    '2027-02-26-Kamp Fyah':'camp.svg',
+    '2027-03-14-Kingston City Run':'6.jpg',
+    '2027-04-04-Carnival Road March':'3.jpg',
+    'weekly-Walk the murals':'8.jpg',
+    'weekly-Holywell mountain trails':'4.jpg',
+    'weekly-National Gallery of Jamaica':'gallery.svg',
+    'weekly-Devon House mansion tour':'13.jpg',
+    'weekly-Kingston Dub Club':'1.jpg',
+    'weekly-Sunset at Rick’s Café':'5.jpg'
+  }));
+  const path='assets/images/events/';
+  const banner=document.querySelector('.flyer img');
+  const original=banner.getAttribute('src');
+  const bannerKeys=new Set(['week','later','weekly','saved','past']);
+  function cover(icon,e){
+    const src=covers.get(e.id);
+    function fallback(){
+      const seed=[...e.id].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,0);
+      const tile=make('div','fallback-print');
+      tile.style.setProperty('--tone',(seed%360)+'deg');
+      tile.append(make('b','',e.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('')),make('small','',e.start==='weekly'?e.kind:format(e.start)));
+      icon.replaceChildren(tile);
+    }
+    if(!src){fallback();return}
+    const image=new Image(306,306);
+    image.alt='';image.loading='lazy';image.decoding='async';
+    image.onerror=fallback;
+    image.src=path+src;
+    icon.append(image);
+  }
   function make(tag,cls,str){
     const el=document.createElement(tag);
     if(cls)el.className=cls;
     if(str!=null)el.textContent=str;
     return el;
   }
-  const icons={
-    'Art & film':'<rect x="5" y="11" width="42" height="30" rx="1"/><path d="M6 18h40M6 34h40M14 12v5m8-5v5m8-5v5m8-5v5M14 35v5m8-5v5m8-5v5m8-5v5"/><path fill="currentColor" d="M22 22l9 4-9 4z"/>',
-    Family:'<circle cx="27" cy="27" r="12"/><path d="M27 6v5m0 32v5M6 27h4m33 0h5M12 12l4 4m22 22 4 4m0-30-4 4M16 38l-4 4m11-14q4 6 8 0M23 23h.2m7.8 0h.2"/>',
-    Outdoors:'<path d="M3 41h46L35 20l-5 7-9-15zM14 24l6 2 5-5M29 26l7 11M6 46h40"/><circle cx="37" cy="10" r="5"/>',
-    Music:'<circle cx="26" cy="26" r="21"/><circle cx="26" cy="26" r="7"/><path d="M12 23q1-8 11-11M17 23q1-5 6-6M40 29q-1 8-11 11M35 29q-1 5-6 6M26 26v.1"/>',
-    Stage:'<path d="M10 7v39M42 7v39M4 6h44M6 46h40M10 31Q21 20 20 7M42 31Q31 20 32 7M10 31q10 5 8 15M42 31q-10 5-8 15"/><path fill="currentColor" d="M26 20l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>'
-  };
   for (const key of ['town','kind']) for (const name of [...new Set(events.map(e=>e[key]))].sort()) $(key).add(new Option(name,name));
   const picks=types.map(kind=>{
     const b=make('button','',kind);
@@ -67,10 +113,7 @@
     const icon=make('div','mark');
     icon.dataset.kind=e.kind;
     icon.setAttribute('aria-hidden','true');
-    const image=new Image(306,306);image.alt='';image.loading='lazy';
-    image.onerror=()=>{icon.innerHTML='<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2">'+icons[e.kind]+'</svg>'};
-    image.src='assets/images/events/'+(artwork.find(([pattern])=>pattern.test(e.title))?.[1]??covers[e.kind])+'.jpg';
-    icon.append(image);
+    cover(icon,e);
     const date=make('div','date');
     if(weekly)date.append(make('b','repeat',e.time),make('span','','Weekly'));
     else {
@@ -131,6 +174,11 @@
   }
   function render(){
     const clock=now(),{today,sunday}=clock;
+    const art=bannerKeys.has(tab)?path+'bill-'+tab+'.svg':original;
+    if(art!==banner.getAttribute('src')){
+      banner.onerror=()=>{banner.onerror=null;banner.src=original};
+      banner.src=art;
+    }
     const scope=events.filter(e=>(tab==='all'?period(e,clock)!=='past':tab==='saved'?saved.has(e.id):period(e,clock)===tab)
       && (!$('town').value||$('town').value===e.town)
       && (!$('free').checked||e.cost==='Free'));

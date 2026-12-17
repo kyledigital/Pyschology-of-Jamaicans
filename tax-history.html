@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://learnjamaica.com/tax-history.html">
+  <title>What did “no new taxes” mean? | Jamaica Pulse</title>
+  <meta name="description" content="Jamaica’s tax story since 1962, from Bustamante to Holness. Explore the budgets and see how GCT changes a receipt.">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/field-guide.css">
+  <link rel="stylesheet" href="assets/tax-history.css">
+  <link rel="stylesheet" href="/assets/css/window.css">
+  <script defer src="/assets/motion.js"></script>
+  <script defer src="/assets/js/window.js"></script>
+  <script defer src="assets/tax-data.js"></script>
+  <script defer src="assets/tax-history.js"></script>
+<script defer src="/assets/finds/trail.js" data-page="tax-history"></script>
+</head>
+<body class="print-site">
+  <a class="print-skip" href="#main">Skip to content</a>
+  <header class="print-masthead">
+    <div class="print-wrap masthead-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <nav aria-label="Main navigation" class="guide-nav">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html" aria-current="page"><span class="fg-long">Jamaica&nbsp;</span>Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
+        <a href="politics.html">Politics</a>
+      <a class="arcade-tab" href="/alive/arcade.html">Arcade</a></nav>
+      <a class="masthead-buy" href="index.html#buy">Get the book</a>
+    </div>
+  </header>
+
+  <main id="main" class="print-wrap">
+    <div class="folio"><a href="pulse.html#brief-prices">Jamaica Pulse</a> <span>Economy &nbsp;/&nbsp; 16 Dec 2026</span></div>
+    <section class="cover" aria-labelledby="hed">
+      <div class="story">
+        <h1 id="hed">No new <em>taxes?</em></h1>
+        <p class="deck">For <mark>eight budgets in a row</mark>, from 2018/19 to 2025/26, the government said it needed no new taxes. People and businesses kept paying the existing ones.</p>
+        <p>In 2025/26 alone, Jamaica’s central government collected <strong>J$879.5 billion</strong> in taxes, according to provisional figures. The run ended in 2026/27 with measures including a tax on sweetened drinks.</p>
+        <nav class="start" aria-label="Explore the tax story"><a href="#leaders">Browse by prime minister</a><a href="#receipt">Try a GCT receipt</a></nav>
+        <details><summary>Check the budget claims</summary><p>Jamaica’s financial year runs from April through March. The count follows how the government described its budgets. A tax bill can still change when prices, earnings or the rules change.</p>
+          <div class="refs"><a href="https://jis.gov.jm/information/get-the-facts/get-the-facts-the-national-budget/">Financial year</a><a href="https://jis.gov.jm/media/Opening-Budget-Presentation-2018-Final.pdf#page=28">2018/19 budget</a><a href="https://jis.gov.jm/no-new-taxes-pm-holness/">JIS · eighth budget</a><a href="https://www.mof.gov.jm/wp-content/uploads/Fiscal-Policy-Paper-FY-2026-27-Interim-Report-As-Presented-002.pdf#page=25">November 2026 · new measures</a></div>
+        </details>
+      </div>
+      <div class="press">
+        <div class="rule"><h2>Tax collected</h2><span>J$ billions</span></div>
+        <p class="instruction">Pick a year to see where the money came from.</p>
+        <div id="stacks" role="group" aria-label="Tax revenue by financial year, in billions of Jamaican dollars"></div>
+        <div id="split" aria-live="polite" aria-atomic="true"></div>
+        <details><summary>Figures, sources and full table</summary>
+          <p>Each bar starts at zero. Values use the dollars of that year. Prices, earnings, the size of the economy and collection can all change the total. Figures may differ slightly due to rounding.</p>
+          <div id="budget-table"></div>
+          <p>The 2018/19 to 2020/21 splits come from provisional March reports. Later publications confirm the totals. The 2025/26 figures are provisional.</p>
+          <div id="budget-refs" class="refs"></div>
+        </details>
+      </div>
+    </section>
+    <noscript>The interactive charts need JavaScript. The <a href="https://www.mof.gov.jm/central-government-operations-tables/">Ministry’s budget tables</a> are also available directly.</noscript>
+    <section id="leaders" aria-labelledby="leaders-heading">
+      <div class="folio"><span>1962 – 2026</span><span>9 prime ministers · 12 periods in office</span></div>
+      <h2 id="leaders-heading">From Bustamante <em>to Holness.</em></h2>
+      <p class="leadin">Jamaica was collecting income tax, customs duties and excise before independence. Choose a term to see the records for those years. <a href="tax-guide.html">See all nine on one page</a></p>
+      <div class="book">
+        <div id="terms" role="group" aria-label="Select a period in office"></div>
+        <article id="ledger" aria-label="Selected term and year">
+          <div class="rule"><span id="when"></span><a href="#leaders">All terms</a></div>
+          <h3 id="who" tabindex="-1"></h3>
+          <div class="choose"><label for="year">Pick a year</label><button id="earlier">Earlier</button><select id="year"></select><button id="later">Later</button></div>
+          <div id="record" aria-live="polite" aria-atomic="true"></div>
+          <div id="citations" class="refs"></div>
+        </article>
+      </div>
+      <details id="method"><summary>How to compare the years</summary>
+        <p>The figures cover central government. The dollar amounts use the prices of the day. Inflation and growth make a dollar comparison across decades misleading. For a sense of scale from 1988, look for the amount collected per J$100 of national output (GDP). It says nothing about the percentage deducted from your own pay.</p>
+        <p>In 1962/63–1969/70, the archive groups some minor taxes with other receipts. We show selected collections separately and leave the full total blank. The source converted earlier Jamaican pounds to dollars at two dollars to one pound. From 1970/71 to 1987/88 the World Bank’s fiscal tables list the bauxite levy separately from tax.</p>
+        <p>For 1988–2017, the year is the World Bank’s annual label. We use that year for the officeholder index and flag changes in office. The bank’s 2018–2020 tax amounts match Jamaica’s fiscal years beginning in those years. We use its GDP ratios through 2020, then the ministry’s own fiscal ratios. Definitions and GDP estimates can change between publications.</p>
+        <p>Terms show who was in office. A shared year includes everyone who served during that period, even briefly. These figures cannot tell us which leader caused a change. A return to office gets a separate entry.</p>
+        <div class="refs"><a href="https://jis.gov.jm/media/2025/09/Jamaican-PMs-Memorable-Quotes-.pdf">JIS · dates in office</a><a href="https://opm.gov.jm/your-government/the-prime-minister-of-jamaica/">Office of the Prime Minister</a><a href="https://documents1.worldbank.org/curated/en/740451468039011444/pdf/multi0page.pdf#page=51">Pre-independence records</a></div>
+      </details>
+      <details><summary>Every year at a glance · 1962 to 2026</summary><div id="all-years"></div></details>
+    </section>
+    <section id="receipt" aria-labelledby="bill-title">
+      <div class="folio"><span>At the till</span><span>General Consumption Tax · GCT</span></div>
+      <div class="shop">
+        <div>
+          <h2 id="bill-title">Same price. <em>Different tax.</em></h2>
+          <p class="leadin">Try the same purchase at seven points in Jamaica’s GCT history. This example uses the standard rate. Some purchases are exempt, zero-rated or taxed differently.</p>
+          <label class="cash" for="amount">Purchase amount in J$</label>
+          <div class="field"><span>J$</span><input type="text" id="amount" value="1,000" inputmode="decimal" autocomplete="off" maxlength="16" aria-describedby="valid"><button id="reset">Reset</button></div>
+          <div id="valid" role="alert"></div>
+          <div class="modes"><label><input type="radio" name="mode" value="add" checked> Before tax</label><label><input type="radio" name="mode" value="incl"> Tax included</label></div>
+          <div class="small">Choose a rate change</div>
+          <div id="rates" role="group" aria-label="Standard GCT rate by year of change"></div>
+        </div>
+        <div class="till"><div class="paper">
+          <div class="small">Jamaica Pulse · Example</div>
+          <div id="bill" aria-live="polite" aria-atomic="true"></div>
+          <div class="barcode" aria-hidden="true"></div>
+          <p class="small">Keep your receipt</p>
+        </div></div>
+      </div>
+      <details><summary>Where the rates come from</summary><p>GCT began in October 1991. Each year here shows the rate after a change, even if the change came partway through the year. The amount stays fixed so you can see the tax effect alone. A J$1,000 example carries no claim about what that money could buy back then.</p><p>Before tax, multiply the price by the rate. For a price that includes 15% GCT, the tax is 15 parts out of 115. Amounts are rounded to the nearest cent.</p><div class="refs" id="rate-refs"></div></details>
+      <aside class="earn"><h3>What about my pay?</h3>
+        <div><p>Income tax works differently. On 1 April 2026, the annual tax-free threshold rose from <b>J$1,799,376</b> to <b>J$1,902,360</b>. With three months at the old level, the effective threshold for calendar 2026 is <b>J$1,876,614</b>.</p>
+        <a href="https://jis.gov.jm/increase-in-income-tax-threshold-now-in-effect/">Tax Administration Jamaica · 14 April 2026</a></div>
+      </aside>
+    </section>
+    <nav class="start end" aria-label="Read more"><a href="pulse.html#brief-prices">Back to Jamaica Pulse</a><a href="pulse.html#costs-title">What Life Costs</a><a href="#main">Back to top</a></nav>
+  </main>
+  <footer class="print-footer">
+    <div class="print-wrap print-footer-inner">
+      <a class="print-wordmark" href="./"><span>The Psychology of</span><strong>Jamaicans</strong></a>
+      <p>An independent project by Kyle Hector</p>
+      <nav aria-label="Footer navigation">
+        <a href="book.html">The Book</a>
+        <a href="pulse.html">Jamaica Pulse</a>
+        <a href="culture.html">Culture</a>
+        <a href="/alive/">Jamaica Alive</a>
+        <a href="politics.html">Politics</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

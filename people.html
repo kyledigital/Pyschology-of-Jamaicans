@@ -16,7 +16,7 @@
 <script defer src="assets/atmosphere-data.js"></script>
 <script defer src="assets/dispatches.js"></script>
 <link rel="stylesheet" href="assets/daily.css">
-<script defer src="assets/daily.js"></script>
+<script defer src="assets/daily.js?v=4"></script>
 <link rel="stylesheet" href="assets/vitals.css">
 <script defer src="assets/vitals.js"></script>
 <script defer src="assets/hud.js"></script>
@@ -32,16 +32,17 @@
 <script defer src="assets/country.js"></script>
 
 <link rel="stylesheet" href="/assets/css/window.css"><script defer src="/assets/js/window.js"></script>
-<link rel="stylesheet" href="/assets/dates.css"><link rel="stylesheet" href="/assets/dates.css"></head>
+<link rel="stylesheet" href="/assets/dates.css"><link rel="stylesheet" href="/assets/dates.css"><script defer src="/assets/finds/trail.js" data-page="people"></script>
+</head>
 <body>
 <a href="#controls" class="skip">Skip to controls</a>
 <header><a id="logo" href="pulse.html"><svg viewBox="0 0 66 55" aria-hidden="true"><path fill="#ffbc47" d="M3 30a30 30 0 0160 0Z"/><path fill="none" stroke="#abe7d9" stroke-width="4" d="M1 36q8-4 16 0t16 0t16 0t16 0M1 44q8-4 16 0t16 0t16 0t16 0M1 52q8-4 16 0t16 0t16 0t16 0"/></svg>Jamaica<br>Pulse</a>
-<nav aria-label="Explore Pulse"><a href="./">The book</a><a href="alive/">Jamaica Alive</a><a href="politics.html">Politics</a><a href="jamaican.html">Quiz</a></nav>
+<nav aria-label="Explore Pulse"><a href="./">The book</a><a href="alive/">Jamaica Alive</a><a href="politics.html">Politics</a><a href="jamaican.html">Quiz</a><a class="arcade-tab" href="/alive/arcade.html">Arcade</a></nav>
 <button id="animation" aria-pressed="false">Motion off</button></header>
 <main>
  <div class="hud-heading"><h1 id="title">Mood Reader</h1>
  <nav aria-label="Display"><a href="#country" id="country-link">Country</a><a id="mood" href="#mood" data-mode="mood">News &amp; polls</a><a id="people" href="#people" data-mode="people">Population</a></nav></div>
- <details class="date-slip"><summary>What’s measured? · Dates and sources</summary><div><p><a href="https://wups.statinja.gov.jm/WUP/20261116_CPI_04b05ff3-f4e6-4274-804c-0e0885464321.pdf#page=1">STATIN</a> · Published 16 Nov 2026. From Oct 2025 to Oct 2026, food and non-alcoholic drinks rose 10.9% nationally. The J$1,000 basket illustrates the index. Individual bills vary.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-47-of-jamaicans-believe-the-country-is-heading-in-the-wrong-direction/">Country direction</a> · Reported 6 Oct 2026. Nationwide / Bluedot surveyed 1,568 registered voters on 5–28 Sep 2026. Reported margin ±2.5 points.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">Voting intention</a> · Reported 7 Oct 2026, same field dates. The one-point gap is inside the margin. No election forecast.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-cost-of-living-overtakes-crime-as-publics-biggest-concern/">Biggest concern</a> · Reported 6 Oct 2026. A quarter of respondents named the cost of living. Same September field dates.</p><p><a href="https://statinja.gov.jm/">STATIN labour force</a> · July 2026 unemployment rate, 3.4%. Release date unconfirmed. <a href="https://jis.gov.jm/minimum-wage-moves-to-17000-up-from-16000/">Minimum wage</a> · JIS reported the 1 July change on 25 June 2026.</p><p><a href="#reactions">Civic reactions</a> · News coverage and public responses have separate labels. A missing sample means there’s no percentage to show.</p><p><a href="#household">Household experiment</a> · Try your own amounts. Starting values are fictional.</p></div></details><section id="country-view" aria-label="Jamaica country dashboard" hidden>
+ <details class="date-slip"><summary>What’s measured? · Dates and sources</summary><div><p><a href="https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/">November prices</a> · Reported 16 Dec 2026. From Nov 2025 to Nov 2026, food and non-alcoholic drinks rose 3.3% nationally. The J$1,000 basket illustrates the index. Individual bills vary.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-47-of-jamaicans-believe-the-country-is-heading-in-the-wrong-direction/">Country direction</a> · Reported 6 Oct 2026. Nationwide / Bluedot surveyed 1,568 registered voters on 5–28 Sep 2026. Reported margin ±2.5 points.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-pnp-draws-level-with-jlp-in-terms-of-public-support/">Voting intention</a> · Reported 7 Oct 2026, same field dates. The one-point gap is inside the margin. No election forecast.</p><p><a href="https://nationwideradiojm.com/nnn-bluedot-poll-cost-of-living-overtakes-crime-as-publics-biggest-concern/">Biggest concern</a> · Reported 6 Oct 2026. A quarter of respondents named the cost of living. Same September field dates.</p><p><a href="https://statinja.gov.jm/">STATIN labour force</a> · July 2026 unemployment rate, 3.4%. Release date unconfirmed. <a href="https://jis.gov.jm/minimum-wage-moves-to-17000-up-from-16000/">Minimum wage</a> · JIS reported the 1 July change on 25 June 2026.</p><p><a href="#reactions">Civic reactions</a> · News coverage and public responses have separate labels. A missing sample means there’s no percentage to show.</p><p><a href="#household">Household experiment</a> · Try your own amounts. Starting values are fictional.</p></div></details><section id="country-view" aria-label="Jamaica country dashboard" hidden>
    <div class="cr-menu">
      <label for="lens">Explore by lens</label>
      <select id="lens">
@@ -155,7 +156,7 @@
  <div id="context"></div>
  <div id="notes"></div>
  <details class="credits daily-info" id="method" hidden><summary>How we read the mood</summary>
- <p>An automatic check looks for local reporting and published letters each morning. We link to news from Nationwide and official updates from JIS. The chart counts selected accounts by publication date in Jamaica. Each report contributes at most one voice. Letters can include Jamaicans abroad. The map shows the place being discussed when we can identify it.</p>
+ <p>An automatic check looks for local reporting and published letters four times a day. We link to news from Nationwide and official updates from JIS. The chart counts selected accounts by publication date in Jamaica. Each report contributes at most one voice. Letters can include Jamaicans abroad. The map shows the place being discussed when we can identify it.</p>
  <p>We describe what each person expressed. Hope means confidence or optimism. Pressure means a worry or a struggle. Mixed means both. Other means the feeling is unclear. A dash means we have no matching account.</p>
  <p>Hand-picked accounts are paraphrased and dated. Automatic entries link to letters in The Gleaner. We tag topics and look for direct first-person expressions of hope or concern. We leave other letters unclassified. The rules can miss irony, context or Jamaican phrasing. The original letter is always the best guide.</p>
  <p>The people chosen by reporters and editors change day to day. These counts can show a shift in our selection. Only a properly sampled poll can estimate what Jamaicans as a whole think. The news labels describe events separately.</p>

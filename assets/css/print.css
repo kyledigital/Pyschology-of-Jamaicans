@@ -156,3 +156,25 @@
   .print-wordmark strong { font-size: 1.9rem; }
   .print-footer { margin-top: 1rem; }
 }
+/* Island Arcade shares the main masthead, including when scripts are off. */
+.print-masthead nav .arcade-tab{
+ gap:.32em;white-space:nowrap;align-items:center;
+}
+.print-masthead nav .arcade-tab::before{
+ content:"";width:1.48em;height:1.12em;flex:none;
+ background:center / contain no-repeat url("../images/arcade-tab.svg");
+}
+@media(max-width:1240px){
+ .print-masthead .masthead-inner:has(.arcade-tab){flex-wrap:wrap;gap:4px 16px;padding:6px 0 0}
+ .print-masthead .masthead-inner:has(.arcade-tab) nav{
+  order:4;flex-basis:100%;justify-content:space-between;gap:4px;border-top:1px solid #fff3
+ }
+}
+@media(max-width:650px){
+ .print-masthead nav:has(.arcade-tab) a{font-size:clamp(.65rem,2.85vw,.79rem);min-height:42px;white-space:nowrap}
+ .print-masthead nav:has(.arcade-tab) .fg-long{display:none}
+}
+@media(max-width:370px){
+ .print-masthead nav:has(.arcade-tab) a{font-size:.61rem}
+ .print-masthead nav.guide-nav .arcade-tab::before{display:none}
+}

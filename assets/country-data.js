@@ -10,10 +10,10 @@
  sample:'5–28 Sep 2026 · 1,568 registered voters · Jamaica · Reported margin ±2.5 points',
  lenses:{
  cost:{
-  title:'Which prices rose faster?',period:'Oct 2025 to Oct 2026',scope:'All Jamaica',
-  lead:'Food prices rose faster than the overall cost of living.',
-  unit:'Annual consumer price change',max:15,rows:[['All items',8.2,'+8.2%'],['Food & non-alcoholic drinks',10.9,'+10.9%'],['Transport',15,'+15.0%']],
-  sources:[['STATIN · 16 Nov 2026','https://wups.statinja.gov.jm/WUP/20261116_CPI_04b05ff3-f4e6-4274-804c-0e0885464321.pdf#page=1']],
+  title:'Which prices rose faster?',period:'Nov 2025 to Nov 2026',scope:'All Jamaica',
+  lead:'Transport prices rose faster than the overall cost of living.',
+  unit:'Annual consumer price change',max:15,rows:[['All items',5.2,'+5.2%'],['Food & non-alcoholic drinks',3.3,'+3.3%'],['Transport',14.7,'+14.7%']],
+  sources:[['STATIN · November 2026','https://statinja.gov.jm/'],['Observer · 16 Dec 2026','https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/']],
   limit:'The national index tracks a basket of goods and services. Each household buys a different mix.',
   link:['Scrub the food index','life-costs.html'],opinion:'Cost of living'
  },

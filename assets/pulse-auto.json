@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-16T16:33:34-05:00",
+   "at": "2026-12-16T22:02:17-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 15
+   "added": 11
   },
   {
    "at": "2026-12-15T07:59:17-05:00",
@@ -192,6 +192,166 @@
  ],
  "reports": [
   {
+   "source": "https://nationwideradiojm.com/foreign-aircraft-that-made-emergency-landing-in-jamaica-departs-after-repairs/",
+   "date": "2026-12-16",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-16T18:10:34-05:00",
+   "headline": "Foreign aircraft that made emergency landing in Jamaica departs after repairs"
+  },
+  {
+   "source": "https://nationwideradiojm.com/vaz-defends-contracting-arrangements-for-rural-school-buses/",
+   "date": "2026-12-16",
+   "topics": [
+    "Transport & roads",
+    "Schools & training"
+   ],
+   "published": "2026-12-16T18:09:25-05:00",
+   "headline": "Vaz defends contracting arrangements for rural school buses"
+  },
+  {
+   "source": "https://nationwideradiojm.com/vaz-mechanical-difficulties-caused-fatal-mammee-bay-crash/",
+   "date": "2026-12-16",
+   "topics": [
+    "Transport & roads",
+    "Schools & training"
+   ],
+   "published": "2026-12-16T18:08:55-05:00",
+   "headline": "Vaz: Mechanical difficulties caused fatal Mammee Bay crash"
+  },
+  {
+   "source": "https://nationwideradiojm.com/pm-to-order-review-of-melissa-victims-shelter-period/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ],
+   "published": "2026-12-16T18:08:39-05:00",
+   "headline": "PM to order review of Melissa victims’ shelter period"
+  },
+  {
+   "source": "https://nationwideradiojm.com/mid-january-deadline-for-melissa-victims-still-in-shelters-to-relocate/",
+   "date": "2026-12-16",
+   "topics": [
+    "Homes & land",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-16T18:07:38-05:00",
+   "headline": "Mid-January deadline for Melissa victims still in shelters to relocate"
+  },
+  {
+   "source": "https://nationwideradiojm.com/glenmuir-completes-historic-schoolboy-quadruple/",
+   "date": "2026-12-16",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-16T18:03:29-05:00",
+   "headline": "Glenmuir completes historic schoolboy quadruple"
+  },
+  {
+   "source": "https://nationwideradiojm.com/mount-pleasant-moves-into-jpl-top-5-with-win-over-chapelton/",
+   "date": "2026-12-16",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-16T18:02:00-05:00",
+   "headline": "Mount Pleasant moves into JPL top 5 with win over Chapelton"
+  },
+  {
+   "source": "https://jis.gov.jm/pm-hails-late-mobay-deputy-mayor-as-dedicated-nation-builder/",
+   "date": "2026-12-16",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-16T17:15:14-05:00",
+   "headline": "PM Hails Late Mobay Deputy Mayor as Dedicated Nation Builder"
+  },
+  {
+   "source": "https://jis.gov.jm/over-100-local-msmes-adopt-digital-tools-through-eu-funded-project/",
+   "date": "2026-12-16",
+   "topics": [
+    "Technology"
+   ],
+   "published": "2026-12-16T17:12:47-05:00",
+   "headline": "Over 100 Local MSMEs Adopt Digital Tools Through EU-Funded Project"
+  },
+  {
+   "source": "https://jis.gov.jm/nht-simplifies-online-contributions-refund-application-process/",
+   "date": "2026-12-16",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-16T17:12:32-05:00",
+   "headline": "NHT Simplifies Online Contributions Refund Application Process"
+  },
+  {
+   "source": "https://jis.gov.jm/flow-foundation-conducts-outreach-for-senior-citizens-and-children/",
+   "date": "2026-12-16",
+   "topics": [
+    "Children & family",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-16T15:37:30-05:00",
+   "headline": "Flow Foundation Conducts Outreach for Senior Citizens and Children"
+  },
+  {
+   "source": "https://jis.gov.jm/our-to-press-for-timely-action-by-utility-service-providers-in-westmoreland/",
+   "date": "2026-12-16",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-16T15:30:02-05:00",
+   "headline": "OUR to Press for Timely Action by Utility Service Providers in Westmoreland"
+  },
+  {
+   "source": "https://jis.gov.jm/govt-spends-j84b-on-hurricane-melissa-recovery-as-rebuilding-efforts-continue/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-16T13:20:28-05:00",
+   "headline": "Gov’t Spends J$84B on Hurricane Melissa Recovery as Rebuilding Efforts Continue"
+  },
+  {
+   "source": "https://jis.gov.jm/senator-morris-dixon-urges-jamaicans-to-embrace-continuous-upskilling/",
+   "date": "2026-12-16",
+   "topics": [
+    "Work & business",
+    "Schools & training"
+   ],
+   "published": "2026-12-16T13:15:04-05:00",
+   "headline": "Senator Morris Dixon Urges Jamaicans to Embrace Continuous Upskilling"
+  },
+  {
+   "source": "https://jis.gov.jm/finance-ministry-restores-45-1-million-spent-on-custom-clearance-by-odpem/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery",
+    "Public services"
+   ],
+   "published": "2026-12-16T13:11:37-05:00",
+   "headline": "Finance Ministry Restores $45.1 Million Spent on Custom Clearance by ODPEM"
+  },
+  {
+   "source": "https://jis.gov.jm/st-mary-residents-urged-to-show-kindness-to-vulnerable-this-christmas/",
+   "date": "2026-12-16",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-16T13:08:01-05:00",
+   "headline": "St. Mary Residents Urged to Show Kindness to Vulnerable This Christmas"
+  },
+  {
+   "source": "https://jis.gov.jm/nwc-to-tackle-nrw-in-135-biillion-capital-investment-as-part-of-five-year-tariff-application/",
+   "date": "2026-12-16",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-16T12:45:22-05:00",
+   "headline": "NWC to Tackle NRW in $135-Biillion Capital Investment as Part of Five-Year Tariff Application"
+  },
+  {
    "source": "https://nationwideradiojm.com/its-on-damion-crawford-tells-constituents-hell-challenge-mark-golding-for-pnp-presidency/",
    "date": "2026-12-16",
    "topics": [
@@ -231,51 +391,6 @@
    "date": "2026-12-16",
    "topics": [
     "Safety & justice"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/flow-foundation-conducts-outreach-for-senior-citizens-and-children/",
-   "date": "2026-12-16",
-   "topics": [
-    "Children & family",
-    "Weather & recovery"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/govt-spends-j84b-on-hurricane-melissa-recovery-as-rebuilding-efforts-continue/",
-   "date": "2026-12-16",
-   "topics": [
-    "Weather & recovery"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/senator-morris-dixon-urges-jamaicans-to-embrace-continuous-upskilling/",
-   "date": "2026-12-16",
-   "topics": [
-    "Work & business",
-    "Schools & training"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/finance-ministry-restores-45-1-million-spent-on-custom-clearance-by-odpem/",
-   "date": "2026-12-16",
-   "topics": [
-    "Weather & recovery",
-    "Public services"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/st-mary-residents-urged-to-show-kindness-to-vulnerable-this-christmas/",
-   "date": "2026-12-16",
-   "topics": [
-    "Weather & recovery"
-   ]
-  },
-  {
-   "source": "https://jis.gov.jm/nwc-to-tackle-nrw-in-135-biillion-capital-investment-as-part-of-five-year-tariff-application/",
-   "date": "2026-12-16",
-   "topics": [
-    "Water & sanitation"
    ]
   },
   {

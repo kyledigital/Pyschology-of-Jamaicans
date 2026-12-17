@@ -3,6 +3,11 @@
   if (!shop) return;
   const $ = s => shop.querySelector(s);
   const data = window.JAMAICA_FOOD_PRICES?.points?.slice(-3);
+  // Pulse can show the newer monthly rate without inventing a missing bulletin index.
+  if (shop.closest('.pulse-hub') && data?.at(-1)?.month==='2026-10') {
+    data.shift();
+    data.push({month:'2026-11',change:-1.3,source:'https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/'});
+  }
   if (data?.length !== 3 || !data.every(o=>Number.isFinite(o.change) && /^\d{4}-(0[1-9]|1[0-2])$/.test(o.month))) {
     $('.budget-pick').hidden = true;
     $('.shop-compare').hidden = true;

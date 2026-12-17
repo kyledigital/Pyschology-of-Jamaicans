@@ -1,0 +1,25 @@
+main{width:min(94%,790px);margin:auto;color:var(--print-ink);padding-block:1rem}
+header,footer{display:flex;justify-content:space-between;align-items:center;font:600 .86rem var(--print-mono);letter-spacing:.035em;gap:1rem;border-block:2px solid;padding-block:.62em;text-transform:uppercase}
+header span{text-align:right}a{color:inherit;text-underline-offset:.2em}
+h1{font:900 clamp(3.25rem,12vw,6.8rem)/.94 var(--print-display);letter-spacing:-.028em;text-transform:uppercase;margin:.14em 0}
+em{font:italic 400 1.12em/.88 var(--print-serif);letter-spacing:-.04em;text-transform:none;color:var(--print-red)}
+p{margin:0;line-height:1.3}.lede{font-size:clamp(1rem,3vw,1.3rem);font-weight:630}
+.key{display:flex;gap:1.1em;align-items:center;font-size:1rem;color:var(--print-white);background:radial-gradient(#ffffff18 .7px,transparent .9px) 0 0/4px 4px,#123f45;margin-top:1.2em;padding:.9em}
+.key b{font:800 1.65rem/.98 var(--print-display);text-transform:uppercase;color:#ffd455;min-width:5.1em}
+table{width:100%;border-collapse:collapse;font-size:1.07rem;line-height:1.12;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.48em .3em;border-bottom:1px solid #978360}
+thead th{background:var(--print-gold);font:600 .83rem var(--print-mono);text-transform:uppercase}
+small{display:block;font:400 .78rem/1.3 var(--print-mono);margin-top:.14rem}
+th:first-child{width:35%}td:nth-child(3){font-weight:780}td:last-child{width:30%}
+td div{display:flex;align-items:center;gap:.4em}
+i{display:block;height:1em;background:repeating-linear-gradient(120deg,transparent 0 4px,#44000030 4px 6px),#a1352a}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1rem 0;font-size:.94rem}
+.credit{margin:.8rem 0 .2rem;font-size:.83rem}
+@media(max-width:620px){
+header,footer{font-size:.7rem}footer{letter-spacing:0;font-size:.68rem}
+h1{font-size:12.4vw}.key{font-size:.9rem;display:block}.key b{display:block;font-size:1.23rem;margin-bottom:.35rem}
+table{font-size:clamp(.76rem,3.5vw,1rem)}small{font:.72rem/1.15 var(--print-body)}
+thead th{font-size:.68rem}th,td{padding:.65em .12em}td:last-child{width:24%}.notes{grid-template-columns:1fr;gap:.7rem;font-size:.87rem}td div{gap:.2rem}i{flex-shrink:1}td strong{font-size:.74rem}
+}
+@page {size:A4;margin:8mm}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%;padding:0}table{font-size:.95rem}th,td{padding-block:.33em}.notes,.key{font-size:.85rem}h1{font-size:5.8rem}}

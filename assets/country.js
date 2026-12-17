@@ -93,7 +93,7 @@
    if(hash==='compare-places'){ location.replace('family.html'); return; }
    const key=hash.startsWith('lens-')?hash.slice(5):'';
    const isLens=Object.hasOwn(lenses,key)||window.studyGuide?.accepts(key);
-   const active=isLens||['','country','household','reactions'].includes(hash);
+   const active=isLens||['','country','household','reactions','anancy'].includes(hash);
    root.hidden=!active;base.hidden=active;
    document.querySelector('.skip').href=active?'#lens':'#controls';
    document.body.classList.toggle('country-open',active);

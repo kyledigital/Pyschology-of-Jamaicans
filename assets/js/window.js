@@ -31,7 +31,8 @@
   ['Daily','Digital skills','next-move.html#portfolio','assets/images/jamaican-road.svg','practice brief portfolio creative digital skills'],
   ['Daily','Spot a scam','next-move.html#digital','assets/images/jamaican-road.svg','scam messages phishing bank safety'],
   ['Daily','Family guide','family.html','assets/images/family-street.svg','compare places areas where to live schools rent rentals commute bus buses routes fare travel childcare household housing budget greater portmore old harbour spanish town mona mandeville half way tree st catherine manchester'],
-  ['Play','Island Arcade','alive/arcade.html#playday','scene-baton-dash','games sports all games'],
+  ['Daily','Tax since 1962','tax-history.html','town-post','economy gct receipt income tax budget prime ministers'],
+  ['Play','Island Arcade','alive/arcade.html','scene-baton-dash','games sports all games'],
   ['Culture','Who ran the year?','culture.html#decade','assets/images/years/2010.jpg','music culture dancehall reggae artists 2010 2025 songs vybz kartel spice popcaan shenseea koffee'],
   ['Culture','Jamaica’s Top 10','culture.html#music','jamaican-sound','music culture dancehall reggae artists eras spotify pop music songs chart'],
   ['Daily','Education & scholarships','people.html#lens-education','town-library','university study uwi utech heart school funding bursaries training'],
@@ -87,6 +88,7 @@
   ['Play','Lunch Rush','alive/lunch.html','jamaica-plate','game lunch'],
   ['Play','How Yardie are you?','jamaican.html','assets/images/schoolyard/2.jpg','how jamaican are you yadie quiz game culture guess who music cards shabba toots tiger super cat yellowman history first prime minister miss lou ska old school games dandy shandy'],
   ['Play','Film night','jamaican.html#film','assets/images/yard/camera.jpg','quiz movie game cards jamaican cinema jimmy cliff'],
+  ['Culture','Anancy’s finds','play.html#finds','assets/finds/anancy.svg','spider discoveries easter egg nuggets stamps collection'],
   ['Play','Island Passport','play.html','journal','games stamps']
  ];
  const urlPic=id=>id.startsWith('assets/')?'/'+id:({water:'/assets/images/mona-overhead-kyle-hector-720.webp',cover:'/assets/images/volume-1.jpg',author:'/assets/images/kyle-hector-signing-reader-view.jpg',book:'/assets/images/reading-room.jpg',events:'/assets/events-night.svg',journal:'/assets/play-journal.svg'}[id]||('/'+(/^(town|around|populated|roadworks|wetland|doctor|mango|stall)/.test(id)?'alive/assets/':'assets/images/')+id+'.svg'));

@@ -1,0 +1,50 @@
+#brief{--sea:#134449;--sand:#fff4d4;--ochre:#ffce50;font:500 1rem/1.4 var(--print-body);margin:1.15rem 0 2rem;color:var(--print-ink);display:grid;grid-template-columns:minmax(0,1.62fr) minmax(18.2rem,1fr);gap:clamp(18px,2.7vw,42px);border-bottom:3px double var(--print-ink);padding-bottom:1.15rem;scroll-margin-top:1rem}
+#brief [hidden]{display:none}
+#brief :is(h2,h3,p,ol,figure,dl,dd){margin:0}
+#brief a{color:inherit;text-underline-offset:4px}
+#brief a:focus-visible,#brief button:focus-visible,#brief select:focus-visible{outline:3px solid #ce481f;outline-offset:3px}
+#brief :is(.edition-label,.desk-nav,.wire-time,.wire-by,.desk-stamp,.desk-sources,.desk-share,.desk-action){font:600 .78rem/1.38 var(--print-mono)}
+#brief .edition-label,#brief .wire-by,#brief .desk-stamp{text-transform:uppercase;letter-spacing:.045em}
+#brief .desk-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.1rem .45rem;margin:0 0 .55rem}
+#brief .desk-nav a{display:inline-flex;align-items:center;text-decoration:none;min-height:42px;padding:0 .3rem;border-bottom:3px solid transparent;font:750 1rem/1.1 var(--print-body)}
+#brief .desk-nav [aria-current]{border-color:var(--print-red);color:var(--print-red)}
+#brief .desk-feature{color:var(--sand);background:radial-gradient(#fcdf740d 1px,transparent 1px) 0 0/5px 5px,var(--sea);padding:clamp(1rem,2.5vw,2.3rem);position:relative;overflow:hidden}
+#brief .desk-stamp{color:var(--ochre);display:flex;align-items:center;gap:.7rem}
+#brief .desk-stamp::before{content:"";width:25px;height:11px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,var(--ochre) 0 3px,transparent 3px 6px)}
+#brief .desk-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(7.5rem,1fr);gap:.55rem;align-items:center;margin-block:1.15rem}
+#brief .desk-feature h2{font:900 clamp(2.6rem,4.5vw,4.65rem)/.93 var(--print-display);text-transform:uppercase;color:inherit;letter-spacing:-.018em;text-wrap:balance}
+#brief .desk-feature h2 span{color:var(--ochre)}
+#brief .desk-feature p{font:500 clamp(1rem,1.25vw,1.16rem)/1.42 var(--print-body);max-width:54ch;color:inherit}
+#brief .desk-feature b{color:var(--ochre)}
+#brief .desk-visual{color:#211f16;background:var(--print-grain) 0 0 / 4px 4px,var(--ochre);transform:rotate(3deg);text-align:center;padding:.45rem;border:1px solid;box-shadow:3px 4px 0 #102720;align-self:center}
+#brief .desk-visual strong{display:block;font:900 clamp(2.45rem,4.5vw,4.5rem)/1 var(--print-display);letter-spacing:-.04em}
+#brief .desk-visual small{font:600 .74rem/1.28 var(--print-mono);display:block;padding:.4rem 0;text-transform:uppercase;border-block:1px solid}
+#brief .desk-visual img{display:block;width:100%;height:clamp(56px,6vw,104px);object-fit:contain;margin:.25rem auto;mix-blend-mode:multiply}
+#brief .desk-bottom{border-top:1px dashed #fff4d48c;margin-top:1rem;padding-top:1rem}
+#brief .desk-links{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1rem}
+#brief .desk-action{background:var(--ochre);color:#201c17;text-decoration:none;display:inline-flex;padding:.82rem 1rem;min-height:44px;align-items:center;font-size:.87rem}
+#brief .desk-action:hover{background:var(--sand)}
+#brief .desk-copy{border:0;background:transparent;color:inherit;font:600 .78rem var(--print-mono);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:4px;min-height:44px}#brief .desk-links input{max-width:100%}#brief .desk-share{display:inline-flex;align-items:center;min-height:44px}
+#brief .desk-sources{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:.8rem 0 .15rem}
+#brief .desk-sources a{padding-bottom:.4rem}
+#brief .desk-amounts{display:flex;flex-wrap:wrap;gap:.35rem;margin:.75rem 0}
+#brief .desk-amounts button{cursor:pointer;border:1px solid;color:inherit;background:transparent;font:700 .97rem var(--print-body);padding:.4rem .6rem;min-height:44px}
+#brief .desk-amounts [aria-pressed=true]{background:var(--sand);color:var(--sea)}
+#brief .wire-top{display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid;padding-bottom:.52rem}
+#brief .wire-top h2{font:900 2.2rem/.98 var(--print-display);text-transform:uppercase;letter-spacing:-.015em}
+#brief .wire-top select{max-width:100%;min-height:42px;border:1.5px solid;padding:.25rem;background:var(--print-white);font:650 1rem var(--print-body);color:inherit;border-radius:0}
+#brief .wire-time{display:block;padding:.58rem 0;color:var(--print-muted)}
+#brief ol{padding:0;list-style:none}
+#brief li{border-top:1px solid var(--print-rule)}
+#brief .wire-by{color:var(--print-red);display:block;margin-bottom:.24rem;font-size:.72rem}
+#brief li a{display:block;padding:.76rem 0;font:750 clamp(1rem,1.3vw,1.19rem)/1.2 var(--print-body);text-decoration:none;overflow-wrap:anywhere}
+#brief li a:hover{text-decoration:underline}
+#brief .wire-foot{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;border-top:1px solid;margin-top:.25rem;padding:.36rem 0;font-size:.94rem;font-weight:750}
+#brief .wire-foot a{padding-block:.6rem}
+#brief .wire-empty{padding:1rem 0}
+@media(max-width:880px){#brief{grid-template-columns:1fr}#brief .desk-nav{justify-content:flex-start;gap:.2rem 1.35rem}#brief .desk-feature h2{font-size:clamp(2.5rem,8vw,4.4rem)}}
+@media(max-width:560px){#brief{margin-top:.35rem}#brief .desk-nav{justify-content:space-between;gap:.05rem}#brief .desk-nav a{padding:0 .18rem;font-size:.93rem;min-height:44px}#brief .desk-feature h2{font-size:clamp(1.96rem,8.9vw,3.1rem)}#brief .desk-visual strong{font-size:clamp(1.94rem,8vw,2.7rem)}#brief .desk-visual small{font-size:.62rem}#brief .desk-top{grid-template-columns:minmax(0,1.54fr) minmax(5.3rem,1fr);margin-block:.9rem;gap:.4rem}#brief .desk-stamp{font-size:.69rem}#brief .desk-links{gap:.1rem .82rem}#brief .desk-visual img{height:46px}#brief .desk-action{padding:.64rem .68rem;font-size:.8rem}}
+@media(prefers-reduced-motion:no-preference){body.looping #brief .desk-visual{animation:deskSet .29s ease-out both}@keyframes deskSet{from{transform:translateY(4px) rotate(-1deg)}to{transform:rotate(3deg)}}}
+
+.print-pulse .lj-analytics:has(section[hidden]){position:static;margin:1rem 1.25rem 1rem auto;text-align:right}
+#brief .desk-links :is(a,button):focus-visible{outline-color:#fff}

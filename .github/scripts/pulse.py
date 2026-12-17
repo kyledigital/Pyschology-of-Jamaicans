@@ -1,4 +1,4 @@
-"""Update a public link index. No keys, copies of articles, author details or external models."""
+"""Update a public link index. Use feed titles only. No keys, article bodies, author details or external models."""
 from datetime import datetime, date, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from html import unescape
@@ -19,18 +19,18 @@ LETTER = re.compile(r'/article/letters/\d{8}/[a-z0-9][a-z0-9-]{2,200}')
 BEATS = {
  'Food & farming':r'farms?|farming|farmers?|agricultur\w+|crops?|coffee|vegetables?|sorrel|food|bananas?|sugar|fisher\w*',
  'Bills & prices':r'inflation|prices?|living costs?|cost of living|electricity|energy|wages?|salaries|pay rise|groceries|afford\w*',
- 'Transport & roads':r'traffic|roads?|drivers?|highway|tolls?|motorists?|taxis?|buses|bypass|pedestrians?|potholes?|transport',
- 'Homes & land':r'land titles?|housing|homes?|shelters?|homeless|rent|tenants?|ns[h]?p',
+ 'Transport & roads':r'aircraft|aviation|traffic|roads?|drivers?|highway|tolls?|motorists?|taxis?|buses|bypass|pedestrians?|potholes?|transport',
+ 'Homes & land':r'nht|mortgages?|land titles?|housing|homes?|shelters?|homeless|rent|tenants?|ns[h]?p',
  'Schools & training':r'schools?|students?|education|teachers?|scholarships?|university|pupils?|gsat|csec|exams?',
  'Health care':r'medical|hospitals?|health|healthcare|doctors?|patients?|nurses?|clinic|surgery|laboratory|surgeries',
- 'Water & sanitation':r'water|sewage|sanitation|garbage|wastewater|drainage|nwc',
+ 'Water & sanitation':r'water|outages?|utilities|utility|sewage|sanitation|garbage|wastewater|drainage|nwc',
  'Public services':r'post office|postal|public services?|municipal|parishes|local government|government agencies',
- 'Sports':r'sports?|football|athletes?|cricket|netball|sprinter|reggae (?:boyz|girlz)',
+ 'Sports':r'glenmuir|schoolboy|jpl|olivier shield|championships?|sports?|football|athletes?|cricket|netball|sprinter|reggae (?:boyz|girlz)',
  'Arts & culture':r'culture|arts?|culture|theatre|reggae|dancehall|music|singers?|concert|festival|artists?|entertainment|heritage',
  'Work & business':r'entrepreneurs?|business(?:es)?|labour|employment|jobs?|companies|tourism|exports?|workplace|workers?|economy|economic',
  'Weather & recovery':r'weather|rainfall|flood\w*|climate|hurricane|melissa|drought|storm|disaster|rebuild\w*|el nino',
  'Nature & coast':r'forests?|beaches|coastal|environment\w*|shoreline|reefs?|conservation|pollution',
- 'Government':r'elections?|elected|parliament\w*|politic\w*|senate|jlp|pnp|councillors?|opposition|prime minister|cabinet',
+ 'Government':r'presidency|elections?|elected|parliament\w*|politic\w*|senate|jlp|pnp|councillors?|opposition|prime minister|cabinet',
  'Public finances':r'taxes|taxation|taxpayers?|national budget|procurement|audit\w*|public funds?|spending',
  'Safety & justice':r'violence|police|crime|criminal|justice|murder\w*|assault|killings?|jcf|court|injunction|arrest\w*|safety',
  'Children & family':r'children|families|boys|child|parents?|fathers?|mothers?|youth',
@@ -101,9 +101,14 @@ def reports(publisher,now):
             continue
         if any('international' in c.lower() for c in cats):
             continue
-        tags=beats(plain(item.findtext('title') or ''),plain(item.findtext('description') or ''))
+        headline=plain(item.findtext('title') or '')
+        tags=beats(headline,plain(item.findtext('description') or ''))
         if not tags:continue
-        rows.append({'source':source,'date':stamp.astimezone(JM).date().isoformat(),'topics':tags})
+        row={'source':source,'date':stamp.astimezone(JM).date().isoformat(),'topics':tags,
+             'published':stamp.astimezone(JM).isoformat(timespec='seconds')}
+        if 2<=len(headline)<=180 and len(headline.split())<=25 and not re.search(r'[<>]',headline):
+            row['headline']=headline
+        rows.append(row)
     return rows
 
 def letter_row(link,doc,now):
@@ -128,7 +133,7 @@ def letter_row(link,doc,now):
 
 def letters(now,known):
     html=get(LETTERS+'/letters').decode('utf-8','replace')
-    links=dict.fromkeys(re.findall(r'href="(/article/letters/\d{8}/[a-z0-9-]+)"',html))
+    links=dict.fromkeys(re.findall(r'href="(?:/index(?:%2[Ee]|\.)php)?(/article/letters/\d{8}/[a-z0-9-]+)"',html))
     if not links:raise ValueError('letters section missing')
     rows=[]
     for path in list(links)[:12]:
@@ -154,6 +159,14 @@ def validate(data,day):
         if len(data[key])>2400:raise ValueError('too many links')
         for row in data[key]:
             fields={'source','date','topics'}
+            if key=='reports':
+                if 'published' in row:
+                    fields.add('published')
+                    t=datetime.fromisoformat(row['published'])
+                    if t.tzinfo is None or t.astimezone(JM).date().isoformat()!=row['date']:raise ValueError('bad publication date')
+                if 'headline' in row:
+                    fields.add('headline')
+                    if not 2<=len(row['headline'])<=180 or re.search(r'[<>]',row['headline']):raise ValueError('bad link title')
             if key=='letters':
                 fields.add('tone')
                 if row['tone'] not in ('hope','pressure','other','mixed'):raise ValueError('bad tone')
@@ -178,7 +191,10 @@ def update(now,old,manual):
         if not rows:continue
         sources.append(label)
         for r in rows:
-            if r['source'] in manual or r['source'] in prior[key]:continue
+            if r['source'] in manual:continue
+            if r['source'] in prior[key]:
+                if key=='reports':prior[key][r['source']]=r
+                continue
             prior[key][r['source']]=r
             new+=1
     if not sources:raise ValueError('No recent sources. Keeping the previous file.')
@@ -186,7 +202,7 @@ def update(now,old,manual):
     checks=[check]+[r for r in old.get('checks',[]) if keep(r['at'][:10]) and r['at'][:10]!=check['at'][:10]]
     data={'schema':1,'checks':checks}
     for key,items in prior.items():
-        data[key]=sorted(items.values(),key=lambda r:r['date'],reverse=True)
+        data[key]=sorted(items.values(),key=lambda r:r.get('published',r['date']),reverse=True)[:2400]
     validate(data,now.date())
     return data
 
@@ -197,12 +213,12 @@ def main():
     if '--fresh' in sys.argv:
         check=old.get('checks',[{}])[0]
         stamp=datetime.fromisoformat(check['at']) if check.get('at') else None
-        return sys.exit(0 if stamp and stamp.date()==now.date() and stamp.hour>=8 and len(check['sources'])==3 else 1)
+        return sys.exit(0 if stamp and now-timedelta(hours=6)<stamp<=now and len(check['sources'])==3 else 1)
     if '--check' in sys.argv:
         validate(old,now.date())
         print('Schema OK',len(old['reports']),'reports,',len(old['letters']),'letters')
         return
-    existing={r['source'] for key in ('news','voices') for r in manual[key]}
+    existing={r['source'] for r in manual['voices']}
     data=update(now,old,existing)
     print(data['checks'][0],len(data['reports']),'reports,',len(data['letters']),'letters')
     tmp=TARGET.with_suffix('.tmp')

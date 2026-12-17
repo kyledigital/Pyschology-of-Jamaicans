@@ -15,7 +15,7 @@
   <script defer src="assets/js/price-preview.js"></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
   <link rel="stylesheet" href="assets/css/market.css">
-  <script defer src="assets/js/market.js"></script>
+  <script defer src="assets/js/market.js?v=nov"></script>
   <link rel="stylesheet" href="assets/css/island-guide.css?water">
   <script src="assets/js/island-guide.js" defer></script>
 <script defer src="/assets/offline.js"></script><link rel="stylesheet" href="/assets/loops.css"><script defer src="/assets/loops.js"></script><link rel="stylesheet" href="/assets/css/field-guide.css">
@@ -30,6 +30,9 @@
 <meta property="og:url" content="https://learnjamaica.com/pulse.html">
 <meta name="twitter:title" content="Jamaica Pulse | Learn Jamaica">
 <meta name="twitter:description" content="Explore public opinion, everyday costs and civic information in Jamaica, with dated sources.">
+<link rel="stylesheet" href="assets/brief.css">
+<script defer src="assets/brief.js"></script>
+<script defer src="/assets/finds/trail.js" data-page="pulse"></script>
 </head>
 <body class="print-site print-pulse">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -42,13 +45,27 @@
         <a href="culture.html">Culture</a>
         <a href="/alive/">Jamaica Alive</a>
         <a href="politics.html">Politics</a>
-      </nav>
+      <a class="arcade-tab" href="/alive/arcade.html">Arcade</a></nav>
       <a class="masthead-buy" href="index.html#buy">Get the book</a>
     </div>
   </header>
   <main id="main" class="wrap pulse-hub">
-    <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">14 Dec 2026 · Island edition</p></header>
+    <header class="hub-mast"><h1>Jamaica <em>Pulse.</em></h1><p class="kicker">Island edition · <a href="#guide">Explore Jamaica</a></p></header>
 
+    <section id="brief" aria-label="Jamaica in brief">
+      <div>
+        <nav class="desk-nav" aria-label="What changes for you">
+          <a href="#brief-refund">NHT</a><a href="#brief-prices">Prices</a><a href="#brief-water">Water</a><a href="#brief-work">Jobs</a><a href="#brief-homes">Recovery</a>
+        </nav>
+        <div id="desk-item" aria-live="polite"><a href="https://www.nht.gov.jm/safe-refund">Check your NHT refund year</a></div>
+      </div>
+      <aside aria-label="From local sources">
+       <div class="wire-top"><h2>In the news</h2><select id="wire-filter" aria-label="Select news source"><option value="">Both sources</option><option>Nationwide</option><option>JIS</option></select></div>
+       <span class="wire-time" id="wire-time" role="status">Checking publication times…</span>
+       <ol id="wire-list" aria-live="polite"></ol>
+       <nav class="wire-foot" aria-label="More news"><a href="people.html#headlines">More stories</a><a href="people.html#voices">On the ground</a><a href="people.html#polls">Polls</a></nav>
+      </aside>
+    </section>
     <section class="jump-guide" id="guide" aria-label="Explore Jamaica">
       <div class="week-bar" role="group" aria-label="Start with">
         <button aria-pressed="true" data-spread="visit">First visit</button>
@@ -93,21 +110,21 @@
  <div class="market-scene">
    <img src="assets/images/market-basket.svg" width="300" height="250" alt="">
    <div aria-live="polite" aria-atomic="true" class="basket-answer">
-     <span id="shop-month">October 2026</span>
-     <strong id="shop-delta">J$2 more</strong>
-     <div id="shop-line">A J$1,000 food bill in September would cost about J$1,002 in October.</div>
+     <span id="shop-month">November 2026</span>
+     <strong id="shop-delta">J$13 less</strong>
+     <div id="shop-line">A J$1,000 food bill in October would cost about J$987 in November.</div>
    </div>
  </div>
  <div class="shop-compare" role="group" aria-label="Choose a month to see the extra cost compared with the month before"></div>
  <p class="shop-source">Example using <a href="life-costs.html">STATIN’s food and non-alcoholic drinks index</a>. Shop prices vary.</p>
- <details class="basket-more"><summary>See the numbers</summary>
+ <details class="basket-more"><summary>See the numbers</summary><p>The November example uses the reported monthly change. The chart below ends in October, the last index level we verified.</p>
   <div class="index-title">Food and non-alcoholic drinks · Jamaica<br>Price index · 2019 = 100</div>
   <div data-price-preview="JAMAICA_FOOD_PRICES"><p>Aug 173.2 · Sep 178.2 · Oct 178.5 (2026)</p></div>
   <p>Each example starts with your chosen bill in the month before. We multiply that bill by the <a id="shop-stat" href="life-costs.html">monthly percentage change</a> to show the difference.</p>
  </details>
 </figure>
       <div class="hub-price-reading"><p class="kicker">National Pulse</p><h2 id="costs-title">What life <em>costs.</em></h2>
-        <p>October’s food index climbed to 178.5 even as monthly price growth slowed to 0.2%.</p>
+        <p>Food and non-alcoholic drink prices <a href="https://www.jamaicaobserver.com/2026/12/16/annual-inflation-falls-3-0-per-cent-november-says-statin/">fell 1.3% in November</a> after rising 0.2% in October.</p>
         <a class="button" href="life-costs.html">Explore the food basket</a>
         <details class="know"><summary>How we know</summary><p>STATIN tracks the cost of food and non-alcoholic drinks across Jamaica against a 2019 baseline. <a href="life-costs.html">Read the series and methods</a>.</p></details>
       </div>
@@ -147,7 +164,7 @@
       <section aria-labelledby="directory-title"><h2 id="directory-title">Politics &amp; <em>culture.</em></h2>
         <nav aria-label="Pulse tools"><a href="politics.html">Who represents me?</a><a href="politics.html#leadership">Government &amp; opposition</a><a href="politics.html#election-clock">Election Clock</a><a href="politics.html#election-replay">Election Night Replay</a><a href="politics.html#why-here">Why it matters here</a><a href="culture.html">Culture tools</a></nav>
       </section>
-      <section id="culture-notes" aria-labelledby="notes-title"><p class="kicker">Culture notes / <time id="pulse-date" datetime="2026-12-09">9 December 2026</time></p><h2 id="notes-title">Work, prices &amp; borrowing.</h2>
+      <section id="culture-notes" aria-labelledby="notes-title"><p class="kicker">Culture notes / <time id="pulse-date" datetime="2026-12-16">16 December 2026</time></p><h2 id="notes-title">Work, prices &amp; borrowing.</h2>
         <dl class="pulse-metrics" id="pulse-metrics" hidden></dl>
         <p id="pulse-standfirst">Read the reference period alongside each national figure.</p>
         <details class="know"><summary>How we know · Sources and context</summary>

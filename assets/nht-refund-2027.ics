@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jamaica Pulse//Reader Dates//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nht-check-2019-20270101@jamaicanpsychology.kylehector.com
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Check your NHT refund eligibility
+DESCRIPTION:Check the official NHT guidance for 2019 and earlier years.
+URL:https://www.nht.gov.jm/safe-refund
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

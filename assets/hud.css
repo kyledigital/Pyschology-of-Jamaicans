@@ -160,3 +160,10 @@ footer{margin-top:2rem;flex-wrap:wrap;gap:12px 24px;padding:1.2rem 0;border-top:
 @media(prefers-reduced-motion:reduce){body:not(.motion-requested) *{animation:none!important;transition:none!important}}
 .line{pointer-events:none}#hit-areas{fill:transparent;pointer-events:none}.can-pick #hit-areas path{pointer-events:all;cursor:pointer}.can-pick #hit-areas path:hover{stroke:currentColor;fill:currentColor;fill-opacity:.32;stroke-width:3}.return{text-decoration:underline;text-underline-offset:4px;color:var(--signal)}.switch{flex-shrink:0}.quiet .line{display:none}
 [data-mode],#modes button{scroll-margin-top:270px}
+
+/* Keep all five destinations comfortable to tap on the Country Dashboard. */
+body>header nav:has(.arcade-tab) a{display:flex;align-items:center;min-height:44px;padding-block:0}
+body>header nav .arcade-tab{color:#ffce4c}
+@media(max-width:420px){
+ body>header nav:has(.arcade-tab) a{font-size:clamp(.75rem,3.5vw,.85rem);letter-spacing:-.015em}
+}

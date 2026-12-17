@@ -1,8 +1,7 @@
-name: Jamaica Pulse daily
+name: Jamaica Pulse news
 on:
   schedule:
-    - cron: '0 13 * * *'   # 08:00 Jamaica, UTC-5
-    - cron: '37 16 * * *'  # retry if the morning check was missed
+    - cron: '23 2,11,16,21 * * *'  # Jamaica 06:23, 11:23, 16:23, 21:23
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,14 +23,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Check original publications and validate the link index
-        env:
-          RUN_SLOT: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          if [[ "$RUN_SLOT" == '37 16 * * *' ]] && python3 .github/scripts/pulse.py --fresh; then
-            echo "Morning update is complete."
-            exit 0
-          fi
           python3 .github/scripts/pulse.py
           python3 .github/scripts/pulse.py --check
       - name: Save only the public index and request a Pages refresh

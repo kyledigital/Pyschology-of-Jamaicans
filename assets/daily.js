@@ -61,7 +61,7 @@ function parseBulletin(feed){
      !/^https:\/\/(?:jis\.gov\.jm|nationwideradiojm\.com)\/[a-z0-9-]+\/?$/.test(source)))throw Error('Invalid automatic link');
    urls.add(source);
    const topic=topics.map(esc).join(' · ');
-   return isLetter?{topic,source,date,tone,voice:readerLabels[tone],speaker:'Letter to the editor',place:'Reader letter',location:esc(topics[0]),parish:'',publisher:pub,kind:'Letter',automatic:true}:{date,source,pub,topic};
+   return isLetter?{topic,source,date,tone,voice:readerLabels[tone],speaker:'Letter to the editor',place:'Reader letter',location:esc(topics[0]),parish:'',publisher:pub,kind:'Letter',automatic:true}:{date,source,pub,topic,headline:typeof row.headline==='string'?esc(row.headline.slice(0,180)):''};
   }).filter(item=>item.date>=shift(today(),-89)).sort((a,b)=>b.date.localeCompare(a.date));
  }
  return {check,letters:rows(feed.letters,true),reports:rows(feed.reports,false)};
@@ -89,8 +89,8 @@ function wire(){
  if(!current.length)return '<p class="no-wire">No matching news links in the last seven days.</p>';
  const dates=[...new Set(current.map(r=>r.date))];
  const active=dates[0];
- const links=dates.map(d=>`<div class="issue"><b>${date(d)}</b><ul>${current.filter(r=>r.date===d).map(r=>`<li><a target="_blank" rel="noopener noreferrer" href="${r.source}">${r.topic}</a> <span>${r.pub==='JIS'?'JIS · Government':r.pub}</span></li>`).join('')}</ul></div>`).join('');
- return `<details class="wire"><summary>Daily news links <span>${date(active)} · ${current.filter(r=>r.date===active).length} reports</span></summary><p>Automatic topic tags for the past seven days. Open a link for the original reporting. The three editorial selections below are separate.</p>${links}</details>`;
+ const links=dates.map(d=>`<div class="issue"><b>${date(d)}</b><ul>${current.filter(r=>r.date===d).map(r=>`<li><a target="_blank" rel="noopener noreferrer" href="${r.source}">${r.headline||r.topic}</a> <span>${r.pub==='JIS'?'JIS · Government':r.pub}</span></li>`).join('')}</ul></div>`).join('');
+ return `<details class="wire"><summary>News links <span>${date(active)} · ${current.filter(r=>r.date===active).length} reports</span></summary><p>Publisher headlines and topic labels from the last seven days. The stories below are editorial picks. <a href="pulse.html#brief">See practical next steps</a>.</p>${links}</details>`;
 }
 async function refresh(){
  if(busy)return;
@@ -139,19 +139,21 @@ const stamp=()=>{
  if(!checked)return loading?'Opening the daily review…':'Daily review unavailable. Showing saved stories.';
  const time=new Date(bulletin?.check.at||checked.checked);
  const label=time.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:zone})+' · '+time.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:zone})+' JM';
- return (error?'Refresh failed · Last check ':Date.now()-time>30*3600000?'Update overdue · Last check ':bulletin.check.sources.length<3?'Partial check ':'Auto check ')+label;
+ return (error?'Refresh failed · Last check ':Date.now()-time>14*3600000?'Update overdue · Last check ':bulletin.check.sources.length<3?'Partial check ':'Auto check ')+label;
 };
 function draw(mode,panel){
  const el=$('daily');
  $('method').hidden=el.hidden=mode!=='mood'||!['headlines','voices'].includes(panel);
  if(el.hidden)return;
  const was=document.activeElement?.closest('#daily [data-action]')?.dataset.action;
- const stale=error||(checked&&Date.now()-new Date(bulletin?.check.at||checked.checked)>30*3600000);
+ const stale=error||(checked&&Date.now()-new Date(bulletin?.check.at||checked.checked)>14*3600000);
  const when=`<span class="reviewed ${stale?'overdue':''}">${stamp()}</span>`;
  $('feed-state').textContent=checked?stamp()+'. '+(bulletin?'Recent links from '+bulletin.check.sources.join(', ')+'. ':'')+'Last editorial review '+date(checked.checked.slice(0,10))+' '+checked.checked.slice(0,4)+'. Automatic links stay for 90 days.':'Daily records unavailable.';
  if(panel==='headlines'||!checked){
   const n=voices.filter(r=>r.date>=shift(today(),-6)).length;
+  const expanded=el.querySelector('.wire')?.open;
   el.innerHTML=`<div class="review-line">${when}${checked?`<button data-action="visit">${n?count(n)+' in seven days':'Browse the voice archive'} <span>Explore voices</span></button>`:''}</div>${panel==='headlines'?wire():''}`;
+  if(expanded&&el.querySelector('.wire'))el.querySelector('.wire').open=true;
   return;
  }
  const {days,dates,subset,focus}=weekly();
