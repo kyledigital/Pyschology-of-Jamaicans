@@ -1,5 +1,5 @@
 // The visitor initiates every conversation.
-import {moment,visits} from "./visits.js";
+import {moment,visits,claimVisit} from "./visits.js";
 import {actor,web} from './silk.js';
 const hash='#ask-anansi', preference='jp-anansi-quiet';
 const markup=`
@@ -126,7 +126,7 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
  }
  function sync(){
    paint();
-   if(!motion()||muted)roaming?.cancel?.();
+   if(muted||(!motion()&&!roaming?.inline))roaming?.cancel?.();
    if(!scene)return;
    const hidden=!!document.getElementById('anancy');
    frame.hidden=hidden;
@@ -179,7 +179,7 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
        stopWaiting();
        scene.classList.remove('waiting');
        trackCorner();
-       if(motion()&&!muted)drop();
+       if(motion()&&!muted&&!frame.hidden&&claimVisit())drop();
      },240);
    }
    function trackCorner(){
@@ -351,7 +351,8 @@ export function guide({page,mount,container,modal,motion,badge,library,collect})
  ask.onclick=()=>open(ask);
  const headerAsk=document.getElementById('ask-guide');
  if(headerAsk){headerAsk.hidden=false;headerAsk.onclick=()=>open(headerAsk)}
- roaming=visits({page,mount,markup,weave,allowed:()=>motion()&&!muted&&!chat.open&&!modal.open&&!matchMedia('(prefers-reduced-motion: reduce)').matches,speak:(prompt,prior)=>{open(prior===document.body?ask:prior);if(chat.open)send(prompt,true)}});
+ const ready=()=>!muted&&!chat.open&&!modal.open;
+ roaming=visits({page,mount,markup,weave,ready,allowed:()=>ready()&&motion()&&!matchMedia('(prefers-reduced-motion: reduce)').matches,speak:(prompt,prior)=>{open(prior===document.body?ask:prior);if(chat.open)send(prompt,true)}});
  q('.shut').onclick=()=>chat.close();
  q('.clear-chat').onclick=()=>{intro();chat.classList.remove('thinking');q('.shut').focus({preventScroll:true})};
  q('form').onsubmit=e=>{e.preventDefault();send(input.value)};

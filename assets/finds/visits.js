@@ -38,12 +38,65 @@ export function moment(page){
 }
 const key='jp-brief-visits-v1';
 function recent(){
- try{const v=JSON.parse(sessionStorage.getItem(key)||'{}');return v.n>=3||Date.now()-v.at<90000}catch{return false}
+ try{return !!sessionStorage.getItem(key)||localStorage.getItem('jp-anansi-quiet')==='1'}catch{return true}
 }
-function mark(){
- try{const n=JSON.parse(sessionStorage.getItem(key)||'{}').n||0;sessionStorage.setItem(key,JSON.stringify({at:Date.now(),n:n+1}))}catch{}
+// One flag per tab. No time, page, score or click history.
+export function claimVisit(){
+ if(recent())return false;
+ try{sessionStorage.setItem(key,'1');return true}catch{return false}
 }
-export function visits({page,mount,markup,weave,allowed,speak}){
+const nextSteps={
+ culture:['language','Own a piece of the culture','“Mi soon forward.” Long enough fi read a chapter, eh?',
+   [['The Psychology of Jamaicans','/book.html'],['Read a free sample','/excerpt.html#chapter-24']]],
+ book:['preview','Mi hope yuh keep di receipt.','Read what happened when a promise was all they had.',
+   [['Read Chapter 24’s sample','/excerpt.html#chapter-24'],['Get Volume One','#buy']]],
+ 'life-toolkit':['tools','Mi know a shortcut.','Know the work yuh want? Check the board. Still deciding? Try the career finder.',
+   [['Job Board','/find-opportunities.html'],['Career Finder','/next-move.html']]]
+};
+function inlineVisit(page,mount,ready){
+ const [id,title,line,links]=nextSteps[page],edge=document.getElementById(id);
+ if(!edge||recent())return {};
+ const earliest=Date.now()+11000;
+ let host,timer;
+ function cancel(){host?.remove();host=null}
+ function stop(){
+   clearTimeout(timer);removeEventListener('scroll',queue);removeEventListener('resize',queue);
+   document.removeEventListener('visibilitychange',queue);cancel()
+ }
+ function show(){
+   if(!ready()||document.hidden||document.querySelector('dialog[open],.lj-analytics section:not([hidden]),[aria-modal="true"]:not([hidden]):not(dialog)')||
+     document.activeElement?.matches('input,select,textarea,[contenteditable=true]')||getSelection()?.type==='Range')return;
+   const r=edge.getBoundingClientRect();
+   if(!r.height||r.bottom<8||r.bottom>innerHeight-70||!claimVisit())return;
+   stop();
+   host=document.createElement('aside');host.setAttribute('aria-label','A suggestion from Anancy');
+   host.dataset.anancyStep=page;
+   const box=mount(host);
+   box.innerHTML='<div class="next-step"><img src="/assets/finds/anancy.svg" width="56" height="54" alt=""><div><small>Anancy</small><strong></strong><p></p><div class="step-links"></div></div><button type="button" aria-label="Dismiss suggestion">×</button></div>';
+   box.querySelector('strong').textContent=title;
+   box.querySelector('p').textContent=line;
+   for(const [label,href] of links){
+     const a=document.createElement('a');a.href=href;a.textContent=label;box.querySelector('.step-links').append(a)
+   }
+   const dismiss=()=>{
+     const focused=host.matches(':focus-within');stop();
+     if(focused)edge.querySelector('a:last-of-type')?.focus({preventScroll:true})
+   };
+   box.querySelector('button').onclick=dismiss;
+   box.onkeydown=e=>{if(e.key==='Escape')dismiss()};
+   edge.after(host)
+ }
+ function queue(){
+   clearTimeout(timer);
+   if(!document.hidden)timer=setTimeout(show,Math.max(1300,earliest-Date.now()))
+ }
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+ document.addEventListener('visibilitychange',queue);addEventListener('pagehide',stop,{once:true});
+ queue();
+ return {cancel,stop,inline:true}
+}
+export function visits({page,mount,markup,weave,allowed,speak,ready}){
+ if(Object.hasOwn(nextSteps,page))return inlineVisit(page,mount,ready);
  if(!invitations[page]||recent())return {};
  let host,timer,alarm,used=false;
  const first=Date.now()+(page==='index'?34000:11000);
@@ -58,7 +111,8 @@ export function visits({page,mount,markup,weave,allowed,speak}){
    const photo=document.getElementById('book-signing');
    if(photo&&photo.getBoundingClientRect().bottom>0)return;
    const [_,text,action,prompt]=moment(page);
-   used=true;mark();removeEventListener('scroll',queue);
+   if(!claimVisit())return;
+   used=true;removeEventListener('scroll',queue);
    host=document.createElement('div');host.dataset.quickVisit='';
    host.style.cssText='position:fixed;pointer-events:none;z-index:178;top:max(env(safe-area-inset-top),0px);right:0;width:min(360px,96vw);height:220px';
    document.body.append(host);

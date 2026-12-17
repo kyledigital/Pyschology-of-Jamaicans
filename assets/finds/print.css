@@ -1,4 +1,15 @@
 /* Scoped in each Anancy shadow root. */
+:host([data-anancy-step]){display:block;width:min(100%,46rem);margin:1.25rem auto;padding:0 12px}
+.next-step{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:start;gap:14px;background:var(--oat);border-block:1px solid var(--ink);padding:16px 4px 6px 12px;box-shadow:inset 5px 0 var(--sun);color:var(--ink)}
+.next-step img{background:radial-gradient(circle,var(--sun) 56%,transparent 58%);max-width:100%;height:auto}
+.next-step small{display:block;font:700 11px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--pepper)}
+.next-step strong{display:block;margin:5px 0;font:800 1.15rem/1.2 "DM Sans",system-ui,sans-serif}
+.next-step p{margin:3px 0;font-size:.96rem;line-height:1.35}
+.next-step button{display:grid;place-items:center;width:44px;height:44px;font-size:26px;color:var(--teal)}
+.step-links{display:flex;flex-wrap:wrap;gap:0 20px}
+.step-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:.9rem;font-weight:800;text-decoration:underline}
+.step-links a:hover,.next-step button:hover{color:var(--pepper)}
+@media(max-width:540px){.next-step{grid-template-columns:38px minmax(0,1fr) 44px;gap:6px;padding-left:10px}.step-links{column-gap:14px}.next-step strong{font-size:1rem}}
 :host{--ink:#201e19;--oat:#fbf3dc;--teal:#103f41;--pepper:#993524;--sun:#ffcb47;--mono:"IBM Plex Mono",monospace;--display:"Barlow Condensed",Impact,sans-serif}
 .inner,dialog{font:500 16px/1.42 "DM Sans",system-ui,sans-serif;letter-spacing:normal;text-align:left;text-transform:none;color:var(--ink);text-shadow:none}
 [hidden]{display:none}

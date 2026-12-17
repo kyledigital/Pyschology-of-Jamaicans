@@ -3,6 +3,22 @@ import {vec,mix,clamp,ramp,sin,PI} from '../probox3d/kit.js';
 
 const $=id=>document.getElementById(id),action=$('action'),pause=$('pause'),practice=$('practice');
 const store='jelly-king-3d-best';
+const support=$('shift-support');
+function dismissSupport(){
+ if(!support||support.hidden)return;
+ const focused=support.contains(document.activeElement);
+ support.hidden=true;
+ if(focused)action.focus({preventScroll:true})
+}
+support?.querySelector('button')?.addEventListener('click',dismissSupport);
+addEventListener('pagehide',dismissSupport);
+async function offerSupport(){
+ if(!support||free||remaining!==0||!navigator.onLine)return;
+ try{
+  const {claimVisit}=await import('../finds/visits.js');
+  if(mode==='done'&&!free&&remaining===0&&claimVisit())support.hidden=false
+ }catch{} // The game still works if the optional guide is offline.
+}
 let lite=matchMedia('(pointer:coarse), (max-width:800px)').matches,quiet=!islandMotion.current(),best=0;
 try{best=Number(localStorage.getItem(store))||0}catch{}
 let world;
@@ -80,6 +96,7 @@ function start(practiceMode){
  window.LearnAnalytics?.record("game_start", {mode:practiceMode?"practice":"timed"});
  mode='play';free=practiceMode;anim=null;tipEnd=0;sequence=served=missed=score=streak=0;remaining=60;
  practice.hidden=true;pause.disabled=false;$('overlay').hidden=true;txt('pause','Pause');
+ if(support)support.hidden=true;
  nextOrder(true);prev=realLast=performance.now();action.focus({preventScroll:true});draw()
 }
 function transition(duration,animate,after){
@@ -133,6 +150,7 @@ function finish(){
  if(!free&&score>best){best=score;try{localStorage.setItem(store,String(best))}catch{}}
  txt('kicker',free?'Practice · Unranked':served>=5?'Crown earned!':'Shift complete');
  txt('result',score+' points');txt('summary',served+' served · '+missed+' missed · Best '+best);
+ offerSupport();
  $('overlay').hidden=false;pause.disabled=true;practice.hidden=false;txt('pause','Pause');
  choose('end','Play again',free?'Practice scores stay out of your best.':'Ready for another shift?');
  action.focus({preventScroll:true})
@@ -152,7 +170,7 @@ action.onclick=act;pause.onclick=togglePause;
 practice.onclick=()=>{if(mode==='pause'){txt('practice','Practice');finish()}else start(true)};
 addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
- if(e.key==='Escape')togglePause();
+ if(e.key==='Escape'){if(mode==='done')dismissSupport();else togglePause()}
  if((e.code==='Space'||e.code==='Enter')&&!e.target.closest('a,button')){e.preventDefault();act()}
 });
 for(const ev of ['pagehide','blur'])addEventListener(ev,()=>{if(mode==='play')togglePause()});

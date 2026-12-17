@@ -35,6 +35,13 @@ footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid
 #action{background:var(--gold);color:#12271f;min-height:62px;font-size:30px;flex:1;box-shadow:inset 0 -5px #cb821d;border:none;padding-bottom:10px}
 #action:active{transform:translateY(2px)}#practice{min-height:60px}
 #action:focus-visible{outline-color:#12271f;outline-offset:-6px}
+#shift-support{display:flex;align-items:center;gap:10px;max-width:100%;padding:10px 14px 0;background:#10251de0;border-top:1px solid #fff5d655;text-align:left;font-size:14px;line-height:1.35;text-wrap:balance}
+#shift-support img{flex:none;align-self:flex-start;filter:drop-shadow(0 1px 0 #ffedab)}
+#shift-support a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px;touch-action:manipulation}
+#shift-support a:is(:hover,:focus-visible){color:var(--gold);outline-offset:2px}
+#shift-support button{align-self:flex-start;flex:0 0 44px;min-height:44px;padding:0;border:0;background:none;font-size:23px}
+@media(max-width:410px){#shift-support{gap:6px;padding-inline:6px}#shift-support img{width:38px;height:auto}}
+@media(max-height:540px){#overlay:has(#shift-support:not([hidden])){padding:6px;gap:4px;overflow:auto;align-content:safe center}#shift-support{padding-top:5px}}
 @media(max-width:550px){
  header{gap:6px;padding-block:6px}.hud{gap:10px;font-size:10px}.hud b{font-size:22px}#pause{font-size:13px;padding-inline:9px}
  #ticket{padding:5px 10px 8px;min-width:130px;top:10px}#request{font-size:23px}small{font-size:11px}
