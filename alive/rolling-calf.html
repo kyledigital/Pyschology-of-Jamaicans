@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-JM"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rolling Calf · Midnight Run | Island Arcade</title>
-<link rel="stylesheet" href="/assets/css/print.css"><link rel="stylesheet" href="/assets/night/night.css">
+<link rel="stylesheet" href="/assets/css/print.css"><link rel="stylesheet" href="/assets/night/chase.css">
 <script src="/assets/motion.js"></script><script defer src="/assets/round-host.js"></script><link rel="canonical" href="https://learnjamaica.com/alive/rolling-calf.html">
 <meta name="description" content="Run from the Rolling Calf on a moonlit Jamaican road. Jump mango crates, slide past bamboo and collect sparks.">
 <meta property="og:title" content="Rolling Calf · Midnight Run | Island Arcade">
@@ -9,10 +9,10 @@
 <meta property="og:image" content="https://learnjamaica.com/assets/night/0-2.jpg">
 </head>
 <body><canvas id="game" aria-label="3D chase along a fictional Jamaican hillside road"></canvas>
-<header><a href="/alive/arcade.html#rolling-calf">‹ Arcade</a><a href="/">Home</a><button id="audio" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button></header>
-<div id="hud" hidden><span id="location">Mango Walk</span><div><b id="meters">0 m</b> <span id="loot">✦ 0</span></div><div id="health"><i></i><i></i><i></i></div><small id="gap">Clear</small></div>
+<header><a href="/alive/arcade.html#rolling-calf">‹ Arcade</a><a href="/">Home</a><button id="audio" aria-pressed="true">Sound on</button><button id="pause" hidden>Pause</button></header>
+<button id="glass" hidden aria-label="Look back briefly. Shortcut B" aria-pressed="false"><b>LOOK BACK ↗</b><span id="distance"></span></button><div id="hud" hidden><span id="location">Mango Walk</span><div><b id="meters">0 m</b> <span id="loot">✦ 0</span></div><div id="health"><i></i><i></i><i></i></div><small id="gap">Clear</small></div>
 <div id="toast" role="status"></div>
-<section id="panel"><small id="kicker">Island Arcade &nbsp; / &nbsp; After dark</small><h1 id="title">Rolling <em>Calf</em></h1><p id="intro">Hear that chain? Run 600 metres to daylight. Grab three gold sparks to mend one hit.</p><p id="hint">Swipe or use arrows · ↑ Jump &nbsp; ↓ Slide</p>
+<section id="panel"><small id="kicker">Island Arcade &nbsp; / &nbsp; Midnight Run</small><h1 id="title">Rolling <em>Calf</em></h1><p id="intro">Run 600 m to daylight. Hear the chain get louder? He’s closing in. Collect three sparks to recover a hit.</p><p id="hint">Swipe or use arrows · ↑ Jump &nbsp; ↓ Slide<br>Tap Look Back or press B for slow motion.</p>
 <button id="start" disabled>Lighting the road…</button><div class="sub"><a href="/folklore.html#calf" id="legend">Read the legend ↗</a><button id="motion">Motion</button></div><div id="finish-note"></div></section>
 <div id="pad" hidden><div><button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button></div><div><button data-key="down" aria-label="Slide">↓<small>Slide</small></button><button data-key="up" aria-label="Jump">↑<small>Jump</small></button></div></div>
 <script type="module" src="/assets/night/run.js"></script></body></html>
