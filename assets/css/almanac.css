@@ -1,0 +1,9 @@
+.rail{flex-wrap:wrap}#cloth{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:10px 0}
+#cloth i{height:12px;background:linear-gradient(to right,var(--tone) var(--fill),#ded4ba var(--fill))}
+#ratio{font-weight:700}#ratio:after{content:"Each square represents 1% of this table. Colour shows the selected row.";display:block;font-size:13px;font-weight:400;margin-top:4px}
+#almanac{margin-bottom:48px;scroll-margin-top:90px}.datecard{display:grid;grid-template-columns:1fr 2fr;align-items:center;background:#153735;color:#fff6dc}
+.datecard>div{display:grid;justify-items:center;background:#ffcb52;align-content:center;align-self:stretch;padding:18px;color:#171917;font:700 1.1rem var(--print-mono)}
+.datecard article{padding:24px}#main .datecard h2{font-size:clamp(37px,5vw,78px)}#main .datecard p,#main #gaps p{margin:14px 0;max-width:54ch;line-height:1.5}
+#datetabs{display:grid;grid-template-columns:repeat(4,1fr)}#datetabs button{background:#fff6dc;min-height:48px;color:#182220;cursor:pointer;font:700 15px var(--print-body);border:1px solid}
+#datetabs button[aria-pressed=true]{background:#ffcb52}#gaps{padding-block:16px}#gaps summary{cursor:pointer;font-weight:bold}
+@media(max-width:650px){.datecard{grid-template-columns:1fr}.datecard>div{display:flex;align-items:center;justify-content:center;gap:18px}.datecard img{width:86px;height:86px}#datetabs{grid-template-columns:1fr 1fr}#cloth i{height:9px}}

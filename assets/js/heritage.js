@@ -46,6 +46,17 @@
    picker.value=parish;
    byId('count').textContent=number(row[1]);
    byId('strip').replaceChildren();
+   const each=share(row)*100;
+   byId('ratio').textContent=row[0]+' · About '+number(Math.round(each))+' in every 10,000 in the table '+(category===6?'had no reported ethnic origin.':'were recorded as “'+name+'”.');
+   const cloth=byId('cloth');
+   cloth.style.setProperty('--tone',colors[category]);
+   cloth.replaceChildren(...Array.from({length:100},(_,i)=>{
+     const cell=document.createElement('i');
+     cell.style.setProperty('--fill',Math.max(0,Math.min(100,each-i*100))+'%');
+     return cell
+   }));
+   if(window.islandMotion?.current()&&!matchMedia('(prefers-reduced-motion:reduce)').matches)cloth.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:400,easing:'ease-out'});
+   cloth.title='100 squares represent the table total. Colour shows the selected share.';
    buttons.forEach((btn,j)=>{
      const i=order[j],part=document.createElement('span');
      part.style.cssText=`width:${share(row,i)}%;background:${colors[i]}`;
@@ -78,6 +89,22 @@
      history.replaceState(history.state,'',url);
    }
  }
+ const dates=[
+ ['07 Sep 1919','Kingston','Miss Lou was born here. Hear Louise Bennett-Coverley turn a pause into part of a story.','archive','Watch Miss Lou','folklore.html#miss-lou','the-hon-louise-bennett-coverley-has-died/'],
+ ['10 May 1845','Old Harbour Bay','The first group of indentured workers from India arrived to work on sugar plantations. What would their journey look like on a map?','boat','Explore our histories','#roots','india-hails-jamaica-for-honouring-diaspora-contribution/'],
+ ['01 Aug 1838','Emancipation','People gathered in churches and town centres to celebrate full freedom after slavery and apprenticeship. Meet the people who fought for it.','ridge','National Heroes','#heroes','information/emancipation-stalwarts/'],
+ ['06 Aug 1962','Independence','Jamaica became independent. Think about the everyday objects a new country needs, right down to a passport.','gold','Explore the island','alive/','information/independence/']
+ ];
+ function date(n){
+   const [label,title,copy,art,link,path,source]=dates[n];
+   byId('stamp-art').src='assets/finds/'+art+'.svg';
+   byId('date-label').textContent=label;byId('date-title').textContent=title;byId('date-copy').textContent=copy;
+   byId('date-jump').textContent=link;byId('date-jump').href=path;
+   byId('date-credit').href='https://jis.gov.jm/'+source;
+   [...byId('datetabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ }
+ dates.forEach(([label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>date(i);byId('datetabs').append(btn)});
+ date(0);
  display(false);
  document.querySelector('.ledger').hidden=false;
 })();

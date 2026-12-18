@@ -19,7 +19,7 @@
 <script defer src="/assets/finds/trail.js" data-page="heritage"></script>
 <link rel="stylesheet" href="assets/roots/heroes.css">
 <script defer src="assets/roots/heroes.js"></script>
-</head>
+<link rel="stylesheet" href="assets/css/almanac.css"></head>
 <body class="print-site">
 <a class="print-skip" href="#main">Skip to content</a>
 <header class="print-masthead">
@@ -30,7 +30,7 @@
  </div>
 </header>
 <main class="print-wrap" id="main">
- <div class="rail"><a href="culture.html">Culture / Heritage</a><a href="roots.html">Our Roots · Map &amp; museum</a><a href="#heroes">National Heroes</a><a href="#roots">Our histories</a></div>
+ <div class="rail"><a href="culture.html">Culture / Heritage</a><a href="roots.html">Our Roots · Map &amp; museum</a><a href="#heroes">National Heroes</a><a href="#almanac">Four dates</a><a href="folklore.html">Duppy stories</a></div>
  <header class="banner">
   <h1>Out of <em>many.</em></h1>
   <p>How did Jamaicans describe their ethnic origin in the <strong>2011 census?</strong> Choose a parish or explore a category across the island.</p>
@@ -40,6 +40,7 @@
   <section aria-label="2011 census breakdown">
    <div class="chooser"><label for="place">Ethnic origin</label><select id="place" aria-label="Select parish"></select></div>
    <div class="total"><b id="count"></b> <span>people in this table<br>STATIN · 2011 census</span></div>
+   <div id="cloth" aria-hidden="true"></div><div id="ratio" aria-live="polite"></div>
    <div id="strip" aria-hidden="true"></div>
    <div class="cols"><span>Choose a row</span><span>People</span><span>Share</span></div>
    <div id="groups"></div>
@@ -59,6 +60,12 @@
     <a class="return" href="#place">Choose another category</a>
   </section>
  </div>
+ <section id="almanac"><div class="rail"><b>Jamaica remembered</b><a href="#gaps">What’s missing?</a></div>
+<div class="datecard"><div><img id="stamp-art" alt="" width="160" height="160"><strong id="date-label"></strong></div><article aria-live="polite"><h2 id="date-title"></h2><p id="date-copy"></p><a id="date-jump"></a> · <a id="date-credit">JIS source ↗</a></article></div><div id="datetabs"></div>
+<details id="gaps"><summary>What the numbers leave out</summary>
+<p><b>Who’s counted?</b> This compares the seven published rows for 2011. “Not reported” records missing information. Neither “Other” nor “Mixed” tells us someone’s family history.</p>
+<p><b>Which stories are missing?</b> Taíno, Maroon, Jewish and Syrian-Lebanese experiences cannot be read from separate rows here. Communities can overlap. The stories below are a starting point. Oral histories, contemporary life and migration between parishes need more coverage.</p>
+<p><b>How current is this?</b> No comparable 2022 parish table has been verified here. <a href="https://statinja.gov.jm/census/popcensus/Popcensus2022Index.aspx">See STATIN’s census releases</a>.</p></details></section>
  <section id="heroes" aria-labelledby="nh-title">
  <header class="nh-head"><div><span>Our roots &amp; heritage</span><h2 id="nh-title">Jamaica’s <em>National Heroes</em></h2></div>
   <a href="#heroes-quiz" class="nh-toggle">Quiz me</a>
