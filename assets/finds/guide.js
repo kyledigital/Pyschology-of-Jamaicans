@@ -126,8 +126,9 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    finish=setTimeout(park,1340);
  }
  function sync(){
+   chat.dataset.look=window.yardView?.current.id||'original';
    paint();
-   if(muted||(!motion()&&!roaming?.inline))roaming?.cancel?.();
+   if(muted||window.yardView?.current.still||(!motion()&&!roaming?.inline))roaming?.cancel?.();
    if(!scene)return;
    const hidden=!!document.getElementById('anancy');
    frame.hidden=hidden;
@@ -260,7 +261,7 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    }
    if(canCollect&&page!=='support'&&page!=='slang'&&(first||list.includes('Hidden story'))){
      choice('Hidden story',()=>{chat.close();collect()});
-     if(first&&home){
+     if(first&&home&&!window.yardView?.current.still){
        const [n,title,name]=dailyPick;
        const teaser=el('button','teaser');teaser.type='button';
        const art=new Image(78,70);art.src='/alive/assets/stops/'+n+'.webp';art.alt='';
@@ -292,8 +293,14 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    const here=prompt?.[0]&&scrollY>80;
    const picks=info?info.choices.map(c=>c[0]):[];
    const list=here?[...prompt.slice(3),...picks,...options]:[...picks,...options];
-   addMessage(here?prompt[1]:(info&&scrollY>80?info.msg:msg));
-   suggest([...new Set(list)].slice(0,6),true);scroll.scrollTop=0;
+   const style=window.yardView?.current;
+   const specific=here?prompt[1]:(info&&scrollY>80?info.msg:msg);
+   const gentle=style&&style.id!=='original'&&page!=='support';
+   const context=local(page)?.msg;
+   addMessage(gentle?style.say+(context&&!style.still?' '+context:''):specific);
+   const topics=[...new Set(list)];
+   const compact=topics.filter(t=>!(t==='Just one game'&&topics.includes('Play a game')));
+   suggest((style?.still?compact:topics).slice(0,style?.still?3:6),true);scroll.scrollTop=0;
  }
  async function send(value,chip=false){
    const text=value.trim().slice(0,220);if(!text||busy)return;
@@ -310,7 +317,16 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
        if(token!==epoch)return;
        answer=storyteller(library,page);
      }
-     result=await answer(text);
+     const style=window.yardView?.current;
+       if(style&&/^(?:display|reading mode|change (?:my )?(?:look|style)|style game|large print|calm mode|dark mode)$/i.test(text)){
+         result={say:'Choose a look, or let six little picks decide. You get the final say.',links:[['Display settings','/#display'],['Play the style game','/#style-game']],ideas:['Show me games']};
+       }else{
+         result=await answer(text);
+         if(style&&style.id!=='original'&&page!=='support'&&result.links?.length&&typeof result.grade!=='boolean'){
+           if(style.id==='print'&&log.querySelectorAll('.mine').length===1)result={...result,say:result.say+' '+style.tip};
+           else if(style.id==='quick'||style.id==='calm')result={...result,ideas:result.ideas?.slice(0,2)||[]};
+         }
+       }
    }catch{
      result={say:'One of my threads came loose. Try the map or look inside the book.',links:[['Jamaica Alive','/alive/'],['Read a sample','/excerpt.html#chapter-24']],ideas:['Quiz me','Tell me a joke']};
    }
@@ -356,7 +372,7 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
  ask.onclick=()=>open(ask);
  const headerAsk=document.getElementById('ask-guide');
  if(headerAsk){headerAsk.hidden=false;headerAsk.onclick=()=>open(headerAsk)}
- const ready=()=>!muted&&!chat.open&&!modal.open;
+ const ready=()=>!muted&&!chat.open&&!modal.open&&!window.yardView?.current.still;
  roaming=visits({page,mount,markup,weave,ready,allowed:()=>ready()&&motion()&&!matchMedia('(prefers-reduced-motion: reduce)').matches,speak:(prompt,prior)=>{open(prior===document.body?ask:prior);if(chat.open)send(prompt,true)}});
  q('.shut').onclick=()=>chat.close();
  q('.clear-chat').onclick=()=>{intro();chat.classList.remove('thinking');q('.shut').focus({preventScroll:true})};
@@ -397,6 +413,10 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    if(location.hash===hash)open(document.getElementById('friend')||undefined);
    else if(chat.open)chat.close();
  }
+ window.addEventListener('lj-display',()=>{
+   sync();
+   if(!chat.open){epoch++;log.replaceChildren();busy=false}
+ });
  window.addEventListener('hashchange',follow);
  if(container.hidden)container.getRootNode().querySelector('link').addEventListener('load',follow,{once:true});
  else follow();

@@ -94,6 +94,12 @@
   if(link.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const item=link===launch?current:link.closest('.cart');
+  if(item?.id==='island-style'&&window.yardView?.play){
+   e.preventDefault();
+   if(dialog.open)dialog.close();
+   window.yardView.play(item.querySelector('a.play'));
+   return;
+  }
   if(item)remember(item)
  });
  function restore(fromHistory){

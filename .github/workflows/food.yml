@@ -1,0 +1,59 @@
+name: Food prices and BOJ rates
+on:
+  schedule:
+    - cron: '43 12 * * *'  # 07:43 in Jamaica
+    - cron: '43 22 * * *'  # evening BOJ update and retry failed checks
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/food.py'
+      - '.github/scripts/test_food.py'
+      - '.github/workflows/food.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-food-rates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install pinned PDF reader for CAC reports
+        run: |
+          python3 -m venv "$RUNNER_TEMP/food-env"
+          . "$RUNNER_TEMP/food-env/bin/activate"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          echo 'PyMuPDF==2.1 --hash=sha256:a9efa2e9e5f469d3b5749199329739cfef1ff1d1846538ced4885c544eecbcd9' | python3 -m pip install --only-binary=:all: --require-hashes --no-deps -r -
+          python3 -c 'import pymupdf'
+      - name: Check stored snapshot and parsers
+        run: |
+          python3 .github/scripts/food.py --check
+          python3 .github/scripts/test_food.py
+      - name: Check official rates, public listings and grocery reports
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then flags+=(--recheck); fi
+          python3 .github/scripts/food.py "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Update only the food snapshot and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/food-daily.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Refresh dated food prices and BOJ rates",branch:"main",sha:$sha,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+      - name: Flag incomplete checks for retry or review
+        run: python3 .github/scripts/food.py --fresh

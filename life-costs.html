@@ -15,8 +15,9 @@
   <script src="assets/js/life-basket.js" defer></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
   <link rel="stylesheet" href="assets/css/shop-counter.css">
-  <link rel="stylesheet" href="assets/css/food-shop.css?market6">
-  <script defer src="assets/js/food-shop.js?market6"></script>
+  <link rel="stylesheet" href="assets/css/food-shop.css?foodwatch1">
+  <script defer src="assets/js/food-watch.js?foodwatch1"></script>
+  <script defer src="assets/js/food-shop.js?foodwatch1"></script>
   <link rel="stylesheet" href="assets/css/fuel.css">
   <script defer src="assets/js/fuel.js"></script>
   <link rel="stylesheet" href="assets/grocers.css">
@@ -33,7 +34,7 @@
 <meta name="twitter:title" content="What Life Costs in Jamaica | Learn Jamaica">
 <meta name="twitter:description" content="Explore the costs that shape everyday life in Jamaica and see the dates and sources behind the figures.">
 <script defer src="/assets/finds/trail.js" data-page="life-costs"></script>
-<link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/fin.css"><script defer src="/fin.js"></script><link href="/edition.css" rel="stylesheet"><script defer src="/edition.js"></script></head>
+<link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/fin.css"><script defer src="/fin.js"></script><link href="/edition.css" rel="stylesheet"><script defer src="/edition.js"></script><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
 <body data-edition="life-costs" class="print-site costs-page">
   <a class="print-skip" href="#main">Skip to content</a>
   <header class="print-masthead"><div class="print-wrap masthead-inner">
@@ -56,7 +57,7 @@
     </nav>
     <section id="prices" class="evidence-view" aria-labelledby="price-title">
       <nav class="costs-links" aria-label="Price tools">
-        <a href="#food-shop">Build a basket · JMD / USD</a>
+        <a href="#food-shop">Food prices &amp; currency</a>
         <a href="#fuel">Gas prices</a>
         <a href="#price-title">Food history</a>
         <a href="market.html">Market estimate</a>
@@ -109,20 +110,65 @@
           <div class="food-heading">
             <div><p class="costs-tag">Jamaica · 14 food aisles + wine &amp; spirits</p>
             <h3 id="food-title">What can <em>J$1,000</em> buy?</h3></div>
-            <p>Pick an aisle and a budget. Compare the cost of a whole pack with the price per kilo or litre.</p>
+            <p>Choose your currency, set a budget and see which packs fit. Check how prices changed at the same shop.</p>
           </div>
           <div class="food-stage" hidden>
             <div class="till">
               <div class="funds">
                 <div class="currencies" role="group" aria-label="Show prices in">
-                  <button data-currency="JMD" aria-pressed="true">JMD</button><button data-currency="USD" aria-pressed="false">USD</button>
+                  <button data-currency="JMD" aria-pressed="true" title="Jamaican dollars" aria-label="JMD · Jamaican dollars">JMD</button>
+                  <button data-currency="USD" aria-pressed="false" title="US dollars" aria-label="USD · US dollars">USD</button>
+                  <button data-currency="CAD" aria-pressed="false" title="Canadian dollars" aria-label="CAD · Canadian dollars">CAD</button>
+                  <button data-currency="GBP" aria-pressed="false" title="British pounds" aria-label="GBP · British pounds">GBP</button>
+                  <button data-currency="EUR" aria-pressed="false" title="Euros" aria-label="EUR · Euros">EUR</button>
                 </div>
-                <label class="cash">Budget <span id="currency">J$</span><input id="wallet" required type="number" min="0" max="10000000" step=".01" inputmode="decimal" value="1000"></label>
+                <label class="cash">Budget <span id="currency">J$</span><input id="wallet" required type="number" min="0" max="2000000000" step=".01" inputmode="decimal" value="1000"></label>
                 <button id="hundred">Try US$100</button>
               </div>
               <div class="till-meter"><span id="bill-meter"></span><a href="#food-lines" id="till-view">View receipt</a><div aria-hidden="true"><i></i></div></div>
             </div>
+            <div class="fx-slip">
+              <strong id="converted-budget"></strong>
+              <span id="rate-mini"></span>
+              <details id="rate-info">
+                <summary>BOJ rates</summary>
+                <div class="fx-full"><b id="rate-heading"></b><div id="all-rates"></div>
+                  <p id="rate-health"></p><p>We use the Bank of Jamaica’s weighted average buying rate to estimate how many Jamaican dollars you’d get. The reverse calculation shows what the same budget costs in your currency. A bank, cambio or card provider can quote a different rate or charge fees.</p>
+                  <a href="https://egate.boj.org.jm/egate/" target="_blank" rel="noopener noreferrer">Check Bank of Jamaica rates</a>
+                </div>
+              </details>
+            </div>
             <div class="food-wallet"><span></span><strong></strong><a href="#food-lines">Receipt</a></div>
+            <div class="food-mode" id="food-mode" role="group" aria-label="Food price tools">
+              <button id="shelf-tab" aria-controls="food-aisles" aria-pressed="true">Build a basket</button>
+              <button id="changes-tab" aria-controls="price-changes" aria-pressed="false"><svg width="23" height="19" viewBox="0 0 23 19" aria-hidden="true"><path fill="#db5e3a" d="M1 4h5v14H1z"/><path fill="#cc9000" d="M9 10h5v8H9z"/><path fill="#148477" d="M17 1h5v17h-5z"/></svg> Price changes</button>
+            </div>
+            <section id="price-changes" aria-label="Shop price history" hidden>
+              <div class="watch-source" role="group" aria-label="Price source">
+                <button id="report-view" aria-pressed="true">Supermarket surveys</button>
+                <button id="retail-view" aria-pressed="false">Online checks</button>
+              </div>
+              <div id="watch-unavailable" hidden>Price history didn’t load. The original basket still works. <a href="https://www.cac.gov.jm/portal/index.php/special-features/publications/category/21-consumer-alert">Check the CAC surveys</a>.</div>
+              <div id="watch-ready" hidden>
+                <div class="watch-head">
+                  <div id="watch-art" aria-hidden="true"></div>
+                  <div class="watch-headline"><small id="watch-date"></small><h4 id="watch-title"></h4><p id="watch-sub"></p></div>
+                  <div class="watch-bar"><div id="mix-track" aria-hidden="true"></div><div id="mix-numbers" role="group" aria-label="Filter by direction"></div></div>
+                </div>
+                <div class="watch-filters">
+                  <label>Product &amp; size<select id="watch-item"></select></label>
+                  <label id="watch-shop-label">Supermarket &amp; branch<select id="watch-shop"></select></label>
+                  <label id="watch-round-label">Survey dates<select id="watch-round"></select></label>
+                  <button id="compare-oats" hidden>Compare 400 g oats</button><button id="watch-clear">Clear filters</button>
+                </div>
+                <div id="same-pack" hidden></div>
+                <div class="watch-caption"><b id="watch-count" role="status"></b><span id="watch-note"></span></div>
+                <div id="watch-rows"></div>
+                <button id="more-changes">Show more</button>
+                <details class="watch-explain"><summary>Sources and dates</summary><div id="watch-sources"></div></details>
+              </div>
+              <button id="return-shelf">Back to my basket</button>
+            </section>
             <div id="food-aisles" role="group" aria-label="Pick an aisle"></div>
             <div class="shop-tools">
               <div class="food-filters">
@@ -136,7 +182,7 @@
                 <label>Brand<select id="food-brand"></select></label>
                 <label>Pack size<select id="food-size"></select></label>
                 <label>Sort by<select id="food-sort"><option value="shelf">Shelf order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">Name A–Z</option></select></label>
-                <label>Show<select id="scope-food"><option value="all">All groceries</option><option value="regular">Exclude member packs</option><option value="survey">This survey shop</option><option value="online">Loshusan online</option><option value="club">PriceSmart packs</option><option value="basket">My basket</option><option value="manual">Needs a quote</option></select></label>
+                <label>Show<select id="scope-food"><option value="all">All groceries</option><option value="regular">Exclude member packs</option><option value="survey">This survey shop</option><option value="checked">Online checks</option><option value="online">Loshusan online</option><option value="club">PriceSmart packs</option><option value="basket">My basket</option><option value="manual">Needs a quote</option></select></label>
                 <label>Survey shop<select id="branch"></select></label>
                 <label><span id="ceiling-label">Max per pack (J$)</span><input type="number" min="0" step=".01" inputmode="decimal" id="ceiling" placeholder="No limit"></label>
                 <button id="apply-food">View results</button>
@@ -174,7 +220,7 @@
               </div>
               <aside class="bottle-board" hidden aria-label="Bottle prices"></aside>
             </div>
-            <p class="shop-note"><span id="fx-note">US$1 ≈ J$157.7079 · <a href="https://egate.boj.org.jm/egate/">BOJ buying rate</a>, 17 Dec 2026. Indicative only, no transfer fees included.</span> <a href="#shop-evidence">Prices and dates</a></p>
+            <p class="shop-note"><span id="fx-note"></span> <a href="#shop-evidence">Prices and dates</a></p>
             <dialog id="pack-detail" aria-labelledby="pack-title">
               <div class="detail-bar"><span>Price guide</span><button id="close-pack" autofocus>Close</button></div>
               <div id="pack-body"></div>
@@ -182,7 +228,7 @@
             <p class="costs-sr-only" role="status" aria-atomic="true" id="food-status"></p>
             <div id="food-ranking" class="food-ranking">
               <div class="food-rank-top">
-                <h4>Who charged less?</h4>
+                <h4>Who charged less?</h4><span class="costs-tag">CAC · 3–4 August 2026</span>
                 <div>
                   <label>Area <select id="food-area"><option value="">All areas</option><option>Corporate Area</option><option>St. Mary</option><option>Clarendon</option></select></label>
                   <label>Sort by <select id="food-order"><option value="low">Lowest bill first</option><option value="high">Highest bill first</option><option value="name">Shop name</option></select></label>
@@ -199,9 +245,10 @@
           </div>
           <noscript><p>The three groceries cost J$977.97 at Master Mac in Stony Hill and J$1,002.82 at Hi-Lo in Cross Roads.</p></noscript>
           <details id="shop-evidence"><summary>Where the prices came from</summary>
+            <p><b>Price changes.</b> The basket starts with a fixed August example. Price changes tracks later surveys separately. Online checks sample B&amp;D Grocery, So-Mo Company and Jamaica Online Shop. Each price covers one pack, excluding delivery and order discounts. Check dates can differ from posting dates. A check doesn’t guarantee stock or a rate at checkout.</p>
             <p><b>Survey shops.</b> The Consumer Affairs Commission recorded these prices on 3–4 August 2026. The 18-shop comparison only covers identical surveyed products in your basket. Specials include Grace butter beans at Lee’s and Betty condensed milk at Shoppers Fair May Pen. No separate publication date was verified.</p>
             <p><b>Other shelves.</b> Loshusan’s online prices and <a href="https://www.pricesmart.com/en-jm/membership/info">PriceSmart membership</a> packs at South Camp were checked on 18 December 2026. The posting dates are unknown. Online prices can differ in store. Tap a product for its source. Full packs count towards the bill. Loose produce and meats use the stated weight as an estimate.</p>
-            <p><b>What the totals mean.</b> Personal quotes, membership packs and online items stay outside the survey ranking. We don’t add membership, transport or transfer costs. Prices and stock can change. A missing price doesn’t tell us whether a shop has stock. AI illustrations show product types. Labels and packaging are approximate. The separate wine and spirits guide is for price reference only.</p>
+            <p><b>What the totals mean.</b> New price checks, personal quotes, membership packs and online items stay outside the survey ranking. We don’t add membership, transport or transfer costs. Prices and stock can change. A missing price doesn’t tell us whether a shop has stock. AI illustrations show product types. Labels and packaging are approximate. The separate wine and spirits guide is for price reference only.</p>
             <p>Water bottles of 500 and 600 mL are separate products. The patty above has a different seller and date, so it stays off this bill. Prices in US dollars are estimates converted from the J$ total before rounding. Quotes stay in this tab until reload.</p>
             <p><a href="https://www.cac.gov.jm/portal/index.php/special-features/publications/category/21-consumer-alert?download=616%3Aconsumer-alert-survey-of-grocery-item-august-3-4-2026#page=1">See all three areas in the CAC grocery survey (PDF)</a></p>
           </details>

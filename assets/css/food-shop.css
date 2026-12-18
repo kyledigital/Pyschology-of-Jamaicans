@@ -355,3 +355,117 @@
  .counter-line #pack-range{font-size:.78rem}
  .food-shop .price-strip b{max-width:6rem!important}
 }
+/* Money at the till, then shelf or history */
+#food-shop .currencies{display:grid;grid-template-columns:repeat(5,1fr)}
+#food-shop .currencies button{padding-inline:.6rem;font-size:.86rem}
+.fx-slip{display:flex;align-items:center;gap:.45rem 1.5rem;flex-wrap:wrap;background:#e0f2e5;color:#113d38;border:1px solid var(--food-blue);padding:.55rem 1.1rem}
+.fx-slip strong{font-size:1.18rem}
+#rate-mini,.fx-full,#price-changes{font-size:.93rem}
+#rate-info{margin-left:auto}
+#rate-info[open]{width:100%}
+#food-shop :is(#rate-info,.watch-explain) summary{line-height:2.65;font-weight:800;text-decoration:underline;cursor:pointer}
+#all-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.7rem 0}
+#all-rates button{display:grid;text-align:left;padding:.55rem;background:#fff9e9;border:1px solid var(--food-blue)}
+#all-rates button:is(:hover,:focus-visible){background:var(--food-sun)}
+#all-rates b{font-size:1.2rem}
+.fx-full p,.watch-explain p,.check-content p{margin:.45rem 0;max-width:83ch;line-height:1.5}
+#food-mode,.watch-source{display:flex;gap:.5rem;scroll-margin-top:5.6rem}
+#food-mode{margin-top:1rem;border-bottom:3px solid var(--food-blue)}
+#food-mode button,.watch-source button,#watch-clear,#more-changes,#return-shelf,.check-content button{padding:.45rem 1rem;font-weight:800}
+#food-mode button{display:flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--food-blue);border-bottom:0;background:var(--food-stock);color:var(--food-blue)}
+#food-mode [aria-pressed=true],.watch-source [aria-pressed=true]{background:var(--food-blue);color:white}
+#food-mode [aria-pressed=true] svg{background:#fff9e9;padding:2px}
+#price-changes{padding:1.25rem 0}
+.watch-source{margin-bottom:1rem;gap:0}
+.watch-source button{border:1px solid var(--food-blue)}
+.watch-head{display:grid;grid-template-columns:clamp(100px,12vw,180px) 1fr minmax(310px,38%);gap:1.3rem;align-items:center;padding:1.25rem;border:1.5px solid var(--food-blue);background:var(--food-stock)}
+#watch-art{background:radial-gradient(circle,var(--food-sun) 63%,transparent 64%);aspect-ratio:1;display:grid;place-items:center}
+#watch-art img,.check-card img{object-fit:contain;width:100%;height:auto;max-height:100%}
+#watch-date{font:700 .87rem var(--print-mono,monospace);color:var(--food-blue)}
+#watch-title{font:900 clamp(2rem,3vw,3.1rem)/1 var(--print-display);margin:.35rem 0;text-transform:uppercase}
+#watch-sub{line-height:1.4}
+#mix-track,#mix-numbers{display:flex;gap:0}
+#mix-track{height:19px;margin-bottom:.75rem}
+#mix-numbers{gap:.32rem}
+#price-changes .down{--trend:#126653;--chip:#c5edde}
+#price-changes .same{--trend:#79541a;--chip:#ffebb2}
+#price-changes .up{--trend:#a6371c;--chip:#ffded3}
+#price-changes .first{--trend:#535966;--chip:#e3e6eb}
+#mix-track i{background:var(--trend)}
+#mix-numbers button{flex:1;display:grid;align-content:center;background:var(--chip);color:var(--trend);padding:.42rem .18rem;font-weight:800;border:2px solid transparent}
+#mix-numbers button[aria-pressed=true]{border-color:var(--edge);box-shadow:0 3px var(--edge)}
+#mix-numbers strong{font:900 2.1rem/1 var(--print-display)}
+.watch-filters{display:grid;grid-template-columns:1fr 1.2fr 1fr auto;gap:.65rem;align-items:end;margin:1rem 0}
+.watch-filters label{font-weight:700;min-width:0}
+#food-shop .watch-filters select{display:block;margin-top:.35rem;text-overflow:ellipsis;font-size:.95rem}
+#watch-clear,#return-shelf{text-decoration:underline;color:var(--food-blue)}
+.watch-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin-bottom:.6rem}
+#watch-count{font-size:1.05rem}
+#watch-note{font-size:.85rem}
+#watch-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}
+.check-card{background:var(--food-stock);border:1px solid var(--edge);border-left:5px solid var(--trend);min-width:0}
+.check-card summary{display:grid;grid-template-columns:18% 1fr auto;gap:.5rem .7rem;align-items:center;list-style:none;cursor:pointer;padding:.85rem}
+.check-card summary::-webkit-details-marker{display:none}
+.check-card summary:hover .check-history{color:var(--brick)}
+.check-product,.check-cost{display:grid;gap:.15rem;overflow-wrap:anywhere}
+.check-cost{text-align:right;justify-items:end}
+.check-product b{font-size:1.05rem}
+.check-cost b{font:900 1.58rem/1 var(--print-display)}
+.check-cost strong{background:var(--chip);color:var(--trend);font-size:.83rem;padding:.25rem}
+.check-card small,.check-before{font-size:.85rem}
+.check-before{grid-column:1/3}
+.check-history{font-weight:800;text-decoration:underline;text-align:right;font-size:.87rem}
+.check-history:after{content:" +"}
+[open]>summary .check-history:after{content:" −"}
+.check-content{margin:0 .85rem;padding:.7rem 0;border-top:1px dashed var(--edge)}
+.history-line{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem;align-items:center;padding:.5rem 0;font-size:.85rem}
+.history-line div{background:#e5e1cd;height:.85rem}
+.history-line i{background:var(--food-blue);display:block;height:100%}
+#more-changes,.check-content button{background:var(--food-sun);border:1px solid var(--edge);margin:.5rem 0}
+#more-changes{display:block;margin:1rem auto}
+#watch-sources a{display:inline-flex;min-height:44px;align-items:center;margin-right:1rem}
+.watch-explain{margin:.6rem 0;border-block:1px solid var(--print-rule)}
+@media(max-width:1000px){
+ .watch-head{grid-template-columns:17% 1fr}.watch-bar{grid-column:1/-1}
+ .watch-filters{grid-template-columns:1fr 1fr}#watch-rows{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:790px){
+ #food-shop .funds{display:grid;grid-template-columns:1fr auto;gap:.4rem}
+ #food-shop .currencies{grid-column:1/-1}
+ .fx-slip{padding:.5rem .75rem;gap:0 .5rem}
+ .fx-slip strong{font-size:1rem}
+ #rate-mini{order:3;font-size:.82rem;width:100%}
+ #rate-info{font-size:.9rem}
+ #all-rates{grid-template-columns:repeat(2,1fr)}
+ #food-mode,.watch-source{gap:0}
+ #food-mode button,.watch-source button{flex:1;font-size:.94rem;padding:.4rem;gap:.25rem}
+ .watch-head{padding:.72rem;gap:.55rem;grid-template-columns:22% 1fr}
+ #watch-date{font-size:.73rem}
+ #watch-title{font-size:1.75rem}
+ #watch-sub{font-size:.86rem}
+ #watch-note{font-size:.8rem}
+ .check-card summary{gap:.5rem .35rem;grid-template-columns:16% 1fr auto;padding:.65rem .45rem}
+ .check-cost b{font-size:1.35rem}
+ .check-product b{font-size:1rem}
+ .check-product span,.check-card small,.check-cost strong,.check-history,.check-before,.history-line{font-size:.8rem}
+ .watch-filters{grid-template-columns:1.5fr 1fr}
+ .watch-filters :is(label:first-child,#watch-shop-label){grid-column:1/-1}
+}
+@media(max-width:375px){#food-mode svg{display:none}#food-shop .currencies button{padding:0}.check-card summary{grid-template-columns:1fr auto}.check-card img{display:none}.check-before{grid-column:1}.watch-filters{grid-template-columns:1fr}.fx-slip strong{font-size:.88rem}}
+
+#food-shop .check-card summary{font-family:var(--print-body);text-decoration:none;font-weight:500}
+#food-shop .check-card summary:focus-visible,#food-shop .watch-explain summary:focus-visible,#food-shop #rate-info summary:focus-visible{outline:3px solid #066daf;outline-offset:2px}
+#food-shop .check-history{text-decoration:underline}
+#price-changes #mix-track{background:#e3e6eb}
+#mix-track .first{opacity:.25}
+
+#compare-oats{font-weight:750;background:var(--food-sun);border:1px solid var(--edge);padding:.4rem .8rem}
+#same-pack{margin:.6rem 0 1.15rem;border:1px solid var(--food-blue);padding:1rem;background:var(--food-stock)}
+#same-pack .history-line{grid-template-columns:minmax(100px,31%) 1fr auto;line-height:1.32;font-size:.96rem}
+#same-pack p{font-size:.88rem;line-height:1.38;margin-top:.55rem}
+#same-pack .history-line div{background:#cfe2d9}
+#same-pack .history-line i{background:#106d63}
+@media(max-width:650px){#same-pack .history-line{grid-template-columns:1fr auto;gap:.3rem .5rem}#same-pack .history-line div{grid-column:1/-1;grid-row:2;height:9px}}
+#watch-rows{scroll-margin-top:76px}
+
+#same-pack{scroll-margin-top:74px}

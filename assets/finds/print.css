@@ -235,3 +235,16 @@ h2{font:900 clamp(31px,7vw,39px)/.98 var(--display);letter-spacing:-.014em;text-
 .silk.roaming{--size:72px;--x:48px;--thread:56%;--knot:47px}.roaming .friend{pointer-events:auto}.roaming .speech{width:min(68%,246px)}.roaming .banter strong{font-size:16px}.roaming .hush{font-size:24px}.sources a.dial{font-size:18px;background:var(--sun);color:#191612;border:1px solid;justify-content:center;text-decoration:none}.sources a.dial::before{display:none}.talk .words{overflow-wrap:anywhere}.talk .privacy{font-size:11px}.talk .sources a.credit{overflow-wrap:anywhere}
 
 .silk.roaming .cobweb,.roaming.climbing button{pointer-events:none}.silk.roaming.climbing .friend::before{pointer-events:none}
+
+/* Keep the guide readable in the same mode as the page. */
+.talk[data-look=print] :is(.words,.chip,.sources a,input,form button){font-size:18px;line-height:1.45}
+.talk[data-look=print] :is(button,input,.sources a){min-height:48px}
+.talk[data-look=print] .actions-line button{font-size:14px}
+.talk:is([data-look=print],[data-look=calm],[data-look=quick]){--sun:#e6ecd9;background:#fafaf6}
+.talk:is([data-look=print],[data-look=calm],[data-look=quick]) header{background:#f4ecd6}
+.talk[data-look=night]{background:#152d31;color:#fff7de}
+.talk[data-look=night] .words{color:#102e2c}
+.talk[data-look=night] .mine .words{color:white}
+.talk[data-look=night] :is(header,.chip,.teaser){color:#102e2c}
+.talk[data-look=night] .actions-line button{color:#ffe69a}
+.talk[data-look=play] .chip{border-radius:20px}

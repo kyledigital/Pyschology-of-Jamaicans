@@ -1,9 +1,13 @@
 // CAC, Survey of Grocery Items, 3–4 August 2026, in PDF column order.
 // Prices in J$ cents. null = no comparable price for this exact product.
-(() => {
+(async () => {
   const root=document.getElementById('food-shop');
   if(!root)return;
   const one=s=>root.querySelector(s);
+  const watch=window.FoodWatch,data=await watch.ready;
+  const rates=data?.fx||watch.fallback;
+  const symbols={JMD:'J$',USD:'US$',CAD:'CA$',GBP:'£',EUR:'€'};
+  const params=new URLSearchParams(location.search);
   const shops=[
     ['Shoppers Fair','Harbour View'],['Hi-Lo','Cross Roads'],['aFresh MarketPlace','New Kingston'],
     ['Fresh Approach','New Kingston'],['Hi-Lo','Manor Park Plaza'],['Master Mac','Stony Hill'],
@@ -173,19 +177,27 @@
     const terms=simplify([name,label,desc,brand,kind,related[art]===5?'fish seafood':related[art]===8?'seasoning cooking':related[art]===11?'breakfast':'',categories[group],aisleNames[group],type==='club'?'PriceSmart member bulk':web.has(i)?'Loshusan':'',group===10?'alcohol liquor spirits':''].join(' '));
     return {i,name,label,art,group,prices,initial,size,brand,kind,type,url,terms,...measurement(size),fixed:seller?.price};
   });
+  // Dynamic offers never flow into historical survey columns.
+  const sampleCodes=['bread','milk','crackers','mackerel','lider','peak','corned','sardines',null,null,'vienna','butter','kendel','broad',null,'best','cb','betty','wata','dark','worthy','flour'];
+  for(const t of items)t.code=sampleCodes[t.i]||(t.art==='foska'&&['225 g','400 g'].includes(t.size)?'oats'+parseInt(t.size,10):t.art==='ketchup'&&t.size==='385 g'?'ketchup':null);
+  function listing(record){
+    const {name,brand,size,store,group}=record;
+    return {...record,i:items.length,kind:name,prices:Array(18).fill(null),initial:0,...measurement(size),terms:simplify([name,brand,size,store,categories[group],aisleNames[group]].join(' '))};
+  }
+  for(const entry of watch.online(data))items.push(listing(entry));
   const start=items.map(t=>t.initial);
-  let counts=start.slice(),shop=5,pair=[5,1],expanded=false,usd=false,budget=100000,cap=null,aisle=-1,page=0;
-  const quotes=new Map(),rate=157.7079,pageSize=6;
+  let counts=start.slice(),shop=5,pair=[5,1],expanded=false,currency="JMD",budget=100000,cap=null,aisle=-1,page=0;
+  const quotes=new Map(),pageSize=6;
   const outlets=[...root.querySelectorAll('[data-outlet]')];
   const wallet=one('#wallet'), ceiling=one('#ceiling'), branch=one('#branch'), search=one('#find-food'), fit=one('#fit');
   const typeBox=one('#food-type'),brandBox=one('#food-brand'),sizeBox=one('#food-size'),sort=one('#food-sort'),scope=one('#scope-food');
   const refine=one('#refine'),options=one('#food-options'),grid=one('.food-shelf'),paper=one('#food-paper'),board=one('.bottle-board');
   const detail=one('#pack-detail'),body=one('#pack-body');
   const order=one('#food-order'),area=one('#food-area'),more=one('#food-expand');
-  const factor=()=>usd?rate:1, prefix=()=>usd?'US$':'J$';
+  const factor=()=>rates.buy[currency]||1, prefix=()=>symbols[currency];
   const jmd=c=>'J$'+format.format(c/100);
   const money=c=>prefix()+format.format(c/100/factor());
-  const both=c=>usd?money(c)+' · '+jmd(c):jmd(c);
+  const both=c=>currency!=='JMD'?money(c)+' · '+jmd(c):jmd(c);
   const unitPrice=(item,c)=>jmd(c/item.amount)+' / '+item.unit;
   const key=i=>shop+'-'+i;
   const value=t=>t.fixed??t.prices[shop]??quotes.get(key(t.i))??null;
@@ -198,19 +210,35 @@
   const missing=j=>chosen().filter(t=>t.prices[j]===null).map(t=>t.name);
   const bills=()=>shops.map((_,j)=>missing(j).length?null:chosen().reduce((sum,t)=>sum+counts[t.i]*t.prices[j],0));
   const adjustable=t=>t.fixed==null&&t.prices[shop]===null;
-  const origin=t=>adjustable(t)?value(t)===null?'Needs a quote':'Your quote':t.type==='club'?'PriceSmart · Member':t.type==='survey'?shops[shop][0]:'Loshusan';
+  const origin=t=>t.store?t.store:adjustable(t)?value(t)===null?'Needs a quote':'Your quote':t.type==='club'?'PriceSmart · Member':t.type==='survey'?shops[shop][0]:'Loshusan';
   function setShop(j){
     if(!pair.includes(j))pair[1-pair.indexOf(shop)]=j;
     shop=j;branch.value=j;expanded=false;page=0;refresh();
   }
   function controls(){
-    for(const b of root.querySelectorAll('[data-currency]'))b.setAttribute('aria-pressed',String(b.dataset.currency===(usd?'USD':'JMD')));
+    for(const b of root.querySelectorAll('[data-currency]'))b.setAttribute('aria-pressed',String(b.dataset.currency===currency));
     wallet.value=Number((budget/100/factor()).toFixed(2));
     ceiling.value=cap==null?'':Number((cap/100/factor()).toFixed(2));
     one('#ceiling-label').textContent='Max per pack ('+prefix()+')';
+    one('#currency').textContent=prefix();
+    one('#hundred').textContent='Try '+symbols[currency==='JMD'?'USD':currency]+'100';
   }
-  function changeCurrency(isUSD){
-    usd=isUSD;one('#currency').textContent=prefix();controls();refresh();
+  function changeCurrency(code){
+    currency=code;controls();refresh();guide.paint();
+  }
+  const fxDay=watch.date(rates.date);
+  const oldFX=!data?.fx||!data.checks.fx.ok||!watch.within(rates.date,5)||!watch.within(data.checks.fx.checked,1);
+  one('#rate-heading').textContent='Jamaican dollars per unit · '+fxDay;
+  for(const [code,name] of Object.entries({USD:'US dollar',CAD:'Canadian dollar',GBP:'British pound',EUR:'Euro'})){
+    const option=action('',()=>{changeCurrency(code);one('#rate-info').open=false;wallet.focus()});
+    option.append(make('span',name),make('b','J$'+rates.buy[code].toFixed(4)));one('#all-rates').append(option);
+  }
+  one('#rate-health').textContent=data?.fx?'Last successful check '+watch.date(data.checks.fx.checked)+'.':'Saved rate. No new rate was loaded.';
+  function conversion(){
+    const code=currency==='JMD'?'USD':currency;
+    one('#converted-budget').textContent=currency==='JMD'?jmd(budget)+' ≈ US$'+format.format(budget/100/rates.buy.USD):money(budget)+' ≈ '+jmd(budget);
+    one('#rate-mini').textContent=(oldFX?'Saved rate · ':'')+symbols[code]+'1 ≈ J$'+rates.buy[code].toFixed(4)+' · '+fxDay;
+    one('#fx-note').textContent='BOJ buying rate · '+fxDay+' · Estimates exclude fees.';
   }
   function filterOptions(select,values,all){
     const current=select.value;
@@ -220,6 +248,7 @@
   }
   function baseMatch(t){
     if(aisle===10)return t.type==='bottle';
+    if(t.type==='report'&&!counts[t.i])return false;
     if(t.type==='bottle'||(aisle>=0&&t.group!==aisle&&related[t.art]!==aisle))return false;
     switch(scope.value){
       case 'basket':return counts[t.i]>0;
@@ -228,6 +257,7 @@
       case 'club':return t.type==='club';
       case 'regular':return t.type!=='club';
       case 'online':return t.type==='online';
+      case 'checked':return t.type==='checked';
       default:return true;
     }
   }
@@ -323,7 +353,7 @@
     const photo=packImage(t);
     const cost=make('b',c===null?'No verified price yet':money(c),'pack-cost');
     if(c===null)cost.classList.add('no-price');
-    if(usd&&c!==null)cost.append(make('small',jmd(c)));
+    if(currency!=='JMD'&&c!==null)cost.append(make('small',jmd(c)));
     const size=make('span',t.label,'pack-label');
     const line=make('small',c===null?'Enter the full pack price':unitPrice(t,c),'pack-unit');
     const tag=make('span',c===null?shops[shop][0]+' · quote':origin(t),'pack-tag');
@@ -377,6 +407,7 @@
     one('#find-food').placeholder=aisle===10?'Search rum, wine or a brand':'Search food or brand';
     one('#source-line').textContent=aisle===10?'Adults · Price guide only. Loshusan online, checked 18 Dec 2026. Select a bottle to compare sizes.':[
       shown.some(t=>t.type==='survey')?stores[shop]+' · CAC, 3–4 Aug 2026':'',
+      ...new Set(shown.filter(t=>t.store).map(t=>(t.type==='checked'?t.store+' · ':'CAC · ')+t.day)),
       shown.some(t=>t.type==='online')?'Loshusan online · 18 Dec 2026':'',
       shown.some(t=>t.type==='club')?'PriceSmart South Camp · membership, 18 Dec 2026':'',
       shown.some(adjustable)?'Personal quotes stay in this tab':''
@@ -391,7 +422,7 @@
     body.replaceChildren(title,make('p',aisle===10?'Bottle prices at Loshusan. Compare the cost per litre for similar varieties.':'Full prices in this selection, including any personal quotes and member packs shown. Sizes and products vary. Compare the cost per unit for similar products.'));
     const rows=priced.slice().sort((a,b)=>value(a)-value(b)).map(t=>({
       label:t.name+' · '+t.label,price:value(t),
-      unit:unitPrice(t,value(t))+' · '+origin(t)+(adjustable(t)?'':t.type==='survey'?' · 3–4 Aug 2026':' · 18 Dec 2026')
+      unit:unitPrice(t,value(t))+' · '+origin(t)+(adjustable(t)?'':t.store?' · '+t.day:t.type==='survey'?' · 3–4 Aug 2026':' · 18 Dec 2026')
     }));
     compareRows('Lowest to highest',rows);
     detail.showModal();detail.scrollTop=0;
@@ -437,6 +468,11 @@
       body.append(make('p','For '+stores[shop]+' only. This entry stays in your tab, outside the survey comparison.'),form);
       if(value(t)!==null)body.append(action('Remove my quote',()=>{quotes.delete(key(t.i));detail.close();refresh()},'price-more'));
     }
+    if(t.store)body.append(make('p',t.type==='report'?'CAC · '+t.day+' · Surveyed price at this branch.':t.store+' · Checked '+t.day+'. Posting date unknown. Price and stock can change.'));
+    if(guide.pricesFor(t.code,t.type==='checked')){
+      const check=action(t.type==='checked'?'Online price history':'Explore survey prices',()=>{detail.close();guide.open(t.code,t.type==='checked')},'price-more');
+      body.append(check);
+    }
     if(t.type==='survey'){
       const rows=t.prices.map((price,j)=>({price,label:stores[j],selected:j===shop})).filter(r=>r.price!==null).sort((a,b)=>a.price-b.price);
       compareRows('Same pack · '+rows.length+' shops',rows,'CAC · 3–4 Aug 2026. '+both(rows[0].price)+' to '+both(rows[rows.length-1].price)+' in this sample.');
@@ -450,7 +486,7 @@
       }
       body.append(make('p','Loshusan online · Checked 18 Dec 2026. Posting date unknown. Prices may differ in store.'+(t.brand==='Loose'?' Approximate cost for the weight or bunch shown.':'')));
     }
-    if(t.art==='condensed'){
+    if(t.art==='condensed'&&t.brand==='Betty'){
       const single=items.find(u=>u.art==='condensed'&&u.type==='survey'),pack=items.find(u=>u.art==='condensed'&&u.type==='club');
       if(single.prices[shop]!==null)compareRows('Price per 395 g tin',[
         {price:single.prices[shop],label:stores[shop],unit:'Single tin · CAC, 3–4 Aug 2026'},
@@ -459,7 +495,7 @@
     }
     if(t.type==='club')body.append(make('p','PriceSmart South Camp · Membership pack checked 18 Dec 2026. Posting date unknown. Full pack cost excludes membership. Stock can change.'));
     if(t.url){
-      const link=make('a',t.type==='club'?'PriceSmart listing':t.type==='survey'?'CAC survey (PDF)':'Loshusan price source');
+      const link=make('a',t.type==='club'?'PriceSmart listing':t.type==='checked'?t.store+' listing':['survey','report'].includes(t.type)?'CAC survey (PDF)':'Loshusan price source');
       link.href=t.url;link.target='_blank';link.rel='noopener noreferrer';body.append(link);
     }
     detail.showModal();detail.scrollTop=0;
@@ -474,14 +510,14 @@
       const remove=action('−',()=>{const i=[...lines.children].indexOf(line);counts[t.i]--;refresh();(lines.children[i]?.querySelector('button')||one('#food-reset')).focus({preventScroll:true})});
       remove.setAttribute('aria-label','Remove one '+t.name+' '+t.label+' from receipt');
       const amount=make('b',c===null?'':money(n*c));
-      if(usd&&c!==null)amount.append(make('small',jmd(n*c)));
+      if(currency!=='JMD'&&c!==null)amount.append(make('small',jmd(n*c)));
       if(adjustable(t))amount.append(action(c===null?'Enter quote':'Edit',()=>openDetail(t),'quote-link'));
       line.append(remove,label,amount);lines.append(line);
     }
     if(!basket.length)lines.append(make('li','Use + to add a pack.'));
     const hasSurvey=basket.some(t=>t.type==='survey'&&!adjustable(t)),hasOnline=basket.some(t=>t.type==='online'),hasClub=basket.some(t=>t.type==='club');
-    one('#food-store').textContent=[hasSurvey?stores[shop]:'',hasOnline?'Loshusan':'',hasClub?'PriceSmart':''].filter(Boolean).join(' + ')||'My basket';
-    one('.food-day').textContent=[hasSurvey?'CAC · 3–4 Aug 2026':'',hasOnline||hasClub?'Online · 18 Dec 2026':'',basket.some(adjustable)?'Personal entries':''].filter(Boolean).join(' / ');
+    one('#food-store').textContent=[hasSurvey?stores[shop]:'',hasOnline?'Loshusan':'',hasClub?'PriceSmart':'',...new Set(basket.filter(t=>t.store).map(t=>t.store))].filter(Boolean).join(' + ')||'My basket';
+    one('.food-day').textContent=[hasSurvey?'CAC · 3–4 Aug 2026':'',hasOnline||hasClub?'Online · 18 Dec 2026':'',...new Set(basket.filter(t=>t.store).map(t=>(t.type==='report'?'CAC · ':t.store+' · ')+t.day)),basket.some(adjustable)?'Personal entries':''].filter(Boolean).join(' / ');
     const other=pair[1-pair.indexOf(shop)],compare=totals[other];
     const msg=bill===null?'Fill in the missing prices to see your total.':!basket.length?'Choose a product to begin.':totals[shop]===null?'Online packs and personal quotes stay outside the 18-shop survey.':compare===null?'No matching basket at '+stores[other]+'.':compare===bill?'Same total at both shops.':money(Math.abs(compare-bill))+(bill<compare?' less':' more')+' than at '+stores[other]+'.';
     one('.food-diff').textContent=msg;
@@ -508,7 +544,7 @@
     one('#food-total').textContent=invoice;
     one('.food-due strong').textContent=due;
     one('.food-due b').textContent=left===null?'—':both(Math.abs(left));
-    facets();drawShelf(match());receipt(bill,totals);
+    conversion();facets();drawShelf(match());receipt(bill,totals);
     one('#food-status').textContent=note+'Total '+invoice+'. '+due+' '+remain+'.';
     rank(totals);
   }
@@ -562,7 +598,7 @@
     more.textContent=expanded?'Show fewer shops':'See all '+listed.length+' shops';
     more.setAttribute('aria-expanded',String(expanded));
   }
-  for(const b of root.querySelectorAll('[data-currency]'))b.onclick=()=>changeCurrency(b.dataset.currency==='USD');
+  for(const b of root.querySelectorAll('[data-currency]'))b.onclick=()=>changeCurrency(b.dataset.currency);
   wallet.oninput=()=>{
     if(!wallet.validity.valid){wallet.setAttribute('aria-invalid','true');return}
     wallet.removeAttribute('aria-invalid');budget=Math.round(wallet.valueAsNumber*100*factor());page=0;refresh();
@@ -573,7 +609,8 @@
     ceiling.removeAttribute('aria-invalid');cap=ceiling.value===''?null:Math.round(ceiling.valueAsNumber*100*factor());page=0;refresh();
   };
   ceiling.onblur=()=>{if(!ceiling.validity.valid){controls();ceiling.removeAttribute('aria-invalid')}};
-  one('#hundred').onclick=()=>{budget=Math.round(10000*rate);page=0;changeCurrency(true)};
+  function hundred(code){budget=Math.round(10000*rates.buy[code]);page=0;changeCurrency(code)}
+  one('#hundred').onclick=()=>hundred(currency==='JMD'?'USD':currency);
   refine.onclick=()=>showOptions(options.hidden);
   one('#apply-food').onclick=()=>{showOptions(false);refine.focus({preventScroll:true});showShelf()};
   one('#clear-filters').onclick=()=>{resetFilters();refresh();search.focus({preventScroll:true})};
@@ -583,7 +620,7 @@
   for(const input of [search,fit,scope,typeBox,brandBox,sizeBox,sort])input.oninput=()=>{page=0;refresh()};
   for(const id of ['prior','later'])one('#'+id).onclick=()=>{page+=id==='prior'?-1:1;refresh();showShelf();resetFocus()};
   for(const link of root.querySelectorAll('a[href="#food-lines"]'))link.onclick=e=>{
-    e.preventDefault();if(aisle===10)pick(-1);
+    e.preventDefault();guide.show(false);if(aisle===10)pick(-1);
     paper.tabIndex=-1;paper.focus({preventScroll:true});paper.scrollIntoView({block:'start'});
   };
   outlets.forEach((btn,i)=>btn.onclick=()=>setShop(pair[i]));
@@ -598,10 +635,27 @@
   one('#empty-first').onclick=one('#food-clear').onclick=()=>{counts.fill(0);page=0;refresh('Basket cleared. ')};
   one('#food-reset').onclick=()=>{
     counts=start.slice();shop=5;pair=[5,1];expanded=false;area.value='';order.value='low';
-    resetFilters();showOptions(false);budget=100000;usd=false;one('#currency').textContent='J$';controls();pick(-1);
+    resetFilters();showOptions(false);budget=100000;currency='JMD';one('#currency').textContent='J$';controls();pick(-1);
   };
   const deepLinks={wine:10,breakfast:11,snacks:12,frozen:13,sauces:14,produce:3,grains:0,meat:4,tins:1,provisions:2,seafood:5,dairy:6,bakery:7,cooking:8,drinks:9};
-  const route=new URLSearchParams(location.search).get('aisle');
+  const guide=watch.mount(data,{both,money,jmd,artwork,
+    add(r){
+      let t=items.find(t=>t.store===r.shop&&t.code===r.id&&t.day===watch.span(r.current));
+      if(!t){
+        const {group,art,name,brand,size,label}=r;
+        t=listing({group,art,name,brand,size,label,store:r.shop,code:r.id,day:watch.span(r.current),type:'report',fixed:r.current.price,url:r.current.url});
+        items.push(t);start.push(0);counts.push(0);
+      }
+      adjust(t,1);
+    },
+    returnToShelf(){if(aisle===10)pick(-1);one('#shelf-tab').focus({preventScroll:true});one('#food-mode').scrollIntoView({block:'start'})}
+  });
+  const route=params.get('aisle');
   controls();pick(Object.hasOwn(deepLinks,route)?deepLinks[route]:-1);
+  const requested=params.get('currency')?.toUpperCase();
+  if(requested&&Object.hasOwn(rates.buy,requested))hundred(requested);
+  if(params.get('view')==='changes'||location.hash==='#price-changes')guide.show(true);
+  if(params.get('view')==='oats'&&data)guide.open('oats400',true);
   one('.food-stage').hidden=false;
+  if(location.hash==='#price-changes')one('#food-mode').scrollIntoView({block:'start'});
 })();
