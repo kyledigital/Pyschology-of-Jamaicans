@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-17T15:40:17-05:00",
+   "at": "2026-12-17T19:51:18-05:00",
    "sources": [
+    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 9
+   "added": 7
   },
   {
    "at": "2026-12-16T22:02:17-05:00",
@@ -226,6 +227,69 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/jamaica-to-receive-payout-from-un-climate-disaster-fund/",
+   "date": "2026-12-17",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-17T19:29:00-05:00",
+   "headline": "Jamaica to receive payout from UN climate disaster fund"
+  },
+  {
+   "source": "https://nationwideradiojm.com/montague-vaz-say-beneficiary-opted-not-to-accept-modular-home-in-shrewsbury-westmoreland/",
+   "date": "2026-12-17",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-17T19:14:54-05:00",
+   "headline": "Montague & Vaz say beneficiary opted not to accept modular home in Shrewsbury, Westmoreland"
+  },
+  {
+   "source": "https://nationwideradiojm.com/nht-shrewsbury-modular-house-keys-temporarily-taken-from-some-recipients-to-install-amenities/",
+   "date": "2026-12-17",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-17T19:10:07-05:00",
+   "headline": "NHT: Shrewsbury modular house keys temporarily taken from some recipients to install amenities"
+  },
+  {
+   "source": "https://nationwideradiojm.com/phillips-backs-calls-for-redesign-of-mammee-bay-round-a-bout/",
+   "date": "2026-12-17",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-17T19:04:34-05:00",
+   "headline": "Phillips backs calls for redesign of Mammee Bay round-a-bout"
+  },
+  {
+   "source": "https://nationwideradiojm.com/more-rehabilitation-work-coming-for-spanish-town-road/",
+   "date": "2026-12-17",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-17T19:04:12-05:00",
+   "headline": "More rehabilitation work coming for Spanish Town Road"
+  },
+  {
+   "source": "https://nationwideradiojm.com/pakistan-super-league-rubbishes-ipl-claims-its-unsustainable/",
+   "date": "2026-12-17",
+   "topics": [
+    "Public finances"
+   ],
+   "published": "2026-12-17T18:56:26-05:00",
+   "headline": "Pakistan Super League rubbishes IPL claims its unsustainable"
+  },
+  {
+   "source": "https://nationwideradiojm.com/dejanae-oakley-nominated-prestigious-2026-bowerman-award/",
+   "date": "2026-12-17",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-17T18:54:10-05:00",
+   "headline": "Dejanae Oakley nominated prestigious 2026 Bowerman Award"
+  },
   {
    "source": "https://jis.gov.jm/bellevue-hospital-to-benefit-from-proceeds-of-kingston-city-marathon/",
    "date": "2026-12-17",
