@@ -21,6 +21,7 @@
  back.className='an-home';
  back.href=onHub?'/pulse.html':arcade;
  back.innerHTML=logo+(onHub?'<span>Jamaica <i>Pulse</i></span>':'<span>Back to <i>Arcade</i></span>');
+ if(onHub){back.classList.add("ljbrand");back.setAttribute("aria-label","Learn Jamaica · Jamaica Pulse");back.innerHTML="\n<svg aria-hidden=\"true\" viewBox=\"81 222 62 66\" fill=\"currentColor\">\n<circle cx=\"91.65\" cy=\"233.25\" r=\"8.8\"/>\n<path pathLength=\"100\" d=\"M91.65 233.25V257.25C91.65 264.45 95.25 265.85 102.45 261.45L124.65 247.05C130.65 243.05 133.65 244.85 133.65 252.45V266.25C133.65 283.05 112.65 284.85 108.45 275.25\" stroke=\"currentColor\" stroke-width=\"10.6\" stroke-linecap=\"round\" fill=\"none\"/>\n<circle cx=\"133.65\" cy=\"232.5\" r=\"6.85\"/></svg>\n<img src=\"/assets/atlas-type.png\" alt=\"Learn Jamaica\" width=\"400\" height=\"67\">"}
  nav.append(back);
  if(!onHub){
    back.querySelector('span').innerHTML='<i>Arcade</i>';

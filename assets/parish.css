@@ -1,0 +1,9 @@
+
+a.ljbrand.ljbrand{display:inline-flex;flex:none;align-items:center;gap:3%;width:clamp(148px,16vw,220px);color:white;line-height:1}
+a.ljbrand.ljbrand svg{width:13%;height:auto;overflow:visible;flex:none;margin:0;fill:currentColor}
+a.ljbrand.ljbrand img{display:block;width:84%;height:auto;filter:invert(1);mix-blend-mode:screen}
+a.ljbrand.light{color:#123837}a.ljbrand.light img{filter:none;mix-blend-mode:multiply}
+@media(max-width:580px){a.ljbrand.ljbrand{width:clamp(124px,41vw,166px)}}
+#arcade-nav .an-home.ljbrand,header #logo.ljbrand,a.brand.ljbrand{width:clamp(100px,26vw,151px)}
+#arcade-nav .an-home.ljbrand svg,header #logo.ljbrand svg{width:13%;height:auto}
+header nav a.logo.ljbrand{width:clamp(130px,40vw,181px);flex:0 0 auto}
