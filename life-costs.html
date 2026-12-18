@@ -15,8 +15,8 @@
   <script src="assets/js/life-basket.js" defer></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
   <link rel="stylesheet" href="assets/css/shop-counter.css">
-  <link rel="stylesheet" href="assets/css/food-shop.css">
-  <script defer src="assets/js/food-shop.js"></script>
+  <link rel="stylesheet" href="assets/css/food-shop.css?market6">
+  <script defer src="assets/js/food-shop.js?market6"></script>
   <link rel="stylesheet" href="assets/css/fuel.css">
   <script defer src="assets/js/fuel.js"></script>
   <link rel="stylesheet" href="assets/grocers.css">
@@ -56,7 +56,7 @@
     </nav>
     <section id="prices" class="evidence-view" aria-labelledby="price-title">
       <nav class="costs-links" aria-label="Price tools">
-        <a href="#food-shop">Shop with J$1,000</a>
+        <a href="#food-shop">Build a basket · JMD / USD</a>
         <a href="#fuel">Gas prices</a>
         <a href="#price-title">Food history</a>
         <a href="market.html">Market estimate</a>
@@ -107,29 +107,78 @@
         <details><summary>How to read these prices</summary><p>The grocery survey lists the loaf as non-taxable. A Tastee representative confirmed the patty price to Nationwide. The report gives no branch, weight or tax breakdown. These are dated examples. There’s no national shelf price or current quote here.</p></details>
         <section class="food-shop" id="food-shop" aria-labelledby="food-title">
           <div class="food-heading">
-            <div><p class="costs-tag">18 shops · 3–4 August 2026</p>
-            <h3 id="food-title">What could <em>J$1,000</em> buy?</h3></div>
-            <p>Use + and − to change your basket. <a href="#food-ranking">Compare the bill across 18 shops.</a></p>
+            <div><p class="costs-tag">Jamaica · 14 food aisles + wine &amp; spirits</p>
+            <h3 id="food-title">What can <em>J$1,000</em> buy?</h3></div>
+            <p>Pick an aisle and a budget. Compare the cost of a whole pack with the price per kilo or litre.</p>
           </div>
           <div class="food-stage" hidden>
-            <div class="food-switch" role="group" aria-label="Choose the shop for these groceries">
-              <button type="button" data-outlet="0" aria-pressed="true"><span>Master Mac <small>Stony Hill</small></span><b></b></button>
-              <button type="button" data-outlet="1" aria-pressed="false"><span>Hi-Lo <small>Cross Roads</small></span><b></b></button>
-              <div class="food-wallet"><span></span><strong></strong></div>
+            <div class="till">
+              <div class="funds">
+                <div class="currencies" role="group" aria-label="Show prices in">
+                  <button data-currency="JMD" aria-pressed="true">JMD</button><button data-currency="USD" aria-pressed="false">USD</button>
+                </div>
+                <label class="cash">Budget <span id="currency">J$</span><input id="wallet" required type="number" min="0" max="10000000" step=".01" inputmode="decimal" value="1000"></label>
+                <button id="hundred">Try US$100</button>
+              </div>
+              <div class="till-meter"><span id="bill-meter"></span><a href="#food-lines" id="till-view">View receipt</a><div aria-hidden="true"><i></i></div></div>
+            </div>
+            <div class="food-wallet"><span></span><strong></strong><a href="#food-lines">Receipt</a></div>
+            <div id="food-aisles" role="group" aria-label="Pick an aisle"></div>
+            <div class="shop-tools">
+              <div class="food-filters">
+                <label class="lookup"><span class="costs-sr-only">Search by product, brand or size</span><input type="search" id="find-food" placeholder="Search food or brand"></label>
+                <label class="fit"><span class="costs-sr-only">Filter by budget</span>
+                  <select id="fit"><option value="any">All prices</option><option value="budget">Within my budget</option><option value="left">Fits what’s left</option></select></label>
+                <button type="button" id="refine" aria-expanded="false" aria-controls="food-options">Filters</button>
+              </div>
+              <div id="food-options" hidden>
+                <label>Type<select id="food-type"></select></label>
+                <label>Brand<select id="food-brand"></select></label>
+                <label>Pack size<select id="food-size"></select></label>
+                <label>Sort by<select id="food-sort"><option value="shelf">Shelf order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">Name A–Z</option></select></label>
+                <label>Show<select id="scope-food"><option value="all">All groceries</option><option value="regular">Exclude member packs</option><option value="survey">This survey shop</option><option value="online">Loshusan online</option><option value="club">PriceSmart packs</option><option value="basket">My basket</option><option value="manual">Needs a quote</option></select></label>
+                <label>Survey shop<select id="branch"></select></label>
+                <label><span id="ceiling-label">Max per pack (J$)</span><input type="number" min="0" step=".01" inputmode="decimal" id="ceiling" placeholder="No limit"></label>
+                <button id="apply-food">View results</button>
+              </div>
+              <div id="bottle-types" role="group" aria-label="Filter bottles by type" hidden></div>
+              <div class="counter-line">
+                <span id="range-food" role="status"></span>
+                <button id="pack-range" aria-haspopup="dialog"></button>
+                <button id="clear-filters">Clear filters</button>
+                <button id="empty-first">Start empty</button>
+              </div>
+              <p id="source-line"></p>
             </div>
             <div class="food-market">
-              <div class="food-shelf" role="group" aria-label="Choose groceries"></div>
-              <div class="food-receipt">
+              <div class="shelf-wrap">
+                <div id="food-empty" hidden><p></p><button>Show all in this aisle</button></div>
+                <div class="food-shelf" role="group" aria-label="Products"></div>
+                <div class="pages"><button id="prior">Previous</button><span id="page-label"></span><button id="later">Next</button></div>
+              </div>
+              <div class="food-receipt" id="food-paper">
                 <p class="food-bill-label">Your receipt</p>
                 <h4 id="food-store"></h4>
-                <p class="food-day">3–4 Aug 2026 · Sample bill</p>
+                <p class="food-day"></p>
                 <ul id="food-lines" aria-label="Items on the receipt"></ul>
                 <p class="food-row">Total <b id="food-total"></b></p>
                 <p class="food-row food-due"><strong></strong><b></b></p>
                 <p class="food-diff"></p>
                 <div class="food-tools"><button type="button" id="food-clear">Clear basket</button><button type="button" id="food-reset">Start again</button></div>
+                <div class="food-switch" role="group" aria-label="Switch survey shop">
+                  <button type="button" data-outlet="0" aria-pressed="true"><span></span><b></b></button>
+                  <button type="button" data-outlet="1" aria-pressed="false"><span></span><b></b></button>
+                </div>
+                <a href="#food-ranking">Compare 18 survey shops</a>
+                <a class="back-shelf" href="#food-aisles">Back to the shelves</a>
               </div>
+              <aside class="bottle-board" hidden aria-label="Bottle prices"></aside>
             </div>
+            <p class="shop-note"><span id="fx-note">US$1 ≈ J$157.7079 · <a href="https://egate.boj.org.jm/egate/">BOJ buying rate</a>, 17 Dec 2026. Indicative only, no transfer fees included.</span> <a href="#shop-evidence">Prices and dates</a></p>
+            <dialog id="pack-detail" aria-labelledby="pack-title">
+              <div class="detail-bar"><span>Price guide</span><button id="close-pack" autofocus>Close</button></div>
+              <div id="pack-body"></div>
+            </dialog>
             <p class="costs-sr-only" role="status" aria-atomic="true" id="food-status"></p>
             <div id="food-ranking" class="food-ranking">
               <div class="food-rank-top">
@@ -149,10 +198,11 @@
             </div>
           </div>
           <noscript><p>The three groceries cost J$977.97 at Master Mac in Stony Hill and J$1,002.82 at Hi-Lo in Cross Roads.</p></noscript>
-          <details><summary>Where the prices came from</summary>
-            <p>The Consumer Affairs Commission surveyed these 18 shops on 3–4 August 2026. Bills use the same brands, pack sizes and quantities, including tax where it applies. A missing quote tells us nothing about stock. We show a total only when every item you picked has a matching price.</p>
-            <p>The St. Mary and Clarendon columns list Wata in a 600 mL bottle. Our basket uses Catherine’s Peak in a 500 mL bottle, so those shops have no matching water price. The patty above has a different seller and date, so it stays off this bill. Results cover these shops only and exclude travel costs.</p>
-            <p>These drawings show the type of food. Packaging may look different. Prices may have changed since the survey.</p>
+          <details id="shop-evidence"><summary>Where the prices came from</summary>
+            <p><b>Survey shops.</b> The Consumer Affairs Commission recorded these prices on 3–4 August 2026. The 18-shop comparison only covers identical surveyed products in your basket. Specials include Grace butter beans at Lee’s and Betty condensed milk at Shoppers Fair May Pen. No separate publication date was verified.</p>
+            <p><b>Other shelves.</b> Loshusan’s online prices and <a href="https://www.pricesmart.com/en-jm/membership/info">PriceSmart membership</a> packs at South Camp were checked on 18 December 2026. The posting dates are unknown. Online prices can differ in store. Tap a product for its source. Full packs count towards the bill. Loose produce and meats use the stated weight as an estimate.</p>
+            <p><b>What the totals mean.</b> Personal quotes, membership packs and online items stay outside the survey ranking. We don’t add membership, transport or transfer costs. Prices and stock can change. A missing price doesn’t tell us whether a shop has stock. AI illustrations show product types. Labels and packaging are approximate. The separate wine and spirits guide is for price reference only.</p>
+            <p>Water bottles of 500 and 600 mL are separate products. The patty above has a different seller and date, so it stays off this bill. Prices in US dollars are estimates converted from the J$ total before rounding. Quotes stay in this tab until reload.</p>
             <p><a href="https://www.cac.gov.jm/portal/index.php/special-features/publications/category/21-consumer-alert?download=616%3Aconsumer-alert-survey-of-grocery-item-august-3-4-2026#page=1">See all three areas in the CAC grocery survey (PDF)</a></p>
           </details>
           <a class="fuel-jump" href="#fuel">Compare gas prices</a>
