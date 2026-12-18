@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-18T03:33:20-05:00",
+   "at": "2026-12-18T11:51:45-05:00",
    "sources": [
+    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 2
+   "added": 16
   },
   {
    "at": "2026-12-17T19:51:18-05:00",
@@ -253,6 +254,155 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/integrity-corner-initiative-expanded-to-four-primary-schools/",
+   "date": "2026-12-18",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-18T11:02:43-05:00",
+   "headline": "Integrity Corner Initiative Expanded to Four Primary Schools"
+  },
+  {
+   "source": "https://jis.gov.jm/artisan-village-in-falmouth-to-spread-christmas-cheer/",
+   "date": "2026-12-18",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-18T10:18:05-05:00",
+   "headline": "Artisan Village in Falmouth to Spread Christmas Cheer"
+  },
+  {
+   "source": "https://nationwideradiojm.com/cybersecurity-firm-warns-businesses-to-prepare-for-threat-of-quantum-computers/",
+   "date": "2026-12-18",
+   "topics": [
+    "Work & business",
+    "Technology"
+   ],
+   "published": "2026-12-18T10:10:52-05:00",
+   "headline": "Cybersecurity firm warns businesses to prepare for threat of quantum computers"
+  },
+  {
+   "source": "https://nationwideradiojm.com/montague-work-being-done-to-clear-duplicate-welfare-applications/",
+   "date": "2026-12-18",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ],
+   "published": "2026-12-18T10:10:17-05:00",
+   "headline": "Montague: Work being done to clear duplicate welfare applications"
+  },
+  {
+   "source": "https://nationwideradiojm.com/labour-minister-defends-move-to-force-lab-workers-back-to-work/",
+   "date": "2026-12-18",
+   "topics": [
+    "Work & business",
+    "Health care"
+   ],
+   "published": "2026-12-18T10:09:53-05:00",
+   "headline": "Labour minister defends move to force lab workers back to work"
+  },
+  {
+   "source": "https://nationwideradiojm.com/vaz-says-he-wont-back-down-from-stephens-lawsuit/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T10:09:27-05:00",
+   "headline": "Vaz says he won’t back down from Stephens lawsuit"
+  },
+  {
+   "source": "https://nationwideradiojm.com/holness-calls-for-improvement-in-jamaicas-tourism-product/",
+   "date": "2026-12-18",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-18T10:08:57-05:00",
+   "headline": "Holness calls for improvement in Jamaica’s tourism product"
+  },
+  {
+   "source": "https://nationwideradiojm.com/our-begins-consultation-on-nwc-tariff-increase-application/",
+   "date": "2026-12-18",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-18T10:08:48-05:00",
+   "headline": "OUR begins consultation on NWC tariff increase application"
+  },
+  {
+   "source": "https://nationwideradiojm.com/mobay-mayor-urging-vigilance-on-new-bypass/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T10:08:30-05:00",
+   "headline": "MoBay mayor urging vigilance on new bypass"
+  },
+  {
+   "source": "https://nationwideradiojm.com/us-commerce-secretary-resists-calls-to-resign-rejects-blame-over-smuggling-ai-chips-to-china/",
+   "date": "2026-12-18",
+   "topics": [
+    "Technology"
+   ],
+   "published": "2026-12-18T10:07:25-05:00",
+   "headline": "US Commerce Secretary resists calls to resign; rejects blame over smuggling AI chips to China"
+  },
+  {
+   "source": "https://jis.gov.jm/traffic-changes-announced-for-mobay-christmas-2026/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T10:07:25-05:00",
+   "headline": "Traffic Changes Announced for Mobay Christmas 2026"
+  },
+  {
+   "source": "https://jis.gov.jm/seven-fishing-communities-to-benefit-from-40m-boat-and-training-initiative/",
+   "date": "2026-12-18",
+   "topics": [
+    "Food & farming"
+   ],
+   "published": "2026-12-18T09:35:07-05:00",
+   "headline": "Seven Fishing Communities to Benefit from $40M Boat and Training Initiative"
+  },
+  {
+   "source": "https://jis.gov.jm/ita-targets-pedestrian-safety-through-public-education-programme/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads",
+    "Schools & training"
+   ],
+   "published": "2026-12-18T09:25:17-05:00",
+   "headline": "ITA Targets Pedestrian Safety Through Public-Education Programme"
+  },
+  {
+   "source": "https://jis.gov.jm/motorists-urged-to-allocate-more-travel-time-along-freeport-corridor/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T09:20:23-05:00",
+   "headline": "Motorists Urged to Allocate More Travel Time Along Freeport Corridor"
+  },
+  {
+   "source": "https://jis.gov.jm/jamaicans-urged-to-pay-special-attention-to-the-elderly-during-christmas-season/",
+   "date": "2026-12-18",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-18T09:11:40-05:00",
+   "headline": "Jamaicans Urged to Pay Special Attention to the Elderly During Christmas Season"
+  },
+  {
+   "source": "https://jis.gov.jm/minister-says-refurbishing-of-hotels-has-reached-new-heights/",
+   "date": "2026-12-18",
+   "topics": [
+    "Work & business",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-18T09:00:45-05:00",
+   "headline": "Minister Says Refurbishing of Hotels Has Reached New Heights"
+  },
   {
    "source": "https://nationwideradiojm.com/jamaica-to-receive-payout-from-un-climate-disaster-fund/",
    "date": "2026-12-17",
