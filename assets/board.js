@@ -35,7 +35,9 @@
   const apply=link(j.url,j.feed?'View & apply':'How to apply · PDF','ink');
   apply.setAttribute('aria-label',apply.textContent+' · '+j.title);
   const share=link('#'+j.id,'Link to role','perma');share.setAttribute('aria-label','Link to role · '+j.title);
-  actions.append(apply,share);
+  const draft=link('/workshop.html#cv/'+encodeURIComponent(j.id),'Make a CV','lj-role');
+  draft.setAttribute('aria-label','Make a CV for '+j.title);
+  actions.append(apply,draft,share);
   article.append(main,meta,actions);return article
  }
  function markShared(){

@@ -9,6 +9,13 @@
  ['Explore','Find jobs','find-opportunities.html','populated','jobs openings employers work'],
  ['Explore','Rivers and falls','alive/#field-notes','wetland','rivers waterfall reggae falls'],
 
+  ["Daily","Free workshop","workshop.html","assets/images/cast/tash.webp","tools offline kit job work guide each one teach one workshop"],
+  ["Daily","Make my CV","workshop.html#cv","assets/images/cast/tash.webp","cv resume builder writing help first job work experience school leaver volunteer application"],
+  ["Daily","Price my work","workshop.html#quote","assets/images/cast/roy.webp","quote business freelance price pricing charge service work side hustle sell lunch cost profit estimate customer"],
+  ["Daily","Friday good?","workshop.html#friday","assets/images/cast/roy.webp","chapter 24 trust contracts receipts estimate customer price client seller confirm message written agreement story"],
+  ["Daily","Compare jobs","workshop.html#jobs","assets/images/cast/fitz.webp","jobs offers take home pay wages costs salary travel commute bus taxi childcare"],
+  ["Daily","Library by parish","workshop.html#library","assets/images/skill-desk.svg","public library internet computer access free print libraries help job readiness computer skills classes cv training jls"],
+  ["Daily","Teach a friend","workshop.html#teach","assets/images/cast/roy.webp","offline kit printable worksheets group activity teacher lesson youth club each one teach one"],
   ['Explore','Jamaica Alive','alive/','wetland','parishes places map town hospitals post office wildlife beach access villages forest land'],
   ['Explore','Worth a stop','alive/?collection=stops','alive/assets/stops/0.webp','famous landmarks monuments independence park emancipation park redemption song usain bolt history statues heritage'],
   ['Explore','Beach guide','alive/?pins=beaches','alive/assets/stops/15.webp','beaches seashore seven mile negril treasure beach swimming access coast'],

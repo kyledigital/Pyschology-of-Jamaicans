@@ -1,0 +1,44 @@
+.print-site a.lj-friday{display:inline-flex;align-items:center;min-height:46px;color:inherit;font:710 16px var(--print-body);text-decoration:underline;text-underline-offset:4px;line-height:1.3;margin-top:8px}
+.print-site a.lj-friday:focus-visible{outline:3px solid currentColor}
+/* Small additions at the point where each tool is helpful. */
+.print-site .lj-gift{display:grid;grid-template-columns:1.34fr .86fr 1fr 1fr;align-items:stretch;gap:0;margin:24px 0;padding:0;isolation:isolate;background:var(--print-grain) 0 0/4px 4px,#113b34;color:#fffae8;border:1px solid #1d2822;font:700 16px/1.18 var(--print-body);text-transform:none}
+.print-site .lj-gift a{display:flex;align-items:center;justify-content:center;gap:14px;min-height:60px;margin:0;padding:19px 10px;background:none;color:inherit;font:735 clamp(16px,1.38vw,21px)/1.2 var(--print-body);text-transform:none;text-decoration:none;letter-spacing:-.023em;min-width:0}
+.print-site .lj-gift .lj-intro{flex-direction:column;align-items:flex-start;padding-left:clamp(17px,2.5vw,40px);gap:3px}
+.print-site .lj-intro span{font:650 11px/1.2 var(--print-mono);letter-spacing:.08em;color:#ffda69;text-transform:uppercase}
+.print-site .lj-intro b{font-size:clamp(24px,2.25vw,33px);letter-spacing:-.045em;line-height:1.1;font-weight:800}
+.print-site .lj-intro em{font:italic 400 1.26em/.97 var(--print-serif);letter-spacing:-.028em;color:#ffe496}
+.print-site .lj-gift .lj-skill{border-left:1px solid #ffffff3b}
+.print-site .lj-gift img{display:block;object-fit:cover;width:clamp(38px,4.85vw,60px);height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #fffcef}
+.print-site .lj-gift a:is(:hover,:focus-visible){outline:3px solid #ffda67;outline-offset:-4px;background:#1b5247}
+.print-site .lj-tools{display:flex;gap:2px 20px;align-items:center;flex-wrap:wrap;padding:5px 17px;margin:18px 0 23px;border-block:1px solid #85a396;color:#123934;background:#daebd9;font:600 15px/1.3 var(--print-body)}
+.print-site .lj-tools b{font-size:17px;letter-spacing:-.02em}
+.print-site .lj-tools a,.print-site .opening a.lj-role{display:inline-flex;align-items:center;min-height:44px;color:#0b5347;text-decoration:underline;text-underline-offset:4px;font-weight:750}
+.print-site .life .opening>div:last-child{flex-wrap:wrap;gap:5px 14px}
+.print-site .opening a.lj-role{justify-content:center;font:720 15px var(--print-body)}
+@media(max-width:960px){
+ .print-site .lj-gift a{gap:9px}
+ .print-site .lj-intro b{font-size:22px}
+ .print-site .lj-gift{grid-template-columns:1.15fr .95fr 1fr 1fr}
+}
+@media(max-width:810px){
+ .print-site .lj-gift{grid-template-columns:repeat(3,1fr);margin:17px 0}
+ .print-site .lj-gift .lj-intro{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;padding:9px 15px;border-bottom:1px solid #ffffff45;min-height:49px}
+ .print-site .lj-gift .lj-skill{padding:11px 6px}
+ .print-site .lj-gift .lj-skill:nth-child(2){border-left:none}
+}
+@media(max-width:580px){
+ .print-site .lj-gift a.lj-skill{flex-direction:column;font-size:14px;gap:6px;text-align:center;justify-content:start}
+ .print-site .lj-gift img{width:45px}
+ .print-site .lj-gift .lj-intro{padding-inline:12px}
+ .print-site .lj-intro span{font-size:10px}
+ .print-site .lj-intro b{font-size:21px}
+ .print-site .lj-tools{padding:10px 12px 4px;gap:0 16px}
+ .print-site .lj-tools b{width:100%;font-size:16px}
+ .print-site .lj-tools a{font-size:14px}
+}
+@media(max-width:390px){
+ .print-site .lj-gift a.lj-skill{font-size:13px;padding:10px 2px;line-height:1.2}
+ .print-site .lj-intro span{font-size:9px}
+ .print-site .lj-intro b{font-size:18px}
+ .print-site .lj-gift .lj-intro{padding-inline:9px}
+}
