@@ -41,7 +41,7 @@ function draw(number,animate=true){
  $('back').disabled=!page;$('forward').hidden=page===1;
  $('forward').textContent=page===2?'Next story →':'Turn the page →';
  $('kind').textContent=(current<3?'Original fiction · Folklore':'Retold from Jamaica Anansi Stories, 1924')+' · AI illustration';
- $('source').hidden=page!==2;$('source').href=url;$('source').textContent=label+' ↗';
+ $('source').hidden=page!==2;$('source').href=url;$('source').textContent=label;
  $('play-story').hidden=page!==2||current>1;
  $('play-story').href=current?'/alive/river-mumma.html':'/alive/rolling-calf.html';
  $('play-story').textContent=current?'Play Golden Comb →':'Play Rolling Calf →';

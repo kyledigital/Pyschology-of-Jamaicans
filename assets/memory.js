@@ -23,7 +23,7 @@ function refresh(){
  const day=new Date(now.getTime()-18000000).toISOString().slice(5,10).replace('-','');
  i=dates.findIndex(v=>v[0].slice(0,6)===key.slice(0,6));
  if(i<0)i=Math.floor((now.getTime()-18000000)/86400000)%dates.length;
- el('editions').replaceChildren(...[2004,2008].map(y=>{const a=document.createElement('a');a.href='https://old.jamaica-gleaner.com/gleaner/'+y+day+'/';a.textContent=y+' ↗';return a}));
+ el('editions').replaceChildren(...[2004,2008].map(y=>{const a=document.createElement('a');a.href='https://old.jamaica-gleaner.com/gleaner/'+y+day+'/';a.textContent=String(y);return a}));
  show()
 }
 el('another').onclick=()=>{i=(i+1)%dates.length;show()};

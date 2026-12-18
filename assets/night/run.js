@@ -54,7 +54,7 @@ let lunge=0,glance=0,cooldown=0;
 function look(yes){
  glance=yes?1.12:0;
  $('glass').setAttribute('aria-pressed',String(yes));
- $('glass').querySelector('b').textContent=yes?'THE ROLLING CALF':'LOOK BACK ↗'
+ $('glass').querySelector('b').textContent=yes?'THE ROLLING CALF':'LOOK BACK'
 }
 $('glass').onclick=()=>{
  if(state!=='play'||cooldown>0&&!glance)return;
