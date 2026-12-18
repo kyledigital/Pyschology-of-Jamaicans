@@ -116,8 +116,31 @@
  totals.splice(0,totals.length,...count(''));
  window.PARISH_BOOK.edition=checked;
  window.PARISH_BOOK.slices={
+ nature:['Nature stops','Protected places, gardens, parks, rivers and falls. Counts show records by parish, not tree cover or sightings.','forest'],
    stops:['Worth a stop','Our editorial route through all 14 parishes. Check access before a visit.','town-library'],
    beaches:['Beach guide','NEPA’s archived beach list and five more records. Names can overlap. A listing alone does not guarantee entry.','beach']
  };
- window.PARISH_BOOK.matches=(d,key)=>key==='all'||(key==='stops'?!!d.pick:key==='beaches'?d.s.includes('shore')||['bob-marley','laughing-waters','lime-cay','mahogany-beach','silver-sands'].includes(d.id):d.c.includes(key));
+ window.PARISH_BOOK.matches=(d,key)=>key==='nature'?d.c.some(c=>['protected','river','gardens'].includes(c)):key==='all'||(key==='stops'?!!d.pick:key==='beaches'?d.s.includes('shore')||['bob-marley','laughing-waters','lime-cay','mahogany-beach','silver-sands'].includes(d.id):d.c.includes(key));
 })();
+
+;(()=>{
+const b=window.PARISH_BOOK, original=b.matches;
+const bay=b.items.find(d=>d.id==='ocho-rios-bay-beach');
+bay.name='Ocho Rios Bay Beach (Turtle Beach)';bay.s.push('udcAlias');b.links.udcAlias=['UDC · Both names','https://udcja.com/attractions/'];
+b.matches=(d,k)=>original(d,k)&&!(k==='beaches'&&['shore-turtle-beach','guts-river'].includes(d.id));
+b.slices.beaches[1]='Coastal records by parish. Check current entry, facilities and fees before you travel. Parish badges are not entrances.';
+})();
+;(()=>{
+const b=window.PARISH_BOOK;
+b.links.moaGuide=['Ministry · Gardens and avenues','https://www.moa.gov.jm/content/public-gardens-avenues'];
+for(let id of ['bath','castleton','cinchona','fern','holland'])b.items.find(d=>d.id===id).s.push('moaGuide');
+for(const [id,title,path] of [['clydesdale','Clydesdale National Forest Park','clydesdale_national_forest_park'],['long-mountain','Long Mountain','long_mountain'],['seville-great-house-st-anns-bay','Seville Heritage Park & Great House','seville_heritage_park']]){
+ const ref='jnht-'+id;b.links[ref]=['JNHT · '+title,'https://www.jnht.gov.jm/site_'+path+'.php'];
+ const item=b.items.find(d=>d.id===id);
+ if(item){item.name=title;item.c.push('gardens');item.s.push(ref)}
+ else b.items.push({id,name:title,p:['St. Andrew'],kind:'JNHT · Parks and landscapes',s:[ref],c:['gardens'],checked:'17 Dec 2026',note:id==='long-mountain'?'Look at the ridge as a habitat for species found only in Jamaica.':'A forest park in the Blue Mountains.',access:'Current access and facilities not confirmed.'});
+}
+const count=p=>Object.keys(b.themes).map(k=>b.items.filter(d=>!d.proposal&&d.c.includes(k)&&(!p||d.p.includes(p))).length);
+for(const p in b.parishes)b.grid[p]=count(p);b.totals.splice(0,b.totals.length,...count(''));
+})();
+;(()=>{const b=window.PARISH_BOOK,m=b.matches;b.slices.lesser=['Lesser-known places','Editorial picks for a closer look at public landscapes. Confirm opening and access before travelling.','town-park'];b.matches=(d,k)=>k==='lesser'?['claude-stuart-park','cecil','grant','bath','castleton','neville','holland','fern'].includes(d.id):m(d,k)})();

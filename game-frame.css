@@ -1,0 +1,32 @@
+.game-frame .privacy-link{display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;flex:0 0 44px;padding:0!important;width:44px;min-height:44px;margin:0;border:1px solid #fff5d847;border-radius:10px;color:#fff6cb;background:#132726ca}
+.game-frame .privacy-link svg{position:static;display:block;width:19px;height:21px}
+.game-frame .privacy-link:focus-visible{outline:3px solid #ffda57;outline-offset:-3px}
+@media(max-width:520px){
+  header.game-frame:has(.jump-home) #rank{min-width:44px;width:44px;font-size:0!important;gap:0;justify-content:center}
+  header.game-frame #rank svg{display:block;width:19px}
+  header.game-frame:has(.jump-home) .jump-home{margin:0}
+  header.game-frame:has(.jump-home)>a{font-size:12px!important;min-width:44px}
+  header.game-frame:has(.jump-home)>div{gap:2px}
+  header.game-frame:has(.jump-home)>div button{min-width:44px;padding-inline:3px!important}
+  header.game-frame:has(.jump-home){left:0;right:0}
+  header.game-frame:has(#arcade){left:4px;right:4px}
+  #top.game-frame small{display:none}
+  #top.game-frame{column-gap:4px}
+  #top.game-frame #chapter{font-size:11px}
+  header.game-frame:has(.jump-home)>a{transform:none;justify-content:center}
+  header.game-frame:has(.jump-home):has(#world),header.game-frame:has(#help){padding-inline:4px!important;gap:3px!important}
+  header.game-frame:has(.top){padding-inline:3px!important;gap:1px!important}
+  header.game-frame .top{gap:1px}
+}
+@media(max-width:355px){
+  header.game-frame:has(.top){padding-inline:2px!important;gap:0!important}
+  header.game-frame .top button{padding-inline:1px!important}
+  header.game-frame:has(.top) a{margin:0!important;padding:0!important}
+}
+body #top.game-frame{padding:8px 12px;gap:4px}
+body #top.game-frame button{min-height:44px;font-size:14px;padding:6px 10px}
+body #top.game-frame~main#card{top:calc(50% + 25px);max-height:calc(100dvh - 82px);box-sizing:border-box}
+@media(max-width:540px){
+  body #top.game-frame~main#card{padding:15px}
+  body #top.game-frame~main#card p{font-size:15px;line-height:1.35}
+}

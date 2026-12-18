@@ -15,7 +15,7 @@ const links=sources=>sources.map(([name,url,date])=>'<a href="'+url+'" target="_
 const refs=sources=>'<details class="sources"><summary>How we know</summary>'+links(sources)+'</details>';
 const notes={
  land:['Choose a landmark or explore a parish.','<strong>Land &amp; Water</strong><div class="swatch">Coast <i></i> Highlands</div><span>Pale blue lines trace selected rivers.</span>'],
- living:['See where trees covered the land in 2021.','<strong>Land classed as tree cover · ESA 2021</strong><div class="swatch">Less <i></i> More</div><button data-special="forest">How much is forest?</button><button data-guide="wild">Meet the wildlife</button>'],
+ living:['Tap parish counts for nature stops. Shading shows 2021 tree cover.','<strong>Land classed as tree cover · ESA 2021</strong><div class="swatch">Less <i></i> More</div><button data-special="forest">How much is forest?</button><button data-guide="wild">Meet the wildlife</button>'],
  protect:['Look for the park outline and wetland marker.','<strong>Gold outline · National park</strong><button data-special="protected">Explore protected places</button>'],
  live:['See where people have built towns.','<strong>Red areas · More built-up land</strong><span>ESA 2021 · Buildings and roads</span><button data-place="spanish">Explore the hospital</button><button data-guide="towns">Find local services</button>'],
  change:['Follow repairs, housing and openings.','<strong>Building work and handovers</strong><button data-special="projects">See what’s changing</button>']
@@ -171,7 +171,7 @@ for(const b of all('[data-layer]'))b.onclick=()=>{
   special(b.dataset.layer==='protect'?'protected':'projects');reveal();return
  }
  if(selected&&!sites[selected]?.layers.includes(b.dataset.layer))closeStory();
- showLayer(b.dataset.layer);
+ showLayer(b.dataset.layer);route();
  if(sites[selected])renderPlace(selected,false);
 };
 function openStory(key,html,focus=true){

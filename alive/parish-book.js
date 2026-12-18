@@ -28,12 +28,14 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
  <div class="pb-note">Illustrated guide · ${count} distinct entries · One proposal shown separately · Updated ${edition}</div>
  <button class="pb-all" data-shelf="all">Search all places</button>${matrix}`;
  let state={};
+
+ const beachButton=p=>'<button class="pb-all shore-open" data-shelf="beaches" data-area="'+esc(p||'')+'">'+(p?'Beaches in '+esc(p):'All beaches')+' · '+fill('beaches',p).length+'</button>';
  function parish(p){
   const b=parishes[p];if(!b)return '';
   const total=fill('all',p).filter(d=>!d.proposal).length;
-  return `<div class="pb-local" style="--tone:${b.ink}">${window.photoTrail?.parish(p)||art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
-  ${strip('Two places to start')}${b.picks.map(k=>row(byId.get(k),themes[byId.get(k).c[0]][0])).join('')}
-  <button class="pb-all" data-shelf="all" data-area="${p}">All ${total} records in ${p}</button>
+  return `<div class="pb-local" style="--tone:${b.ink}">${beachButton(p)}${fill("gardens",p).length?topic("gardens",p,"Gardens & landscapes · "+fill("gardens",p).length):topic("gardens","","Gardens across Jamaica")}<button class="pb-all" data-shelf="all" data-area="${p}">Explore all ${total} records</button>${window.photoTrail?.parish(p)||art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
+  ${strip('Two editor’s picks')}${b.picks.map(k=>row(byId.get(k),themes[byId.get(k).c[0]][0])).join('')}
+
   <div class="pb-wrap">${keys.map((c,i)=>grid[p][i]?topic(c,p):'').join('')}</div></div>`
  }
  function present(html,ps,c){
@@ -50,7 +52,7 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
   if(c&&matches(d,c))state.collection=c;
   if(p&&d.p.includes(p))state.parish=p;
   const another=fill(c==='stops'?'stops':k,c==='stops'?'':p||d.p[0]).filter(x=>x.id!==d.id&&!x.proposal).slice(0,3);
-  present(`${strip(d.kind)}<h2>${esc(d.name)}</h2><div class="pb-wrap">${d.p.map(parishButton).join('')}</div>
+  present(`${c==="beaches"?beachButton(p):""}${strip(d.kind)}<h2>${esc(d.name)}</h2><div class="pb-wrap">${d.p.map(parishButton).join('')}</div>
    ${photo||(d.pick?stopArt(d):matches(d,'beaches')?coastArt:art(themes[k][2],b.ink))}${d.note?`<p class="lead">${esc(d.note).replace(/ (Declared \d{2}\/\d{2}\/\d{4}.*$)/,'</p><p class="caption">$1')}</p>`:''}
    <div class="pb-access"><b>Can I visit?</b><p>${esc(d.access||'Current entry, right of access, hours and fees are unverified. Check with the site manager before travelling.')}</p></div>
    ${d.story?`<button class="pb-all" data-place="${d.story}">${({holywell:'Explore Holywell on the map',morass:'Compare the Ramsar wetland',bob:'Read the access evidence',winnifred:'Read the access evidence',harmony:'Open the park story'})[d.story]}</button>`:''}
@@ -67,7 +69,7 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
   present(`${strip((p?name:'All Jamaica')+' / field guide')}<h2>${esc(p||name)}</h2>
    ${p&&c==='all'?'<button class="crumb" data-parish="'+p+'">Open parish guide</button>':''}
    ${c==='beaches'||c==='stops'?'<p class="caption">'+esc(groups[c][1])+'</p>':groups[c]?'<details class="pb-filter-note"><summary>What’s included?</summary><p>'+esc(groups[c][1])+'</p></details>':''}
-   ${c==='beaches'?beachLinks:''}<div class="pb-fields">${choose([['','All Jamaica'],...names.map(n=>[n,n])],'pb-parish','Parish',p)}
+   ${c==='beaches'?'<details><summary>Access labels and quieter ideas</summary><p>Free or Paid requires current admission evidence. Restricted means private or guest access is documented. Not confirmed means check first. No guarantees about swimming, guards or opening times.</p><p>For a slower outing, look up the coast at Priory or Calabash Bay. Editorial suggestions only. Crowds and access vary.</p><p>NEPA’s archive includes Guts River, retained in coastal records. Turtle Beach is listed under Ocho Rios Bay. The St Ann profile also mentions Discovery Bay and Ambiance (formerly Berkley). Separate current entrances unconfirmed.</p><a href="https://jamaica55.gov.jm/profiles-st-ann/st-ann-rivers/">St Ann profile</a>'+beachLinks+'</details>':''}<div class="pb-fields">${choose([['','All Jamaica'],...names.map(n=>[n,n])],'pb-parish','Parish',p)}
    ${choose([['all','All places'],...Object.keys(groups).map(t=>[t,groups[t][0]])],'pb-group','Collection',c)}
    <label>Find a place<input type="search" placeholder="Type a name" id="pb-search" autocomplete="off"></label></div>
    <div class="pb-label" role="status" id="pb-status"></div><div id="pb-list"></div>
@@ -78,7 +80,7 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
    const found=list.filter(d=>normal(d.name+' '+d.kind+' '+d.p.join(' ')+' '+(d.aka||'')).includes(q));
    const existing=found.filter(d=>!d.proposal);
    $('pb-status').textContent=existing.length+(existing.length===1?' record':' records')+(found.length>existing.length?' + one proposal':'');
-   $('pb-list').innerHTML=found.length?found.map(d=>row(d,
+   $('pb-list').innerHTML=found.length?found.map(d=>c==='beaches'?row(d,(p?'':d.p.join(' · ')+' · ')+(['laughing-waters','silver-sands'].includes(d.id)?'Restricted':'Not confirmed')+' · '+(d.id==='ocho-rios-bay-beach'?'Bay beside the cruise pier':d.id==='laughing-waters'?'Private beach on the estate':d.name.includes('Dunn')?'Falls and coast':d.id==='lime-cay'?'Offshore cay':d.id==='silver-sands'?'Guest beach':d.s.includes('shore')?'Archived coastal listing':'Coastal stop')):row(d,
     d.pick&&(c==='stops'||p)?(p?'':d.p.join(' · ')+' · ')+d.note.split(/(?<=[.?!]) (?=[A-Z])/)[0]:
     (d.proposal?'Proposed · ':'')+(p?d.kind:d.p.join(' · ')))).join(''):'<p>No verified match in this selection.</p>'+topic('all','','Clear filters');
   }

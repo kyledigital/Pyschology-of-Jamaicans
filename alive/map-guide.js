@@ -23,7 +23,7 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
   ['south-coast','South Coast','St. Elizabeth','black-river',11]
  ];
  const resortLinks='<a class="pb-all" href="https://www.visitjamaica.com/places-to-stay/hotels-resorts/">Browse the official hotel &amp; resort list</a><a class="pb-all" href="https://www.visitjamaica.com/travel-alerts/hotel-reopenings/">Check hotel reopening updates</a>';
- const titles={all:'All places',stops:'Worth a stop',beaches:'Beach guide',history:'Monuments & history',build:'New developments',resorts:'Resort areas',towns:'Towns & services',photos:'Field Notes',river:'Rivers & falls',rock:'Caves & geology',protected:'Protected places',gardens:'Gardens & parks',coast:'All coastal records',stories:'Featured stories'};
+ const titles={all:'All places',lesser:'Lesser-known places',nature:'Nature stops',stops:'Worth a stop',beaches:'Beach guide',history:'Monuments & history',build:'New developments',resorts:'Resort areas',towns:'Towns & services',photos:'Field Notes',river:'Rivers & falls',rock:'Caves & geology',protected:'Protected places',gardens:'Gardens & parks',coast:'All coastal records',stories:'Featured stories'};
  const projects=board.map(([id,,,,,,topic,status,,,area])=>({id,topic,status,p:sites[id]?.parish||area||'St. Catherine'}));
  const counts={build:projects.length,resorts:regions.length,towns:towns.length,photos:photos.length,stories:Object.keys(sites).length};
  const total=k=>counts[k]??entries.filter(d=>matches(d,k)).length;
@@ -56,7 +56,7 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
   return '';
  }
  let listParish='';
- function openList(k=mode,name=''){
+ function openList(k=menu.dataset.current||mode,name=''){
   if(k==='resorts')return resorts();
   if(k==='stories')return $('browse-map').click();
   if(k==='photos'){
@@ -87,7 +87,7 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
      k==='resorts'?Number(!!resortsHere):entries.filter(d=>matches(d,k)&&d.p.includes(p)).length;
    if(!count)continue;
    const src=k==='photos'?photo[0].src:k==='resorts'?art(resortsHere[4]):
-     k==='towns'?'assets/town.svg':k==='build'?'assets/build.svg':
+     k==='nature'?art(picks[0].pick.index):k==='towns'?'assets/town.svg':k==='build'?'assets/build.svg':
      ['coast','beaches'].includes(k)?art(15):
      ['rock','gardens','protected','river'].includes(k)?art(({rock:4,gardens:5,protected:11,river:5})[k]):art(picks[0].pick.index);
    const label=k==='resorts'?resortsHere[1]:p;
@@ -115,7 +115,7 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
    if(small){
     dx=(i%7+.5)*w/7-x0;
     const gap=Math.min(h*.228,scale*318+24);
-    dy=(i<7?Math.max(selected()?66:175,cy-gap):Math.min(h-(selected()?95:116),cy+gap))-y0;
+    dy=(i<7?Math.max(selected()?66:175,cy-gap):Math.min(h-(selected()?95:level()==="living"?161:116),cy+gap))-y0;
    }else if(!fit){
     dx=Math.max(-45,Math.min(45,dx));dy=Math.max(-55,Math.min(55,dy));
    }
@@ -129,8 +129,8 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
  function sync(view){
   if(view)frame=view;
   const panel=selected(),s=book.state();
-  const k=panel==='collection'&&s.collection?s.collection:mode;
-  const show=(!panel&&level()==='land'&&k!=='stories')||(panel==='collection'&&!s.landmark)||panel==='regions'||panel==='pinlist';
+  const k=panel==='collection'&&s.collection?s.collection:level()==='living'?'nature':level()==='live'?'towns':mode;
+  const show=(!panel&&['land','living','live'].includes(level())&&k!=='stories')||(panel==='collection'&&!s.landmark)||panel==='regions'||panel==='pinlist';
   pins.hidden=!show;
   root.classList.toggle('badge-map',show);
   root.classList.toggle('place-detail',panel==='collection'&&!!s.landmark);
@@ -144,7 +144,7 @@ window.attachMapGuide=function({$,book,board,sites,closeStory,openStory,showLaye
    menu.dataset.current=k;select.value=k;
    for(const b of menu.querySelectorAll('[data-pins]'))b.setAttribute('aria-pressed',String(k===b.dataset.pins));
   }
-  if(show){
+  if(show&&level()!=='living'){
    const key=$('map-key');
    if(key.dataset.badge!==k||!key.querySelector('.badge-legend')){
     key.dataset.badge=k;

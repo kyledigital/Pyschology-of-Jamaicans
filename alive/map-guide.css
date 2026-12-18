@@ -111,3 +111,28 @@ body:is(.badge-map,.place-detail) #scene #waters #marks .pin{display:none!import
  .badge-map #waters #cover-title .first-op>*{padding:7px 10px}
 }
 @media(prefers-reduced-motion:reduce){.atlas-token span{transition:none}}
+
+body[data-layer-active=living].badge-map #bird-pin{display:block;z-index:6}
+body[data-layer-active=living].badge-map #map-key .sweep{display:flex}
+@media(max-width:695px){body[data-layer-active=living].badge-map #scene #waters{min-height:560px}}
+@media(max-width:695px){
+body[data-layer-active=living].badge-map #waters #bird-pin{inset:8px 4px auto auto!important;transform:none!important;animation:none!important;width:58px;height:54px;position:absolute}
+body[data-layer-active=living].badge-map #bird-pin img{width:100%;transform:none;animation:none}
+body[data-layer-active=living].badge-map #bird-pin span{position:absolute;right:0;top:40px;left:auto;transform:none;font-size:10px;padding:3px}
+body[data-layer-active=living].badge-map #waters #map-key strong{font-size:12px}
+}
+
+.rock-links{display:flex;justify-content:center;gap:0 20px;flex-wrap:wrap;background:#ffcf50;color:#123633;font-weight:bold}.rock-links a{padding:12px 4px;color:inherit;text-decoration:underline}#rock-story{max-width:850px;margin:2rem auto;padding:1rem;scroll-margin-top:100px}#rock-story svg{width:100%;background:#a7dedb}#rock-story p{line-height:1.55}
+nav.rock-links{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:space-evenly;gap:0;background:#ffebac;border-bottom:1px solid #173a3429}
+nav.rock-links a{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.12;text-decoration:none;padding:6px 4px}
+nav.rock-links img{display:block;width:52px;height:40px;object-fit:contain;flex-shrink:0}
+nav.rock-links a:nth-child(n+4) img{object-fit:cover;border-radius:50%;border:1px solid #173a344a}
+nav.rock-links a:hover{text-decoration:underline;text-underline-offset:4px}
+nav.rock-links a:focus-visible{outline:3px solid #873212;outline-offset:-3px}
+@media(max-width:1099px){nav.rock-links a>span span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:799px){
+ nav.rock-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+ nav.rock-links a{flex-direction:column;gap:2px;padding:4px 0 5px;font-size:clamp(11px,3vw,14px);text-wrap:balance}
+ nav.rock-links a>span{display:grid;place-content:center;min-height:2.24em}
+ nav.rock-links img{width:44px;height:30px}
+}

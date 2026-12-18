@@ -42,3 +42,5 @@
    window.dispatchEvent(new CustomEvent('arcademotion',{detail:{enabled}}))
  })
 })();
+
+if(document.querySelector("#arcade-nav") && !document.querySelector("script[src='/edition.js']")){const s=document.createElement("script");s.src="/edition.js";document.head.append(s)}
