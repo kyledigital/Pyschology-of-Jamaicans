@@ -31,7 +31,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/food-env"
           . "$RUNNER_TEMP/food-env/bin/activate"
           echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
-          echo 'PyMuPDF==2.1 --hash=sha256:a9efa2e9e5f469d3b5749199329739cfef1ff1d1846538ced4885c544eecbcd9' | python3 -m pip install --only-binary=:all: --require-hashes --no-deps -r -
+          echo 'PyMuPDF==2.1 --hash=sha256:a9efa2e9e5f469d3b5749199329739cfef1ff1d1846538ced4885c544eecbcd9' > "$RUNNER_TEMP/food-requirements.txt"
+          python3 -m pip install --only-binary=:all: --require-hashes --no-deps -r "$RUNNER_TEMP/food-requirements.txt"
           python3 -c 'import pymupdf'
       - name: Check stored snapshot and parsers
         run: |
