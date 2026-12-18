@@ -1,10 +1,21 @@
 {
   "version": 1,
-  "attempted": "2026-12-17",
+  "attempted": "2026-12-18",
   "sources": {
     "Sutherland": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-18",
       "jobs": [
+        {
+          "id": "su-744000167769698",
+          "title": "Insurance Transaction Customer Service Associate",
+          "role": "support",
+          "place": "Kingston, St. Andrew",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167769698-insurance-transaction-customer-service-associate",
+          "type": "full",
+          "fullTime": true,
+          "hours": "shift",
+          "published": "2026-12-17"
+        },
         {
           "id": "su-744000167479509",
           "title": "Applications Processing Associate- Full Time/ Temporary",
@@ -81,17 +92,6 @@
           "fullTime": true,
           "hours": "unknown",
           "published": "2026-12-10"
-        },
-        {
-          "id": "su-744000165327478",
-          "title": "Insurance Transaction Customer Service Associate",
-          "role": "support",
-          "place": "Kingston, St. Andrew",
-          "url": "https://jobs.smartrecruiters.com/Sutherland/744000165327478-insurance-transaction-customer-service-associate",
-          "type": "full",
-          "fullTime": true,
-          "hours": "shift",
-          "published": "2026-12-04"
         },
         {
           "id": "su-744000164560761",
@@ -174,7 +174,7 @@
       "partial": false
     },
     "Canonical": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-18",
       "jobs": [
         {
           "id": "ca-6448444",
@@ -235,5 +235,5 @@
       "partial": false
     }
   },
-  "completedAt": "2026-12-17T12:55:50-05:00"
+  "completedAt": "2026-12-18T12:43:44-05:00"
 }
