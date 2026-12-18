@@ -2,6 +2,14 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-18T03:33:20-05:00",
+   "sources": [
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 2
+  },
+  {
    "at": "2026-12-17T19:51:18-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -56,6 +64,24 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-18",
+   "source": "https://jamaica-gleaner.com/article/letters/20261218/letter-day-kazars-family-deserves-answers",
+   "topics": [
+    "Children & family",
+    "Safety & justice"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-18",
+   "source": "https://jamaica-gleaner.com/article/letters/20261218/give-councillors-control-garbage-collection",
+   "topics": [
+    "Water & sanitation",
+    "Government"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-17",
    "source": "https://jamaica-gleaner.com/article/letters/20261217/letter-day-jamaica-must-maintain-what-it-builds",
