@@ -349,7 +349,50 @@ function showOnline() {
     ()=>{clearEntry();start({mode:'solo',per:Math.min(5,poolSize),seconds:15,seed:freshSeed()});}
   );
 }
-if(window.LJYardOnline&&new URLSearchParams(location.search).get('mode')==='online') showOnline();
+
+function showDaily() {
+  const hero=document.querySelector('.yq-intro h1');
+  const intro=hero?.nextElementSibling;
+  const kicker=document.querySelector('.yq-kicker span');
+  const region=root.closest('.yq-screen');
+  const rail=document.querySelector('.yq-banner > span');
+  const poolLabel=document.getElementById('pool');
+  const old={
+    title:document.title,hero:hero?[...hero.childNodes]:[],
+    intro:intro?.textContent,kicker:kicker?.textContent,heading:region?.getAttribute('aria-label'),
+    rail:rail?.textContent,pool:poolLabel?.textContent
+  };
+  document.title='Daily Yard Card | Learn Jamaica';
+  if(hero)hero.replaceChildren(document.createTextNode('Daily '),create('em','Yard Card'));
+  if(intro)intro.textContent='One question each day about Jamaica, from the same decks you play in Yard Quiz Show.';
+  if(kicker)kicker.textContent='The daily edition';
+  if(region)region.setAttribute('aria-label','Daily Yard Card');
+  if(rail)rail.textContent='DAILY YARD CARD';
+  if(poolLabel)poolLabel.textContent='Jamaica time';
+  function clearDaily(){
+    const page=new URL(location.href);page.searchParams.delete('mode');
+    history.replaceState(null,'',page.pathname+page.search+page.hash);
+    document.title=old.title;
+    if(hero)hero.replaceChildren(...old.hero);
+    if(intro)intro.textContent=old.intro;
+    if(kicker)kicker.textContent=old.kicker;
+    if(region)region.setAttribute('aria-label',old.heading||'Yard Quiz Show game');
+    if(rail)rail.textContent=old.rail;
+    if(poolLabel)poolLabel.textContent=old.pool;
+  }
+  window.LJDailyYardCard.open([...decks.values()].flat(),{
+    back:()=>{clearDaily();home();},
+    practice:()=>{
+      clearDaily();
+      if(poolSize<5){home();return;}
+      start({mode:'solo',per:5,seconds:0,seed:freshSeed()});
+    }
+  });
+}
+const entryMode=new URLSearchParams(location.search).get('mode');
+if(window.LJDailyYardCard&&entryMode==='daily')showDaily();
+else if(window.LJYardOnline&&entryMode==='online')showOnline();
 else home(false);
+
 
 })();
