@@ -92,7 +92,8 @@ function snowfield(){
    a.beginPath();a.moveTo(x,y);a.lineTo(x+rand()*14-7,y+rand()*203);a.stroke()
   }
  });
- const m=texture(c,true);m.repeat.set(1,160);return new T.MeshPhongMaterial({map:m,shininess:22,specular:0x606b77,side:T.DoubleSide})
+ const m=texture(c,true);m.repeat.set(1,160);m.anisotropy=4;
+ return new T.MeshPhongMaterial({map:m,shininess:34,specular:0x697d92,side:T.DoubleSide})
 }
 function course(scene){
  const frames=Array.from({length:1301},(_,i)=>frame(i-40));
@@ -159,6 +160,57 @@ function course(scene){
  batch(land);land.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}})
  for(const c of scene.children)if(c.isMesh){c.castShadow=false;c.receiveShadow=false}
 }
+// One scene render plus a small screen-space pass. Soft focus falls only on the
+// peripheral track, never on the sled's central envelope or the DOM-based HUD.
+function speedBlur(renderer){
+ const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,
+  samples:Math.min(2,renderer.capabilities.maxSamples || 0)});
+ const uniforms={frameTex:{value:target.texture},strength:{value:0},portrait:{value:0}};
+ const material=new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,toneMapped:false,
+  vertexShader:`
+   varying vec2 uvScene;
+   void main(){
+    uvScene=uv;
+    gl_Position=vec4(position.xy,0.,1.);
+   }`,
+  fragmentShader:`
+   varying vec2 uvScene;
+   uniform sampler2D frameTex;
+   uniform float strength;
+   uniform float portrait;
+   void main(){
+    vec2 p=uvScene-vec2(.5,.55);
+    float edges=smoothstep(mix(.21,.26,portrait),.49,abs(p.x));
+    float ground=1.-smoothstep(.05,.62,uvScene.y);
+    float floorEdge=ground*smoothstep(.21,.43,abs(p.x))*.26;
+    float edge=max(edges,floorEdge);
+    vec4 source=texture2D(frameTex,uvScene);
+    if(edge>.015){
+     // Sample away from the vanishing point along the optical flow of the ice.
+     vec2 d=p*strength*edge;
+     vec4 streak=source*.25;
+     streak+=texture2D(frameTex,clamp(uvScene-d*.4,.001,.999))*.20;
+     streak+=texture2D(frameTex,clamp(uvScene+d*.26,.001,.999))*.20;
+     streak+=texture2D(frameTex,clamp(uvScene+d*.58,.001,.999))*.21;
+     streak+=texture2D(frameTex,clamp(uvScene+d,.001,.999))*.14;
+     source=mix(source,streak,edge);
+    }
+    gl_FragColor=source;
+    #include <colorspace_fragment>
+   }`});
+ const pass=new T.Scene(), camera=new T.Camera();
+ const quad=new T.Mesh(new T.PlaneGeometry(2,2),material);
+ quad.frustumCulled=false;pass.add(quad);
+ const size=new T.Vector2();
+ return function render(scene,cam,strength,portrait){
+  renderer.getDrawingBufferSize(size);
+  if(target.width!==size.x||target.height!==size.y)target.setSize(size.x,size.y);
+  uniforms.strength.value=strength;
+  uniforms.portrait.value=Number(portrait);
+  renderer.setRenderTarget(target);renderer.render(scene,cam);
+  renderer.setRenderTarget(null);renderer.render(pass,camera)
+ }
+}
 export async function rink(view){
  const renderer=new T.WebGLRenderer({canvas:view,antialias:true,powerPreference:'high-performance'});
  const bg=await new T.TextureLoader().loadAsync('/assets/jelly3d/coast.webp');
@@ -173,7 +225,7 @@ export async function rink(view){
  for(let i=0;i<snow.length;i++)snow[i]=rand()*72-36;
  const buf=new T.BufferGeometry();buf.setAttribute('position',new T.BufferAttribute(snow,3));
  const frost=new T.Points(buf,new T.PointsMaterial({size:.049,color:0xffffff,opacity:.76,transparent:true}));scene.add(frost);
- let width,height,blend=1;
+ let width,height,blend=1,blur,phase,budget=.0167,firstPhase=0,slowFor=0,lowQuality=false,blurState;
  return function draw(s,dt){
   const w=view.clientWidth,h=view.clientHeight;
   if(w!==width||h!==height){
@@ -199,6 +251,26 @@ export async function rink(view){
   cam.lookAt(target);cam.fov=mix(57+(s.quiet?0:q*12)+(portrait?11:0),portrait?61:Math.max(31,52/cam.aspect),m);
   cam.updateProjectionMatrix();
   frost.visible=!s.quiet;frost.position.copy(cam.position);frost.position.y-=s.clock%6;
-  renderer.render(scene,cam)
+  const racing=s.mode==='run'||s.mode==='push';
+  if(s.mode!==phase&&s.mode==='push'){
+   budget=.0167;firstPhase=0;slowFor=0;lowQuality=false
+  }
+  phase=s.mode;
+  if(racing&&dt>0){
+   firstPhase+=dt;
+   // Ignore isolated stalls. If the device is consistently under ~28 FPS,
+   // go straight to the canvas for the remainder of this run.
+   if(dt<=.1){
+    budget+=(dt-budget)*(1-Math.exp(-dt*3));
+    if(firstPhase>2)slowFor=budget>.036?slowFor+dt:Math.max(0,slowFor-dt);
+   }else if(firstPhase>2)slowFor+=.1;
+   if(slowFor>1.35)lowQuality=true;
+  }
+  const strength=!s.quiet&&racing&&!lowQuality?ramp(q,.23,.88)*(portrait?.103:.136):0;
+  const active=strength>.003;
+  const state=active?'active':s.quiet?'reduced':lowQuality?'scaled-back':'off';
+  if(blurState!==state){view.dataset.speedBlur=blurState=state}
+  if(active)(blur??=speedBlur(renderer))(scene,cam,strength,portrait);
+  else renderer.render(scene,cam)
  }
 }

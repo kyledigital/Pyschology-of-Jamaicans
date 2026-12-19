@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#061c27">
 <link rel="stylesheet" href="/assets/arcade-nav.css">
 <link rel="stylesheet" href="/assets/ice/game.css">
+<link rel="stylesheet" href="/assets/ice/online.css?v=1">
 <script src="/assets/motion.js"></script>
 <script defer src="/assets/arcade-nav.js"></script>
 <script defer src="/assets/offline.js"></script>
@@ -21,15 +22,38 @@
 <header id="poster"><small>Island Arcade &nbsp; / &nbsp; Ice racing</small><h1>Jamaica<br><em>Bobsled</em></h1></header>
 <section id="intro">
 <div><small id="best">Two riders &nbsp; / &nbsp; One run</small><p>Tap to push. Hold left or right to follow the teal line. Wall hits cost speed.</p></div>
-<button id="start" disabled>Loading ice…</button>
+<div class="ice-entry"><button id="start" disabled>Loading ice…</button><button id="ice-online-start" class="ice-secondary" disabled>Online race</button><button id="ice-board-entry" class="ice-secondary">Leaderboard</button></div>
 </section>
 <section id="race" hidden>
-<div id="strip"><div><small>Run time</small><b id="time">0.00</b></div><div><small>km/h</small><b id="speed">0</b></div><div><small>Wall hits</small><b id="hits">0</b></div><button id="pause">Pause</button></div>
+<div id="strip"><div><small>Run time</small><b id="time">0.00</b></div><div><small>km/h</small><b id="speed">0</b></div><div><small>Wall hits</small><b id="hits">0</b></div><button id="pause">Pause</button><button id="ice-race-leave" class="ice-secondary" hidden>Leave</button></div>
 <progress id="distance" max="1130" value="0" aria-label="Course progress"></progress>
+<div id="ice-rival" hidden><div><span>Online opponent</span><b id="ice-rival-detail">0%</b></div><progress id="ice-rival-meter" value="0" max="1130" aria-label="Opponent course progress"></progress><small id="ice-rival-network" role="status"></small></div>
 <div id="note" role="status"></div>
 <div id="pushzone" hidden><small>Tap repeatedly or press Space</small><button id="push">Push</button></div>
 <div id="steer" hidden><button id="left">Left</button><button id="right">Right</button></div>
 </section>
 <section id="over" hidden><div><small id="label"></small><h2 id="result"></h2><p id="report"></p><button id="resume">Resume</button><button id="retry">Race again</button><a href="/alive/arcade.html#new">Back to Arcade</a></div></section>
+<section id="ice-online" aria-label="Live online bobsled" hidden>
+  <div id="ice-online-panel" class="ice-dialog" hidden>
+    <small>Worldwide · Live head-to-head</small>
+    <h2 id="ice-online-title" tabindex="-1">Online race</h2>
+    <p id="ice-online-status" role="status"></p>
+    <p id="ice-online-count" aria-hidden="true"></p>
+    <p id="ice-public-note" hidden>Only a generated nickname and verified time appear if you choose to post.</p>
+    <div class="ice-actions">
+      <button id="ice-publish" hidden>Post my time</button>
+      <button id="ice-online-restart" hidden>Find another race</button>
+      <button id="ice-board-button" class="ice-secondary" hidden>Leaderboard</button>
+      <button id="ice-online-leave" class="ice-secondary">Back to solo</button>
+    </div>
+  </div>
+  <div id="ice-board" class="ice-dialog" hidden>
+    <small>Worldwide · Last 28 days</small>
+    <h2 id="ice-board-title" tabindex="-1">Leaderboard</h2>
+    <p id="ice-board-message" role="status"></p>
+    <ol id="ice-board-list" aria-label="Shared race times"></ol>
+    <button id="ice-board-close" class="ice-secondary">Back</button>
+  </div>
+</section>
 </main>
 </body></html>
