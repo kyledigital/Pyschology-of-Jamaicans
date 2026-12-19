@@ -13,6 +13,49 @@
   'culture-sharp':{art:'/assets/yard-quiz/cast/host.webp',caption:'LIVE ON AIR',label:'The Radio Storyteller'},
   'yard-ace':{art:'/assets/yard-quiz/cast/domino.webp',caption:'LAST TILE ON THE TABLE',label:'The Domino General'}
  };
+
+ const heroesSource='https://jis.gov.jm/information/heroes/';
+ const pmSource='https://opm.gov.jm/1-devon-rd/past-prime-ministers/';
+ const figure=(id,label,path,source,caption)=>({id,label,art:path,source,figure:true,caption});
+ const legacy=[
+  {id:'explorer',label:'Island trail',art:'/assets/images/yard/yard0.jpg',caption:'MAP IN HAND'},
+  {id:'regular',label:'Parish street',art:'/alive/assets/stops/9.webp',caption:'ROUND DI CORNER'},
+  {id:'culture-sharp',label:'Theatre stage',art:'/assets/images/jamaican-arts.svg',caption:'LIGHTS UP'},
+  {id:'yard-ace',label:'Domino table',art:'/assets/images/yard/dominoes.jpg',caption:'TOP OF DI TABLE'}
+ ];
+ const sets={
+  characters:{label:'Characters',options:Object.entries(cast).map(([id,item])=>({id,...item}))},
+  classic:{label:'Classic',options:legacy},
+  music:{label:'Music Legends',real:true,options:[
+   figure('tiger','Tiger','/assets/images/yard/tiger.jpg','https://www.washingtonpost.com/archive/lifestyle/1993/07/09/tigers-sharper-dancehall-claws/57f69020-d118-4920-ab36-c9aabb80f31c/','Jamaican dancehall artist'),
+   figure('bob-marley','Bob Marley','/assets/images/yard/bob.jpg','https://www.bobmarley.com/history/','Jamaican reggae artist'),
+   figure('dennis-brown','Dennis Brown','/assets/yard-quiz/icons/dennis-brown.webp','https://www.vprecords.com/artist/dennis-brown/','Jamaican reggae artist'),
+   figure('marcia-griffiths','Marcia Griffiths','/assets/images/yard/marcia-griffiths.jpg','https://marciagriffiths.com/bio/','Jamaican reggae artist'),
+   figure('peter-tosh','Peter Tosh','/assets/images/yard/peter.jpg','https://petertosh.com/history','Jamaican reggae artist'),
+   figure('jimmy-cliff','Jimmy Cliff','/assets/images/yard/jimmy-cliff.jpg','https://www.jimmycliff.com/bio/','Jamaican reggae artist')
+  ]},
+  culture:{label:'Culture & Sport',real:true,options:[
+   figure('miss-lou','Miss Lou','/assets/images/yard/miss-lou.jpg','https://nlj.gov.jm/exhibition/misslou/','Louise Bennett-Coverley, Jamaican poet and folklorist'),
+   figure('usain-bolt','Usain Bolt','/assets/images/yard/bolt.jpg','https://www.worldathletics.org/en/athletes/usain-bolt-14201847','Jamaican track and field athlete'),
+   figure('shelly-ann-fraser-pryce','Shelly-Ann Fraser-Pryce','/assets/images/yard/shelly.jpg','https://www.worldathletics.org/en/athletes/shelly-ann-fraser-pryce-14285680','Jamaican track and field athlete')
+  ]},
+  heroes:{label:'National Heroes',real:true,options:[
+   figure('nanny','Nanny of the Maroons','/assets/roots/heroes/nanny.webp',heroesSource,'Jamaican National Hero'),
+   figure('garvey','Marcus Garvey','/assets/roots/heroes/garvey.webp',heroesSource,'Jamaican National Hero'),
+   figure('sharpe','Samuel Sharpe','/assets/roots/heroes/sharpe.webp',heroesSource,'Jamaican National Hero'),
+   figure('bogle','Paul Bogle','/assets/roots/heroes/bogle.webp',heroesSource,'Jamaican National Hero'),
+   figure('gordon','George William Gordon','/assets/roots/heroes/gordon.webp',heroesSource,'Jamaican National Hero'),
+   figure('bustamante','Sir Alexander Bustamante','/assets/roots/heroes/bustamante.webp',heroesSource,'Jamaican National Hero'),
+   figure('norman-manley','Norman Manley','/assets/roots/heroes/manley.webp',heroesSource,'Jamaican National Hero')
+  ]},
+  leaders:{label:'Former Prime Ministers',real:true,options:[
+   figure('portia-simpson-miller','Portia Simpson-Miller','/assets/yard-quiz/icons/portia.webp',pmSource,'Former Prime Minister of Jamaica'),
+   figure('michael-manley','Michael Manley','/assets/yard-quiz/icons/michael-manley.webp',pmSource,'Former Prime Minister of Jamaica'),
+   figure('edward-seaga','Edward Seaga','/assets/yard-quiz/icons/edward-seaga.webp',pmSource,'Former Prime Minister of Jamaica'),
+   figure('bustamante','Sir Alexander Bustamante','/assets/roots/heroes/bustamante.webp',pmSource,'Former Prime Minister of Jamaica')
+  ]}
+ };
+ 
  const modes=new Map([['solo','Solo'],['pass & play','Pass & Play'],['pass and play','Pass & Play'],['pass-and-play','Pass & Play'],['challenge','Challenge'],['challenge link','Challenge'],['live online','Live Online'],['online','Live Online'],['weekly ranked','Weekly Ranked'],['ranked','Weekly Ranked']]);
  const imgCache=new Map();let fontPromise;
  const text=(tag,value,className)=>{
@@ -70,9 +113,10 @@
   ctx.textAlign='center';ctx.fillStyle=tier.deep;ctx.font='900 135px LJDisplay, Impact, sans-serif';ctx.fillText('?',0,47);ctx.restore();
  }
  async function draw(canvas,info){
-  const [img]=await Promise.all([art(info.tier.art),fontReady()]);
+  const [img]=await Promise.all([art(info.artwork.art),fontReady()]);
+  if(!img&&info.artwork.figure)throw Error('Portrait unavailable');
   const c=canvas.getContext('2d'); if(!c)throw Error('The browser could not draw the card.');
-  const {tier,score,total,game,mode}=info; const l=64,r=1016;
+  const {tier,artwork,score,total,game,mode}=info; const l=64,r=1016;
   c.textBaseline='alphabetic';
   fill(c,0,0,W,H,ink);fill(c,25,25,1030,1300,tier.back);border(c,38,38,1004,1274,ink,2);printSpeckles(c,39,39,1003,1272);
   stamp(c,'LEARN JAMAICA',l,97);stamp(c,'ISLAND ARCADE',r,97,ink,'right');rule(c,l,120,r);
@@ -94,8 +138,14 @@
   fit(c,'OUT OF '+total,px,746,pw,25,'LJMono, monospace','600',gold);
   fill(c,px,782,pw,10,'#f4e5bd40');fill(c,px,782,pw*score/total,10,tier.accent);
   fit(c,score===total?'Clean sweep.':tier.verdict,px,924,pw,36,'LJSerif, Georgia, serif','italic 400',cream);
-  stamp(c,tier.caption,l,1060,tier.deep);
-  fit(c,tier.description,l,1106,815,36,'LJSerif, Georgia, serif','italic 400');
+  if(artwork.figure){
+   fit(c,'FEATURING '+artwork.label.toUpperCase(),l,1060,952,28,'LJMono, monospace','600',tier.deep);
+   fit(c,artwork.caption+' · Illustrated portrait',l,1106,660,34,'LJSerif, Georgia, serif','italic 400');
+   stamp(c,'NO ENDORSEMENT',r,1105,tier.deep,'right');
+  }else{
+   stamp(c,artwork.caption,l,1060,tier.deep);
+   fit(c,tier.description,l,1106,815,36,'LJSerif, Georgia, serif','italic 400');
+  }
   rule(c,l,1139,r);
   fit(c,'Can you beat my score?',l,1211,870,52,'LJBody, sans-serif','800');
   stamp(c,'PLAY AT LEARNJAMAICA.COM',l,1272);stamp(c,'JAMAICA',r,1272,ink,'right');
@@ -111,7 +161,7 @@
   const url=new URL(isProverb?'/alive/proverb-showdown.html':'/alive/yard-quiz-show.html','https://learnjamaica.com').href;
   const mode=modes.get(String(opts.mode||'').toLowerCase())||'Quiz round';
   const player=/^Player [12]$/i.test(opts.player||'')?opts.player:'';
-  const fileName=(isProverb?'proverb-showdown':'yard-quiz-show')+'-'+tier.slug+'-'+score+'-of-'+total+'.png';
+  const baseName=(isProverb?'proverb-showdown':'yard-quiz-show')+'-'+tier.slug+'-'+score+'-of-'+total;
   const caption='I got '+score+'/'+total+' in '+game+' and earned '+tier.title+'. Can you beat my score? '+url;
   const panel=text('section',null,'lj-sc');panel.dataset.scoreTier=tier.slug;
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;canvas.className='lj-sc-preview';
@@ -120,7 +170,7 @@
   const h=text('h3',tier.title,'lj-sc-title'),copy=text('p','Choose your artwork, then share your score.','lj-sc-copy');
   const controls=text('div',null,'lj-sc-controls'),status=text('p','','lj-sc-status');status.setAttribute('role','status');
   const copyField=text('textarea',null,'lj-sc-caption');copyField.readOnly=true;copyField.value=caption;copyField.rows=3;copyField.hidden=true;copyField.setAttribute('aria-label','Score caption');
-  let png, file, classic=false;
+  let png,file,fileName=baseName+'.png',renderId=0;
   const download=button('Download PNG',()=>{
    if(!png)return;const link=document.createElement('a');const tmp=URL.createObjectURL(png);link.href=tmp;link.download=fileName;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(tmp),30000);status.textContent='PNG download started.';
   });
@@ -134,33 +184,81 @@
    try{await navigator.clipboard.writeText(caption);status.textContent='Caption copied.';}
    catch{copyField.hidden=false;copyField.focus();copyField.select();status.textContent='Caption selected. Copy it from the text box.';}
   },true);
-  const toggle=button('Show classic art',()=>{classic=!classic;render(true);},true);
+
+  const setField=text('label','Artwork collection','lj-sc-field');
+  const setSelect=text('select',null,'lj-sc-select');
+  for(const [key,entry] of Object.entries(sets)){const item=text('option',entry.label);item.value=key;setSelect.append(item);}
+  setField.append(setSelect);
+  const artField=text('label','Artwork','lj-sc-field');
+  const artSelect=text('select',null,'lj-sc-select');artField.append(artSelect);
+  const picker=text('div',null,'lj-sc-picker');picker.append(setField,artField);
+  const credit=text('p',null,'lj-sc-credit');credit.hidden=true;
   const artName=text('p','','lj-sc-kicker');
-  controls.append(download,share,toggle,copyCaption);
-  content.append(kicker,h,artName,copy,controls,status,copyField);panel.append(canvas,content);target.append(panel);
+  const picked=new Map([['characters',tier.slug],['classic',tier.slug]]);
+  const defaultArt=sets.characters.options.find(item=>item.id===tier.slug);
+  function listArt(){
+   const set=sets[setSelect.value]||sets.characters;
+   const controls=[];
+   if(set.real){const placeholder=text('option','Choose a portrait');placeholder.value='';controls.push(placeholder);}
+   for(const option of set.options){const node=text('option',option.label);node.value=option.id;controls.push(node);}
+   artSelect.replaceChildren(...controls);
+   artSelect.value=picked.get(setSelect.value)||'';
+  }
+  setSelect.onchange=()=>{listArt();render(true);};
+  artSelect.onchange=()=>{picked.set(setSelect.value,artSelect.value);render(true);};
+  controls.append(download,share,copyCaption);
+  content.append(kicker,h,artName,copy,picker,credit,controls,status,copyField);panel.append(canvas,content);target.append(panel);
+  function copyPreview(source){
+   const ctx=canvas.getContext('2d');
+   if(ctx){ctx.clearRect(0,0,W,H);ctx.drawImage(source,0,0);}
+  }
   async function render(announce=false){
-   const artwork=classic?tier:{...tier,...cast[tier.slug]};
-   const label=classic?'Classic illustration':artwork.label;
-   toggle.textContent=classic?'Show character art':'Show classic art';
-   artName.textContent=label;panel.dataset.scoreArt=classic?'classic':'character';
-   toggle.disabled=true;download.disabled=true;share.hidden=true;png=file=null;
-   canvas.setAttribute('aria-label',tier.title+' score card: '+score+' out of '+total+' correct. '+label+'.');
+   const rev=++renderId;
+   const set=sets[setSelect.value]||sets.characters;
+   const chosen=set.options.find(item=>artSelect.value===item.id);
+   const artwork=chosen||defaultArt;
+   const label=artwork.label;
+   artName.textContent=artwork.figure?'Featuring '+label:label;
+   panel.dataset.scoreCollection=chosen?setSelect.value:'characters';
+   panel.dataset.scoreArt=panel.dataset.scoreCollection==='characters'?'character':panel.dataset.scoreCollection;
+   panel.dataset.artVariant=artwork.id;
+   credit.replaceChildren();credit.hidden=!set.real;
+   if(set.real){
+    credit.append(document.createTextNode(artwork.figure?'Illustrated portrait, not an endorsement. ':'Choose a portrait to feature. Your score stays the same.'));
+    if(artwork.figure){
+     const info=text('a','Read about '+label);
+     info.href=artwork.source;info.target='_blank';info.rel='noopener noreferrer';credit.append(info);
+    }
+   }
+   download.disabled=true;share.hidden=true;png=file=null;
+   if(announce)status.textContent='Updating artwork…';
+   canvas.setAttribute('aria-label',tier.title+' score card: '+score+' out of '+total+' correct. '+(artwork.figure?'Featuring ':'')+label+'.');
+   canvas.setAttribute('aria-busy','true');
+   const surface=document.createElement('canvas');surface.width=W;surface.height=H;
+   const name=baseName+(artwork.figure?'-featuring-'+artwork.id:'')+'.png';
    try{
-    await draw(canvas,{score,total,tier:artwork,game,mode});
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    await draw(surface,{score,total,tier,artwork,game,mode});
+    const blob=await new Promise(resolve=>surface.toBlob(resolve,'image/png'));
+    if(rev!==renderId)return;
     if(!blob)throw Error('No PNG');
-    png=blob;download.disabled=false;
+    copyPreview(surface);canvas.removeAttribute('aria-busy');png=blob;fileName=name;download.disabled=false;
     if(typeof File==='function'&&navigator.share&&navigator.canShare){
-     const candidate=new File([png],fileName,{type:'image/png'});
+     const candidate=new File([png],name,{type:'image/png'});
      try{if(navigator.canShare({files:[candidate]})){file=candidate;share.hidden=false;}}catch{}
     }
-    if(announce)status.textContent=label+' selected.';
-   }catch{status.textContent='The image could not load. You can still copy your score caption.';}
-   finally{toggle.disabled=false;}
+    if(announce)status.textContent=chosen?label+' selected.':'Choose a portrait. Your current card is still available.';
+   }catch{
+    if(rev!==renderId)return;
+    canvas.removeAttribute('aria-busy');
+    const ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,W,H);
+    canvas.setAttribute('aria-label','Artwork unavailable. Your score is still '+score+' out of '+total+'.');
+    status.textContent=artwork.figure?'That portrait could not load. Pick another or copy your score caption.':'The image could not load. You can still copy your score caption.';
+   }
   }
+  listArt();
   render();
   return panel;
  }
- const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/yard-quiz/share-card.css?v=1';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/yard-quiz/share-card.css?v=2';document.head.append(css);
  window.LJScoreCard={mount};
 })();

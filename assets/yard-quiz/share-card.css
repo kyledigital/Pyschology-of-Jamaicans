@@ -17,3 +17,13 @@
 .lj-sc-caption{display:block;width:100%;max-width:100%;border:1px solid #473d29;background:#fff8e6;color:#201c17;margin-top:.4rem;font:500 .85rem/1.4 system-ui,sans-serif}
 .ps-results .lj-sc{max-width:570px}
 @media(max-width:540px){.lj-sc{grid-template-columns:91px minmax(0,1fr);gap:11px;padding:10px;align-items:start}.lj-sc .lj-sc-title{font-size:1.52rem}.lj-sc .lj-sc-copy{font-size:.77rem;margin-bottom:.4rem}.lj-sc-button{padding:5px 7px;font-size:.72rem}.lj-sc-controls{gap:5px}}
+
+/* Artwork is opt-in and stays separate from the scored result. */
+.lj-sc-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:.55rem 0 .4rem}
+.lj-sc-field{display:flex;flex-direction:column;gap:4px;min-width:0;font:800 .77rem/1.35 "DM Sans",ANInk,system-ui,sans-serif;color:#201c17}
+.lj-sc-select{display:block;max-width:100%;width:100%;min-width:0;min-height:43px;padding:5px 7px;background:#fff5d9;color:#201c17;border:1px solid #534329;border-radius:3px;font:680 .84rem/1.35 "DM Sans",ANInk,system-ui,sans-serif}
+.lj-sc-select:focus-visible,.lj-sc-credit a:focus-visible{outline:3px solid #a32d22;outline-offset:2px}
+.lj-sc-credit{max-width:48ch;margin:.25rem 0 .65rem!important;color:#244a39;font:600 .76rem/1.4 "DM Sans",ANInk,system-ui,sans-serif}
+.lj-sc-credit a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.lj-sc-preview[aria-busy=true]{opacity:.72}
+@media(max-width:710px){.lj-sc-picker{grid-template-columns:1fr;gap:7px}.lj-sc-select{font-size:.8rem}}
