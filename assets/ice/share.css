@@ -1,0 +1,17 @@
+#ice-challenge{margin:.5rem 0 0;padding:.55rem .65rem;border-left:3px solid #ffc128;background:#0a3340}
+#ice-challenge strong{font:800 .9rem/1.25 ANInk,sans-serif;color:#fff9e6}
+#ice-challenge p{font-size:.77rem}
+#ice-challenge button{background:none;box-shadow:none;color:#76f4d4;padding:0;font:800 .78rem/1.2 ANInk,sans-serif;text-decoration:underline;text-transform:none;min-height:35px}
+#over .ice-solo-result{max-height:95%;overflow:auto}
+#over .ice-share,#ice-online .ice-share{margin:.85rem 0;padding:.55rem .6rem;border:1px solid #4f7881;color:#fff9e6;text-align:left;min-width:0;width:auto;background:#091f29}
+.ice-share summary{cursor:pointer;color:#76f4d4;font-weight:800;min-height:32px;padding-top:.2rem}
+.ice-share p,.ice-share input{font:600 .8rem/1.35 ANInk,sans-serif}
+.ice-share p:empty{display:none}
+.ice-share input{width:100%;margin:.55rem 0 0;color:#071c25;background:#fff9e6;border:0;border-radius:4px;padding:.4rem}
+#over .ice-share-actions,#ice-online .ice-share-actions{display:flex;gap:.42rem;flex-wrap:wrap;width:auto;padding:0;margin:.5rem 0 0;border:0;text-align:left;background:none}
+#over .ice-share-actions button,#ice-online .ice-share-actions button{font-size:.74rem;min-height:44px;padding:.45em .55em;margin:0;display:inline-block;width:auto;white-space:normal}
+#ice-online .ice-share-actions button[hidden]{display:none!important}
+@media(max-height:540px) and (orientation:landscape){#ice-challenge{padding:.25rem .4rem}#ice-challenge p{font-size:.68rem}#ice-challenge button{min-height:27px}}
+#over #ice-solo-share{width:auto;padding:0;border:0;background:none}
+@media(min-width:681px){#intro:has(#ice-challenge:not([hidden])){flex-wrap:wrap}#intro:has(#ice-challenge:not([hidden])) .ice-entry{margin-inline-start:auto}}
+.ice-share-art{display:block;width:100%;height:clamp(76px,18vw,126px);object-fit:cover;object-position:center 54%;border:1px solid #4f7881;margin:.3rem 0 .55rem}

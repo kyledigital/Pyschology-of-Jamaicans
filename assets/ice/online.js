@@ -1,3 +1,4 @@
+import {mountResult} from './share.js';
 import {HZ,LENGTH,MAX_TICKS,PUSH_TICKS,newRun,stepRace} from './physics.mjs';
 
 const $=id=>document.getElementById(id);
@@ -62,6 +63,7 @@ export function connectOnline(game){
    const a=data.you?.timeMs,b=data.rival?.timeMs;
    unveil('Race complete',Number.isFinite(b)?(a===b?'Draw.':a<b?'You win.':'Your opponent wins.')+' Your time '+elapsed(a)+' · Opponent '+elapsed(b):(data.rivalLeft?'Your opponent left. ':'')+'Your verified time: '+elapsed(a));
    publish.hidden=!Number.isFinite(a);
+   if(Number.isFinite(a))mountResult(document.getElementById('ice-online-share'),{ms:a,online:true});
    showPublication(data);
    restart.hidden=false;boardBtn.hidden=false;
   }else if(['abandoned','expired','idle'].includes(data.status)){
@@ -124,6 +126,7 @@ export function connectOnline(game){
   $('ice-board').hidden=true;
   unveil('Finding a racer','Connecting to online matchmaking…');
   $('ice-online-title').focus({preventScroll:true});
+  $("ice-online-share").replaceChildren();
   stopTimer();timer=window.setInterval(update,520);void update();
  }
  function exit(restore=true){
