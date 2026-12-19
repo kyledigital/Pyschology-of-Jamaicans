@@ -2,32 +2,46 @@
 <html lang="en-JM">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#211630">
+<meta name="theme-color" content="#201c17">
 <title>Yard Quiz Show | Learn Jamaica</title>
-<meta name="description" content="A timed Jamaican trivia show with individual question cards. Play solo, pass the phone to a friend, or share the same challenge.">
+<meta name="description" content="Play a timed Jamaican trivia show. Find a live opponent worldwide, play solo, or share a challenge.">
 <link rel="canonical" href="https://learnjamaica.com/alive/yard-quiz-show.html">
 <link rel="icon" href="/assets/lj.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/arcade-nav.css">
-<link rel="stylesheet" href="/assets/yard-quiz/game.css?v=2">
+<link rel="stylesheet" href="/assets/css/print.css">
+<link rel="stylesheet" href="/assets/yard-quiz/game.css?v=3">
 <script defer src="/assets/motion.js"></script>
-<script defer src="/assets/arcade-nav.js?atlas=1"></script>
+
 <script defer src="/assets/jamaican-bank.js"></script>
 <script defer src="/assets/yard-clues.js"></script>
 <script defer src="/assets/yard-more.js"></script>
 <script defer src="/assets/schoolyard.js"></script>
 <script defer src="/assets/proverbs/deck.js?v=cards"></script>
 <script defer src="/assets/yard-quiz/ranked.js?v=1"></script>
-<script defer src="/assets/yard-quiz/game.js?v=2"></script>
+<script defer src="/assets/yard-quiz/online.js?v=1"></script>
+<script defer src="/assets/yard-quiz/game.js?v=3"></script>
+<link rel="stylesheet" href="/assets/yard-quiz/learn-jamaica.css?v=1">
 </head>
-<body><div id="arcade-nav"></div>
-<main class="yq-wrap">
+<body class="print-site yq-brand">
+<a href="#yard-quiz" class="print-skip">Skip to the quiz</a>
+<header class="print-masthead yq-masthead"><div class="print-wrap masthead-inner">
+  <a class="print-wordmark" href="/" aria-label="Learn Jamaica home"><svg aria-hidden="true" viewBox="81 222 62 66" fill="currentColor"><circle cx="91.65" cy="233.25" r="8.8"/><path d="M91.65 233.25V257.25C91.65 264.45 95.25 265.85 102.45 261.45L124.65 247.05C130.65 243.05 133.65 244.85 133.65 252.45V266.25C133.65 283.05 112.65 284.85 108.45 275.25" stroke="currentColor" stroke-width="10.6" stroke-linecap="round" fill="none"/><circle cx="133.65" cy="232.5" r="6.85"/></svg><img src="/assets/atlas-type.png" width="400" height="67" alt="Learn Jamaica"></a>
+  <nav aria-label="Main navigation"><a href="/book.html">The Book</a><a href="/pulse.html">Jamaica Pulse</a><a href="/culture.html">Culture</a><a href="/alive/">Jamaica Alive</a><a href="/alive/arcade.html" aria-current="location">Arcade</a></nav>
+  <a class="masthead-buy" href="/jamaican.html">Yard Cards</a>
+</div></header>
+<div class="yq-ribbon"><div class="print-wrap"><a href="/alive/arcade.html">Island Arcade</a><a href="/jamaican.html">Explore the Yard Cards</a></div></div>
+<main class="yq-wrap" id="yard-quiz">
 <header class="yq-hero">
-<div>
-<p class="yq-kicker"><a href="/alive/arcade.html#yard-quiz-show">Island Arcade</a><span>Studio 876</span></p>
+<div class="yq-intro">
+<p class="yq-kicker"><a href="/alive/arcade.html#yard-quiz-show">Island Arcade</a><span>The culture decks</span></p>
 <h1>Yard <em>Quiz Show</em></h1>
 <p>From sound clashes to schoolyard games, how much Jamaican trivia can you get before the clock hits zero?</p>
 </div>
-<img src="/assets/yard-quiz/cover.svg" width="480" height="291" alt="">
+<figure class="yq-artboard" aria-hidden="true">
+ <div class="yq-art-card"><img src="/assets/images/yard/miss-lou.jpg" width="480" height="480" alt=""><i>Language</i></div>
+ <div class="yq-art-card"><img src="/assets/images/yard/dominoes.jpg" width="480" height="480" alt=""><i>Schoolyard</i></div>
+ <div class="yq-art-card"><img src="/assets/images/yard/patty.jpg" width="480" height="480" alt=""><i>Culture</i></div>
+ <figcaption>Illustrations from the Yard Cards</figcaption>
+</figure>
 </header>
 <section class="yq-screen" aria-label="Yard Quiz Show game">
 <div class="yq-banner"><span>THE SCOREBOARD</span><span id="pool">Loading card decks</span></div>

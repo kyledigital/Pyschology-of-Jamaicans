@@ -145,6 +145,16 @@ function home(focus=true) {
     b.addEventListener('click',()=>{ config.mode=mode; refill(); });
     modeButtons[mode]=b; group.append(b);
   }
+
+  const openOnline=window.LJYardOnline?.open;
+  if(openOnline) {
+    const live=create('button',null,'yq-mode yq-live-entry');
+    live.type='button';
+    const label=create('div');
+    label.append(create('strong','Live Online'),create('span','Join the lobby to play someone on a different device.'));
+    const arrow=create('span','→','yq-live-arrow');arrow.setAttribute('aria-hidden','true');
+    live.append(label,arrow); live.onclick=showOnline; group.prepend(live);
+  }
   for(const s of clocks) { const o=create('option',s?s+' sec per card':'Off (practice)');o.value=s;clockSelect.append(o); }
   clockSelect.value=config.seconds;
   countSelect.onchange=()=>{ config.per=Number(countSelect.value); };
@@ -313,5 +323,22 @@ function finish() {
   display([h,sub,scorebar(),row,summary],h);
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&phase==='ask'&&state?.opts.seconds) pause(); });
-home(false);
+
+function showOnline() {
+  const page=new URL(location.href);
+  page.searchParams.set('mode','online');
+  history.replaceState(null,'',page.pathname+page.search+page.hash);
+  function clearEntry() {
+    const backPage=new URL(location.href);
+    backPage.searchParams.delete('mode');
+    history.replaceState(null,'',backPage.pathname+backPage.search+backPage.hash);
+  }
+  window.LJYardOnline.open(
+    ()=>{clearEntry();home();},
+    ()=>{clearEntry();start({mode:'solo',per:Math.min(5,poolSize),seconds:15,seed:freshSeed()});}
+  );
+}
+if(window.LJYardOnline&&new URLSearchParams(location.search).get('mode')==='online') showOnline();
+else home(false);
+
 })();
