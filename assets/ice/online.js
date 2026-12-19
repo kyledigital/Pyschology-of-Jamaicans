@@ -1,4 +1,4 @@
-import {mountResult} from './share.js';
+import {mountResult} from './share.js?v=platform-share-1';
 import {HZ,LENGTH,MAX_TICKS,PUSH_TICKS,newRun,stepRace} from './physics.mjs';
 
 const $=id=>document.getElementById(id);

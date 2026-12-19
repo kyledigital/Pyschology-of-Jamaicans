@@ -37,6 +37,25 @@ function node(name,text,cls){
  if(cls)el.className=cls;
  return el;
 }
+function platformLinks(caption, challenge){
+ const x=new URL('https://twitter.com/intent/tweet');
+ x.searchParams.set('text',caption);
+ x.searchParams.set('url',challenge);
+ const whatsapp=new URL('https://wa.me/');
+ whatsapp.searchParams.set('text',caption+' '+challenge);
+ const facebook=new URL('https://www.facebook.com/sharer/sharer.php');
+ facebook.searchParams.set('u',challenge);
+ const group=node('div',null,'ice-social-links');
+ group.setAttribute('aria-label','Share the challenge link');
+ group.setAttribute('role','group');
+ for(const [label,dest] of [['WhatsApp',whatsapp],['Facebook',facebook],['X',x]]){
+  const link=node('a',label);
+  link.href=dest.href;link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label','Share challenge link on '+label+' (opens in a new tab)');
+  group.append(link);
+ }
+ return group;
+}
 function loadArt(){
  return new Promise(resolve=>{
   const img=new Image(), timeout=setTimeout(()=>resolve(null),950);
@@ -104,7 +123,7 @@ export function mountResult(container,{ms,online=false,fixed=online}){
  const art=node('img',null,'ice-share-art');art.alt='Illustration of a Jamaican bobsled rounding an ice-track bend';art.hidden=true;
  const status=node('p',null,'ice-share-status');status.setAttribute('role','status');
  const fallback=node('input');fallback.type='url';fallback.readOnly=true;fallback.value=url;fallback.hidden=true;fallback.setAttribute('aria-label','Link to copy');
- details.append(heading,art,note,group,fallback,status);container.prepend(details);
+ details.append(heading,art,note,group,platformLinks(caption,url),node('p','For Instagram, download the card image and add it to a post or Story.','ice-social-help'),fallback,status);container.prepend(details);
  let file,started=false;
  async function prepare(){
   if(started)return;

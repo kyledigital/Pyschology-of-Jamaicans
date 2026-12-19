@@ -1,8 +1,8 @@
 import {rink,bend,line,length} from './track.js?v=ice-graphics-1';
-import {connectOnline} from './online.js';
+import {connectOnline} from './online.js?v=platform-share-1';
 import {makeRivalView} from './rival-view.js';
 import {newRun,stepRace,HZ,MAX_TICKS,PUSH_TICKS} from './physics.mjs';
-import {mountResult,setupChallenge,challengeSummary} from './share.js';
+import {mountResult,setupChallenge,challengeSummary} from './share.js?v=platform-share-1';
 const $=id=>document.getElementById(id), limit=(x,a,b)=>Math.max(a,Math.min(x,b));
 const s={clock:0,quiet:!window.islandMotion.current()},held=new Map();
 let prev=0,draw,old,best,paused,flash=0,dirty=true,onlinePush=false,onlineKeyNudge=0;

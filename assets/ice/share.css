@@ -15,3 +15,8 @@
 #over #ice-solo-share{width:auto;padding:0;border:0;background:none}
 @media(min-width:681px){#intro:has(#ice-challenge:not([hidden])){flex-wrap:wrap}#intro:has(#ice-challenge:not([hidden])) .ice-entry{margin-inline-start:auto}}
 .ice-share-art{display:block;width:100%;height:clamp(76px,18vw,126px);object-fit:cover;object-position:center 54%;border:1px solid #4f7881;margin:.3rem 0 .55rem}
+
+#over .ice-social-links,#ice-online .ice-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;width:auto;margin:.6rem 0 0;padding:0;border:0;background:none}
+#over .ice-social-links a,#ice-online .ice-social-links a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:.3rem .6rem;border-radius:6px;border:1px solid #5c8a91;color:#fff9e6;background:#0a3340;font:750 .77rem/1.2 ANInk,sans-serif;text-decoration:none}
+#over .ice-social-links a:hover,#ice-online .ice-social-links a:hover{background:#184957;text-decoration:underline}
+.ice-social-help{color:#c6e2dd}
