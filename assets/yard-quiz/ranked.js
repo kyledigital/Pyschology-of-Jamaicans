@@ -196,6 +196,11 @@
     if(!isToken(token))edit.hidden=true;
     const list=reviewList(r.review);
     draw('results',[h,points,meta,el('p',visible?'Your generated nickname and score are visible on the weekly board. Your answers stay private.':'Nothing has been posted. Post your score only if you want your generated nickname and score on the public board.','yq-info'),other,...(list?[list]:[])],h);
+    if(typeof window.LJScoreCard?.mount==='function'){
+      const shareArea=el('div',null,'lj-score-card-mounts');
+      other.after(shareArea);
+      window.LJScoreCard.mount(shareArea,{score:r.score,total:10,mode:'Weekly Ranked',game:'yard'});
+    }
     if(notice)textStatus(notice);
   }
   async function change(name,original){

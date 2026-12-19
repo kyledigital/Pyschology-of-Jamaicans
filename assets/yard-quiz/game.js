@@ -320,7 +320,18 @@ function finish() {
       create('p','Answer: '+q.choices[q.answer]+'. '+q.note),link('Source: '+(q.publisher||'Read more'),q.source));
     li.append(d);summary.append(li);
   });
-  display([h,sub,scorebar(),row,summary],h);
+  const shareMount=window.LJScoreCard?.mount;
+  const shareArea=create('div',null,'lj-score-card-mounts');
+  display([h,sub,scorebar(),row,...(typeof shareMount==='function'?[shareArea]:[]),summary],h);
+  if(typeof shareMount==='function'){
+    state.scores.forEach((score,i)=>{
+      const options={score,total:state.opts.per,mode:state.duo?'Pass & Play':state.opts.mode==='challenge'?'Challenge Link':'Solo',game:'yard'};
+      if(state.duo)options.player='Player '+(i+1);
+      const cardSlot=create('div',null,'lj-score-card-slot');
+      shareArea.append(cardSlot);
+      window.LJScoreCard.mount(cardSlot,options);
+    });
+  }
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&phase==='ask'&&state?.opts.seconds) pause(); });
 

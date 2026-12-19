@@ -289,8 +289,11 @@
     const yours=E('div','Your score','yq-score'), theirs=E('div','Opponent','yq-score');
     yours.append(E('strong',b.your+' / 5'));theirs.append(E('strong',b.their+' / 5'));
     const review=makeReview(b.review);
+    const shareArea=E('div',null,'lj-score-card-mounts');
+    const canShare=typeof window.LJScoreCard?.mount==='function';
     render('done',[h,E('p','One point for each correct answer. No speed bonus.','yq-copy'),row(yours,theirs),
-      row(B('Find another opponent',()=>connect(false)),B('Game modes',()=>go(),true)),...(review?[review]:[])],h);
+      row(B('Find another opponent',()=>connect(false)),B('Game modes',()=>go(),true)),...(canShare?[shareArea]:[]),...(review?[review]:[])],h);
+    if(canShare)window.LJScoreCard.mount(shareArea,{score:b.your,total:5,mode:'Live Online',game:'yard'});
   }
   window.LJYardOnline={open(returnHome,startSolo){back=returnHome;solo=startSolo;lobby();}};
 })();

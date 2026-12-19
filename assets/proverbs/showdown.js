@@ -6,6 +6,11 @@ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textCo
 const text=(tag,value,cls)=>{const e=make(tag,value,cls);copy.append(e);return e};
 function button(label,handler,cls){const e=make('button',label,'ps-btn'+(cls?' '+cls:''));e.type='button';e.onclick=handler;return e}
 function actions(...b){text('div','','ps-actions').append(...b)}
+function shareScore(score,mode){
+ if(!Number.isInteger(score)||score<0||score>5||typeof window.LJScoreCard?.mount!=='function')return;
+ const area=text('div','','lj-score-card-mounts');
+ window.LJScoreCard.mount(area,{score,total:5,mode,game:'proverb'});
+}
 function setStatus(s=''){if(status.textContent!==s)status.textContent=s}
 function panel(key,topic='',cls=''){shown=key;setStatus();screen=make('div','','ps-screen '+cls);if(!cls.includes('ps-results')){
  const fig=make('figure','','ps-art'),img=make('img');img.src='/assets/proverbs/'+(art.get(topic)||'coco')+'.webp';img.alt='';img.width=512;img.height=512;fig.append(img);screen.append(fig)}
@@ -35,7 +40,7 @@ function load(){try{return sessionStorage.getItem(slot)||''}catch{return ''}}
 function home(){clearTimeout(timer);mode='home';shown='';busy=false;panel('home');text('span','Choose how to play','ps-tag');text('h2','Wha’ dat mean?');text('p','Play at your own pace, or take on another player. Both of you get the same five cards.');
  actions(button('Find an online opponent',join),button('Play solo',startSolo,'secondary'));text('p','Online scores are revealed after both players finish. Speed doesn’t break ties.','ps-note')}
 function startSolo(){mode='solo';let i=0,n=0;const soloDeck=[...deck];for(let k=soloDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[soloDeck[k],soloDeck[j]]=[soloDeck[j],soloDeck[k]]}
- function go(){if(i===5){panel('solo-end','','ps-results');text('span','Solo round complete','ps-tag');text('h2','You got '+n+' out of 5');actions(button('Play again',startSolo),button('Back to the lobby',home,'secondary'));return}
+ function go(){if(i===5){panel('solo-end','','ps-results');text('span','Solo round complete','ps-tag');text('h2','You got '+n+' out of 5');actions(button('Play again',startSolo),button('Back to the lobby',home,'secondary'));shareScore(n,'Solo');return}
  const [s,topic,p,o,a,note,url]=soloDeck[i];showCard('solo'+i,{s,topic,p,o},i,v=>{n+=+(v===a);panel('reveal'+i,topic,'ps-reveal');identifyCard({s,p});text('span',v===a?'Correct ✦':'Here’s the meaning','ps-tag');text('h2',s.includes('___')?s.replace('___',o[a]):s);text('p',note);source(url);actions(button(i===4?'See my score':'Next card',()=>{i++;go()}),button('Back to the lobby',home,'secondary'));board.focus()})}go()}
 async function call(action, extras={}){
  const abort=new AbortController(), kill=setTimeout(()=>abort.abort(),7000);
@@ -53,7 +58,7 @@ function render(d){if(mode!=='live')return;
  if(d.status==='waiting'||d.status==='idle'){if(shown!=='waiting'){panel('waiting');text('span','Worldwide queue','ps-tag');text('h2','Looking for an opponent…');text('p','Anyone playing online can be paired with you. There’s no country or parish filter.');actions(button('Play solo instead',()=>close(true)),button('Leave queue',()=>close(),'secondary'))}
  if(Date.now()-queueAt>28000)setStatus('The queue is quiet. You can keep waiting or try a solo round.');return}
  if(d.status==='expired'||d.status==='abandoned'){recover(d.status==='abandoned'?'Your opponent left the match.':'This match has ended.');return}
- if(d.status==='done'){panel('done','','ps-results');text('span','Online round complete','ps-tag');text('h2',d.your===d.their?'It’s a draw':d.your>d.their?'You won the round':'Your opponent won the round');text('p','You '+d.your+'/5 · Opponent '+d.their+'/5','ps-score');for(const x of d.review||[])detail(x);actions(button('Find another opponent',()=>{close();join()}),button('Back to the lobby',()=>close(),'secondary'));board.focus();return}
+ if(d.status==='done'){panel('done','','ps-results');text('span','Online round complete','ps-tag');text('h2',d.your===d.their?'It’s a draw':d.your>d.their?'You won the round':'Your opponent won the round');text('p','You '+d.your+'/5 · Opponent '+d.their+'/5','ps-score');actions(button('Find another opponent',()=>{close();join()}),button('Back to the lobby',()=>close(),'secondary'));shareScore(d.your,'Live Online');for(const x of d.review||[])detail(x);board.focus();return}
  if(d.status==='finished'){if(shown!=='finished'){panel('finished');text('span','Your five are in','ps-tag');text('h2','Waiting for the other score…');actions(button('Leave match',()=>close(),'secondary'))}setStatus('Opponent: '+d.otherCount+' of 5 answered.');return}
  if(d.status!=='playing'||!d.cards?.[d.count]){recover('This match has ended.');return}
  const k='match'+d.count;if(shown!==k){showCard(k,d.cards[d.count],d.count,async option=>{if(busy)return;const before=token;rev++;busy=true;for(const b of board.querySelectorAll('.ps-options button'))b.disabled=true;try{const result=await call('pick',{match:d.match,index:d.count,option});if(mode==='live'&&token===before){render(result);board.focus()}}catch(e){if(token===before&&mode==='live'){setStatus(e.message);for(const b of board.querySelectorAll('.ps-options button'))b.disabled=false}}finally{busy=false}});actions(button('Leave match',()=>close(),'secondary'))}
