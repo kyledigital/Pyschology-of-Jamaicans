@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-19T03:13:59-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 4
+  },
+  {
    "at": "2026-12-18T19:45:13-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -65,6 +74,39 @@
   }
  ],
  "letters": [
+  {
+   "date": "2026-12-19",
+   "source": "https://jamaica-gleaner.com/article/letters/20261219/letter-day-beyond-five-year-political-cycle",
+   "topics": [
+    "Government"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "https://jamaica-gleaner.com/article/letters/20261219/abortion-and-moral-dilemma",
+   "topics": [
+    "Children & family"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "https://jamaica-gleaner.com/article/letters/20261219/moderate-approach-tourism-gct",
+   "topics": [
+    "Work & business",
+    "Weather & recovery"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "https://jamaica-gleaner.com/article/letters/20261219/abortion-not-about-choice",
+   "topics": [
+    "Safety & justice"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-18",
    "source": "https://jamaica-gleaner.com/article/letters/20261218/letter-day-kazars-family-deserves-answers",
