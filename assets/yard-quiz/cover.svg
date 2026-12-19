@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 291" role="img" aria-label="Yard Quiz Show stage">
+<defs><pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#ac8be1" opacity=".45"/></pattern><linearGradient id="b" x2="0" y2="1"><stop stop-color="#3b255b"/><stop offset="1" stop-color="#211630"/></linearGradient></defs>
+<rect x="2" y="2" width="476" height="287" rx="25" fill="url(#b)" stroke="#996fc7" stroke-width="4"/>
+<rect x="12" y="12" width="456" height="267" rx="20" fill="url(#p)"/>
+<path d="M48 269 130 53h52L199 270m81 0 19-217h52l81 217" fill="#8054b6" opacity=".27"/>
+<path d="M24 235h432M50 258h380" stroke="#b892ed" stroke-width="2" opacity=".52"/>
+<g transform="translate(113 95) rotate(-14 65 72)"><rect width="125" height="146" rx="14" fill="#23a995" stroke="#9eedca" stroke-width="5"/><circle cx="63" cy="66" r="36" fill="#3ac2a7"/><text x="63" y="89" text-anchor="middle" fill="#163f38" font-size="65" font-family="Arial,sans-serif" font-weight="900">?</text></g>
+<g transform="translate(246 96) rotate(14 65 72)"><rect width="126" height="146" rx="14" fill="#a87ce0" stroke="#ead4fc" stroke-width="5"/><circle cx="63" cy="66" r="36" fill="#c398f2"/><text x="63" y="89" text-anchor="middle" fill="#48245e" font-size="65" font-family="Arial,sans-serif" font-weight="900">?</text></g>
+<g transform="translate(179 64)"><rect width="122" height="157" rx="14" fill="#ffcf58" stroke="#fff0b7" stroke-width="5"/><path d="M61 24v17m-29 12 14 10m44-10L77 63" stroke="#8a5218" stroke-width="5" stroke-linecap="round"/><circle cx="61" cy="94" r="37" fill="#523278"/><circle cx="61" cy="94" r="29" fill="none" stroke="#f5dffb" stroke-width="3" stroke-dasharray="2 5"/><path d="M61 75v20l13 9" fill="none" stroke="#ffd363" stroke-width="6" stroke-linecap="round"/></g>
+<path d="m78 52 4 13 13 4-13 4-4 13-4-13-13-4 13-4zM403 61l3 11 11 3-11 4-3 11-4-11-11-4 11-3z" fill="#ffd363"/>
+</svg>
