@@ -75,3 +75,13 @@ footer{margin:20px 0;gap:2px;font-size:13px}#meaning{font-size:35px}.issue{paddi
 
 
 body .lj-analytics:has(section[hidden]){position:static;margin:.65rem auto 1.5rem;width:min(93%,1110px);max-width:none;text-align:right}
+
+/* Print palette around each scene. The art itself is not tiled or distorted. */
+.press .print{display:flex;flex-direction:column;justify-content:center;position:relative;min-height:0;height:auto;padding:14px;background:var(--scene-paper,var(--gold));gap:10px}
+.press .print:after{display:none}
+.press .print h2{position:static;width:auto;transform:none;font-size:clamp(40px,13cqw,80px);text-shadow:none;line-height:.9}
+.press #sleeve{position:static;width:100%;height:auto;aspect-ratio:3 / 2;overflow:hidden;border:2px solid var(--ink);background:var(--scene-paper,var(--gold));pointer-events:auto}
+.press #sleeve img{display:block;width:100%;height:100%;object-fit:contain}
+.press .label{position:static;width:auto;color:var(--ink);background:none;padding:0;gap:6px;flex-wrap:wrap;font-size:11px}
+.press .spoken{display:block;padding-inline-start:14px;border-inline-start:4px solid #d89920}
+@media(max-width:750px){.press .print{padding:10px;gap:7px}.press .label{font-size:10px}.press .spoken{padding-inline-start:11px}}

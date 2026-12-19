@@ -34,7 +34,7 @@
       'The deadline passes. What was missing in the chapter 24 story?',
       ['A price','A timeline','A written record'],2,
       'Both sides agreed on a price and a timeline. Without a text or receipt, it came down to one person’s word against the other’s.',
-      'index.html#preview','Read the excerpt']
+      '/excerpt.html#chapter-24','Read the excerpt']
   ],[
     ['Harbour Street, Kingston','alive/assets/stall.svg','A market stall with colourful fruits and vegetables.',
       'You order Jamaica’s national dish. What’s on your plate?',
@@ -160,7 +160,7 @@
       deck.forEach(([caption,,,,,,url],j)=>album.append(link(stops[j][1]+'  ·  '+caption,url)));
       activity.append(create('p','Open a story or choose a stamp to revisit its clue.'),album,
         button('Play the other five clues','next',()=>{state=fresh(1-trip);render('move')}));
-      activity.append(link('From chapter 24 · Trust, contracts & receipts','index.html#preview'));
+      activity.append(link('From chapter 24 · Trust, contracts & receipts','/excerpt.html#chapter-24'));
     }else{
       const item=deck[i];
       const [,,,question,choices,answer,explanation,url,more]=item;

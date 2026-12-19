@@ -131,7 +131,11 @@
       }
       article.append(detail);
     }
-    root.replaceChildren(meta,article,commands,privacy);
+    const shared=completed?field('section',null,'yq-daily-share-placeholder'):null;
+    root.replaceChildren(meta,article,...(shared?[shared]:[]),commands,privacy);
+    if(shared)import('/assets/slang-share.js?v=1')
+      .then(({mountDailyShare})=>mountDailyShare(shared,{date:dateText,seriesDay:dateKey(day)}))
+      .catch(()=>{if(shared.isConnected)shared.remove();});
     speak(newDay?'Today’s new card is ready.':'');
     if(focus)(root.querySelector('.yq-daily-answer-title')||h).focus();
   }

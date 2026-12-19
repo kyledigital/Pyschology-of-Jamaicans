@@ -1,0 +1,17 @@
+
+/* Shared spoiler-free social card controls for Slang and the Daily Yard Card. */
+.lj-game-social-card [hidden]{display:none!important}
+.lj-game-social-card .lj-game-social-note{font:600 .83rem/1.4 system-ui,sans-serif;margin:.2rem 0 .4rem}
+.lj-game-social-status{display:block;min-height:1em;font:650 .78rem/1.45 system-ui,sans-serif;margin:.4rem 0 0}
+.lj-game-social-status:empty{display:none}
+.lj-game-social-caption{display:block;max-width:100%;width:100%;min-height:5.5rem;font:500 .86rem/1.4 system-ui,sans-serif;resize:vertical;padding:.55rem .65rem;margin:.5rem 0;border:1px solid #534329;background:#fff8e5;color:#211e19;border-radius:2px;box-sizing:border-box}
+.lj-game-social-caption:focus-visible{outline:2px solid #14513c;outline-offset:3px}
+.lj-game-social-card button:disabled{opacity:.55}
+.slang-card-share{border-top:1px solid currentColor;margin:.72rem 0 .35rem;padding:.55rem 0 0}
+.slang-card-share .acts{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+.slang-card-share .acts button{min-height:44px}
+.yq-daily-share{margin-top:16px;padding:12px 14px;border:1px solid #a8946c;border-left:4px solid #14513c;border-radius:2px;background:#f4e8c4}
+.yq-daily-share h3{font-size:1rem;color:#14513c;margin:0}
+.yq-daily-share .yq-row{margin-top:8px}
+.yq-daily-share .yq-button{min-height:44px}
+

@@ -2,6 +2,7 @@
 import {local} from './local.js';
 import {moment,visits,claimVisit} from "./visits.js";
 import {actor,web} from './silk.js';
+import {bookInvitation} from './book-invitation.js';
 const hash='#ask-anansi', preference='jp-anansi-quiet';
 const markup=`
    <div class="silk docked waiting">
@@ -373,6 +374,7 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
  const headerAsk=document.getElementById('ask-guide');
  if(headerAsk){headerAsk.hidden=false;headerAsk.onclick=()=>open(headerAsk)}
  const ready=()=>!muted&&!chat.open&&!modal.open&&!window.yardView?.current.still;
+ if(page==='slang')bookInvitation({motion,ready});
  roaming=visits({page,mount,markup,weave,ready,allowed:()=>ready()&&motion()&&!matchMedia('(prefers-reduced-motion: reduce)').matches,speak:(prompt,prior)=>{open(prior===document.body?ask:prior);if(chat.open)send(prompt,true)}});
  q('.shut').onclick=()=>chat.close();
  q('.clear-chat').onclick=()=>{intro();chat.classList.remove('thinking');q('.shut').focus({preventScroll:true})};

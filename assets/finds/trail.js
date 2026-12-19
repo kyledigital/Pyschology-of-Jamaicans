@@ -273,7 +273,7 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   // An explicit hint always works. On ordinary visits the spider can skip a page.
   function start(){
-    if(spots[page]||['support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page))import('./guide.js').then(({guide})=>guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect}))
+    if(spots[page]||['support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page))import('./guide.js?v=book-invite-1').then(({guide})=>guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect}))
       .catch(()=>{if(page==='index')hideStory()});
     const chance=saved.length===library.length ? .22 : saved.length ? .58 : .75;
     if(!directed()&&spots[page]&&page!=='index'&&((!saved.length&&page==='events')||Math.random()<chance))hideStory();

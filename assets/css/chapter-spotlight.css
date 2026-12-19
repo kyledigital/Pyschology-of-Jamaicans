@@ -1,0 +1,23 @@
+.sample-section[data-spotlight-colour] {
+  --spotlight-accent: var(--print-gold);
+  background: var(--print-grain) 0 0 / 4px 4px, var(--spotlight-ground, var(--rust));
+}
+.sample-section[data-spotlight-colour="teal"] { --spotlight-ground: #193b45; }
+.sample-section[data-spotlight-colour="red"] { --spotlight-ground: #913724; }
+.sample-section[data-spotlight-colour="gold"] {
+  --spotlight-ground: var(--print-gold);
+  --spotlight-accent: var(--ink);
+  color: var(--ink);
+}
+.sample-section[data-spotlight-colour] h2 { font-size: clamp(2.15rem, 1.25rem + 3.1vw, 4.2rem); overflow-wrap: anywhere; }
+#preview[data-spotlight-colour] :is(h2 em, .sample-open) { color: var(--spotlight-accent); }
+.sample-section[data-spotlight-colour] :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.spotlight-prompt { padding-inline-start: 1.15rem; border-inline-start: 1px solid currentColor; font: 400 clamp(1.45rem, 1.05rem + 1.6vw, 2.45rem)/1.14 var(--serif); }
+.spotlight-prompt p + p { margin-top: .65rem; }
+.spotlight-label { margin-bottom: .65rem; font: 700 .74rem/1.3 var(--print-mono); text-transform: uppercase; letter-spacing: .09em; }
+.spotlight-next { display: block; min-height: 44px; margin-top: .35rem; padding: .15rem .4rem .15rem 0; border: 0; background: none; font: 710 .9rem/1.2 var(--print-body); text-decoration: underline; text-underline-offset: .25rem; cursor: pointer; }
+.spotlight-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chapter-list li:target { outline: 2px solid currentColor; outline-offset: 3px; scroll-margin-top: 7rem; }
+@media (max-width: 760px) {
+  .spotlight-prompt { border-inline-start: 0; border-top: 1px solid currentColor; padding: .8rem 0 0; }
+}

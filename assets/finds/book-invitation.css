@@ -1,0 +1,6 @@
+.anansi-book-invite{display:grid;grid-template-columns:2.55rem minmax(0,1fr) 2.75rem;align-items:center;gap:.55rem;margin:.9rem 0 0;padding:.35rem .45rem .35rem .6rem;border:1px solid #c6a96c;border-radius:.65rem;background:#fff1ca;color:#201b13;font:500 1rem/1.35 system-ui,sans-serif}
+.anansi-book-invite .anansi-book-face svg{display:block;width:100%;height:auto}
+.anansi-book-invite strong{display:block;font-size:.91em}
+.anansi-book-invite a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;color:#174641;text-decoration:underline;text-underline-offset:.17em}
+.anansi-book-invite button{align-self:start;width:2.75rem;height:2.75rem;padding:0;border:0;background:transparent;color:#201b13;cursor:pointer;font:600 1.5rem/1 system-ui}
+.anansi-book-invite :focus-visible{outline:2px solid #174641;outline-offset:2px}
