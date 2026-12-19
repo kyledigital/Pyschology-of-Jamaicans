@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-19T03:13:59-05:00",
+   "at": "2026-12-19T10:57:59-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 4
+   "added": 5
   },
   {
    "at": "2026-12-18T19:45:13-05:00",
@@ -296,6 +296,52 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/ita-urges-pedestrians-to-exercise-caution-on-roadways-during-christmas-season/",
+   "date": "2026-12-19",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-19T05:21:23-05:00",
+   "headline": "ITA Urges Pedestrians To Exercise Caution On Roadways During Christmas Season"
+  },
+  {
+   "source": "https://jis.gov.jm/cabinet-secretary-commends-public-officers/",
+   "date": "2026-12-19",
+   "topics": [
+    "Government",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-19T05:14:23-05:00",
+   "headline": "Cabinet Secretary Commends Public Officers"
+  },
+  {
+   "source": "https://jis.gov.jm/parents-must-be-careful-when-purchasing-toys-jfb/",
+   "date": "2026-12-19",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-19T05:04:22-05:00",
+   "headline": "Parents Must Be Careful When Purchasing Toys – JFB"
+  },
+  {
+   "source": "https://jis.gov.jm/jamaica-to-get-money-from-frld-in-january/",
+   "date": "2026-12-19",
+   "topics": [
+    "Public services"
+   ],
+   "published": "2026-12-19T05:00:00-05:00",
+   "headline": "Jamaica To Get Money From FRLD In January"
+  },
+  {
+   "source": "https://jis.gov.jm/govt-mobilises-over-us100m-in-2026-climate-financing/",
+   "date": "2026-12-19",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-19T04:55:36-05:00",
+   "headline": "Gov’t Mobilises Over US$100M In 2026 Climate Financing"
+  },
   {
    "source": "https://nationwideradiojm.com/local-govt-minister-slams-inaccuracies-surrounding-the-govts-handover-of-shrewsbury-houses/",
    "date": "2026-12-18",
