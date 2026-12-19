@@ -2,12 +2,12 @@
  'use strict';
  const W=1080,H=1350, ink='#201c17',cream='#fff4d9',paper='#f4e4bf',gold='#f3c344';
  const levels=[
-  {floor:0,title:'Yard Explorer',slug:'explorer',art:'/assets/proverbs/coco.webp',caption:'DI FIRST CARD',back:'#ead8aa',accent:'#f3c344',deep:'#145440',description:'More good stories to find.',crop:.43},
-  {floor:.4,title:'Yard Regular',slug:'regular',art:'/assets/images/yard/patty.jpg',caption:'PASS THROUGH',back:'#f0cf9c',accent:'#f49957',deep:'#2b553e',description:'You know your way around.',crop:.53},
-  {floor:.6,title:'Culture Sharp',slug:'culture-sharp',art:'/assets/images/yard/miss-lou.jpg',caption:'SHARP PON DI CARDS',back:'#dfe1b8',accent:'#9fc9a5',deep:'#154838',description:'You know your culture.',crop:.38},
-  {floor:.8,title:'Yard Ace',slug:'yard-ace',art:'/assets/images/yard/dominoes.jpg',caption:'TOP OF DI TABLE',back:'#f2d27e',accent:'#ffce51',deep:'#104c37',description:'That was a strong round.',crop:.50}
+  {floor:0,title:'Yard Explorer',slug:'explorer',art:'/assets/images/yard/yard0.jpg',caption:'MAP IN HAND',back:'#ead8aa',accent:'#f3c344',deep:'#145440',description:'More good stories to find.', verdict:'Good start.'},
+  {floor:.4,title:'Yard Regular',slug:'regular',art:'/alive/assets/stops/9.webp',caption:'ROUND DI CORNER',back:'#f0cf9c',accent:'#f49957',deep:'#2b553e',description:'You know your way around.', verdict:'Nice round.'},
+  {floor:.6,title:'Culture Sharp',slug:'culture-sharp',art:'/assets/images/yard/miss-lou.jpg',caption:'SHARP PON DI CARDS',back:'#dfe1b8',accent:'#9fc9a5',deep:'#154838',description:'You know your culture.', verdict:'Well played.'},
+  {floor:.8,title:'Yard Ace',slug:'yard-ace',art:'/assets/images/yard/dominoes.jpg',caption:'TOP OF DI TABLE',back:'#f2d27e',accent:'#ffce51',deep:'#104c37',description:'That was a strong round.', verdict:'Strong finish.'}
  ];
- const modes=new Map([['solo','Solo'],['pass & play','Pass & Play'],['pass and play','Pass & Play'],['pass-and-play','Pass & Play'],['pass and play','Pass & Play'],['challenge','Challenge'],['challenge link','Challenge'],['live online','Live Online'],['online','Live Online'],['weekly ranked','Weekly Ranked'],['ranked','Weekly Ranked']]);
+ const modes=new Map([['solo','Solo'],['pass & play','Pass & Play'],['pass and play','Pass & Play'],['pass-and-play','Pass & Play'],['challenge','Challenge'],['challenge link','Challenge'],['live online','Live Online'],['online','Live Online'],['weekly ranked','Weekly Ranked'],['ranked','Weekly Ranked']]);
  const imgCache=new Map();let fontPromise;
  const text=(tag,value,className)=>{
   const e=document.createElement(tag);if(value!=null)e.textContent=value;if(className)e.className=className;return e;
@@ -43,10 +43,10 @@
  }
  function border(ctx,x,y,w,h,colour,line=2){ctx.strokeStyle=colour;ctx.lineWidth=line;ctx.strokeRect(x,y,w,h);}
  function fill(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
- function cover(ctx,image,x,y,w,h,pos){
-  const ratio=Math.max(w/image.naturalWidth,h/image.naturalHeight);
-  const sw=w/ratio,sh=h/ratio,sx=(image.naturalWidth-sw)/2,sy=(image.naturalHeight-sh)*pos;
-  ctx.drawImage(image,sx,sy,sw,sh,x,y,w,h);
+ function fullArt(ctx,image,x,y,w,h){
+  const ratio=Math.min(w/image.naturalWidth,h/image.naturalHeight);
+  const dw=image.naturalWidth*ratio,dh=image.naturalHeight*ratio;
+  ctx.drawImage(image,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
  }
  function printSpeckles(ctx,x,y,w,h){
   let v=173;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
@@ -73,20 +73,23 @@
   fit(c,tier.title.toUpperCase(),l-1,258,952,140,'LJDisplay, Impact, sans-serif');
   fit(c,game,l,309,730,43,'LJSerif, Georgia, serif','italic 400',tier.deep);
   stamp(c,'SCORE CARD',r,306,ink,'right');
-  fill(c,l,337,r-l,464,ink);fill(c,l+10,347,r-l-20,445,tier.deep);
-  if(img)cover(c,img,l+11,348,r-l-22,443,tier.crop);else illustratedFallback(c,l+11,348,r-l-22,443,tier);
-  border(c,l+10,347,r-l-20,445,tier.accent,2);
-  // Print slug sits over the photo only; the illustration remains visible.
-  c.font='600 25px LJMono, monospace';const capWidth=c.measureText(tier.caption).width+44;
-  fill(c,l+28,738,capWidth,40,tier.deep);border(c,l+28,738,capWidth,40,tier.accent,1);stamp(c,tier.caption,l+49,766,cream);
-  fill(c,l,827,r-l,273,tier.deep);
-  stamp(c,mode.toUpperCase(),l+29,876,gold);
-  fit(c,score+' / '+total,l+27,1047,515,170,'LJDisplay, Impact, sans-serif','900',cream);
-  c.strokeStyle='#f4e5bd6b';c.lineWidth=2;c.beginPath();c.moveTo(625,861);c.lineTo(625,1068);c.stroke();
-  stamp(c,'CORRECT',665,915,gold);
-  fit(c,score===total?'Clean sweep.':tier.description,665,966,310,39,'LJSerif, Georgia, serif','italic 400',cream);
-  const bx=665,by=1007,bw=305;
-  fill(c,bx,by,bw,10,'#f4e5bd40');fill(c,bx,by,bw*score/total,10,tier.accent);
+  const artBox={x:l,y:337,w:665,h:665};
+  const panel={x:748,y:337,w:r-748,h:665};
+  fill(c,artBox.x,artBox.y,artBox.w,artBox.h,ink);
+  fill(c,l+9,346,647,647,tier.deep);
+  if(img)fullArt(c,img,l+9,346,647,647);else illustratedFallback(c,l+9,346,647,647,tier);
+  border(c,l+9,346,647,647,tier.accent,2);
+  fill(c,panel.x,panel.y,panel.w,panel.h,tier.deep);
+  border(c,panel.x+9,panel.y+9,panel.w-18,panel.h-18,'#f4e5bd53',1);
+  const px=panel.x+23, pw=panel.w-46;
+  fit(c,mode.toUpperCase(),px,406,pw,25,'LJMono, monospace','600',gold);
+  rule(c,px,430,px+pw,'#f4e5bd54');
+  fit(c,String(score),px,700,pw,236,'LJDisplay, Impact, sans-serif','900',cream);
+  fit(c,'OUT OF '+total,px,746,pw,25,'LJMono, monospace','600',gold);
+  fill(c,px,782,pw,10,'#f4e5bd40');fill(c,px,782,pw*score/total,10,tier.accent);
+  fit(c,score===total?'Clean sweep.':tier.verdict,px,924,pw,36,'LJSerif, Georgia, serif','italic 400',cream);
+  stamp(c,tier.caption,l,1060,tier.deep);
+  fit(c,tier.description,l,1106,815,36,'LJSerif, Georgia, serif','italic 400');
   rule(c,l,1139,r);
   fit(c,'Can you beat my score?',l,1211,870,52,'LJBody, sans-serif','800');
   stamp(c,'PLAY AT LEARNJAMAICA.COM',l,1272);stamp(c,'JAMAICA',r,1272,ink,'right');
