@@ -1,7 +1,7 @@
 import {T,group,mesh,box,round,ell,cyl,rod,plane,path,surface,canvas,texture,vec,soft,glow,PI,TAU,cos,sin,batch,rng,mix,clamp,ink} from '../probox3d/kit.js';
 import {ramp} from '../probox3d/kit.js';
 export const length=1130;
-const rand=rng(1476),navy='#102035',gold='#ffbf09',jade='#008450',ivory='#fffef1';
+const navy='#102035',gold='#ffbf09',jade='#008450',ivory='#fffef1';
 const paint=(color,shininess=60)=>new T.MeshPhongMaterial({color,shininess,specular:0x65758a,side:T.DoubleSide});
 const dark=paint('#0a161e'),sun=paint('#ffbf05'),green=paint('#008451'),chrome=paint('#929da6'),mask=paint('#163047');
 const x=s=>15*sin(s/34)+8*sin(.047*s-1.4)+17*sin(.022*s+1);
@@ -81,24 +81,24 @@ function sled(){
  soft(root,0,.028,0,1.42,4.21,.65,'#101734');
  return {root,pilots}
 }
-function snowfield(){
+function snowfield(rand,secondary){
  const c=canvas(1024,1024,(a,w,h)=>{
   const grad=a.createLinearGradient(0,0,w,0);
   for(const [u,col] of [[0,'#96b9cf'],[.24,'#ddf4ff'],[.51,'#aaceed'],[.72,'#e6f9ff'],[1,'#97b6ce']])grad.addColorStop(u,col);
   a.fillStyle=grad;a.fillRect(0,0,w,h);
-  for(let i=0;i<4500;i++){
+  for(let i=0;i<(secondary?1600:4500);i++){
    const x=rand()*w,y=rand()*h;
    a.strokeStyle=i%4?'#ffffff33':'#2a69a922';a.lineWidth=rand()*1.65;
    a.beginPath();a.moveTo(x,y);a.lineTo(x+rand()*14-7,y+rand()*203);a.stroke()
   }
  });
- const m=texture(c,true);m.repeat.set(1,160);m.anisotropy=4;
+ const m=texture(c,true);m.repeat.set(1,160);m.anisotropy=secondary?2:4;
  return new T.MeshPhongMaterial({map:m,shininess:34,specular:0x697d92,side:T.DoubleSide})
 }
-function course(scene){
+function course(scene,rand,secondary){
  const frames=Array.from({length:1301},(_,i)=>frame(i-40));
  const row=(array,c)=>surface(scene,frames.map(f=>array.map(([d,h])=>point(f,d,h).toArray())),c,true);
- row([[-3.12,.29],[-2.74,.082],[-1.8,.024],[0,0],[1.8,.024],[2.74,.082],[3.12,.29]],snowfield());
+ row([[-3.12,.29],[-2.74,.082],[-1.8,.024],[0,0],[1.8,.024],[2.74,.082],[3.12,.29]],snowfield(rand,secondary));
  const metal=paint('#7d90a8'),wall=paint('#cde6f0'),rim=paint('#2855a0'),yellow=paint('#ffb600');
  for(const s of [-1,1]){
   row([[s*3,.21],[s*3.36,.55],[s*3.53,1.09],[s*3.55,1.63],[s*3.7,1.72],[s*3.93,1.69],[s*4,.03]],wall);
@@ -110,7 +110,7 @@ function course(scene){
  const lineMat=new T.MeshBasicMaterial({color:0x0b8190,transparent:true,depthWrite:false,opacity:.51,side:T.DoubleSide});
  const pathRows=frames.map((f,i)=>[-.127,.127].map(a=>point(f,line(i-40)+a,.066).toArray()));
  surface(scene,pathRows,lineMat);
- const land=group(scene),branch=['#184758','#245a68','#0d384d'],banners=[];
+ const land=group(scene),branch=['#184758','#245a68','#0d384d'];
  function arch(s,title){
   const g=group(land);place(g,frame(s));
   for(let side of [-1,1]){
@@ -127,7 +127,7 @@ function course(scene){
   box(g,0,4.25,0,8.5,.048,.095,'!#fff9e0')
  }
  arch(11,'JAMAICA');arch(380,'SPLIT  01');arch(766,'SPLIT  02');arch(length,'FINISH');
- for(let s=0;s<length+100;s+=5){
+ for(let s=0;s<length+100;s+=secondary?10:5){
   const f=frame(s);
   for(let d of [-1,1]){
    const a=group(land);place(a,f);
@@ -136,15 +136,15 @@ function course(scene){
     const post=4.56*d;rod(a,[post,1.08,0],[post,6,0],.077,navy);
     rod(a,[post,6,0],[d*3.37,6,0],.063,navy);
     box(a,d*3.38,5.93,0,.55,.145,.61,'!#fffbf0');
-    if(s%40===0)glow(a,d*3.38,5.85,0,1.92,'#fff0bd',.69)
+    if(!secondary&&s%40===0)glow(a,d*3.38,5.85,0,1.92,'#fff0bd',.69)
    }
-   if(s%10===0){
+   if(s%(secondary?20:10)===0){
     const v=ink('ja-flag',240,120,(c,w,h)=>flag(c,0,0,w,h));
     rod(a,[d*4.99,1,0],[d*4.99,4.72,0],.026,metal);
     const flagplane=plane(a,d*5.62,4.22,0,1.63,.86,v,d*.39);flagplane.material.side=T.DoubleSide
    }
    if(s%10!==0)box(a,d*3.47,1.391,0,.038,.214,1.88,'!#fff8da');
-   for(let k=0;k<1;k++){
+   if(!secondary||s%20===0){
     const tree=group(land),dist=7.3+rand()*19;
     tree.position.copy(point(f,d*dist,-2.35+dist*.17+rand()*.63));
     const h=4+rand()*14,tint=branch[(rand()*3)|0];
@@ -211,46 +211,68 @@ function speedBlur(renderer){
   renderer.setRenderTarget(null);renderer.render(pass,camera)
  }
 }
-export async function rink(view){
- const renderer=new T.WebGLRenderer({canvas:view,antialias:true,powerPreference:'high-performance'});
- const bg=await new T.TextureLoader().loadAsync('/assets/jelly3d/coast.webp');
- bg.colorSpace=T.SRGBColorSpace;bg.mapping=T.EquirectangularReflectionMapping;
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.055,187);
- scene.fog=new T.FogExp2(0xc1d9eb,.0121);scene.background=bg;scene.backgroundRotation.y=2.49;
+export async function rink(view,{secondary=false}={}){
+ // The optional rival view has its own lightweight renderer, but deterministic
+ // art: opening it cannot consume the primary view's seeded decoration values.
+ const rand=rng(1476),renderer=new T.WebGLRenderer({
+  canvas:view,antialias:!secondary,powerPreference:'high-performance'
+ });
+ let bg;
+ try{bg=await new T.TextureLoader().loadAsync('/assets/jelly3d/coast.webp')}
+ catch(error){
+  if(!secondary){renderer.dispose();throw error}
+ }
+ if(bg){bg.colorSpace=T.SRGBColorSpace;bg.mapping=T.EquirectangularReflectionMapping}
+
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.055,secondary?144:187);
+ scene.fog=new T.FogExp2(0xc1d9eb,.0121);scene.background=bg||new T.Color(0xc1d9eb);scene.backgroundRotation.y=2.49;
  const sunlamp=new T.DirectionalLight('#fff1d8',2.68);sunlamp.position.set(4,7,3);
  scene.add(sunlamp,new T.HemisphereLight(0xe0f2ff,0xabb5db,1.508));
- course(scene);
+ course(scene,rand,secondary);
  const team=sled();scene.add(team.root);
- const snow=new Float32Array(870*3);
- for(let i=0;i<snow.length;i++)snow[i]=rand()*72-36;
- const buf=new T.BufferGeometry();buf.setAttribute('position',new T.BufferAttribute(snow,3));
- const frost=new T.Points(buf,new T.PointsMaterial({size:.049,color:0xffffff,opacity:.76,transparent:true}));scene.add(frost);
- let width,height,blend=1,blur,phase,budget=.0167,firstPhase=0,slowFor=0,lowQuality=false,blurState;
- return function draw(s,dt){
-  const w=view.clientWidth,h=view.clientHeight;
-  if(w!==width||h!==height){
-   width=w;height=h;renderer.setPixelRatio(Math.min(devicePixelRatio,w<700?1.43:1.54,Math.sqrt(1750000/(w*h))));renderer.setSize(w,h,false);
+ let frost;
+ if(!secondary){
+  const snow=new Float32Array(870*3);
+  for(let i=0;i<snow.length;i++)snow[i]=rand()*72-36;
+  const buf=new T.BufferGeometry();buf.setAttribute('position',new T.BufferAttribute(snow,3));
+  frost=new T.Points(buf,new T.PointsMaterial({size:.049,color:0xffffff,opacity:.76,transparent:true}));scene.add(frost)
+ }
+ let width,height,dpr,blend=1,blur,phase,budget=.0167,firstPhase=0,slowFor=0,lowQuality=false,blurState,disposed=false;
+ function draw(s,dt){
+  if(draw.lost())return;
+  const w=view.clientWidth,h=view.clientHeight,pixelRatio=devicePixelRatio;
+  if(w<2||h<2)return;
+  if(w!==width||h!==height||pixelRatio!==dpr){
+   width=w;height=h;dpr=pixelRatio;
+   const maxRatio=secondary?1:(w<700?1.43:1.54),maxPixels=secondary?310000:1750000;
+   renderer.setPixelRatio(Math.min(pixelRatio,maxRatio,Math.sqrt(maxPixels/(w*h))));
+   renderer.setSize(w,h,false);
    cam.aspect=w/h
   }
+  const quiet=secondary||s.quiet;
   const intro=s.mode==='ready',f=frame(s.dist),q=clamp(s.speed/39);
   place(team.root,f,s.x,.044+.009*s.x*s.x);
   team.root.rotateY(-.073*s.v);team.root.rotateZ(-s.tilt*.083);
   team.pilots.forEach((p,i)=>{p.rotation.z=-s.tilt*.255;p.rotation.x=-(intro?.1:.12+q*.35)-i*.073;p.position.y=.48-q*.087});
-  blend=intro?1:s.quiet?0:s.mode==='paused'?blend:Math.max(0,blend-dt*1.85);
+  blend=intro?1:quiet?0:s.mode==='paused'?blend:Math.max(0,blend-dt*1.85);
   const m=ramp(blend,0,1),portrait=cam.aspect<1;
   const eye=point(frame(s.dist-4.65),s.x*.74,2.56);
   const target=point(frame(s.dist+5.01),s.x*.61,.59);
   if(m>0){
-   const angle=(portrait?-2.62:-2.31)+(s.quiet?0:sin(s.clock*.49)*.104);
+   const angle=(portrait?-2.62:-2.31)+(quiet?0:sin(s.clock*.49)*.104);
    const centre=point(f,portrait?.14:.49,portrait?.4:.49);
    const dist=portrait?4.72:4.03;
    eye.lerp(point(f,dist*sin(angle),1.34).addScaledVector(f.t,-dist*cos(angle)),m);
    target.lerp(centre,m)
   }
-  cam.position.copy(eye);cam.up.copy(vec(0,1,0).lerp(f.u,s.quiet?.05:.4));
-  cam.lookAt(target);cam.fov=mix(57+(s.quiet?0:q*12)+(portrait?11:0),portrait?61:Math.max(31,52/cam.aspect),m);
+  cam.position.copy(eye);cam.up.copy(vec(0,1,0).lerp(f.u,quiet?.05:.4));
+  cam.lookAt(target);
+  // Preserve horizontal room when the split is especially tall and thin.
+  const narrow=clamp((.50-cam.aspect)*65,0,22);
+  cam.fov=mix(57+(quiet?0:q*12)+(portrait?11:0)+narrow,portrait?61+narrow:Math.max(31,52/cam.aspect),m);
   cam.updateProjectionMatrix();
-  frost.visible=!s.quiet;frost.position.copy(cam.position);frost.position.y-=s.clock%6;
+  if(secondary){renderer.render(scene,cam);return}
+  frost.visible=!quiet;frost.position.copy(cam.position);frost.position.y-=s.clock%6;
   const racing=s.mode==='run'||s.mode==='push';
   if(s.mode!==phase&&s.mode==='push'){
    budget=.0167;firstPhase=0;slowFor=0;lowQuality=false
@@ -273,4 +295,16 @@ export async function rink(view){
   if(active)(blur??=speedBlur(renderer))(scene,cam,strength,portrait);
   else renderer.render(scene,cam)
  }
+ draw.lost=()=>disposed||renderer.getContext().isContextLost();
+ draw.dispose=()=>{
+  if(disposed)return;
+  disposed=true;
+  renderer.dispose();
+  // The split owner replaces its canvas on teardown. Losing its context clears
+  // driver allocations without disposing shared material/geometry caches.
+  if(secondary)renderer.forceContextLoss();
+  scene.clear();
+  bg?.dispose();
+ };
+ return draw
 }

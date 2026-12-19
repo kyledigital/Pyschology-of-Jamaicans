@@ -1,5 +1,6 @@
 import {rink,bend,line,length} from './track.js?v=ice-graphics-1';
 import {connectOnline} from './online.js';
+import {makeRivalView} from './rival-view.js';
 import {newRun,stepRace,HZ,MAX_TICKS,PUSH_TICKS} from './physics.mjs';
 import {mountResult,setupChallenge,challengeSummary} from './share.js';
 const $=id=>document.getElementById(id), limit=(x,a,b)=>Math.max(a,Math.min(x,b));
@@ -103,6 +104,7 @@ function tick(dt){
 function frame(now){
  const dt=limit((now-prev)*.001,0,.35);prev=now;
  online.frame();
+ rivalView.frame(now);
  if(fixedRun){
   fixedClock+=dt;
   while(fixedRun.tick<Math.floor(fixedClock*HZ)&&!fixedRun.done&&fixedRun.tick<MAX_TICKS)stepRace(fixedRun,inputMask());
@@ -165,12 +167,15 @@ function updateFixed(run,pushing){
   if(flash<s.time)$('note').textContent='';
   hud();dirty=true;
 }
+const rivalView=makeRivalView(()=>{dirty=true;});
 const online=connectOnline({
- enter(initial){$('ice-race-leave').textContent='Leave';enterFixed(initial);},
+ enter(initial){$('ice-race-leave').textContent='Leave';enterFixed(initial);rivalView.begin();},
+ rival:sample=>rivalView.update(sample),
+ rivalEnd:()=>rivalView.end(),
  mask:inputMask,
  update:updateFixed,
- complete(){mode('online-results');},
- exit(){fixedRun=null;reset();mode('ready');$('pause').hidden=false;$('ice-race-leave').hidden=true;}
+ complete(){rivalView.end();mode('online-results');},
+ exit(){rivalView.end();fixedRun=null;reset();mode('ready');$('pause').hidden=false;$('ice-race-leave').hidden=true;}
 });
 reset();mode('ready');
 try{

@@ -43,6 +43,7 @@ export function connectOnline(game){
  }
  function apply(data){
   view=data;
+  game.rival?.(data.rival);
   if(data.token)token=data.token;
   if(data.raceId)raceId=data.raceId;
   if(Number.isFinite(data.startsAt))startsAt=data.startsAt;
@@ -56,8 +57,10 @@ export function connectOnline(game){
   }else if(data.status==='racing'){
    if(!run&&epoch()>=startsAt)begin();
   }else if(data.status==='finished'){
+   game.rivalEnd?.();
    unveil('You finished', 'Waiting for the other sled. Your verified time: '+elapsed(data.you?.timeMs));
   }else if(data.status==='done'){
+   game.rivalEnd?.();
    stopTimer();
    lastResult=data;
    const a=data.you?.timeMs,b=data.rival?.timeMs;
@@ -67,6 +70,7 @@ export function connectOnline(game){
    showPublication(data);
    restart.hidden=false;boardBtn.hidden=false;
   }else if(['abandoned','expired','idle'].includes(data.status)){
+   game.rivalEnd?.();
    stopTimer();
    unveil('Race ended',data.status==='abandoned'?'The other racer left or lost connection.':'This match is no longer active.');
    restart.hidden=false;
@@ -78,7 +82,7 @@ export function connectOnline(game){
   publish.dataset.posted=posted?'1':'0';
   $('ice-public-note').hidden=publish.hidden;
  }
- function stopTimer(){window.clearInterval(timer);timer=null;}
+ function stopTimer(){window.clearInterval(timer);timer=null;game.rivalEnd?.();}
  async function update(){
   if(!active||busy||!timer)return;
   const change=generation;

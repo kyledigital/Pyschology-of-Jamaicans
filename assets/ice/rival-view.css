@@ -1,0 +1,24 @@
+#ice-viewports{position:absolute;inset:0;z-index:-2}
+.ice-camera{position:absolute;inset:0;overflow:hidden}
+.ice-camera canvas{position:absolute;inset:0;width:100%;height:100%;z-index:auto}
+.ice-camera-label{position:absolute;left:8px;bottom:8px;background:#041b2ded;color:#fff9e6;padding:5px 8px;font:800 clamp(9px,1.3vw,12px)/1.1 ANInk,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#ice-viewports:not(.is-split) .ice-camera-label{display:none}
+#ice-viewports.is-split .ice-camera-local{right:50%;border-right:2px solid #4c8998}
+#ice-viewports.is-split #ice-rival-pane{left:50%}
+#ice-rival .ice-rival-line{display:flex;align-items:center;justify-content:space-between}
+#ice-split-toggle{padding:.35em .55em;font:800 clamp(.7rem,1.4vw,.9rem)/1.15 ANInk,sans-serif;min-height:44px;text-transform:none}
+#ice-split-message{color:#fff9e6;display:block;font:650 .73rem/1.25 ANInk,sans-serif;text-transform:none;letter-spacing:0}
+#ice-split-message:empty{display:none}
+#ice-viewports.is-split .ice-camera-label{bottom:calc(var(--bottom) + 110px)}
+@media(max-width:680px) and (orientation:portrait){
+ #ice-viewports.is-split .ice-camera-local{right:0;border-right:0}
+ #ice-viewports.is-split .ice-camera-local .ice-camera-label{display:none}
+ #ice-viewports.is-split #ice-rival-pane{left:auto;right:3%;top:clamp(156px,27%,196px);bottom:auto;width:clamp(126px,44vw,215px);aspect-ratio:4/3;border:2px solid #76f4d4;border-radius:4px;box-shadow:0 8px 24px #061c27}
+ #ice-viewports.is-split #ice-rival-pane .ice-camera-label{left:3px;bottom:3px;padding:3px 4px}
+}
+@media(max-height:500px) and (orientation:landscape){#ice-viewports.is-split .ice-camera-label{bottom:68px}}
+@media(min-width:681px), (orientation:landscape){
+ #stage:has(#ice-viewports.is-split) :is(#steer,#pushzone){right:calc(50% + var(--inset))}
+ #stage:has(#ice-viewports.is-split) #steer button{width:min(46%,230px);min-width:44px;font-size:clamp(16px,3.6vw,32px)}
+ #stage:has(#ice-viewports.is-split) #pushzone small{max-width:100%;text-align:center}
+}

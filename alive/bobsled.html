@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/ice/game.css">
 <link rel="stylesheet" href="/assets/ice/online.css?v=1">
 <link rel="stylesheet" href="/assets/ice/share.css?v=1">
+<link rel="stylesheet" href="/assets/ice/rival-view.css?v=2">
 <script src="/assets/motion.js"></script>
 <script defer src="/assets/arcade-nav.js"></script>
 <script defer src="/assets/offline.js"></script>
@@ -19,7 +20,10 @@
 <body>
 <nav id="arcade-nav" aria-label="Game navigation"></nav>
 <main id="stage" data-phase="ready">
-<canvas id="world" aria-label="Two-person Jamaican sled on a fictional mountain ice track"></canvas>
+<div id="ice-viewports">
+<div class="ice-camera ice-camera-local"><canvas id="world" aria-label="Two-person Jamaican sled on a fictional mountain ice track"></canvas><span class="ice-camera-label" aria-hidden="true">Your sled</span></div>
+<div class="ice-camera" id="ice-rival-pane" hidden><canvas id="ice-rival-world" aria-hidden="true"></canvas><span class="ice-camera-label" aria-hidden="true">Opponent</span></div>
+</div>
 <header id="poster"><small>Island Arcade &nbsp; / &nbsp; Ice racing</small><h1>Jamaica<br><em>Bobsled</em></h1></header>
 <section id="intro">
 <div><small id="best">Two riders &nbsp; / &nbsp; One run</small><p>Tap to push. Hold left or right to follow the teal line. Wall hits cost speed.</p></div>
@@ -28,7 +32,7 @@
 <section id="race" hidden>
 <div id="strip"><div><small>Run time</small><b id="time">0.00</b></div><div><small>km/h</small><b id="speed">0</b></div><div><small>Wall hits</small><b id="hits">0</b></div><button id="pause">Pause</button><button id="ice-race-leave" class="ice-secondary" hidden>Leave</button></div>
 <progress id="distance" max="1130" value="0" aria-label="Course progress"></progress>
-<div id="ice-rival" hidden><div><span>Online opponent</span><b id="ice-rival-detail">0%</b></div><progress id="ice-rival-meter" value="0" max="1130" aria-label="Opponent course progress"></progress><small id="ice-rival-network" role="status"></small></div>
+<div id="ice-rival" hidden><div class="ice-rival-line"><span>Online opponent</span><b id="ice-rival-detail">0%</b><button type="button" id="ice-split-toggle" class="ice-secondary" aria-pressed="false" aria-controls="ice-rival-pane" disabled hidden>Split screen</button></div><progress id="ice-rival-meter" value="0" max="1130" aria-label="Opponent course progress"></progress><small id="ice-rival-network" role="status"></small><small id="ice-split-message" role="status"></small></div>
 <div id="note" role="status"></div>
 <div id="pushzone" hidden><small>Tap repeatedly or press Space</small><button id="push">Push</button></div>
 <div id="steer" hidden><button id="left">Left</button><button id="right">Right</button></div>
@@ -44,7 +48,7 @@
     <div id="ice-online-share"></div>
     <div class="ice-actions">
       <button id="ice-publish" hidden>Post my time</button>
-      <button id="ice-online-restart" hidden>Find another race</button>
+      <button id="ice-online-restart" hidden>Race another stranger</button>
       <button id="ice-board-button" class="ice-secondary" hidden>Leaderboard</button>
       <button id="ice-online-leave" class="ice-secondary">Back to solo</button>
     </div>
