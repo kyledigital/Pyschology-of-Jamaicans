@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-18T11:51:45-05:00",
+   "at": "2026-12-18T19:45:13-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 16
+   "added": 14
   },
   {
    "at": "2026-12-17T19:51:18-05:00",
@@ -254,6 +254,135 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/local-govt-minister-slams-inaccuracies-surrounding-the-govts-handover-of-shrewsbury-houses/",
+   "date": "2026-12-18",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-18T18:48:18-05:00",
+   "headline": "Local gov’t minister slams inaccuracies surrounding the gov’t’s handover of Shrewsbury houses"
+  },
+  {
+   "source": "https://nationwideradiojm.com/un-disaster-funding-to-boost-water-resilience-in-western-jamaica-samuda/",
+   "date": "2026-12-18",
+   "topics": [
+    "Water & sanitation",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-18T18:47:45-05:00",
+   "headline": "UN disaster funding to boost water resilience in western Jamaica – Samuda"
+  },
+  {
+   "source": "https://nationwideradiojm.com/govt-opens-800m-greater-portmore-comprehensive-health-centre/",
+   "date": "2026-12-18",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-18T18:47:29-05:00",
+   "headline": "Gov’t opens $800M Greater Portmore Comprehensive Health Centre"
+  },
+  {
+   "source": "https://nationwideradiojm.com/govt-to-tackle-tax-arrears-with-incentive-programme-next-year-williams/",
+   "date": "2026-12-18",
+   "topics": [
+    "Public finances"
+   ],
+   "published": "2026-12-18T18:47:04-05:00",
+   "headline": "Gov’t to tackle tax arrears with incentive programme next year – Williams"
+  },
+  {
+   "source": "https://nationwideradiojm.com/glenmuir-juniors-win-all-island-u-14-football-title-browns-town-wins-u-16-crown/",
+   "date": "2026-12-18",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-18T18:45:14-05:00",
+   "headline": "Glenmuir juniors win all-island U-14 football title; Brown’s Town wins U-16 crown"
+  },
+  {
+   "source": "https://nationwideradiojm.com/kieron-pollard-retires-from-competitive-cricket-moves-into-coaching/",
+   "date": "2026-12-18",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-18T18:45:12-05:00",
+   "headline": "Kieron Pollard retires from competitive cricket, moves into coaching"
+  },
+  {
+   "source": "https://jis.gov.jm/minister-vaz-defends-1-4b-rural-school-bus-investment-as-value-for-money/",
+   "date": "2026-12-18",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-18T15:46:51-05:00",
+   "headline": "Minister Vaz Defends $1.4B Rural School Bus Investment as Value for Money"
+  },
+  {
+   "source": "https://jis.gov.jm/money-from-frld-to-restore-water-infrastructure-and-watershed-in-western-jamaica/",
+   "date": "2026-12-18",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-18T15:42:11-05:00",
+   "headline": "Money from FRLD to Restore Water Infrastructure and Watershed in Western Jamaica"
+  },
+  {
+   "source": "https://jis.gov.jm/tourism-minister-wants-increase-in-the-retention-of-visitor-spending/",
+   "date": "2026-12-18",
+   "topics": [
+    "Work & business",
+    "Public finances"
+   ],
+   "published": "2026-12-18T15:38:34-05:00",
+   "headline": "Tourism Minister Wants Increase in the Retention of Visitor Spending"
+  },
+  {
+   "source": "https://jis.gov.jm/nht-warns-contributors-against-refund-scams/",
+   "date": "2026-12-18",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-18T15:27:11-05:00",
+   "headline": "NHT Warns Contributors Against Refund Scams"
+  },
+  {
+   "source": "https://jis.gov.jm/jamaica-ready-for-aviation-safety-audit-minister-vaz/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-18T15:23:55-05:00",
+   "headline": "Jamaica Ready for Aviation Safety Audit – Minister Vaz"
+  },
+  {
+   "source": "https://nationwideradiojm.com/anju-mi-get-back-me-keys/",
+   "date": "2026-12-18",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-18T14:54:31-05:00",
+   "headline": "“Anju, mi get back me keys!”"
+  },
+  {
+   "source": "https://jis.gov.jm/ita-to-reopen-falmouth-service-hub-with-limited-services-on-january-4/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T14:34:38-05:00",
+   "headline": "ITA to Reopen Falmouth Service Hub with Limited Services on January 4"
+  },
+  {
+   "source": "https://nationwideradiojm.com/jamaica-moving-to-fast-track-two-highway-improvement-projects/",
+   "date": "2026-12-18",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-18T14:25:50-05:00",
+   "headline": "Jamaica moving to fast-track two highway improvement projects"
+  },
   {
    "source": "https://jis.gov.jm/integrity-corner-initiative-expanded-to-four-primary-schools/",
    "date": "2026-12-18",
