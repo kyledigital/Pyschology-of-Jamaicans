@@ -7,6 +7,12 @@
   {floor:.6,title:'Culture Sharp',slug:'culture-sharp',art:'/assets/images/yard/miss-lou.jpg',caption:'SHARP PON DI CARDS',back:'#dfe1b8',accent:'#9fc9a5',deep:'#154838',description:'You know your culture.', verdict:'Well played.'},
   {floor:.8,title:'Yard Ace',slug:'yard-ace',art:'/assets/images/yard/dominoes.jpg',caption:'TOP OF DI TABLE',back:'#f2d27e',accent:'#ffce51',deep:'#104c37',description:'That was a strong round.', verdict:'Strong finish.'}
  ];
+ const cast={
+  explorer:{art:'/assets/yard-quiz/cast/hiker.webp',caption:'TAKE THE SCENIC ROUTE',label:'The Blue Mountains Hiker'},
+  regular:{art:'/assets/yard-quiz/cast/regular.webp',caption:'SAME ORDER, PLEASE',label:'The Cookshop Regular'},
+  'culture-sharp':{art:'/assets/yard-quiz/cast/host.webp',caption:'LIVE ON AIR',label:'The Radio Storyteller'},
+  'yard-ace':{art:'/assets/yard-quiz/cast/domino.webp',caption:'LAST TILE ON THE TABLE',label:'The Domino General'}
+ };
  const modes=new Map([['solo','Solo'],['pass & play','Pass & Play'],['pass and play','Pass & Play'],['pass-and-play','Pass & Play'],['challenge','Challenge'],['challenge link','Challenge'],['live online','Live Online'],['online','Live Online'],['weekly ranked','Weekly Ranked'],['ranked','Weekly Ranked']]);
  const imgCache=new Map();let fontPromise;
  const text=(tag,value,className)=>{
@@ -111,10 +117,10 @@
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;canvas.className='lj-sc-preview';
   canvas.setAttribute('role','img');canvas.setAttribute('aria-label',tier.title+' score card: '+score+' out of '+total+' correct');
   const content=text('div',null,'lj-sc-content'), kicker=text('p',player?player+' · SHARE YOUR RESULT':'SHARE YOUR RESULT','lj-sc-kicker');
-  const h=text('h3',tier.title,'lj-sc-title'),copy=text('p','Share your score or challenge a friend to beat it.','lj-sc-copy');
+  const h=text('h3',tier.title,'lj-sc-title'),copy=text('p','Choose your artwork, then share your score.','lj-sc-copy');
   const controls=text('div',null,'lj-sc-controls'),status=text('p','','lj-sc-status');status.setAttribute('role','status');
   const copyField=text('textarea',null,'lj-sc-caption');copyField.readOnly=true;copyField.value=caption;copyField.rows=3;copyField.hidden=true;copyField.setAttribute('aria-label','Score caption');
-  let png, file;
+  let png, file, classic=false;
   const download=button('Download PNG',()=>{
    if(!png)return;const link=document.createElement('a');const tmp=URL.createObjectURL(png);link.href=tmp;link.download=fileName;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(tmp),30000);status.textContent='PNG download started.';
   });
@@ -128,17 +134,31 @@
    try{await navigator.clipboard.writeText(caption);status.textContent='Caption copied.';}
    catch{copyField.hidden=false;copyField.focus();copyField.select();status.textContent='Caption selected. Copy it from the text box.';}
   },true);
-  download.disabled=true;share.hidden=true;
-  controls.append(download,share,copyCaption);
-  content.append(kicker,h,copy,controls,status,copyField);panel.append(canvas,content);target.append(panel);
-  draw(canvas,{score,total,tier,game,mode}).then(()=>new Promise(resolve=>canvas.toBlob(resolve,'image/png'))).then(blob=>{
-   if(!blob)throw Error('No PNG');
-   png=blob;download.disabled=false;
-   if(typeof File==='function'&&navigator.share&&navigator.canShare){
-    const candidate=new File([png],fileName,{type:'image/png'});
-    try{if(navigator.canShare({files:[candidate]})){file=candidate;share.hidden=false;}}catch{}
-   }
-  }).catch(()=>{status.textContent='The image could not load. You can still copy your score caption.';});
+  const toggle=button('Show classic art',()=>{classic=!classic;render(true);},true);
+  const artName=text('p','','lj-sc-kicker');
+  controls.append(download,share,toggle,copyCaption);
+  content.append(kicker,h,artName,copy,controls,status,copyField);panel.append(canvas,content);target.append(panel);
+  async function render(announce=false){
+   const artwork=classic?tier:{...tier,...cast[tier.slug]};
+   const label=classic?'Classic illustration':artwork.label;
+   toggle.textContent=classic?'Show character art':'Show classic art';
+   artName.textContent=label;panel.dataset.scoreArt=classic?'classic':'character';
+   toggle.disabled=true;download.disabled=true;share.hidden=true;png=file=null;
+   canvas.setAttribute('aria-label',tier.title+' score card: '+score+' out of '+total+' correct. '+label+'.');
+   try{
+    await draw(canvas,{score,total,tier:artwork,game,mode});
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw Error('No PNG');
+    png=blob;download.disabled=false;
+    if(typeof File==='function'&&navigator.share&&navigator.canShare){
+     const candidate=new File([png],fileName,{type:'image/png'});
+     try{if(navigator.canShare({files:[candidate]})){file=candidate;share.hidden=false;}}catch{}
+    }
+    if(announce)status.textContent=label+' selected.';
+   }catch{status.textContent='The image could not load. You can still copy your score caption.';}
+   finally{toggle.disabled=false;}
+  }
+  render();
   return panel;
  }
  const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/yard-quiz/share-card.css?v=1';document.head.append(css);
