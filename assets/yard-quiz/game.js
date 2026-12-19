@@ -100,10 +100,10 @@ function parseChallenge() {
   if(m[1]!==bankVersion) return {error:'This challenge uses an older or different deck. Ask for a new link so both of you get the same cards.'};
   return {seed,per,seconds};
 }
-let config={mode:'solo',per:10,seconds:15}, state=null, clockId=0, clockUntil=0, left=0, paused=false, phase='', initial=true;
+let config={mode:'solo',per:10,seconds:15}, state=null, clockId=0, clockUntil=0, left=0, paused=false, phase='';
 function stopClock() { clearInterval(clockId); clockId=0; }
 function home(focus=true) {
-  state=null; phase='settings'; stopClock();
+  state=null; phase='settings'; stopClock(); document.body.classList.remove('yq-playing');
   const challenge=parseChallenge();
   const h=title(challenge&&!challenge.error?'A friend sent you a challenge':'Pick your game');
   const p=create('p',challenge&&!challenge.error
@@ -156,7 +156,17 @@ function home(focus=true) {
     else start(opts);
   });
   row.append(countLabel,clockLabel,startButton);
-  refill(); display([h,p,group,row],focus?h:null);
+
+  const ranked=create('section',null,'yq-ranked-entry');
+  ranked.setAttribute('aria-label','Ranked play and leaderboard');
+  const rankedRow=(...nodes)=>{const r=create('div',null,'yq-row');r.append(...nodes);return r;};
+  const rankedOpen=window.LJYardRanked?.open;
+  if(rankedOpen)ranked.append(rankedRow(
+    btn('Weekly Ranked',()=>rankedOpen('lobby',()=>home()),true),
+    btn('Culture Leaderboard',()=>rankedOpen('board',()=>home()),true)
+  ),create('p','Compete on a shared weekly set. Posting your score is optional.','yq-info'));
+
+  refill(); display([h,p,group,row,...(rankedOpen?[ranked]:[])],focus?h:null);
   if(challenge?.error) message(challenge.error+' Start a fresh round below.');
 }
 function shareSetup(opts) {
@@ -178,6 +188,7 @@ function start(opts) {
   const cards=deal(opts.seed,opts.per,duo);
   if(cards.length!==opts.per*(duo?2:1)) { home(); message('Not enough cards for this round. Choose a shorter round.'); return; }
   state={opts,cards,results:[],index:0,duo,scores:duo?[0,0]:[0]};
+  document.body.classList.add('yq-playing');
   if(duo) handoff(); else ask();
 }
 function player() { return state.duo?state.index%2:0; }
