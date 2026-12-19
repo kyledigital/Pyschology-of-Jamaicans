@@ -19,23 +19,28 @@
 <meta name="twitter:description" content="Play Jamaican browser games inspired by everyday life, from serving cold jelly at a roadside stall to dodging potholes.">
 <script defer src="/assets/finds/trail.js" data-page="arcade"></script>
 <script defer src="/assets/shelf/shelf.js"></script>
-<link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
+<link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica - The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
 <body>
 <div id="arcade-nav"></div>
 <main id="main">
-<header class="banner"><h1>Island <em>Arcade</em></h1><p>Free play <span>·</span> 35 titles</p></header>
+<header class="banner"><h1>Island <em>Arcade</em></h1><p>Free play <span>�</span> 36 titles</p></header>
 <section class="shelf" aria-label="Game shelf">
 <div id="browse" hidden>
 <label class="picker"><span>Shelf</span><select aria-label="Choose a shelf"><option value="all">All games</option><option value="new">Featured</option><option value="rush">Rush Hour</option><option value="square">Town Square</option><option value="coast">Coast Road</option><option value="playday">Play Day</option><option value="history">History</option></select></label>
 <div class="shelves" role="group" aria-label="Choose a shelf"><button type="button" data-filter="all" aria-pressed="true">All games</button><button type="button" data-filter="new" aria-pressed="false">Featured</button><button type="button" data-filter="rush" aria-pressed="false">Rush Hour</button><button type="button" data-filter="square" aria-pressed="false">Town Square</button><button type="button" data-filter="coast" aria-pressed="false">Coast Road</button><button type="button" data-filter="playday" aria-pressed="false">Play Day</button><button type="button" data-filter="history" aria-pressed="false">History</button></div>
-<div class="display"><output aria-live="polite">35 games</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
+<div class="display"><output aria-live="polite">36 games</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
 </div>
-<ul id="shelf"><li class="cart" id="rolling-calf" data-group="new" style="--label:#ff8156" data-screen="33" data-story="Listen for the chain. Choose your route and outrun the Rolling Calf for 600 metres." data-how="Swipe or use arrows to dodge, jump and slide. Tap Look Back or press B. Three sparks restore a hit.">
+<ul id="shelf"><li class="cart" id="proverb-showdown" data-group="new" style="--label:#ffcb45" data-story="Five illustrated Jamaican sayings. Pick the meaning that fits, then see where you hear it." data-how="Play five cards solo or join the online queue and answer the same set as an opponent.">
+ <div class="stamp"><span>JA / 36</span><i></i><span>Solo + online</span></div>
+ <label class="peek" for="preview-proverb-showdown"><span class="picture"><img decoding="async" width="500" height="320" alt="" src="/assets/proverbs/coco.webp" class="cover"></span><span class="name">Proverb Showdown</span></label>
+ <div class="tray"><button type="button" id="preview-proverb-showdown" class="preview" aria-haspopup="dialog" aria-label="Preview Proverb Showdown" hidden>Preview</button><a class="play" aria-label="Play Proverb Showdown" href="/alive/proverb-showdown.html">Play</a></div>
+</li>
+<li class="cart" id="rolling-calf" data-group="new" style="--label:#ff8156" data-screen="33" data-story="Listen for the chain. Choose your route and outrun the Rolling Calf for 600 metres." data-how="Swipe or use arrows to dodge, jump and slide. Tap Look Back or press B. Three sparks restore a hit.">
  <div class="stamp"><span>JA / 33</span><i></i><span>Chase</span></div>
  <label class="peek" for="preview-rolling-calf"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/night/0-2.jpg" class="cover"></span><span class="name">Rolling Calf</span></label>
  <div class="tray"><button type="button" id="preview-rolling-calf" class="preview" aria-haspopup="dialog" aria-label="Preview Rolling Calf" hidden>Preview</button><a class="play" aria-label="Play Rolling Calf" href="/alive/rolling-calf.html">Play</a></div>
 </li>
-<li class="cart" id="river-mumma" data-group="new" style="--label:#68dfd2" data-screen="34" data-story="Keep track of River Mumma’s comb as three baskets cross the pool." data-how="Tap a basket or press 1, 2 or 3.">
+<li class="cart" id="river-mumma" data-group="new" style="--label:#68dfd2" data-screen="34" data-story="Keep track of River Mumma's comb as three baskets cross the pool." data-how="Tap a basket or press 1, 2 or 3.">
  <div class="stamp"><span>JA / 34</span><i></i><span>Memory</span></div>
  <label class="peek" for="preview-river-mumma"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/night/1-2.jpg" class="cover"></span><span class="name">Golden Comb</span></label>
  <div class="tray"><button type="button" id="preview-river-mumma" class="preview" aria-haspopup="dialog" aria-label="Preview Golden Comb" hidden>Preview</button><a class="play" aria-label="Play Golden Comb" href="/alive/river-mumma.html">Play</a></div>
@@ -60,10 +65,10 @@
  <label class="peek" for="preview-last-bus"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/shelf/last-bus.svg" class="fit"></span><span class="name">Last Bus</span></label>
  <div class="tray"><button type="button" id="preview-last-bus" class="preview" aria-haspopup="dialog" aria-label="Preview Last Bus" hidden>Preview</button><a class="play" aria-label="Play Last Bus" href="/alive/last-bus.html">Play</a></div>
 </li>
-<li class="cart" id="taino" data-group="new" style="--label:#f6a7c6" data-screen="3" data-story="Walk a coastal Taíno village through a day’s work." data-how="Move with the on-screen controls, switch views and follow the task prompts.">
+<li class="cart" id="taino" data-group="new" style="--label:#f6a7c6" data-screen="3" data-story="Walk a coastal Ta�no village through a day's work." data-how="Move with the on-screen controls, switch views and follow the task prompts.">
  <div class="stamp"><span>JA / 05</span><i></i><span>3D story</span></div>
- <label class="peek" for="preview-taino"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/roots/artwork/village3d.webp" class="cover"></span><span class="name">Taíno daily life</span></label>
- <div class="tray"><button type="button" id="preview-taino" class="preview" aria-haspopup="dialog" aria-label="Preview Taíno daily life" hidden>Preview</button><a class="play" aria-label="Play Taíno daily life" href="/yard-time.html?game=village">Play</a></div>
+ <label class="peek" for="preview-taino"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/roots/artwork/village3d.webp" class="cover"></span><span class="name">Ta�no daily life</span></label>
+ <div class="tray"><button type="button" id="preview-taino" class="preview" aria-haspopup="dialog" aria-label="Preview Ta�no daily life" hidden>Preview</button><a class="play" aria-label="Play Ta�no daily life" href="/yard-time.html?game=village">Play</a></div>
 </li>
 <li class="cart" id="yeng-yeng" data-group="new" style="--label:#ffce49" data-screen="9" data-story="Run three deliveries across town or challenge a friend." data-how="Choose a meal, start the run and use the steering controls to weave through traffic.">
  <div class="stamp"><span>JA / 06</span><i></i><span>Solo + online</span></div>
@@ -77,8 +82,8 @@
 </li>
 <li class="cart" id="island-style" data-group="square" style="--label:#64c8c7" data-screen="style" data-story="Choose six island designs to meet your visual twin. Keep your look or try theirs." data-how="Tap a favourite each round. No timer or wrong answers. Use Previous pick to change an answer.">
  <div class="stamp"><span>JA / 35</span><i></i><span>Style quiz</span></div>
- <label class="peek" for="preview-style"><span class="picture"><img decoding="async" width="480" height="320" alt="" src="/assets/yard-styles.webp" class="cover"></span><span class="name">What’s your Jamaican style?</span></label>
- <div class="tray"><button type="button" id="preview-style" class="preview" aria-haspopup="dialog" aria-label="Preview What’s your Jamaican style?" hidden>Preview</button><a class="play" aria-label="Play What’s your Jamaican style?" href="/alive/arcade.html#style-game">Play</a></div>
+ <label class="peek" for="preview-style"><span class="picture"><img decoding="async" width="480" height="320" alt="" src="/assets/yard-styles.webp" class="cover"></span><span class="name">What's your Jamaican style?</span></label>
+ <div class="tray"><button type="button" id="preview-style" class="preview" aria-haspopup="dialog" aria-label="Preview What's your Jamaican style?" hidden>Preview</button><a class="play" aria-label="Play What's your Jamaican style?" href="/alive/arcade.html#style-game">Play</a></div>
 </li>
 <li class="cart" id="yardie" data-group="square" style="--label:#ff8a69" data-screen="31" data-story="Test your knowledge of Jamaican people, music, language and film." data-how="Choose a deck. Pick an answer to reveal the picture and its story.">
  <div class="stamp"><span>JA / 08</span><i></i><span>Quiz</span></div>
@@ -100,7 +105,7 @@
  <label class="peek" for="preview-sheriff"><span class="picture"><img loading="lazy" decoding="async" width="480" height="291" alt="" src="/assets/duo/sheriff.jpg" class="cover"></span><span class="name">Who Shot the Sheriff?</span></label>
  <div class="tray"><button type="button" id="preview-sheriff" class="preview" aria-haspopup="dialog" aria-label="Preview Who Shot the Sheriff?" hidden>Preview</button><a class="play" aria-label="Play Who Shot the Sheriff?" href="/alive/sheriff.html">Play</a></div>
 </li>
-<li class="cart" id="footsteps" data-group="new" style="--label:#78dbbf" data-screen="0" data-story="Step into seven stories about Jamaica’s National Heroes as an ordinary neighbour." data-how="Pick a story, then follow the scene prompts. Choose Walk in 3D or Story mode.">
+<li class="cart" id="footsteps" data-group="new" style="--label:#78dbbf" data-screen="0" data-story="Step into seven stories about Jamaica's National Heroes as an ordinary neighbour." data-how="Pick a story, then follow the scene prompts. Choose Walk in 3D or Story mode.">
  <div class="stamp"><span>JA / 12</span><i></i><span>Online only</span></div>
  <label class="peek" for="preview-footsteps"><span class="picture"><img loading="lazy" decoding="async" width="480" height="291" alt="" src="/assets/roots/artwork/footsteps.jpg" class="cover"></span><span class="name">In Their Footsteps</span></label>
  <div class="tray"><button type="button" id="preview-footsteps" class="preview" aria-haspopup="dialog" aria-label="Preview In Their Footsteps" hidden>Preview</button><a class="play" data-online aria-label="Play In Their Footsteps" href="/heroes.html">Play</a></div>
@@ -141,7 +146,7 @@
  <div class="tray"><button type="button" id="preview-toll" class="preview" aria-haspopup="dialog" aria-label="Preview Toll Patrol" hidden>Preview</button><a class="play" aria-label="Play Toll Patrol" href="/alive/toll.html">Play</a></div>
 </li>
 <li class="cart" id="marbles" data-group="history" style="--label:#f6a7c6" data-screen="27" data-story="Knock the coloured marbles out of a chalk ring." data-how="Drag the white marble back and release, or set aim and power.">
- <div class="stamp"><span>JA / 20</span><i></i><span>1–2 players</span></div>
+ <div class="stamp"><span>JA / 20</span><i></i><span>1-2 players</span></div>
  <label class="peek" for="preview-marbles"><span class="picture"><img loading="lazy" decoding="async" width="480" height="291" alt="" src="/assets/roots/artwork/ring.webp" class="cover"></span><span class="name">Schoolyard Marbles</span></label>
  <div class="tray"><button type="button" id="preview-marbles" class="preview" aria-haspopup="dialog" aria-label="Preview Schoolyard Marbles" hidden>Preview</button><a class="play" aria-label="Play Schoolyard Marbles" href="/yard-time.html?game=marbles">Play</a></div>
 </li>
@@ -209,7 +214,7 @@
 <nav class="more" aria-label="More to explore"><a href="/roots.html">Explore Our Roots</a><a href="/jamaican.html#who">Guess Who?</a><a href="/alive/">Jamaica Alive</a></nav>
 </main>
 <dialog id="cabinet" aria-labelledby="game-title" aria-describedby="game-intro">
-<div class="bezel"><div class="dial"><span id="code"></span><button class="close" type="button" autofocus aria-label="Close preview">×</button></div>
+<div class="bezel"><div class="dial"><span id="code"></span><button class="close" type="button" autofocus aria-label="Close preview">x</button></div>
 <figure><img id="screen" alt="" width="780" height="488"><figcaption hidden>Screen preview unavailable. You can still play.</figcaption></figure>
 <div class="details"><h2 id="game-title"></h2><p id="game-intro"></p><p class="how"><b>Controls</b> <span></span></p></div>
 <div class="switches"><button type="button" id="prev" aria-label="Previous game">Prev</button><button type="button" id="next" aria-label="Next game">Next</button><a class="play" id="launch">Play</a></div>
