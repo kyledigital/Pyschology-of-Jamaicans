@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-20T03:29:27-05:00",
+   "at": "2026-12-20T11:15:19-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 0
+   "added": 6
   },
   {
    "at": "2026-12-19T18:56:13-05:00",
@@ -305,6 +305,60 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/greater-portmore-comprehensive-health-centre-to-strengthen-primary-health-care/",
+   "date": "2026-12-20",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-20T07:27:43-05:00",
+   "headline": "Greater Portmore Comprehensive Health Centre To Strengthen Primary Health Care"
+  },
+  {
+   "source": "https://jis.gov.jm/jcf-strengthens-operational-approach-to-managing-major-events/",
+   "date": "2026-12-20",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-20T07:22:06-05:00",
+   "headline": "JCF Strengthens Operational Approach To Managing Major Events"
+  },
+  {
+   "source": "https://jis.gov.jm/senator-fitz-henley-urges-support-for-staying-alive-to-see-2027-initiative/",
+   "date": "2026-12-20",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-20T07:10:30-05:00",
+   "headline": "Senator Fitz-Henley Urges Support For Staying Alive To See 2027 Initiative"
+  },
+  {
+   "source": "https://jis.gov.jm/early-childhood-centre-at-maverley-primary-renamed-in-honour-of-former-principal/",
+   "date": "2026-12-20",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-20T07:02:27-05:00",
+   "headline": "Early Childhood Centre At Maverley Primary Renamed In Honour Of Former Principal"
+  },
+  {
+   "source": "https://jis.gov.jm/parents-urged-to-monitor-childrens-online-and-offline-activities/",
+   "date": "2026-12-20",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-20T04:06:19-05:00",
+   "headline": "Parents Urged To Monitor Children’s Online And Offline Activities"
+  },
+  {
+   "source": "https://jis.gov.jm/cabinet-secretary-applauds-jcsas-century-long-advocacy-for-public-officer/",
+   "date": "2026-12-20",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-20T03:54:39-05:00",
+   "headline": "Cabinet Secretary Applauds JCSA’s Century-long Advocacy For Public Officer"
+  },
   {
    "source": "https://jis.gov.jm/pm-calls-for-national-effort-to-address-violence-as-public-health-issue/",
    "date": "2026-12-19",
