@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-20T11:15:19-05:00",
+   "at": "2026-12-20T15:12:13-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 6
+   "added": 4
   },
   {
    "at": "2026-12-19T18:56:13-05:00",
@@ -305,6 +305,45 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/tourism-minister-lauds-workers-in-the-sector/",
+   "date": "2026-12-20",
+   "topics": [
+    "Work & business",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-20T11:48:23-05:00",
+   "headline": "Tourism Minister Lauds Workers In The Sector"
+  },
+  {
+   "source": "https://jis.gov.jm/motorists-urged-to-exercise-caution-on-montego-bay-perimeter-road/",
+   "date": "2026-12-20",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-20T11:45:43-05:00",
+   "headline": "Motorists Urged To Exercise Caution On Montego Bay Perimeter Road"
+  },
+  {
+   "source": "https://jis.gov.jm/stakeholders-welcome-newly-opened-montego-bay-perimeter-road/",
+   "date": "2026-12-20",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-20T11:41:15-05:00",
+   "headline": "Stakeholders Welcome Newly Opened Montego Bay Perimeter Road"
+  },
+  {
+   "source": "https://jis.gov.jm/jfb-urges-jamaicans-to-prioritise-fire-prevention-in-homes/",
+   "date": "2026-12-20",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-20T11:31:14-05:00",
+   "headline": "JFB Urges Jamaicans To Prioritise Fire Prevention In Homes"
+  },
   {
    "source": "https://jis.gov.jm/greater-portmore-comprehensive-health-centre-to-strengthen-primary-health-care/",
    "date": "2026-12-20",
