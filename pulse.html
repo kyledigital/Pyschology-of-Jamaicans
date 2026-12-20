@@ -30,8 +30,8 @@
 <meta property="og:url" content="https://learnjamaica.com/pulse.html">
 <meta name="twitter:title" content="Jamaica Pulse | Learn Jamaica">
 <meta name="twitter:description" content="Explore public opinion, everyday costs and civic information in Jamaica, with dated sources.">
-<link rel="stylesheet" href="assets/brief.css">
-<script defer src="assets/brief.js"></script>
+<link rel="stylesheet" href="assets/brief.css?v=press1">
+<script defer src="/assets/press.js"></script><script defer src="assets/brief.js?v=press1"></script>
 <script defer src="/assets/finds/trail.js" data-page="pulse"></script>
 <link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/fin.css"><script defer src="/fin.js"></script><link href="/edition.css" rel="stylesheet"><script defer src="/edition.js"></script><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
 <body data-edition="pulse" class="print-site print-pulse">
@@ -64,10 +64,22 @@
         </nav>
         <div id="desk-item" aria-live="polite"><a href="https://www.nht.gov.jm/safe-refund">Check your NHT refund year</a></div>
       </div>
-      <aside aria-label="From local sources">
-       <div class="wire-top"><h2>In the news</h2><select id="wire-filter" aria-label="Select news source"><option value="">Both sources</option><option>Nationwide</option><option>JIS</option></select></div>
+      <aside id="newsroom" aria-label="From local sources">
+       <div id="news-videos" class="wire-top"><h2>In the news</h2><select id="wire-filter" aria-label="Select news source"><option value="">All sources</option><option>The Gleaner</option><option>Jamaica Observer</option><option>Nationwide</option><option>JIS</option></select></div>
+       <div class="press-tabs" role="group" aria-label="Read or watch">
+        <button type="button" id="wire-read" aria-pressed="true" aria-controls="wire-list">Headlines</button>
+        <button type="button" id="wire-watch" aria-pressed="false" aria-controls="wire-list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor"/><path d="M10 8L17 12 10 16Z" fill="var(--play-ink)"/></svg>Videos</button>
+       </div>
        <span class="wire-time" id="wire-time" role="status">Checking publication times…</span>
        <ol id="wire-list" aria-live="polite"></ol>
+       <button type="button" id="wire-more" aria-controls="wire-list" hidden>More headlines</button>
+       <details class="press-accounts"><summary>Follow the newsrooms</summary>
+        <div><b>The Gleaner</b><nav aria-label="The Gleaner on social media">
+         <a href="https://www.instagram.com/jamaicagleaner" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/gleanerjamaica" rel="noreferrer">Facebook</a><a href="https://x.com/jamaicagleaner" rel="noreferrer">X</a><a href="https://www.youtube.com/channel/UCV2EtSzQ09E656SR4zcRvSA" rel="noreferrer">YouTube</a></nav></div>
+        <div><b>Jamaica Observer</b><nav aria-label="Jamaica Observer on social media">
+         <a href="https://www.instagram.com/jamaicaobserver/" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/jamaicaobserver" rel="noreferrer">Facebook</a><a href="https://x.com/jamaicaobserver" rel="noreferrer">X</a><a href="https://www.youtube.com/@JamaicaObserverJa/videos" rel="noreferrer">YouTube</a></nav></div>
+        <p>Headlines come from publisher feeds. Videos open on the newspapers’ YouTube channels. Times are local to Jamaica. The check time reflects the oldest successful check in view.</p>
+       </details>
        <nav class="wire-foot" aria-label="More news"><a href="people.html#headlines">More stories</a><a href="people.html#voices">On the ground</a><a href="people.html#polls">Polls</a></nav>
       </aside>
     </section>

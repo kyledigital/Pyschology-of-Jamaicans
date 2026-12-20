@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-20T15:12:13-05:00",
+   "at": "2026-12-20T17:50:49-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 4
+   "added": 3
   },
   {
    "at": "2026-12-19T18:56:13-05:00",
@@ -82,6 +82,148 @@
    "added": 0
   }
  ],
+ "newsroom": {
+  "gleaner": {
+   "checked": "2026-12-20T17:50:49-05:00",
+   "items": [
+    {
+     "title": "Police probing St Catherine double murder",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/police-probing-st-catherine-double-murder",
+     "published": "2026-12-20T12:24:01-05:00"
+    },
+    {
+     "title": "Stalled again! - Kari Lake's nomination to become US ambassador to Jamaica omitted from last-minute Senate confirmation vote",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/stalled-again-kari-lakes-nomination-become-us-ambassador-jamaica-omitted-last",
+     "published": "2026-12-20T12:06:04-05:00"
+    },
+    {
+     "title": "Eyes across campus - Drone, motorbike patrols boost UWI security",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/eyes-across-campus-drone-motorbike-patrols-boost-uwi-security",
+     "published": "2026-12-20T01:06:50-05:00"
+    },
+    {
+     "title": "39 gangs targeted - NSAD links 25 accused to Genasyde as crackdown intensifies",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/39-gangs-targeted-nsad-links-25-accused-genasyde-crackdown-intensifies",
+     "published": "2026-12-20T01:06:47-05:00"
+    },
+    {
+     "title": "Deadly accidents at Mammee Bay roundabout no longer ‘unfortunate occurrences’ - St Ann Chamber",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/deadly-accidents-mammee-bay-roundabout-no-longer-unfortunate-occurrences-st",
+     "published": "2026-12-20T01:06:38-05:00"
+    },
+    {
+     "title": "Relief fallout",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/relief-fallout",
+     "published": "2026-12-20T01:06:35-05:00"
+    }
+   ]
+  },
+  "observer": {
+   "checked": "2026-12-20T17:50:49-05:00",
+   "items": [
+    {
+     "title": "WATCH: Jamaicans take on the Christmas lyrics challenge",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/watch-jamaicans-take-christmas-lyrics-challenge/",
+     "published": "2026-12-20T16:45:00-05:00"
+    },
+    {
+     "title": "Chang wants Jamaica to rock the world with Global Parade Day",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/chang-wants-jamaica-rock-world-global-parade-day/",
+     "published": "2026-12-20T13:28:59-05:00"
+    },
+    {
+     "title": "JLP mourns loss of veteran organiser Osmond ‘Ossie’ Clarke",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/jlp-mourns-loss-veteran-organiser-osmond-ossie-clarke/",
+     "published": "2026-12-20T12:31:02-05:00"
+    },
+    {
+     "title": "WATCH: Man fatally shot during police operation at St Andrew home",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/watch-man-fatally-shot-police-operation-st-andrew-home/",
+     "published": "2026-12-20T11:39:49-05:00"
+    },
+    {
+     "title": "Cherry Garden doctor gets 5 years",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/cherry-garden-doctor-gets-5-years/",
+     "published": "2026-12-20T00:20:00-05:00"
+    },
+    {
+     "title": "NET boss out",
+     "url": "https://www.jamaicaobserver.com/2026/12/20/net-boss-out/",
+     "published": "2026-12-20T00:18:00-05:00"
+    }
+   ]
+  },
+  "gleaner-video": {
+   "checked": "2026-12-20T17:50:49-05:00",
+   "items": [
+    {
+     "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
+     "url": "https://www.youtube.com/watch?v=xRaDabdNVsM",
+     "published": "2026-12-19T16:41:04-05:00"
+    },
+    {
+     "title": "Threads Of Us; film showcase at Bob Marley Museum",
+     "url": "https://www.youtube.com/watch?v=mM8oY7F4TIc",
+     "published": "2026-12-18T19:36:19-05:00"
+    },
+    {
+     "title": "Glenmuir Dacosta Cup win celebrations",
+     "url": "https://www.youtube.com/watch?v=lqTYbVZ2pEU",
+     "published": "2026-12-18T10:18:59-05:00"
+    },
+    {
+     "title": "THE GLEANER MINUTE: $2.5-b bill for Rural School Bus Programme | \"Don’t stop for flashing lights\"",
+     "url": "https://www.youtube.com/watch?v=yUcwBiIYtvY",
+     "published": "2026-12-17T17:51:51-05:00"
+    },
+    {
+     "title": "THE GLEANER MINUTE: 5 dead in Mammee Bay crash | Military aircraft emergency landing at NMIA",
+     "url": "https://www.youtube.com/watch?v=Gn0d_YieIUA",
+     "published": "2026-12-16T17:36:56-05:00"
+    },
+    {
+     "title": "THE GLEANER MINUTE: UHWI needs blood for crash victims | Cop to pay $200k for assault | No Cuba talk",
+     "url": "https://www.youtube.com/watch?v=SMyTPCtUQvw",
+     "published": "2026-12-15T16:38:00-05:00"
+    }
+   ]
+  },
+  "observer-video": {
+   "checked": "2026-12-20T17:50:49-05:00",
+   "items": [
+    {
+     "title": "Jamaicans take on the Christmas lyrics challenge",
+     "url": "https://www.youtube.com/watch?v=xKgSfymPkRE",
+     "published": "2026-12-20T16:43:48-05:00"
+    },
+    {
+     "title": "Man fatally shot during police operation at St Andrew home",
+     "url": "https://www.youtube.com/watch?v=JrB_iGYMudY",
+     "published": "2026-12-20T11:59:37-05:00"
+    },
+    {
+     "title": "71-y-o pedestrian dies in St Elizabeth crash",
+     "url": "https://www.youtube.com/watch?v=StygDNKySSg",
+     "published": "2026-12-19T11:12:16-05:00"
+    },
+    {
+     "title": "What would Jamaicans miss if Christmas is cancelled",
+     "url": "https://www.youtube.com/watch?v=_E5ZV5L_Nhk",
+     "published": "2026-12-19T09:05:42-05:00"
+    },
+    {
+     "title": "Family, food and fun: Jamaicans reveal their Christmas traditions",
+     "url": "https://www.youtube.com/watch?v=30bBAOUM2ok",
+     "published": "2026-12-18T20:00:26-05:00"
+    },
+    {
+     "title": "Market Bag S5 E26: It's all merry as food prices hold steady at 'Curry'",
+     "url": "https://www.youtube.com/watch?v=jUyh5FfLziA",
+     "published": "2026-12-18T18:00:13-05:00"
+    }
+   ]
+  }
+ },
  "letters": [
   {
    "date": "2026-12-19",
@@ -305,6 +447,33 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/sdcs-economic-village-initiative-boosting-local-economies/",
+   "date": "2026-12-20",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-20T15:54:58-05:00",
+   "headline": "SDC’s Economic Village Initiative Boosting Local Economies"
+  },
+  {
+   "source": "https://jis.gov.jm/greater-portmore-health-centre-to-boost-healthcare-access/",
+   "date": "2026-12-20",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-20T15:45:43-05:00",
+   "headline": "Greater Portmore Health Centre To Boost Healthcare Access"
+  },
+  {
+   "source": "https://jis.gov.jm/tourism-minister-welcomes-inaugural-breeze-airways-flight-from-tampa-florida/",
+   "date": "2026-12-20",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-20T15:41:47-05:00",
+   "headline": "Tourism Minister Welcomes Inaugural Breeze Airways Flight From Tampa, Florida"
+  },
   {
    "source": "https://jis.gov.jm/tourism-minister-lauds-workers-in-the-sector/",
    "date": "2026-12-20",

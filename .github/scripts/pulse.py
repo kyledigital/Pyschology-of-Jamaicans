@@ -149,7 +149,83 @@ def letters(now,known):
         if row:rows.append(row)
     return rows
 
+# Separate from the poll, reader letters and topic tallies. Keep link labels
+# and publication times only. No third-party widgets or visitor-side API calls.
+CHANNELS={'gleaner':'UCV2EtSzQ09E656SR4zcRvSA','observer':'UCeCv4yMwEj4axO4c_0Nr6ng'}
+OUTLETS={
+ 'gleaner':'https://jamaica-gleaner.com/feed/news.xml',
+ 'observer':'https://www.jamaicaobserver.com/app-feed-category/?category=news',
+ **{k+'-video':'https://www.youtube.com/feeds/videos.xml?channel_id='+v for k,v in CHANNELS.items()}
+}
+STORY_URL={
+ 'gleaner':re.compile(r'https://jamaica-gleaner\.com/article/news/\d{8}/[a-zA-Z0-9%_-]{2,225}/?'),
+ 'observer':re.compile(r'https://www\.jamaicaobserver\.com/\d{4}/\d\d/\d\d/[a-z0-9%_-]{2,240}/?')
+}
+def press_url(key,url):
+    if key.endswith('-video'):
+        return bool(re.fullmatch(r'https://www\.youtube\.com/watch\?v=[\w-]{11}',url,re.ASCII))
+    return bool(STORY_URL[key].fullmatch(url))
+
+def press_rows(key,now):
+    raw=get(OUTLETS[key])
+    if re.search(rb'<!DOCTYPE|<!ENTITY',raw,re.I):raise ValueError('invalid document')
+    tree=ElementTree.fromstring(raw)
+    channel=CHANNELS.get(key.removesuffix('-video')) if key.endswith('-video') else None
+    channel_path='https://www.youtube.com/channel/'+channel if channel else ''
+    if channel and tree.findtext('{*}author/{*}uri')!=channel_path:raise ValueError('wrong channel')
+    items=tree.findall('{*}entry') if channel else tree.findall('./channel/item')
+    if not items:raise ValueError('missing items')
+    picked={}
+    for item in items:
+        label=plain(item.findtext('{*}title') or '')
+        if len(label)<3 or len(label)>180 or len(label.split())>25 or re.search(r'[<>]',label):continue
+        try:
+            if channel:
+                if item.findtext('{*}channelId')!=channel or item.findtext('{*}author/{*}uri')!=channel_path:continue
+                stamp=datetime.fromisoformat(item.findtext('{*}published').replace('Z','+00:00'))
+                url='https://www.youtube.com/watch?v='+(item.findtext('{*}videoId') or '')
+            else:
+                stamp=parsedate_to_datetime(item.findtext('pubDate') or '')
+                url=(item.findtext('link') or '').strip().split('?')[0].split('#')[0]
+                # Drupal's news feed still emits http links for the HTTPS site.
+                if url.startswith('http://jamaica-gleaner.com/'):url='https:'+url[5:]
+        except (TypeError,ValueError,AttributeError,OverflowError):continue
+        if not stamp.tzinfo or not now-timedelta(days=7)<=stamp<=now or not press_url(key,url):continue
+        picked[url]={'title':label,'url':url,'published':stamp.astimezone(JM).isoformat(timespec='seconds')}
+    if not picked:raise ValueError('no recent verifiable entries')
+    return sorted(picked.values(),key=lambda row:row['published'],reverse=True)[:6]
+
+def validate_press(links,day):
+    if not isinstance(links,dict) or set(links)-set(OUTLETS):raise ValueError('news sources')
+    seen=set()
+    for key,feed in links.items():
+        checked=datetime.fromisoformat(feed['checked'])
+        if (set(feed)!={'checked','items'} or not checked.tzinfo or checked.astimezone(JM).date()>day
+                or not 1<=len(feed['items'])<=6):raise ValueError('news check')
+        for row in feed['items']:
+            stamp=datetime.fromisoformat(row['published'])
+            if (set(row)!={'title','url','published'} or not stamp.tzinfo or not checked-timedelta(days=7)<=stamp<=checked
+                    or not 2<len(row['title'])<=180 or len(row['title'].split())>25 or re.search(r'[<>]',row['title'])
+                    or not press_url(key,row['url']) or row['url'] in seen):raise ValueError('news link')
+            seen.add(row['url'])
+
+def news_desk(now,old):
+    result={}
+    for key in OUTLETS:
+        try:
+            result[key]={'checked':now.astimezone(JM).isoformat(timespec='seconds'),'items':press_rows(key,now)}
+        except Exception as exc:
+            print('Feed unavailable:',key,type(exc).__name__)
+            before=old.get(key)
+            if before:
+                keep=[i for i in before['items'] if now-timedelta(days=7)<=datetime.fromisoformat(i['published'])<=now]
+                if keep:result[key]={'checked':before['checked'],'items':keep}
+    validate_press(result,now.date())
+    return result
+
+
 def validate(data,day):
+    validate_press(data.get('newsroom',{}),day)
     if data['schema']!=1 or not 0<len(data['checks'])<=90:raise ValueError('unsupported link index')
     for check in data['checks']:
         if datetime.fromisoformat(check['at']).astimezone(JM).date()>day or not set(check['sources'])<=set(PRESS)|{'The Gleaner'}:
@@ -197,10 +273,14 @@ def update(now,old,manual):
                 continue
             prior[key][r['source']]=r
             new+=1
-    if not sources:raise ValueError('No recent sources. Keeping the previous file.')
+    press=news_desk(now,old.get('newsroom',{}))
+    if not sources:
+        # A press refresh must never masquerade as a fresh poll or reader check.
+        if old and press!=old.get('newsroom',{}):return {**old,'newsroom':press}
+        raise ValueError('No recent sources. Keeping the previous file.')
     check={'at':now.replace(microsecond=0).isoformat(),'sources':sources,'added':new}
     checks=[check]+[r for r in old.get('checks',[]) if keep(r['at'][:10]) and r['at'][:10]!=check['at'][:10]]
-    data={'schema':1,'checks':checks}
+    data={'schema':1,'checks':checks,'newsroom':press}
     for key,items in prior.items():
         data[key]=sorted(items.values(),key=lambda r:r.get('published',r['date']),reverse=True)[:2400]
     validate(data,now.date())

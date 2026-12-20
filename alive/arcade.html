@@ -23,14 +23,24 @@
 <body>
 <div id="arcade-nav"></div>
 <main id="main">
-<header class="banner"><h1>Island <em>Arcade</em></h1><p>Free play <span>·</span> 37 titles</p></header>
+<header class="banner"><h1>Island <em>Arcade</em></h1><p>Free play <span>·</span> 39 titles</p></header>
 <section class="shelf" aria-label="Game shelf">
 <div id="browse" hidden>
 <label class="picker"><span>Shelf</span><select aria-label="Choose a shelf"><option value="all">All games</option><option value="new">Featured</option><option value="rush">Rush Hour</option><option value="square">Town Square</option><option value="coast">Coast Road</option><option value="playday">Play Day</option><option value="history">History</option></select></label>
 <div class="shelves" role="group" aria-label="Choose a shelf"><button type="button" data-filter="all" aria-pressed="true">All games</button><button type="button" data-filter="new" aria-pressed="false">Featured</button><button type="button" data-filter="rush" aria-pressed="false">Rush Hour</button><button type="button" data-filter="square" aria-pressed="false">Town Square</button><button type="button" data-filter="coast" aria-pressed="false">Coast Road</button><button type="button" data-filter="playday" aria-pressed="false">Play Day</button><button type="button" data-filter="history" aria-pressed="false">History</button></div>
-<div class="display"><output aria-live="polite">37 games</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
+<div class="display"><output aria-live="polite">39 games</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
 </div>
-<ul id="shelf"><li class="cart" id="yard-quiz-show" data-group="new" style="--label:#81d4c3" data-story="A timed Jamaican trivia show with proverbs, culture, language and schoolyard cards in one question pool." data-how="Try the Daily Yard Card, find a live opponent online, play solo, or send a challenge link.">
+<ul id="shelf"><li class="cart" id="island-pickleball" data-screen="island-pickleball" data-group="new" style="--label:#98d8bc" data-story="Singles on a Jamaican community court. Play the computer or a friend on one device." data-how="Drag to move. Flick up to serve or swing. Let the first shot on each side bounce.">
+ <div class="stamp"><span>JA / 38</span><i></i><span>Sport</span></div>
+ <label class="peek" for="preview-island-pickleball"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/shelf/screen-island-pickleball.jpg" class="cover"></span><span class="name">Island Pickleball</span></label>
+ <div class="tray"><button type="button" id="preview-island-pickleball" class="preview" aria-haspopup="dialog" aria-label="Preview Island Pickleball" hidden>Preview</button><a class="play" aria-label="Play Island Pickleball" href="/alive/pickleball.html">Play</a></div>
+</li>
+<li class="cart" id="pushcart" data-screen="pushcart" data-group="new" style="--label:#ffb84c" data-story="A timber cart, a crate of oranges and a downhill time trial on fictional Citrus Ridge." data-how="Hold left or right to steer. Brake before tight corners. Beat your best time on this device.">
+ <div class="stamp"><span>JA / 39</span><i></i><span>Sport</span></div>
+ <label class="peek" for="preview-pushcart"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/shelf/screen-pushcart.jpg" class="cover"></span><span class="name">Pushcart Derby</span></label>
+ <div class="tray"><button type="button" id="preview-pushcart" class="preview" aria-haspopup="dialog" aria-label="Preview Pushcart Derby" hidden>Preview</button><a class="play" aria-label="Play Pushcart Derby" href="/alive/pushcart.html">Play</a></div>
+</li>
+<li class="cart" id="yard-quiz-show" data-group="new" style="--label:#81d4c3" data-story="A timed Jamaican trivia show with proverbs, culture, language and schoolyard cards in one question pool." data-how="Try the Daily Yard Card, find a live opponent online, play solo, or send a challenge link.">
  <div class="stamp"><span>JA / 37</span><i></i><span>Live trivia</span></div>
  <label class="peek" for="preview-yard-quiz-show"><span class="picture"><img decoding="async" width="500" height="320" alt="" src="/assets/images/yard/dominoes.jpg" class="cover"></span><span class="name">Yard Quiz Show</span></label>
  <div class="tray"><button type="button" id="preview-yard-quiz-show" class="preview" aria-haspopup="dialog" aria-label="Preview Yard Quiz Show" hidden>Preview</button><a class="play" aria-label="Play Yard Quiz Show" href="/alive/yard-quiz-show.html">Play</a></div>
@@ -95,6 +105,7 @@
  <label class="peek" for="preview-yardie"><span class="picture"><img loading="lazy" decoding="async" width="480" height="291" alt="" src="/assets/shelf/screen-31.jpg" class="cover"></span><span class="name">How Yardie Are You?</span></label>
  <div class="tray"><button type="button" id="preview-yardie" class="preview" aria-haspopup="dialog" aria-label="Preview How Yardie Are You?" hidden>Preview</button><a class="play" aria-label="Play How Yardie Are You?" href="/jamaican.html">Play</a></div>
 </li>
+
 <li class="cart" id="bobsled" data-group="new" style="--label:#9ccbf3" data-screen="4" data-story="Get a clean start and hold your line down the ice." data-how="Tap to push, then hold left or right to follow the teal line.">
  <div class="stamp"><span>JA / 09</span><i></i><span>Race</span></div>
  <label class="peek" for="preview-bobsled"><span class="picture"><img loading="lazy" decoding="async" width="480" height="291" alt="" src="/assets/ice/tile.jpg" class="cover"></span><span class="name">Jamaica Bobsled</span></label>

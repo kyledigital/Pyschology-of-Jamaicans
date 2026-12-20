@@ -33,7 +33,7 @@ window.attachParishBook=function({$,parishPaths,openStory,home,showLayer,rootLin
  function parish(p){
   const b=parishes[p];if(!b)return '';
   const total=fill('all',p).filter(d=>!d.proposal).length;
-  return `<div class="pb-local" style="--tone:${b.ink}">${beachButton(p)}${fill("gardens",p).length?topic("gardens",p,"Gardens & landscapes · "+fill("gardens",p).length):topic("gardens","","Gardens across Jamaica")}<button class="pb-all" data-shelf="all" data-area="${p}">Explore all ${total} records</button>${window.photoTrail?.parish(p)||art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
+  return `<div class="pb-local" style="--tone:${b.ink}"><a class="pb-all" href="/transport.html?parish=${encodeURIComponent(p)}">Transport in ${esc(p)}</a>${beachButton(p)}${fill("gardens",p).length?topic("gardens",p,"Gardens & landscapes · "+fill("gardens",p).length):topic("gardens","","Gardens across Jamaica")}<button class="pb-all" data-shelf="all" data-area="${p}">Explore all ${total} records</button>${window.photoTrail?.parish(p)||art(b.icon,b.ink)}<p class="lead">${esc(b.lead)}</p>
   ${strip('Two editor’s picks')}${b.picks.map(k=>row(byId.get(k),themes[byId.get(k).c[0]][0])).join('')}
 
   <div class="pb-wrap">${keys.map((c,i)=>grid[p][i]?topic(c,p):'').join('')}</div></div>`

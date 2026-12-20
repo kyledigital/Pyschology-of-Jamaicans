@@ -97,53 +97,79 @@
   e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);feature(a.hash.slice(7))
  }));
  window.addEventListener('hashchange',route);route();
- let stories=[],previous='',busy=false;
- const list=el('wire-list'),filter=el('wire-filter'),status=el('wire-time');
+ // The newsroom is a link desk. Feed items never enter polling or the reader sample.
+ let stories=[],busy=false,watch=location.hash==='#news-videos',checks=new Map(),expanded=false;
+ const list=el('wire-list'),filter=el('wire-filter'),status=el('wire-time'),more=el('wire-more');
+ const dates=pub=>date(pub)+' · '+time(pub)+' JM';
+ const {outlets,fresh,additional}=window.LearnPress;
  function display(){
-  const eligible=stories.filter(r=>!filter.value||r.pub===filter.value);
-  const rows=eligible.slice(0,4);
-  // Keep both publishers visible when available.
-  if(!filter.value&&rows.length===4&&new Set(rows.map(r=>r.pub)).size===1){
-   const other=eligible.find(r=>r.pub!==rows[0].pub);if(other)rows[3]=other
-  }
-  list.replaceChildren();
+  const selected=filter.value;
+  const publishers=watch?Object.values(outlets):[...Object.values(outlets),'Nationwide','JIS'];
+  const match=stories.filter(r=>!!r.video===watch&&(!selected||r.pub===selected));
+  const times=(selected?[selected]:publishers).map(k=>checks.get(k+(watch?' videos':''))).filter(Boolean);
+  const earliest=times.length?Math.min(...times):0;
+  const stale=Date.now()-earliest>14*3600000;
+  status.textContent=!times.length?'No recent feed check available.':(stale?'Check overdue':times.length<(selected?1:publishers.length)?'Partial check':'Checked')+' · '+dates(earliest);
+  const lead=selected?[]:match.filter((item,i)=>match.findIndex(x=>x.pub===item.pub)===i);
+  const rows=expanded?match:lead.concat(match.filter(r=>!lead.includes(r))).slice(0,4);
+  list.replaceChildren();list.classList.toggle('is-video',watch);
   for(const row of rows){
    const li=document.createElement('li'),a=document.createElement('a'),small=document.createElement('span');
-   a.href=row.source;small.className='wire-by';
-   small.textContent=row.pub+' · '+date(row.published)+' · '+time(row.published);
-   a.append(small,row.headline);li.append(a);list.append(li)
+   a.href=row.source;a.rel='noopener noreferrer';small.className='wire-by';
+   small.textContent=row.pub+' · '+dates(row.published);
+   const body=document.createElement('span');body.append(small,row.headline);
+   if(watch){
+    const icon=document.createElement('span');icon.className='press-play';icon.setAttribute('aria-hidden','true');
+    const guide=document.createElement('span');guide.className='press-watch';guide.textContent='Watch on YouTube';body.append(guide);a.append(icon)
+   }
+   a.append(body);li.append(a);list.append(li)
   }
   if(!rows.length){
    const li=document.createElement('li');li.className='wire-empty';
-   li.textContent='No recent headlines available here. See the news archive below.';list.append(li)
+   li.textContent=watch?'No verified video updates in the past week. Try the channels below.':'No recent stories from this selection. Try another source.';list.append(li)
   }
+  more.hidden=match.length<=4;more.textContent=expanded?'Show fewer':watch?'More videos':'More headlines';
+  more.setAttribute('aria-expanded',String(expanded))
  }
- filter.onchange=display;
+ function section(asVideo){
+  watch=asVideo;expanded=false;
+  el('wire-read').setAttribute('aria-pressed',String(!watch));el('wire-watch').setAttribute('aria-pressed',String(watch));
+  for(const option of filter.options){
+   if(!option.value)continue;
+   option.disabled=option.hidden=watch&&!Object.values(outlets).includes(option.value)
+  }
+  if(watch&&!Object.values(outlets).includes(filter.value))filter.value='';
+  display()
+ }
+ filter.onchange=()=>{expanded=false;display()};
+ el('wire-read').onclick=()=>section(false);el('wire-watch').onclick=()=>section(true);
+ more.onclick=()=>{expanded=!expanded;display();if(!expanded)el('newsroom').scrollIntoView({block:'start'})};
+ window.addEventListener('hashchange',()=>{if(['#news-videos','#newsroom'].includes(location.hash))section(location.hash==='#news-videos')});
  async function refresh(){
   if(busy||document.hidden)return;
   busy=true;
   try{
    const r=await fetch('assets/pulse-auto.json',{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(9000)});
    if(!r.ok)throw Error();
-   const json=await r.json(),check=json.checks[0],ms=Date.parse(check.at),age=Date.now()-ms;
-   if(json.schema!==1||!Number.isFinite(ms)||age< -300000||!Array.isArray(check.sources)||!Array.isArray(json.reports))throw Error();
-   const stale=age>14*3600000;
+   const json=await r.json(),check=json.checks[0],ms=Date.parse(check.at);
+   if(json.schema!==1||!Number.isFinite(ms)||ms>Date.now()+300000||!Array.isArray(check.sources)||!Array.isArray(json.reports))throw Error();
+   checks.clear();
    const seen=new Set();
-   const rows=json.reports.filter(x=>{
+   stories=json.reports.filter(x=>{
     if(!x||!/^https:\/\/(nationwideradiojm\.com|jis\.gov\.jm)\/[a-z0-9-]+\/?$/.test(x.source)||seen.has(x.source)||
        typeof x.headline!=='string'||!x.headline.trim()||x.headline.length>180)return false;
     seen.add(x.source);
     const stamp=Date.parse(x.published);
-    return stamp<=ms&&Date.now()-stamp<72*3600000
-   }).map(x=>({...x,pub:x.source.startsWith('https://jis.gov.jm/')?'JIS':'Nationwide'}));
-   const stamp=(stale?'Check overdue':check.sources.length<3?'Partial check':'Checked')+' · '+date(ms)+' · '+time(ms)+' JM';
-   if(previous!==stamp+rows.length){
-    stories=rows;display();previous=stamp+rows.length
-   }
-   status.textContent=stamp;
+    return stamp<=ms&&fresh(stamp,72*3600000)
+   }).map(x=>({source:x.source,headline:x.headline,published:x.published,pub:x.source.startsWith('https://jis.gov.jm/')?'JIS':'Nationwide'}));
+   if(check.sources.includes('JIS'))checks.set('JIS',ms);
+   if(check.sources.includes('Nationwide 90FM'))checks.set('Nationwide',ms);
+   stories=stories.concat(additional(json.newsroom,checks)).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
+   display()
   }catch{
-   stories=[];previous='';display();status.textContent='Headlines unavailable. See the archive below.'
+   checks.clear();stories=[];display();status.textContent='Feed unavailable. Open a publisher below.'
   }finally{busy=false}
  }
+ section(watch);
  refresh();document.addEventListener('visibilitychange',refresh);setInterval(refresh,600000);
 })();

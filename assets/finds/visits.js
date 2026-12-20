@@ -1,3 +1,4 @@
+import {readingVisit} from './book-invitation.js';
 // [section, invitation, invitation action, reader prompt, other shortcuts]
 // No reading history. Pick a prompt from the section in view at this moment.
 const invitations={
@@ -46,10 +47,9 @@ export function claimVisit(){
  try{sessionStorage.setItem(key,'1');return true}catch{return false}
 }
 const nextSteps={
- culture:['language','Own a piece of the culture','“Mi soon forward.” Long enough fi read a chapter, eh?',
-   [['The Psychology of Jamaicans','/book.html'],['Read a free sample','/excerpt.html#chapter-24']]],
+ culture:['language'],
  book:['preview','Mi hope yuh keep di receipt.','Read what happened when a promise was all they had.',
-   [['Read Chapter 24’s sample','/excerpt.html#chapter-24'],['Get Volume One','#buy']]],
+   [['Read Chapter 24’s sample','/excerpt.html#chapter-24']]],
  'life-toolkit':['tools','Mi know a shortcut.','Know the work yuh want? Check the board. Still deciding? Try the career finder.',
    [['Job Board','/find-opportunities.html'],['Career Finder','/next-move.html']]]
 };
@@ -57,8 +57,8 @@ function inlineVisit(page,mount,ready){
  const [id,title,line,links]=nextSteps[page],edge=document.getElementById(id);
  if(!edge||recent())return {};
  const earliest=Date.now()+11000;
- let host,timer;
- function cancel(){host?.remove();host=null}
+ let host,timer,removeReading;
+ function cancel(){removeReading?.();host?.remove();host=null}
  function stop(){
    clearTimeout(timer);removeEventListener('scroll',queue);removeEventListener('resize',queue);
    document.removeEventListener('visibilitychange',queue);cancel()
@@ -67,7 +67,14 @@ function inlineVisit(page,mount,ready){
    if(!ready()||document.hidden||document.querySelector('dialog[open],.lj-analytics section:not([hidden]),[aria-modal="true"]:not([hidden]):not(dialog)')||
      document.activeElement?.matches('input,select,textarea,[contenteditable=true]')||getSelection()?.type==='Range')return;
    const r=edge.getBoundingClientRect();
-   if(!r.height||r.bottom<8||r.bottom>innerHeight-70||!claimVisit())return;
+   if(!r.height||r.bottom<8||r.bottom>innerHeight-70)return;
+   if(page==='culture'){
+    if(scrollY<90)return;
+    const close=readingVisit(edge,{after:true,motion:()=>window.islandMotion?.current()!==false,returnFocus:()=>edge.querySelector('a:last-of-type')});
+    if(close){stop();removeReading=close}
+    return
+   }
+   if(!claimVisit())return;
    stop();
    host=document.createElement('aside');host.setAttribute('aria-label','A suggestion from Anancy');
    host.dataset.anancyStep=page;

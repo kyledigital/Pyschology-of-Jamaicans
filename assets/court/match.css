@@ -1,0 +1,43 @@
+main{margin:auto;width:min(95%,1360px);padding-bottom:30px}
+main header,.scoreboard,.broadcast,.tools,main header label,.slider,.controls label{display:flex;align-items:center;gap:10px;justify-content:space-between}
+main header{padding:12px 0}
+main h1{font-size:clamp(2.2rem,4.7vw,4.5rem);font-style:italic}
+h1 em{color:var(--sun)}
+main header label,.scoreboard,.broadcast{font-size:.85rem;font-weight:850}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(246px,23%);gap:16px;align-items:start}
+.scene,aside{border:1px solid var(--line);background:var(--deep);border-radius:10px;overflow:hidden}
+.scoreboard{padding:9px 14px;flex-wrap:wrap;gap:6px 14px}
+#score{font:900 1.5rem/1 Display,sans-serif;text-transform:uppercase}#server{color:var(--sun);font-size:.83rem}#rally{margin-left:auto;color:var(--sea)}
+.court-stage,#court3d,#court{position:relative;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+.court-stage{height:clamp(335px,calc(100svh - 338px),720px);background:#4d8675;isolation:isolate;cursor:crosshair;overflow:hidden}
+.court-stage:focus-visible{outline-offset:-4px}
+#court3d,#court,.swipe-mark{position:absolute;inset:0;width:100%;height:100%}
+.swipe-mark{pointer-events:none;overflow:hidden;visibility:hidden;stroke:#fff;fill:#ffcd4370;stroke-width:2}
+#swipe-ink{stroke:var(--sun);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 1px 3px #173523)}
+.phase,#shot-tip{position:absolute;background:#09262bea;top:12px;left:12px;border:1px solid #fff5c999;border-radius:6px;padding:6px 10px;font-weight:1000;letter-spacing:.05em;font-size:.74rem;text-transform:uppercase;pointer-events:none}
+#shot-tip{left:auto;right:12px;top:auto;bottom:12px;color:var(--sun)}
+.phase.hot{color:#061c25;background:var(--sun);border-color:#13282f}
+#timing{font-weight:820;text-align:center;padding:7px 9px;color:var(--cream);font-size:.96rem}
+.meter{height:5px;background:#35534e}#bar{height:100%;background:var(--sea)}#bar.ready{background:var(--sun)}
+.broadcast{background:#09242b;padding:7px 12px;gap:6px}
+.broadcast>*{flex:auto;min-width:0}
+.call{font-size:.86rem;padding:8px 12px;background:#08272c;color:#a8eddb;min-height:2.7rem;text-align:center;border-top:1px solid var(--line)}
+.lesson,aside details,.tools{padding:14px}
+main aside h2{font-size:2.3rem;margin:.4rem 0;color:var(--sun)}
+aside p,aside a{font-size:.9rem;margin:.66rem 0}
+aside p b{color:var(--sun)}
+aside details,.tools{border-top:1px solid var(--line);padding-block:6px}
+summary{font-weight:800;line-height:44px}
+.tools{padding-block:12px}.tools>*{flex:auto}
+.controls{display:grid;gap:5px}.controls label{justify-content:start}.controls label select,.slider input{flex:1;min-width:0}
+#finish{position:absolute;inset:0;display:grid;background:#041c2ccf;place-content:center;justify-items:center;gap:1rem;text-align:center}
+#finish h2{font-size:clamp(2.4rem,6vw,6rem)}
+body.lock-court{overflow:hidden}#match.full-court{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;border:none;border-radius:0;padding:max(4px,env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
+.full-court .court-stage{flex:1;height:auto}
+@media(max-width:840px){.layout{display:block}aside{margin-top:12px}.court-stage{height:clamp(320px,calc(100svh - 320px),130vw)}main header label span{display:none}#mode{max-width:32vw}main h1{font-size:clamp(1.65rem,7.5vw,3.4rem)}.lesson p{margin:.55rem 0}.broadcast{padding:6px}.scoreboard{padding:10px}.broadcast>*{font-size:.8rem;padding-inline:5px}.scoreboard #score{font-size:1.18rem}#rally,#server{font-size:.75rem}.phase{font-size:.69rem}.call{font-size:.82rem}#timing{font-size:.9rem}.scene{scroll-margin-top:6px}}
+@media(max-height:490px){#match.full-court .broadcast{position:absolute;top:44px;right:6px;flex-direction:column;background:none;max-width:108px}#match.full-court .broadcast>*{width:100%;font-size:.74rem}#match.full-court .call{display:none}.phase{font-size:.62rem}}
+
+#arcade-nav{background:#08222a!important}#match.full-court .court-stage{max-height:max(74vh,97vw);margin:auto;width:100%}
+
+#finish:has(.yard-finale){overflow-y:auto;place-content:safe center;grid-template-columns:min(94%,404px);gap:.3rem;padding:.45rem}
+#finish:has(.yard-finale) h2{font-size:2rem}

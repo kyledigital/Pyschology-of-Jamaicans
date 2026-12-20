@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-JM"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Island Pickleball | Learn Jamaica Arcade</title><link rel="canonical" href="https://learnjamaica.com/alive/pickleball.html">
+<meta name="description" content="Play pickleball on a Jamaican community court. Practice with a coach, take on the computer or play a friend on one device.">
+<meta property="og:title" content="Island Pickleball | Learn Jamaica Arcade"><meta property="og:description" content="Play pickleball on a Jamaican community court. Practice with a coach, take on the computer or play a friend on one device."><meta property="og:url" content="https://learnjamaica.com/alive/pickleball.html"><meta property="og:image" content="https://learnjamaica.com/assets/shelf/screen-island-pickleball.jpg">
+<meta name="theme-color" content="#071f29"><link rel="icon" href="/assets/lj.svg">
+<link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/club/club.css">
+<link rel="stylesheet" href="/assets/court/match.css"><script src="/assets/motion.js"></script><script defer src="/assets/arcade-nav.js"></script><script defer src="/assets/round-host.js"></script></head>
+<body><nav id="arcade-nav" aria-label="Game navigation"></nav>
+<main>
+<header><h1>Island <em>Pickleball</em></h1><label><span>Match</span><select id="mode" aria-label="Match mode"><option value="learn">Coach</option><option value="cpu">Computer</option><option value="local">2 on one device</option></select></label></header>
+<div class="layout"><section class="scene" id="match" aria-label="Pickleball match">
+<div class="scoreboard"><div id="score" aria-live="polite"></div><small id="server"></small><span id="rally">Rally 0</span></div>
+<div class="court-stage" tabindex="0" aria-label="Court. Hold and drag to move. Swipe up to strike or press Space.">
+<div id="court3d"></div><canvas id="court" width="820" height="455" hidden></canvas>
+<span id="phase" class="phase">Getting ready</span><span id="shot-tip" hidden></span>
+<svg class="swipe-mark" aria-hidden="true"><line id="swipe-ink"/><circle id="thumb" r="12"/></svg>
+<div id="finish" hidden><p class="kicker">Match complete</p><h2 id="champ"></h2><p id="record"></p><button class="gold" id="again">Play again</button></div>
+</div>
+<div class="meter"><div id="bar"></div></div>
+<div id="timing"></div>
+<div class="broadcast"><select aria-label="Camera" id="camera"><option value="player">Player view</option><option value="side">Courtside</option><option value="overhead">Overhead</option></select><button id="expand" aria-pressed="false">Full screen</button><button id="pause">Pause</button></div>
+<div class="call" id="call" role="status"></div>
+</section>
+<aside>
+<div class="lesson"><p class="kicker">Quick play &nbsp; / &nbsp; Singles</p><h2>Find the gap.</h2>
+<p><b>Move</b> Tap a spot or hold, then drag. Lift to set your feet.</p>
+<p><b>Hit</b> Flick up towards a corner. Short for a drop, fast for a drive, long and smooth for a lob.</p>
+<p id="mode-tip"></p></div>
+<details class="match-options"><summary>Controls &amp; footwork</summary>
+<div class="controls"><button id="hit" class="gold">Serve</button><label>Shot<select id="shot"><option value="drive">Drive</option><option value="drop">Drop</option><option value="lob">Lob</option></select></label>
+<label class="slider">Aim<input type="range" id="aim" min="-9" max="9" value="0"></label>
+<label><input id="kitchen" type="checkbox"> Move into the kitchen</label>
+<label><input id="footwork" type="checkbox"> Manual footwork</label>
+<p>Focus the court. Use WASD or the arrows to move, Space to swing and P to pause. On one device, F hits for the near player and Enter for the far player.</p></div></details>
+<div class="tools"><button id="sound">Sound on</button><button id="reset">Restart</button></div>
+<details><summary>Rules &amp; scoring</summary><p>Serve from behind the baseline into the highlighted diagonal box. Both sides let their first incoming shot bounce. After that, you can volley outside the kitchen. On or inside its line, wait for the bounce. Don’t carry a volley into the kitchen.</p><p>Only the server scores. The first to 11 with a two-point lead wins.</p><a href="https://usapickleball.org/rules/summary/">USA Pickleball rules</a></details>
+</aside></div></main>
+<script type="module" src="/assets/court/game.js"></script></body></html>

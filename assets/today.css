@@ -94,3 +94,11 @@
 body:has(.yardwire) .lj-analytics:has(section[hidden]),body:has(#national-mood) .lj-analytics:has(section[hidden]){position:static;margin:1rem auto 2rem;width:92%;text-align:right;max-width:none}
 
 .yw-pill b{line-height:1.23;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}.yw-day,.yw-extra,.yw-pill strong{flex-shrink:0}.yw-pill .yw-extra{margin-left:auto}.yw-pill strong{margin-left:0}@media(max-width:870px){.yw-pill strong{margin-left:auto}}@media(max-width:640px){.yw-pill b{font-size:13px}.yardwire .yw-pill{min-height:50px}.yw-pill .yw-day{min-width:61px}}
+
+.yardwire .yw-video-desk:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--yw-line);padding-top:12px;gap:8px 18px;margin-top:15px}
+.yardwire .yw-video-desk a{font:700 .98rem/1.35 var(--yw-dm);display:block;color:inherit;padding:7px 0;overflow-wrap:anywhere}
+.yardwire .yw-video-desk a:first-child{grid-column:1/-1;text-decoration:underline;text-underline-offset:3px}
+.yardwire .yw-video-desk a:not(:first-child){border-left:4px solid #d29b20;padding-left:12px;text-decoration:none}
+.yardwire .yw-video-desk a:hover{text-decoration:underline}
+.yardwire .yw-video-desk span{display:block;font:700 .75rem/1.25 var(--print-mono,monospace);text-transform:uppercase;margin-bottom:5px}
+@media(max-width:600px){.yardwire .yw-video-desk:not([hidden]){grid-template-columns:1fr}}

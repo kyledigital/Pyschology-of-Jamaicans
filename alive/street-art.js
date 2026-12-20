@@ -267,19 +267,28 @@ window.paintTown=function(stage,ui) {
   c.restore();
  }
  function vehicle(x,y,turn,dir,style,i){
-  let [u,v]=P(x,y),a=style===0?24:style===1?36:30, b=12;
-  const body=['#ffbc20','#fbeacc','#23999a','#ed5c43','#e5f3de'][style];
+  if(ride&&(style===1||ride.busy(x,y)))return;
+  let [u,v]=P(x,y),a=style===0?25:style===1?40:30, b=style===0?10:12;
+  const body=[(i%2?'#bac6c5':'#f1efdf'),'#edb916','#23999a','#ed5c43','#e5f3de'][style];
   if(abs(u-offset)>w/(2*scale*zoom)+65||abs(v)>540)return;
   c.save();behind(x,y,u,v,55);c.translate(u,v);if(turn)c.scale(-1,1);
   dot('#122f394e',-4,0,a+12,14);
-  box(-a,-b,a*2,b*2,4,10,body,body,style===0?'#db7434':'#b46a47');
-  box(-a,-b,a*2,b*2,6,2,null,style===1?'#cb3133':'#214549',ink);
-  const nose=style===2?dir*(a-12):0,span=style===2?12:a-(style===0?8:3),H=style===1?15:10;
+  box(-a,-b,a*2,b*2,4,10,body,body,style===0?'#9aafaa':style===1?'#bc8e15':'#b46a47');
+  box(-a,-b,a*2,b*2,6,2,null,style===1?'#17654b':style===0?'#8b9e98':'#214549',ink);
+  const nose=style===2?dir*(a-12):style===0?-dir*4:0,span=style===2?12:a-(style===0?7:3),H=style===1?18:10;
+  if(style===0)box(dir>0?a-12:-a,-b+1,12,2*b-2,11,3,body,'#9baea8','#778e87');
   box(nose-span,-b+1,span*2,2*b-2,14,H,'#fff3d5','#193749','#245366');
   for(let t=-span+4;t<span;t+=10)line('#e8f5da',1.4,[nose+t,b,14],[nose+t,b,14+H]);
-  box(nose-span,-b+1,span*2,2*b-2,14+H,2,style===1?'#e5f3ed':body,'#ffe8ab','#bb9054');
-  if(!style)sign('TAXI',0,0,29,18,true,'#ffe670','#17272c',7);
-  if(style===1)sign('JA',0,b+1,11,13,true,'#144b4f','#ffdd62',7);
+  box(nose-span,-b+1,span*2,2*b-2,14+H,2,style===1?'#f9cf3a':body,'#ffe8ab','#bb9054');
+  if(style===0){
+   line('#526f68',.85,[nose-9,b,9],[nose-9,b,14]);line('#526f68',.85,[nose+4,b,9],[nose+4,b,14]);
+   const rear=-dir*a;line('#bc463e',2,[rear,-3,8],[rear,3,8]);
+  }
+  if(style===1){
+   line('#dfc25a',1,[-a+5,b,11],[a-5,b,11]);
+   line('#215847',1.6,[dir*(a-14),b,11],[dir*(a-14),b,26]);
+   sign('JUTC',-3,b+1,11,22,true,'#17654b','#fff7ce',6);
+  }
   if(style===2)for(let j=0;j<3;j++){
    const X=-dir*(j*10+1);
    box(X-4,-9,9,18,14,5,'#c68734','#995630','#6f4327');
@@ -307,14 +316,29 @@ window.paintTown=function(stage,ui) {
  }
  const pins={taxi:[105,107],health:[-315,-117],library:[-352,2],post:[115,-215],park:[0,6],market:[304,-126]};
  let last=0,frame=0;
+ // A transport ride supplies its own camera and clock. Town Life keeps its
+ // normal pan controls, traffic, pins and independent animation loop.
+ const ride=ui.ride;
  function render(){
+  if(ride&&w&&h){
+   const view=ride.camera(w,h);zoom=view.scale/scale;
+   offset=view.x;focusY=view.y;
+  }
   if(!w||!h)return;
-  const sc=scale*zoom;offset=max(-max(0,997-w/(2*sc)),min(max(0,997-w/(2*sc)),offset));
-  const middle=min(524*sc,max(h-524*sc,h*.46-focusY*sc));
+  const sc=scale*zoom;if(!ride?.wide)offset=max(-max(0,997-w/(2*sc)),min(max(0,997-w/(2*sc)),offset));
+  const middle=ride?.wide?h*.46-focusY*sc:min(524*sc,max(h-524*sc,h*.46-focusY*sc));
   c=surface;c.setTransform(dpr*sc,0,0,dpr*sc,dpr*(w*.5-offset*sc),dpr*middle);
   c.lineJoin=c.lineCap='round';
+  if(ride){
+   // Keep the overview framed when portrait viewports need extra margin.
+   for(const xx of [-1,0,1])for(const yy of [-1,0,1]){
+    if((!xx&&!yy)||(xx&&w/sc<1740)||(yy&&h/sc<885))continue;
+    c.drawImage(tile,-1008+xx*2015,-530+yy*1059,2016,1060)
+   }
+  }
   c.drawImage(tile,-1008,-530,2016,1060);
   if(coast)water();
+  if(ride)ride.track(c,P,sc);
   for(const [x,y] of plumes)for(let j=0;j<5;j++){
    let f=mod(now*.28+j*.2,1);
    dot('rgba(255,248,212,'+(.6*(1-f))+')',x+sin(f*7)*6+12*f,y-55*f,2+f*11);
@@ -369,6 +393,7 @@ window.paintTown=function(stage,ui) {
    stroke('#11323988',3,[x-8,y+100],[x+5,y+103]);
    stroke('#fff4dc',2.2,[x-9,y+dy],[x,y],[x+7,y+dy]);
   }
+  if(ride)ride.paint(c,P,{sc,offset,middle,w,h});
   for(const pin of ui.pins()){
    const [x,y]=pins[pin.dataset.stop];const u=w*.5+(x-offset)*sc,v=middle+y*sc;
    pin.style.left=u+'px';pin.style.top=v+'px';
@@ -380,7 +405,9 @@ window.paintTown=function(stage,ui) {
   if(!w||!h)return;
   scale=max(.77,w/1770,h/895,min(w/1120,h/625));
   dpr=min(devicePixelRatio||1,1.8,2048/w);
-  stage.width=round(w*dpr);stage.height=round(h*dpr);render()
+  if(stage.width!==round(w*dpr))stage.width=round(w*dpr);
+  if(stage.height!==round(h*dpr))stage.height=round(h*dpr);
+  render()
  }
  function loop(t){
   if(!ui.active()||document.hidden||document.body.classList.contains('still'))return;
@@ -397,15 +424,17 @@ window.paintTown=function(stage,ui) {
   if(town!==key){
    town=key;offset=0;zoom=1;
    coast=['harmony','kingston','port-antonio','portmore','port-maria','st-anns-bay','savanna-la-mar','ocho-rios','lucea','falmouth','morant-bay','black-river','annotto-bay','negril'].includes(key);
-   capital=['kingston','portmore','spanish','half-way-tree'].includes(key);bake();
+   if(ride)coast=ride.coast;
+   capital=['kingston','portmore','spanish','half-way-tree'].includes(key);if(ride)capital=ride.capital;bake();
   }
   light=document.body.classList.contains('night')?.72:document.body.classList.contains('dusk')?.4:0;
   resize();
-  if(!document.body.classList.contains('still'))frame=requestAnimationFrame(loop)
+  if(!ride&&!document.body.classList.contains('still'))frame=requestAnimationFrame(loop)
  }
  const resizeWatch=new ResizeObserver(()=>{if(ui.active())resize()});resizeWatch.observe(stage);
  document.addEventListener('visibilitychange',start);
  window.addEventListener('pageshow',start);
+ if(ride)return {start,frame(t){now=t;render()}};
  let drag=null;
  stage.addEventListener('pointerdown',e=>{if(e.button!==0)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,offset]});
  stage.addEventListener('pointermove',e=>{if(!drag||!stage.hasPointerCapture(e.pointerId))return;offset=drag[1]-(e.clientX-drag[0])/(scale*zoom);render()});

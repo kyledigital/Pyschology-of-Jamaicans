@@ -2,6 +2,8 @@
 (()=>{
 const routes={"rolling-calf":["Rolling Calf","/alive/rolling-calf.html"],"river-mumma":["Golden Comb","/alive/river-mumma.html"],"jelly-king":["Jelly King","/alive/jelly-king.html"],"taxi":["One and Ready!","/alive/taxi.html"],"signal-the-plane":["Signal the Plane","/alive/signal-the-plane.html"],"last-bus":["Last Bus","/alive/last-bus.html"],"taino":["Taíno daily life","/yard-time.html?game=village"],"yeng-yeng":["Yeng Yeng Express","/alive/yeng-yeng.html"],"river-boss":["River Boss","/alive/river-boss.html"],"yardie":["How Yardie Are You?","/jamaican.html"],"bobsled":["Jamaica Bobsled","/alive/bobsled.html"],"fight-night":["Kingston Fight Night","/alive/fight-night.html"],"sheriff":["Who Shot the Sheriff?","/alive/sheriff.html"],"footsteps":["In Their Footsteps","/heroes.html"],"potholes-lesson":["Pothole Dash","/alive/potholes.html?lesson=1"],"baton-dash":["Baton Dash","/alive/baton-dash.html"],"patty":["Patty Dash","/patty.html"],"fishing":["Catch a Living","/alive/catch.html"],"riddim":["Riddim Recall","/alive/riddim.html"],"sheriff-story":["Copper Bay: Sheriff Story","/alive/sheriff-story.html"],"toll":["Toll Patrol","/alive/toll.html"],"marbles":["Schoolyard Marbles","/yard-time.html?game=marbles"],"domino":["Domino Yard","/alive/domino.html"],"shine":["Red Light Shine","/alive/shine.html"],"lunch":["Lunch Rush","/alive/lunch.html"],"driving":["Road Ready","/alive/driving-school.html"],"market-rush":["Market Rush","/alive/market-rush.html"],"potholes":["Rim Rescue","/alive/potholes.html"],"tax":["One More Copy","/alive/tax.html"],"bank":["Next in Line","/alive/bank.html"],"sail":["Sail to Jamaica","/yard-time.html?game=sail"],"cane":["The Cane Fields","/yard-time.html?game=cane"],"receipt":["Unwritten Rules","/yard-time.html?game=receipt"],"passport":["Island Passport","/play.html"]};
 const notes={
+ pushcart:['go','yeng-yeng bobsled','All di orange dem reach?','Mi did see that bend coming. From up the tree.','All a dat speed and not one orange roll out!'],
+ pickleball:['again','baton-dash jelly-king','Run it back. Mi watching the line.','Good rally! Even mi eight foot tired.','Kitchen empty. Trophy full.'],
  'rolling-calf':['finish-note','river-mumma baton-dash','Mi woulda tek di bus too.','Mi hear chain and leave mi slippers.','Daylight! Lock the gate behind yuh.'],
  'river-mumma':['finish-note','rolling-calf jelly-king','Di river trick mi too.','Yuh eye sharp!','Even River Mumma waan know how.'],
  'jelly-king':['summary','lunch patty','Mi still inna di line. One jelly, please!','Yuh get some served. Save one fi me!','Crown earned! Eight hands couldn’t do better!'],
@@ -96,7 +98,7 @@ function chooseLine(id,grade,main){
    const saved=JSON.parse(sessionStorage.getItem(key));
    if(Array.isArray(saved))past=saved.slice(-6);
  }catch{}
- const special=[main,...banter[id]].filter(Boolean);
+ const special=[main,...(banter[id]||[])].filter(Boolean);
  const pool=quiet.has(id)?special:[...special,...voice[grade]];
  const fresh=xs=>xs.filter(line=>!past.includes(line));
  while(!fresh(pool).length)past=past.slice(1);
@@ -110,30 +112,82 @@ function chooseLine(id,grade,main){
 }
 
 const quiet=new Set(['footsteps','sail','boat','cane','receipt','taino','village']);
-const key='jp-brief-visits-v1', rest='jp-arcade-rest-v1';
-let card,watch,lastGame='',ticket=0;
+const rest='jp-arcade-rest-v1';
+let card,watch,unhook,lastGame='',ticket=0;
 function clear(){
- ticket++;watch?.disconnect();card?.remove();card=null;
+ ticket++;unhook?.();unhook=null;watch?.disconnect();card?.remove();card=null;
 }
+// Once in a while, after a complete round. Only an expiry time is kept on this device.
+// Losing storage hides the invitation. No identifier, score or payment data is saved here.
+let occasions;
+import('/assets/finds/occasions.js').then(m=>occasions=m).catch(()=>{});
+function roomForCup(host){return navigator.onLine&&occasions?.canVisit('cup',host)}
+function restCup(){return occasions?.takeBreak()}
+function spinCup(root){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||window.islandMotion?.current?.()===false||document.documentElement.hasAttribute('data-steady');
+ root.innerHTML=`<style>
+ :host{display:block;color-scheme:dark;letter-spacing:normal;text-transform:none;text-align:left}
+ section{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:2px 9px;overflow:hidden;background:radial-gradient(ellipse at top left,#1a5a50,#0a302e 72%);border:1px solid #5d9f8d;color:#fff8de;border-radius:10px;padding:0 9px 5px 6px;font:600 14px/1.28 system-ui,sans-serif;text-shadow:none}
+ strong{display:block;color:#ffda6b;font-size:16px;line-height:1.13;letter-spacing:-.03em;margin:0 0 4px}
+ p{margin:0;padding:10px 0 3px}
+ .web{align-self:start;position:relative;height:90px;width:74px;pointer-events:none;transform-origin:36px 0}
+ .web:before{content:'';position:absolute;left:32px;bottom:65%;height:120px;width:1.6px;background:#f7efd2}
+ img{position:absolute;left:0;top:14px;width:64px;height:auto}
+ svg{overflow:visible;position:absolute;width:44px;height:48px;left:33px;top:45px;transform-origin:12% 60%}
+ nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px}
+ a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:58px;box-sizing:border-box;border-radius:6px;touch-action:manipulation;text-align:center;font:750 13px/1.2 system-ui,sans-serif;cursor:pointer}
+ a{padding:6px 11px;background:#ffcf51;color:#0b2925;text-underline-offset:3px}
+ button{border:none;color:#fff8de;background:none;padding:5px}
+ :focus-visible{outline:2px solid white;outline-offset:2px}
+ @keyframes descend{0%{transform:translateY(-104px) rotate(9deg)}62%{transform:translateY(6px) rotate(-4deg)}83%{transform:translateY(-3px) rotate(3deg)}100%{transform:none}}
+ @keyframes tin{20%{transform:rotate(-18deg) translateX(-3px)}40%{transform:rotate(12deg) translateX(3px)}60%{transform:rotate(-14deg)}82%{transform:rotate(7deg)}}
+ @keyframes coin{0%,100%{transform:none}44%{transform:translate(1px,-15px) rotate(-22deg) scaleX(.62)}}
+ @media(prefers-reduced-motion:no-preference){
+  .motion .web{animation:descend .82s cubic-bezier(.23,.66,.21,1) both}
+  .motion svg{animation:tin .44s .83s 2}
+  .motion .coin{transform-box:fill-box;transform-origin:center;animation:coin .41s .89s 2}
+  .motion .coin + .coin{animation-delay:1.02s}
+ }
+ </style><section aria-label="Optional support">
+ <div class="web" aria-hidden="true"><img src="/assets/finds/anancy.svg" alt=""><svg viewBox="0 0 48 52">
+ <defs><linearGradient id="tin"><stop stop-color="#6d9295"/><stop offset=".3" stop-color="#edf9eb"/><stop offset=".55" stop-color="#9ebabe"/><stop offset=".85" stop-color="#64828e"/><stop offset="1" stop-color="#c1dfd5"/></linearGradient></defs>
+ <g stroke="#071d20" stroke-width="2" stroke-linejoin="round">
+ <path fill="none" stroke-width="4" d="M13 26 Q-3 20 4 35 Q8 42 15 33"/>
+ <ellipse cx="26" cy="20" rx="18" ry="5" fill="#24373a"/>
+ <g class="coin"><circle cx="20" cy="18" r="7" fill="#f9bb30"/><circle cx="20" cy="18" r="4" fill="#e99420" stroke="#fff2a0"/></g>
+ <g class="coin"><circle cx="31" cy="16" r="7" fill="#ffbe2f"/><path stroke="#fff4a3" d="M27 16 Q27 11 33 12"/></g>
+ <path d="M8 20 Q26 28 44 20 L40 44 Q26 50 12 44Z" fill="url(#tin)"/>
+ <path d="M9 26 Q26 32 43 26 L41 38 Q26 44 11 38Z" fill="#13695d" stroke-width="1.3"/>
+ <path d="M21 34 L26 32 31 34 26 38Z" fill="#ffca42" stroke="none"/>
+ <path d="M11 42Q26 48 41 42" fill="none" stroke-width="1.2"/></g></svg></div>
+ <p><strong>Anything fi Bredda Nansi?</strong>Kyle a work hard fi keep this site going.</p>
+ <nav aria-label="Optional support"><a href="https://ko-fi.com/learnjamaica" rel="external noreferrer">Support Learn Jamaica</a><button type="button">Not now</button></nav>
+ </section>`;
+ if(!reduce)root.querySelector('section').className='motion';
+}
+
 function render(id,grade){
  const [anchor,options,...lines]=notes[id];
+ if(['pushcart','pickleball'].includes(id)&&innerHeight<530)return;
  const host=document.getElementById(anchor);
- if(!host||host.closest('[hidden]')||!host.isConnected)return;
+ if(!host||host.closest('[hidden]')||!host.isConnected||document.querySelector('.anansi-book-invite'))return;
  let support=false;
  try{
   if(sessionStorage.getItem(rest)||localStorage.getItem('jp-anansi-quiet')==='1')return;
-  support=(grade===2||grade===1&&id==='jelly-king')&&!quiet.has(id)&&!['potholes-lesson','driving','sheriff-story','duel'].includes(id)
-    &&navigator.onLine&&!sessionStorage.getItem(key)&&Math.random()<.25;
+  support=(grade===2||grade===1&&['jelly-king','pushcart','pickleball'].includes(id))&&!quiet.has(id)&&!['potholes-lesson','driving','sheriff-story','duel'].includes(id)
+    &&roomForCup(host)&&Math.random()<.25;
  }catch{return}
  const ids=options.split(' '),next=pick(ids.filter(n=>n!==lastGame))||ids[0];
  const [name,path]=routes[next];
  const main=lines[grade]||lines[1];
  const {line,remember}=chooseLine(id,grade,main);
  const box=document.createElement('aside');
- box.setAttribute('aria-label','Anancy after the round');
+ box.setAttribute('aria-label',support?'Optional support from Nansi':'Anancy after the round');
  box.className='yard-finale';
  box.style.cssText='display:block;position:relative;box-sizing:border-box;width:100%;min-width:0;max-width:440px;margin:7px auto;grid-column:1/-1;flex-shrink:0;pointer-events:auto;z-index:2';
  const root=box.attachShadow({mode:'open'});
+ if(support)spinCup(root);
+ else{
  root.innerHTML=`<style>
  :host{color-scheme:dark}section{display:grid;grid-template-columns:46px minmax(0,1fr) 44px;align-items:center;gap:6px;text-align:left;color:#fff5d6;background:#153735;border:1px solid #458678;border-left:4px solid #ffca45;border-radius:5px;padding:6px 0 2px 6px;letter-spacing:normal;text-transform:none;font:650 14px/1.24 system-ui,sans-serif;text-shadow:none}
  img{width:46px;align-self:start;margin-top:3px}span{display:block;overflow-wrap:anywhere}
@@ -143,12 +197,17 @@ function render(id,grade){
  :focus-visible{outline:2px solid white;outline-offset:-2px}
  </style><section><img alt="Anancy" src="/assets/finds/anancy.svg"><div><span role="status"></span><a></a></div><button type="button" title="Hide game tips for this session" aria-label="Hide Anancy game tips for this session">×</button></section>`;
  const a=root.querySelector('a');
- root.querySelector('span').textContent=line+(support?' Help me spin another story?':'');
- a.href=support?'https://ko-fi.com/learnjamaica':path;
- a.textContent=support?'Support Learn Jamaica':'Try '+name;
- if(support)a.rel='external noreferrer';
+ root.querySelector('span').textContent=line;
+ a.href=path;
+ a.textContent='Try '+name;
+ }
  const old=document.activeElement;
- const dismiss=()=>{try{sessionStorage.setItem(rest,'1')}catch{}clear();if(old?.isConnected)old.focus({preventScroll:true})};
+ const dismiss=()=>{
+  const restore=document.activeElement===box;
+  try{if(support)restCup();else sessionStorage.setItem(rest,'1')}catch{}
+  clear();
+  if(restore&&old?.isConnected)old.focus({preventScroll:true})
+ };
  root.querySelector('button').onclick=dismiss;
  box.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dismiss()}});
  box.addEventListener('keyup',e=>e.stopPropagation());
@@ -157,9 +216,15 @@ function render(id,grade){
  else if(id==='lunch')host.closest('.till').after(box);
  else host.after(box);
  if(!box.getClientRects().length){clear();return}
- remember();if(!support)lastGame=next;
- if(support)try{sessionStorage.setItem(key,'1')}catch{}
- watch=new MutationObserver(()=>{if(!box.isConnected||!box.getClientRects().length||host.hidden)clear()});
+ if(support){
+  // Results stay inline. A cramped round or a separate dialog takes precedence.
+  const b=box.getBoundingClientRect();
+  if(b.width<236||b.top<0||b.bottom>innerHeight||b.right>innerWidth||b.left<0||!box.contains(document.elementFromPoint(b.left+b.width*.5,b.bottom-24))){clear();return}
+  if(document.querySelector('dialog[open]')&&!box.closest('dialog[open]')){clear();return}
+  if(!restCup()){clear();return}
+  unhook=occasions.onOtherVisit(clear)
+ }else{remember();lastGame=next}
+ watch=new MutationObserver(()=>{if(!box.isConnected||!box.getClientRects().length||host.hidden||host.closest('[hidden]'))clear()});
  for(let e=box.parentElement;e;e=e.parentElement)watch.observe(e,{attributes:true,attributeFilter:['open','hidden','class'],childList:true});
 }
 window.YardFinale=(id,grade)=>{
@@ -168,6 +233,7 @@ window.YardFinale=(id,grade)=>{
  if(!Object.hasOwn(notes,id))return;
  requestAnimationFrame(()=>{if(ticket===n)render(id,grade)})
 };
+addEventListener('arcademotion',e=>{if(!e.detail.enabled)card?.shadowRoot?.querySelector('.motion')?.classList.remove('motion')});
 document.addEventListener('anansi-preference',clear);
 for(const event of ['pagehide','popstate','hashchange'])addEventListener(event,clear);
 document.addEventListener('click',e=>{

@@ -162,7 +162,7 @@ function parseBulletin(feed){
    return isLetter?{topic,source,date,tone,voice:readerLabels[tone],speaker:'Letter to the editor',place:'Reader letter',location:esc(topics[0]),parish:'',publisher:pub,kind:'Letter',automatic:true}:{date,source,pub,topic,subject,headline:typeof row.headline==='string'?esc(row.headline.slice(0,180)):''};
   }).filter(item=>item.date>=shift(today(),-89)).sort((a,b)=>b.date.localeCompare(a.date));
  }
- return {check,letters:rows(feed.letters,true),reports:rows(feed.reports,false)};
+ return {check,press:window.LearnPress?.additional(feed.newsroom)||[],letters:rows(feed.letters,true),reports:rows(feed.reports,false)};
 }
 async function file(href){
  const r=await fetch(href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
@@ -188,7 +188,7 @@ function wire(){
  const dates=[...new Set(current.map(r=>r.date))];
  const active=dates[0];
  const links=dates.map(d=>`<div class="issue"><b>${date(d)}</b><ul>${current.filter(r=>r.date===d).map(r=>`<li><a target="_blank" rel="noopener noreferrer" href="${r.source}">${r.headline||r.subject||r.topic}</a> <span>${r.pub==='JIS'?'JIS · Government':r.pub}</span></li>`).join('')}</ul></div>`).join('');
- return `<details class="wire"><summary>News links <span>${date(active)} · ${current.filter(r=>r.date===active).length} reports</span></summary><p>Publisher headlines and editorial subject labels from the last seven days. The stories below are editorial picks. <a href="pulse.html#brief">See practical next steps</a>.</p>${links}</details>`;
+ return `<details class="wire"><summary>News links <span>${date(active)} · ${current.filter(r=>r.date===active).length} reports</span></summary><p>Publisher headlines and editorial subject labels from the last seven days. <a href="pulse.html#brief">See practical next steps</a>.</p>${links}</details>`;
 }
 async function refresh(){
  if(busy)return;
@@ -197,7 +197,7 @@ async function refresh(){
  try{
   const [base,recent]=await Promise.all([file('assets/pulse-daily.json'),updates()]);
   const data=validated(base);
-  const fingerprint=JSON.stringify([data.check,recent?.check,base.news.length,base.voices.length]);
+  const fingerprint=JSON.stringify([data.check,recent?.check,recent?.press,base.news.length,base.voices.length]);
   const previousError=error;
   error=!recent;
   if(fingerprint!==previous||changed){
@@ -251,7 +251,7 @@ function draw(mode,panel){
  if(panel==='headlines'||!checked){
   const n=voices.filter(r=>r.date>=shift(today(),-6)).length;
   const expanded=el.querySelector('.wire')?.open;
-  el.innerHTML=`<div class="review-line">${when}${checked?`<button data-action="visit">${n?count(n)+' in seven days':'Browse the voice archive'} <span>Explore voices</span></button>`:''}</div>${panel==='headlines'?wire():''}`;
+  el.innerHTML=`<div class="review-line">${when}${panel==='headlines'?'<a href="/pulse.html#newsroom">Gleaner &amp; Observer updates</a>':''}${checked?`<button data-action="visit">${n?count(n)+' in seven days':'Browse the voice archive'} <span>Explore voices</span></button>`:''}</div>${panel==='headlines'?wire():''}`;
   if(expanded&&el.querySelector('.wire'))el.querySelector('.wire').open=true;
   return;
  }
@@ -295,7 +295,7 @@ function bind(fn){
 }
 window.Daily={
  draw,bind,names,faces,
- snapshot:()=>({today:today(),reports:bulletin?.reports||[],voices,checked,check:bulletin?.check,loading,error,stamp:stamp()}),
+ snapshot:()=>({today:today(),press:bulletin?.press||[],reports:bulletin?.reports||[],voices,checked,check:bulletin?.check,loading,error,stamp:stamp()}),
  watch(){refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(()=>{if(!document.hidden)refresh()},600000)},
  get focus(){return weekly().focus},
  get ready(){return !!checked},

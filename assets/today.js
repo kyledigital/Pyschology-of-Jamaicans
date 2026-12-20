@@ -8,7 +8,7 @@ if(!root||!feed)return;
 const home=root.classList.contains('home-wire');
 const labels={hope:'Hope',pressure:'Pressure',mixed:'Mixed',other:'Unclear'};
 let allTopics=false,issue='';
-let expanded=!home,section=home?'news':'voices',span=home?1:7,filter='',limit=3,detail=home;
+let expanded=!home,section=home||location.hash==='#headlines'?'news':'voices',span=home?1:7,filter='',limit=3,detail=home;
 const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const move=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
 const count=(n,s)=>n+' '+s+(n===1?'':'s');
@@ -93,13 +93,31 @@ function show(){
    }
    html+='<div class="yw-row">'+(filter||issue?'<button type="button" data-do="all">Clear filter</button>':'')+(!detail&&!filter&&!news&&!issue?'<button type="button" data-do="reasons">See what people said</button>':limit<selected.length?'<button type="button" data-do="more">Show more ('+(selected.length-limit)+')</button>':'')+
    (detail&&!home&&!news?'<button type="button" data-do="hide">Show less</button>':'')+
+   (news?'<a href="/pulse.html#newsroom">All news sources</a>':'')+
    (home?'<a href="/people.html#today">Open Mood Reader</a>':'<a href="/people.html#polls">See published polls</a>')+'</div>';
   }
+  if(news&&!filter)html+='<div class="yw-video-desk" hidden></div>';
   html+='<div class="yw-check">'+data.stamp+'</div><details class="yw-method"><summary>How to read this</summary><p>'+(news?'We count linked reports from Nationwide and JIS. Where a headline is missing, a short subject label is marked Topic. The home strip shows a short headline from a frequently covered topic. Topics can overlap. Several stories may cover the same event. Counts show coverage, not popularity.':'One account per source link. The faces label language in selected interviews, testimony and letters. Letter summaries marked editorial were reviewed on 17 Dec 2026. Other letters are automatically tagged and can be misread. Unclear means no reliable tone. Topics can overlap. They show what came up, not what caused a national mood.')+'</p>'+
    '<p>Dates use Jamaica time. The rolling week includes today. '+(data.checked?'Editorial review '+date(data.checked.checked.slice(0,10))+' '+data.checked.checked.slice(0,4)+'. ':'')+(data.check?'Last feed check covered '+(data.check.sources.join(', ')||'no publishers')+'.':'No recent feed check available.')+'</p></details>';
  }
  const wasOpen=root.querySelector('.yw-method:not(.yw-also)')?.open;
  root.innerHTML=html+'</div>';
+ // A separate reading shelf. Never feed the clips into topic or tone totals.
+ const reel=root.querySelector('.yw-video-desk');
+ if(reel){
+  const clips=data.press.filter(r=>r.video&&Date.now()-Date.parse(r.published)<7*86400000);
+  const latest=clips.filter((r,i)=>clips.findIndex(v=>v.pub===r.pub)===i);
+  if(latest.length){
+   reel.hidden=false;
+   reel.innerHTML='<a href="/pulse.html#news-videos">Newsroom videos · Past 7 days</a>';
+   for(const clip of latest){
+    const a=document.createElement('a'),line=document.createElement('span');
+    a.href=clip.source;a.target='_blank';a.rel='noopener noreferrer';
+    line.textContent=clip.pub+' · '+new Date(clip.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'America/Jamaica'})+' · YouTube';
+    a.append(line,clip.headline);reel.append(a)
+   }
+  }
+ }
  if(wasOpen&&expanded)root.querySelector('.yw-method:not(.yw-also)').open=true;
  if(back)root.querySelector('[data-do="'+back+'"]')?.focus({preventScroll:true});
 }
@@ -138,7 +156,12 @@ root.addEventListener('click',e=>{
  if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'})}
 });
 document.addEventListener('pulse-checked',show);
-addEventListener('hashchange',show);
+addEventListener('hashchange',()=>{
+ if(!home&&['#headlines','#voices'].includes(location.hash)){
+  section=location.hash==='#headlines'?'news':'voices';filter=issue='';limit=3;detail=false
+ }
+ show()
+});
 show();
 if(home)feed.watch();
 })();

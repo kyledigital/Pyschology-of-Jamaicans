@@ -23,6 +23,9 @@
   if(!ui.active())prior=document.activeElement;
   if(!ui.active()&&!$('detail').hidden)$('close-story').click();
   const p=ui.place=get(id);picker.value=p.id;
+  const trip='/transport.html?parish='+encodeURIComponent(p.parish)+'&town='+encodeURIComponent(p.id);
+  el.querySelector('.town-transport-link').href=trip;
+  el.querySelector('.stage-note a').href=trip+'&view=pickup';
   el.hidden=false;body.classList.add('street-mode');
   $('full-guide').href='?view=towns&town='+p.id;
   $('city-title').textContent=p.name;$('parish-title').textContent=p.parish+' · Illustration';

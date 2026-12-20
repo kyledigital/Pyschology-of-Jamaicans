@@ -48,3 +48,22 @@
 
 .print-pulse .lj-analytics:has(section[hidden]){position:static;margin:1rem 1.25rem 1rem auto;text-align:right}
 #brief .desk-links :is(a,button):focus-visible{outline-color:#fff}
+
+#newsroom,#news-videos{scroll-margin-top:64px}
+#brief #newsroom{min-width:0}
+#brief #news-videos{gap:.6rem}
+#brief .press-tabs{display:flex;gap:.25rem;margin-top:.8rem;background:var(--sea);padding:4px}
+#brief .press-tabs button{--play-ink:var(--sea);flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:750 1rem var(--print-body);padding:5px;border:0;min-height:44px;background:transparent;color:var(--sand);cursor:pointer}
+#brief .press-tabs [aria-pressed=true]{background:var(--ochre);color:var(--sea);--play-ink:var(--ochre)}
+#brief #wire-list.is-video a{display:grid;grid-template-columns:45px 1fr;gap:13px;align-items:start}
+#brief .press-play{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:var(--sea);box-shadow:inset 0 0 0 3px var(--sea),inset 0 0 0 4px var(--ochre)}
+#brief .press-play:before{content:'';margin-left:4px;border:solid transparent;border-width:8px 0 8px 14px;border-left-color:var(--ochre)}
+#brief .press-watch{display:block;margin-top:5px;font-size:.82rem;font-weight:640;text-decoration:underline}
+#brief #wire-more,#brief .press-accounts summary{font:750 .98rem/1.35 var(--print-body);min-height:44px;cursor:pointer}
+#brief #wire-more{border:1px solid;padding:.6rem .9rem;color:inherit;background:transparent;width:100%;margin:.25rem 0 .6rem}
+#brief .press-accounts{border-top:1px solid var(--print-rule);border-bottom:0;padding:0;margin:0}
+#brief .press-accounts summary{padding:.7rem 0}
+#brief .press-accounts nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;column-gap:12px}
+#brief .press-accounts nav a{display:inline-grid;align-items:center;font-size:.91rem;font-weight:650;min-width:28px;min-height:44px}
+#brief .press-accounts p{font-size:.88rem;margin-bottom:.85rem}
+@media(max-width:440px){#brief #news-videos h2{font-size:1.82rem}#brief #news-videos select{width:145px}}

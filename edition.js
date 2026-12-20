@@ -1,6 +1,13 @@
 // Reuse the existing preferences button. Its consent handler and panel stay unchanged.
 (() => {
  function prepare(){
+   const explore=document.querySelector('nav.lj-foot > div:first-child');
+   if(explore&&!explore.querySelector('a[href="/suggest.html"]')){
+    const link=document.createElement('a');
+    link.href='/suggest.html';link.textContent='Suggest an improvement';
+    if(location.pathname==='/suggest.html')link.setAttribute('aria-current','page');
+    explore.append(link);
+   }
    const arcade=document.querySelector('#arcade-nav');
    const menu=document.querySelector('.fin-nav>.print-wrap');
    if(menu?.querySelector('.fin-search')&&!menu.querySelector('.day-doors')){

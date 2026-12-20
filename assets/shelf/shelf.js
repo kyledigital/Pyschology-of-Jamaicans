@@ -71,7 +71,7 @@
    if(item!==current)return;
    $('figcaption').textContent='Screen preview unavailable. You can still play.'
   };
-  photo.src='/assets/shelf/screen-'+item.dataset.screen+'.jpg';
+  photo.src=item.dataset.screen?'/assets/shelf/screen-'+item.dataset.screen+'.jpg':item.querySelector('img').src;
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0
  }
