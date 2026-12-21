@@ -76,19 +76,49 @@
     const aside=document.createElement('aside');aside.className='lj-analytics';aside.setAttribute('aria-label','Privacy');
     const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics settings';
     const panel=document.createElement('section');panel.setAttribute('aria-label','Analytics preferences');panel.tabIndex=-1;panel.hidden=choice!==null;
-    const message=document.createElement('p');
-    message.textContent='Optional Google Analytics uses cookies and browser identifiers to count visits, sample opens, game and quiz activity, share attempts and selected link clicks. Your answers, scores, searches and budget figures stay out of these events. You can decline or change your choice in Analytics settings.';
-    panel.append(message);
+    // The island, reader and stand-alone activities have their own mastheads.
+    const afterMain=['/alive/','/people.html','/slang.html','/patty.html','/jamaican.html'].includes(path);
+    const inline=afterMain?document.querySelector('body > main'):document.querySelector('.home-hero') || document.querySelector('.fin-nav');
+    const message=document.createElement('div');
+    const question=document.createElement('p');
+    question.textContent='Allow optional Google Analytics cookies?';
+    const details=document.createElement('details'),summary=document.createElement('summary'),info=document.createElement('p');
+    summary.textContent='What we count';
+    info.textContent='Google Analytics uses cookies and browser identifiers to count visits, sample opens, game and quiz activity, share attempts and selected link clicks. Your answers, scores, searches and budget figures stay out of these events. Change your choice any time in Analytics settings.';
+    details.append(summary,info);
+    message.append(question,details);
+    panel.id='lj-analytics-choice';
+    settings.setAttribute('aria-controls',panel.id);
+    settings.setAttribute('aria-expanded',String(!panel.hidden));
+    function display(open){
+      panel.hidden=!open;
+      settings.setAttribute('aria-expanded',String(open));
+      if(!open)details.open=false;
+    }
+    const actions=document.createElement('div');
+    actions.className='lj-choices';
+    panel.append(message,actions);
     for(const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]){
       const b=document.createElement('button');b.type='button';b.textContent=label;
       b.addEventListener('click',()=>{
         try{localStorage.setItem(key,value)}catch{}
-        panel.hidden=true;change(value);settings.focus({preventScroll:true});
+        display(false);change(value);settings.focus({preventScroll:true});
       });
-      panel.append(b);
+      actions.append(b);
     }
-    settings.addEventListener('click',()=>{panel.hidden=false;panel.focus()});
-    aside.append(settings,panel);document.body.append(aside);
+    settings.addEventListener('click',()=>{
+      display(true);panel.focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+    panel.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&choice!==null){display(false);settings.focus()}
+    });
+    aside.append(settings,panel);
+    // Leave room in the document for the choice. The shield still reopens it.
+    if(inline){
+      aside.classList.add('lj-inflow');
+      inline.after(aside);
+    }else document.body.append(aside);
     if(path==='/alive/jelly-king.html'){
       const dock=()=>{
         const nav=document.querySelector('#arcade-nav');
@@ -105,7 +135,7 @@
     }
     function reconcile(){
       const next=saved();if(next===choice)return;
-      panel.hidden=next!==null;change(next);
+      display(next===null);change(next);
     }
     window.addEventListener('storage',e=>{if(e.key===key||e.key===null)reconcile()});
     window.addEventListener('pageshow',e=>{if(e.persisted)reconcile()});

@@ -9,7 +9,7 @@
   background: radial-gradient(#f7f3e611 .68px, transparent .89px) 0 0/4px 4px, var(--ticket);
   color: var(--stock);
   padding: 1.3rem var(--space) 1rem;
-  border-left: 5px solid var(--sun);
+  border: 0;
 }
 #election-clock.has-counter {
   display: grid;
@@ -19,14 +19,13 @@
 }
 #election-clock.has-counter .clock-layout { display: contents; }
 #election-clock :is(.clock-heading,.clock-readout) { padding: 0; min-height: 0; }
-#election-clock .clock-heading .kicker { font-size: .69rem; line-height: 1.25; }
 #election-clock #clock-title {
-  font-size: clamp(2.3rem, 4.1vw, 4.4rem);
+  font-size: clamp(2rem, 3vw, 3.25rem);
   line-height: .97;
   letter-spacing: -.025em;
   margin: .35rem 0 .64rem;
 }
-#election-clock #clock-title em { color: var(--sun); }
+#election-clock .term-start { font: 600 .9rem/1.4 var(--sans); color: var(--sun); text-align: center; margin: 0 0 .55rem; }
 #election-clock #clock-status { font: 700 1.05rem/1.28 var(--sans); color: var(--stock); letter-spacing: -.012em; margin: 0; }
 #election-clock .clock-heading p:not(.kicker) { font-size: .8rem; line-height: 1.45; margin-top: .3rem; }
 #election-clock.has-counter .clock-readout {
@@ -44,7 +43,7 @@
 #election-clock .counter-face {
   display: flex;
   gap: .22rem;
-  font: 900 clamp(2.4rem,3.6vw,3.7rem)/1 var(--display);
+  font: 900 clamp(2.5rem,4.3vw,4.5rem)/1 var(--display);
   font-variant-numeric: tabular-nums;
   color: var(--stock);
   text-align: center;
@@ -177,11 +176,11 @@
 @media(max-width:620px) {
   #election-clock.has-counter { grid-template-columns: minmax(0,1fr); padding-block: 1.03rem .25rem; }
   #election-clock .clock-heading { text-align: center; }
-  #election-clock #clock-title { margin: .23rem 0 .4rem; font-size: clamp(2.15rem,10vw,3.2rem); }
+  #election-clock #clock-title { margin: 0 0 .4rem; font-size: 1.75rem; }
   #election-clock #clock-status { font-size: 1rem; }
   #election-clock .clock-heading p:not(.kicker) { margin-top: .23rem; font-size: .75rem; }
   #election-clock.has-counter .clock-readout { padding: .85rem 0 0; border: 0; border-top: 1px dashed #fff7; }
-  #election-clock .counter-face { font-size: 2.8rem; }
+  #election-clock .counter-face { font-size: clamp(2.85rem,14vw,3.7rem); }
   #election-clock .counter-unit { min-height: 2.75rem; padding-inline: .86rem; }
   #election-clock .clock-links { justify-content: center; text-align: center; font-size: .83rem; gap: .6rem 1rem; }
   #election-clock > .know summary { margin: 0 auto; padding-block: .82rem; }

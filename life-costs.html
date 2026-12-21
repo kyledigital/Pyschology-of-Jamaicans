@@ -14,6 +14,8 @@
   <script src="assets/js/life-costs.js?basket" defer></script>
   <script src="assets/js/life-basket.js" defer></script>
   <link rel="stylesheet" href="assets/css/atlas-entry.css">
+  <link rel="stylesheet" href="assets/css/island-window.css">
+  <script defer src="assets/js/island-window.js"></script>
   <link rel="stylesheet" href="assets/css/shop-counter.css">
   <link rel="stylesheet" href="assets/css/food-shop.css?foodwatch1">
   <script defer src="assets/js/food-watch.js?foodwatch1"></script>
@@ -259,7 +261,7 @@
       <section class="fuel" id="fuel" aria-labelledby="fuel-title">
         <header>
           <div><p class="costs-tag">Four stations · Week ending 9 December 2026</p>
-            <h2 id="fuel-title">At the <em>pump</em></h2></div>
+            <h2 id="fuel-title">Fuel prices</h2></div>
           <p>Set your fuel and litres. Compare that week’s prices. Today’s may differ.</p>
         </header>
         <div class="fuel-panel" hidden>
@@ -383,21 +385,46 @@
     </section>
     <aside class="basket-action"><div><p class="costs-tag">For your next shop</p><h2>Compare a grocery basket.</h2><p>Compare shops in the Consumer Affairs Commission survey. Check each price date.</p></div><a href="https://www.cac.gov.jm/dev/SurveyEnquiry/GroceryBasket.php">Compare surveyed prices</a></aside>
     <section id="jamaica-alive" class="isle-atlas" aria-labelledby="isle-alive-title">
- <a class="atlas-link" href="/alive/" aria-labelledby="isle-alive-title isle-alive-label isle-alive-open">
+ <div class="atlas-link island-window">
   <div class="atlas-copy">
-   <div class="atlas-line"><span>Island atlas</span><span id="isle-alive-label">Pilot</span></div>
+   <div class="atlas-line"><span id="isle-alive-label">14 parishes</span></div>
    <h2 id="isle-alive-title">Jamaica <em>Alive</em></h2>
-   <p>Explore 22 towns, local services, roadworks and wildlife.</p>
-   <span id="isle-alive-open">Explore the island</span>
+   <p>Pick a pin or explore <a href="/alive/?collection=all">220 places</a> and <a href="/alive/?view=pinlist&amp;pins=towns">22 towns</a>.</p>
+   <div class="island-actions"><a id="isle-alive-open" href="/alive/">Explore the island</a>
+    <button id="isle-shuffle" type="button" hidden aria-controls="isle-discovery"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M7 7h0m5 5h0m5 5h0M7 17h0M17 7h0"/></svg>Surprise me</button>
+   </div>
+   <div id="isle-discovery" aria-live="polite" aria-atomic="true">
+    <a href="/alive/?landmark=heroes">
+     <img src="/alive/assets/stops/2.webp" alt="" width="88" height="88" loading="lazy">
+     <span><small>Island find · Kingston</small><strong>National Heroes Park</strong><span>Horses once raced on the grounds of this memorial park.</span></span>
+    </a>
+   </div>
   </div>
-  <div class="atlas-view" aria-hidden="true">
+  <div class="atlas-view" role="group" aria-label="Six featured places on an illustrated map">
+    <a href="/alive/" aria-label="Open the full illustrated atlas" class="isle-full">
     <img class="atlas-land" loading="lazy" src="/alive/assets/land.webp" alt="" width="3072" height="1408">
+    </a>
     <img class="atlas-cloud" loading="lazy" src="/alive/assets/cloud.svg" alt="">
     <img class="atlas-bird" loading="lazy" src="/alive/assets/doctor-bird.svg" alt="" width="500" height="368">
-    <span class="atlas-town">Montego Bay</span><span class="atlas-hills">Holywell</span>
+    <svg class="isle-boat" aria-hidden="true" viewBox="0 0 70 62"><path d="M1 54h57m-46 5h32" stroke="#fff6da" stroke-width="2"/><path fill="#fff5da" stroke="#163d40" stroke-width="2" d="M33 46V5L7 46Z"/><path d="M37 42V13L58 42Z" fill="#f96c40"/><path d="M5 47h60l-10 7H15Z" fill="#153e42"/><path d="M32 5H17l15-5" fill="#f14926"/></svg>
+    <a class="isle-pin" href="/alive/?landmark=harmony" style="--x:24%;--y:16%;--paint:#ffd467" aria-label="Harmony Beach Park, Montego Bay"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="ivory" d="M4 12Q13-3 27 16L4 12Z"/><path d="M15 14l-3 10m-8 2q4-4 8 0t8 0t8 0M11 13q3-7 7-8l2 10" /></svg><b>Harmony Beach</b></a>
+    <a class="isle-pin" href="/alive/?landmark=dunns-river-falls-and-park" style="--x:51%;--y:22%;--paint:#9ee3ea" aria-label="Dunn’s River Falls and Park"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fff9de" d="M5 6h20v5h-4v8q7 2 5 6H6q-2-5 5-6v-8H5Z"/><path d="M11 11h10m-6 0v8m3-8v5"/></svg><b>Dunn’s River</b></a>
+    <a class="isle-pin" href="/alive/?landmark=nonsuch" style="--x:81%;--y:45%;--paint:#ffad80" aria-label="Athenry Gardens and Nonsuch Caves"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffefd2" d="M3 25 7 12l7-6 9 2 4 8 2 9Z"/><path fill="currentColor" d="m10 25 2-9 4-3 5 3 1 9Z"/></svg><b>Nonsuch Caves</b></a>
+    <a class="isle-pin below" href="/alive/?view=wild&amp;habitat=wetland" style="--x:32%;--y:56%;--paint:#b9df88" aria-label="Black River wetland wildlife"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 22Q4 8 27 5Q26 25 10 23" fill="#fff6cc"/><path d="M5 27l16-15m-7 6v-5m0 5h5"/></svg><b>Black River</b></a>
+    <a class="isle-pin below" href="/alive/?landmark=may-pen-clock-tower" style="--x:49%;--y:63%;--paint:#ffd467" aria-label="May Pen Clock Tower"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#fffbde" d="M9 27V10l7-7 7 7v17Z"/><circle cx="16" cy="15" r="5"/><path d="M16 12v3h2M6 27h20"/></svg><b>May Pen</b></a>
+    <a class="isle-pin below" href="/alive/?landmark=portmore" style="--x:66%;--y:64%;--paint:#b9df88" aria-label="Portmore Resilience Park development"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="ivory" d="m5 20 8-16 8 16Z"/><path d="M13 20v7m-7 0h21m-8-4h8m-7 0v4m6-4v4m-6-8h7"/></svg><b>Portmore</b></a>
+    <small id="isle-caption">Illustration · approximate locations</small>
   </div>
- </a>
-  <div class="map-by"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div><details class="atlas-credits"><summary>Illustrated map credits</summary>
+ </div>
+ <nav class="isle-trails" aria-label="Explore Jamaica Alive by theme">
+  <a href="/alive/?collection=beaches&amp;pins=beaches">Beaches</a>
+  <a href="/alive/?collection=history&amp;pins=history">Heritage</a>
+  <a href="/alive/?collection=protected&amp;pins=protected">Nature</a>
+  <a href="/alive/?view=wild">Wildlife</a>
+  <a href="/alive/?view=pinlist&amp;pins=build">Developments</a>
+  <a href="/alive/#field-notes">Field Notes</a>
+ </nav>
+ <div class="map-by"><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div><details class="atlas-credits"><summary>Illustrated map credits</summary>
    Coast adapted from <a href="https://www.geoboundaries.org/api/current/gbOpen/JAM/ADM1/">geoBoundaries</a>, Wambacher and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
    Shaded relief produced using <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus WorldDEM-90</a> © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. Selected rivers from the <a href="https://datacatalog.worldbank.org/search/dataset/0041177/rivers-in-jamaica">World Bank Group</a>. Tree and town artwork uses <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021</a>. Both datasets adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
   </details>

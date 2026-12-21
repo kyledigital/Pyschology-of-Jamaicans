@@ -1,4 +1,4 @@
-/* Only the homepage fold-out. Other atlas spreads still use atlas-entry.css. */
+/* Shared Jamaica Alive feature on Home, Jamaica Pulse and What Life Costs. */
 #jamaica-alive .island-window {grid-template-columns: 42fr 58fr}
 #jamaica-alive .island-window .atlas-copy{padding:clamp(22px,2.6vw,42px) 0 clamp(22px,2.6vw,42px) clamp(22px,3vw,48px)}
 #jamaica-alive .island-window #isle-alive-title{margin:.56rem 0 .62rem}

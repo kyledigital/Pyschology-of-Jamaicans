@@ -73,6 +73,7 @@
   const face = element('div', 'counter-face');
   face.setAttribute('aria-hidden', 'true');
   const caption = element('output', 'counter-caption');
+  const origin = element('p', 'term-start', 'First sitting · ' + find('clock-first-sitting').textContent);
   caption.setAttribute('aria-live', 'polite');
   caption.setAttribute('aria-atomic', 'true');
   const units = element('div', 'counter-choices');
@@ -101,7 +102,7 @@
     }
     const centre = element('div', 'counter-plates');
     centre.append(face, caption);
-    progress.prepend(centre, units);
+    progress.prepend(origin, centre, units);
     for (const [key, text] of Object.entries(labels)) {
       const button = element('button', 'counter-unit', text);
       button.type = 'button';
@@ -147,6 +148,7 @@
   }
   function draw() {
     const {days, share, remaining, during} = figures;
+    origin.hidden = mode === 'poll';
     for (const button of units.children) {
       button.hidden = button.dataset.mode === 'poll' && !during;
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));

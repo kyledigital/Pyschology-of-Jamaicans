@@ -120,44 +120,65 @@ function placeSwitch(){
  slot.append(button);
  head.append(slot);
  if(!('IntersectionObserver' in window))return;
- // Let links and game controls keep their hit areas. Wait until scrolling
- // settles so the tab does not chase a moving page.
+ // Keep a clear patch near the top. If everything there is occupied,
+ // leave Style in the masthead until there's room again.
  let timer,drop=0;
+ const protectedContent='a,button,label,input,select,textarea,summary,h1,h2,h3,h4,p,output,td,th,canvas,video,svg,[role="button"],[role="tab"],[role="slider"],[role="img"],[data-keep-clear],.lj-analytics section';
+ let offscreen=false;
  function position(){
-   if(!button.classList.contains('yv-pinned')||dialog.open)return;
-   const box=button.getBoundingClientRect(),top=box.top-drop;
-   let offset=0;
-   for(let i=0;i<4;i++){
+   if(!offscreen||dialog.open)return;
+   const pinned=button.classList.contains('yv-pinned');
+   const box=button.getBoundingClientRect(),top=pinned?box.top-drop:3;
+   const left=pinned?box.left:innerWidth-82;
+   const limit=Math.min(150,innerHeight/4);
+   let offset=0,clear=false;
+   for(let i=0;i<5&&offset<=limit;i++){
      let end=0;
-     for(const x of [box.left+5,box.left+box.width/2,box.right-5]){
-       for(const dy of [4,22,40]){
+     for(const x of [left+3,left+36,left+69]){
+       for(const dy of [3,14,26,41]){
          for(const node of document.elementsFromPoint(x,top+offset+dy)){
-           const control=node.closest('a,button,input,select,textarea,summary,h1,h2,h3,[role="button"],[role="tab"]');
-           if(control&&control!==button)end=Math.max(end,control.getBoundingClientRect().bottom);
+           if(button.contains(node))continue;
+           const content=node.closest(protectedContent);
+           if(content)end=Math.max(end,content.getBoundingClientRect().bottom);
          }
        }
      }
-     if(!end||end>top+Math.min(165,innerHeight/4))break;
-     offset=Math.ceil(end-top)+2;
+     if(!end){clear=true;break}
+     offset=Math.ceil(end-top)+4;
+   }
+   if(!clear){
+     if(pinned&&document.activeElement!==button)dock();
+     return;
+   }
+   if(!pinned){
+     if(document.activeElement===button)return;
+     button.classList.add('yv-pinned');
+     document.body.prepend(button);
    }
    if(drop!==offset){drop=offset;button.style.translate='0 '+drop+'px'}
  }
+ function dock(){
+   button.classList.remove('yv-pinned');
+   slot.append(button);drop=0;button.style.removeProperty('translate');
+ }
  function settle(){
-   if(!button.classList.contains('yv-pinned'))return;
+   if(!offscreen)return;
    clearTimeout(timer);timer=setTimeout(position,100);
  }
  window.addEventListener('scroll',settle,{passive:true});
  window.addEventListener('resize',settle);
+ window.addEventListener('load',settle);
+ document.addEventListener('toggle',settle,true);
+ button.addEventListener('blur',settle);
  dialog.addEventListener('close',settle);
  // Move outside the header when it leaves the screen. Some styles filter the
  // masthead, which would otherwise make a fixed button scroll with it.
  const observer=new IntersectionObserver(([entry])=>{
-   const pinned=entry.boundingClientRect.top<0&&entry.intersectionRatio<0.5;
-   if(pinned===button.classList.contains('yv-pinned'))return;
+   offscreen=entry.boundingClientRect.top<0&&entry.intersectionRatio<0.5;
+   if(offscreen){position();return}
+   if(!button.classList.contains('yv-pinned'))return;
    const focused=button===document.activeElement;
-   button.classList.toggle('yv-pinned',pinned);
-   if(pinned){document.body.prepend(button);position()}
-   else{slot.append(button);drop=0;button.style.removeProperty('translate')}
+   dock();
    if(focused)button.focus({preventScroll:true});
  },{threshold:0.5});
  observer.observe(slot);

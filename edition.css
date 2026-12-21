@@ -67,7 +67,15 @@
  [data-edition=index] .home-hero .hero-description{font-size:16px;line-height:1.35;margin-block:10px}
  [data-edition=index] .hero-copy .actions{margin-top:12px}
  [data-edition=index] .hero-copy .doors{padding-top:10px;margin-top:10px}
- [data-edition=index] .hero-copy .doors a{min-height:44px}
+ [data-edition=index] .hero-copy .doors a,[data-edition=index] .hero-copy .actions a{min-height:44px}
+}
+@media(max-width:359px){
+ [data-edition=index] .hero-copy .actions{gap:5px;justify-content:space-between}
+ [data-edition=index] .hero-copy .actions a.button{padding-inline:8px}
+ [data-edition=index] .hero-copy .actions .text-link{display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding-inline:1px}
+ [data-edition=index] .hero-copy .doors{gap:6px}
+ [data-edition=index] .hero-copy .doors a{gap:3px;flex:1 1 auto}
+ [data-edition=index] .hero-copy .doors svg{width:28px;flex:none}
 }
 /* Pair each tool with its existing artwork rather than making the picture a separate scroll. */
 [data-edition] .life .section-lead{align-items:center;gap:16px}
@@ -139,19 +147,7 @@
 .life.mp .mp-actions{gap:6px 20px}
 .life.mp .mp-actions a{font-size:15px;color:#123934}
 .life.mp .mp-actions .mp-go{border-radius:10px;box-shadow:none;color:#fffbe9}
-.life.mp .fin-routes{gap:14px;border:0}
-.life.mp .fin-routes article{display:block;background:#e2f1e8;border-radius:16px;padding:16px 18px 7px;border:0}
-.life.mp .fin-routes article:nth-child(2){background:#e0eff4}
-.life.mp .fin-routes article:nth-child(3){background:#fff0c8}
-.life.mp .fin-routes article:nth-child(4){background:#ffe3d5}
-.life.mp .fin-routes b{font:760 clamp(18px,1.52vw,28px)/1.05 var(--print-body);text-transform:none;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;color:#152f2a}
-.life.mp .fin-routes b svg{order:1;width:clamp(52px,5.2vw,85px)}
-.life.mp .fin-routes article h2{min-height:0;font-size:clamp(22px,2vw,32px);margin:8px 0 15px;text-wrap:balance}
-.life.mp .fin-routes article a,.life.mp .fin-routes article:not(:last-child) a:last-child{margin:0;border-top:1px solid #13281b28;text-decoration:none;color:#10463e;font-size:15px;padding:6px 0}
-.life.mp .fin-routes article a:hover{text-decoration:underline}
-.life.mp .first-four article{border:1px solid #dedfd6;background:white;border-radius:17px;overflow:hidden;box-shadow:none}
-.life.mp .first-four h3{font:770 clamp(20px,1.7vw,28px)/1.08 var(--print-body);letter-spacing:-.035em;text-transform:none}
-.life.mp .mp-lab{background:#d7ede5;border:0;border-radius:18px}
+
 @media(max-width:760px){
  .life.mp .mp-cover{grid-template-columns:1fr 36%;margin:10px 0;align-items:stretch;border-radius:14px}
  .life.mp .mp-cover .mp-panorama{height:0;min-height:100%;clip-path:ellipse(100% 115% at 100% 50%);object-position:48% 50%}
@@ -161,17 +157,12 @@
  .life.mp .mp-cover .mp-kicker{font-size:10px;letter-spacing:0}
  .life.mp .mp-cover .mp-actions a{font-size:14px}
  .life.mp .mp-cover .mp-actions{gap:0;margin-top:9px;flex-direction:column;align-items:flex-start}
- .life.mp .fin-routes{gap:9px}
- .life.mp .fin-routes article{padding:10px 11px 3px;border-radius:12px}
- .life.mp .fin-routes b svg{width:44px}
- .life.mp .fin-routes article h2{font-size:clamp(21px,5.4vw,26px);min-height:2em;margin:6px 0 10px}
- .life.mp .fin-routes article a,.life.mp .fin-routes article:not(:last-child) a:last-child{font-size:14px}
+
 }
 @media(max-width:362px){
  .life.mp .mp-cover{grid-template-columns:1fr 33%}
  .life.mp .mp-cover .mp-actions .mp-go{font-size:13px;padding-inline:10px}
- .life.mp .fin-routes b svg{width:38px}
- .life.mp .fin-routes article h2{font-size:20px}
+
 }
 [data-edition] .life .job-family[data-role=creative],[data-edition] .life .job-family[data-role=content]{background-color:#fee2d1;background-image:url(/assets/images/jamaican-arts.svg)}
 [data-edition] .life .job-family[data-role=web]{background-color:#d7eaf6}

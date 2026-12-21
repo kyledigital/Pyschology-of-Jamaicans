@@ -9,7 +9,7 @@ const home=root.classList.contains('home-wire');
 const labels={hope:'Hope',pressure:'Pressure',mixed:'Mixed',other:'Unclear'};
 let allTopics=false,issue='';
 let expanded=!home,section=home||location.hash==='#headlines'?'news':'voices',span=home?1:7,filter='',limit=3,detail=home;
-const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const date=(d,year=false)=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year?{year:'numeric'}:{}),timeZone:'UTC'});
 const move=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
 const count=(n,s)=>n+' '+s+(n===1?'':'s');
 const tags=row=>row.topic.split(' · ');
@@ -37,13 +37,22 @@ function show(){
  if(root.hidden)return;
  const back=root.contains(document.activeElement)?document.activeElement.dataset.do:null;
  const data=feed.snapshot(),now=data.today;
- const todays=data.reports.filter(r=>r.date===now),topics=tally(todays);
+ const weekStart=move(now,-6);
+ const latest=home?data.reports.reduce((day,r)=>r.date>=weekStart&&r.date<=now&&r.date>day?r.date:day,''):'';
+ const previous=!!latest&&latest!==now;
+ const editionRows=data.reports.filter(r=>r.date===(latest||now)),topics=tally(editionRows);
  const stale=data.error||!data.check||Date.now()-Date.parse(data.check.at)>14*3600000;
  const leader=topics[0];
- const headline=leader&&todays.filter(r=>tags(r).includes(leader[0])&&r.headline).sort((a,b)=>a.headline.length-b.headline.length)[0];
- const title=data.loading?'Checking the latest edition…':!leader?'No reports dated today':headline?.headline||leader[0]+' · '+count(leader[1],'report');
+ const headline=leader&&editionRows.filter(r=>tags(r).includes(leader[0])&&r.headline).sort((a,b)=>a.headline.length-b.headline.length)[0];
+ const title=data.loading?'Checking the latest edition…':!leader?'See what’s on in Jamaica':headline?.headline||leader[0]+' · '+count(leader[1],'report');
+ const edition=previous?'Recent':'Today';
  root.classList.toggle('yw-animate',!!window.islandMotion?.current());
- let html=home?'<button type="button" class="yw-pill" aria-controls="briefing" aria-expanded="'+expanded+'" data-do="open"><span class="yw-day"><i></i>Today <time>'+date(now)+'</time></span><b>'+title+'</b><span class="yw-extra">'+(stale&&!data.loading?'Check delayed':leader?leader[0]+' · '+count(leader[1],'report'):'Jamaica Pulse')+'</span><strong>'+(expanded?'Close':'Explore')+'</strong><span class="yw-knob" aria-hidden="true">'+(expanded?'−':'+')+'</span></button>':'';
+ const source=stale&&!data.loading?'Check delayed':headline?.pub||'Jamaica Pulse';
+ const stamp=date(latest||now,previous&&latest.slice(0,4)!==now.slice(0,4));
+ let html=home?'<button type="button" class="yw-pill" aria-controls="briefing" aria-expanded="'+expanded+'" data-do="open" data-span="'+(previous||data.loading?7:1)+'">'+
+  '<span class="yw-day">'+edition+' <time datetime="'+(latest||now)+'">'+stamp+'</time></span><b>'+title+'</b>'+
+  '<span class="yw-extra">'+source+'</span><strong>'+(expanded?'Close':'Explore')+'</strong>'+
+  '<span class="yw-knob" aria-hidden="true">'+(expanded?'−':'+')+'</span></button>':'';
  html+='<div id="briefing" class="yw-body"'+(expanded?'':' hidden')+'>';
  if(expanded){
   const news=section==='news';
@@ -53,7 +62,7 @@ function show(){
   const sorted=tally(rows);
   const options=new Map(sorted);
   if(filter&&news&&!options.has(filter))filter='';
-  if(home&&news&&span===1&&headline)rows.sort((a,b)=>Number(b===headline)-Number(a===headline));
+  if(home&&news&&headline)rows.sort((a,b)=>Number(b===headline)-Number(a===headline));
   const toned=!filter?rows:rows.filter(r=>news?tags(r).includes(filter):r.tone===filter);
   const focus=tally(toned);
   if(news||!focus.some(([key])=>issue===key))issue='';
@@ -81,7 +90,8 @@ function show(){
   }
   if(!data.loading&&!selected.length){
     html+='<p class="yw-none">'+(!data.checked?'Couldn’t load the latest check. Try again later.':filter?'No accounts with this tone in the selection.':news?'No reports available for this period.':'No accounts in this selection. We can’t infer how people felt.')+'</p>';
-    if(filter)html+='<div class="yw-row"><button type="button" data-do="all">Clear filter</button></div>';
+   if(home&&news&&!filter)html+='<div class="yw-row"><a href="/events.html#list">Browse events in Jamaica</a></div>';
+   if(filter)html+='<div class="yw-row"><button type="button" data-do="all">Clear filter</button></div>';
   }else if(selected.length){
    if(detail||filter||news||issue){
     html+='<ol class="yw-list">'+selected.slice(0,limit).map(card).join('')+'</ol>';
@@ -129,7 +139,10 @@ root.addEventListener('click',e=>{
  const lastLimit=limit,same=cmd===section;
  let target=cmd;
  if(cmd!=='more'&&cmd!=='topics')limit=3;
- if(cmd==='open'){expanded=!expanded;detail=true}
+ if(cmd==='open'){
+  expanded=!expanded;detail=true;
+  if(expanded){section='news';span=Number(e.target.closest('[data-do]').dataset.span);filter=issue='';allTopics=false}
+ }
  else if(['news','voices'].includes(cmd)){
   if(!same){section=cmd;filter='';span=section==='voices'?7:1}
   detail=true;

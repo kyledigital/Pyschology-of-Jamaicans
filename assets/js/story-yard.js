@@ -39,12 +39,12 @@ function draw(number,animate=true){
  b.onpointercancel=()=>touch=null;
  b.onpointerup=e=>{if(touch&&Math.hypot(e.clientX-touch.clientX,e.clientY-touch.clientY)<10){e.preventDefault();b.click()}touch=null};$('answers').append(b)});
  $('back').disabled=!page;$('forward').hidden=page===1;
- $('forward').textContent=page===2?'Next story →':'Turn the page →';
+ $('forward').textContent=page===2?'Next story':'Turn the page';
  $('kind').textContent=(current<3?'Original fiction · Folklore':'Retold from Jamaica Anansi Stories, 1924')+' · AI illustration';
  $('source').hidden=page!==2;$('source').href=url;$('source').textContent=label;
  $('play-story').hidden=page!==2||current>1;
  $('play-story').href=current?'/alive/river-mumma.html':'/alive/rolling-calf.html';
- $('play-story').textContent=current?'Play Golden Comb →':'Play Rolling Calf →';
+ $('play-story').textContent=current?'Play Golden Comb':'Play Rolling Calf';
  [...$('shelf').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===current)));
  if(animate){$('caption').focus({preventScroll:true});if(stage.getBoundingClientRect().top<60||stage.getBoundingClientRect().bottom>innerHeight)stage.scrollIntoView({block:'start'})}
 }

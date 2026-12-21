@@ -1,7 +1,7 @@
 .election-replay { margin-block: clamp(2rem, 5vw, 4.5rem); }
-.replay-heading .kicker { margin-bottom: .4rem; }
-.replay-heading h2 { line-height: .95; }
-.replay-heading h2 em { font: italic 400 1.04em/.9 var(--serif); text-transform: none; }
+#election-replay #replay-title { font-size:clamp(1.95rem,7.8vw,3.6rem); line-height:1; margin:0; }
+#election-replay .replay-switch { margin:.85rem 0 .7rem; }
+#election-replay .replay-switch span { min-height:44px; }
 .replay-switch { display: inline-flex; margin: 1.1rem 0 .75rem; padding: 0; border: 1px solid var(--ink); }
 .replay-switch label { position: relative; cursor: pointer; }
 .replay-switch label + label { border-left: 1px solid var(--ink); }

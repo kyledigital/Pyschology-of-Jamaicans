@@ -48,7 +48,7 @@
 #sectors img.clinic{object-fit:contain;background:#8bb9a7;padding:.24rem}#sectors span{display:block;padding:.7rem .55rem;font:800 1.06rem/1.2 var(--print-body)}
 #spot h2{font-size:clamp(2.9rem,4.5vw,4.4rem);margin:.5rem 0}
 #spot h3{font-size:1.7rem}
-#spot aside{background:var(--paper);padding:1rem 1.1rem;border-left:4px solid var(--red);margin:1rem 0;font-size:1rem}
+#spot aside{padding:.8rem 0;border-block:1px solid var(--print-rule);margin:1rem 0;font-size:1rem}
 #job-filters{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:.65rem;padding:1.2rem 0}
 #job-filters :is(input,select){border:1.5px solid;background:var(--print-white);font:700 1rem/1.2 var(--print-body);display:block;padding:.61rem .5rem;color:var(--ink);width:100%;min-width:0;margin-top:.45rem;min-height:48px;letter-spacing:0}
 #job-filters input{cursor:text}

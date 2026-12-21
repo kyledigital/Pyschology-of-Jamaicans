@@ -1,5 +1,5 @@
 // Short versions of the 15 illustrated stops in alive/data/stops.js.
-// Keep the full atlas and its source notes one click away, off the home page payload.
+// Keep the full atlas and source notes one click away on all three entry pages.
 (()=>{
  const panel=document.querySelector('#jamaica-alive .island-window');
  if (!panel) return;
