@@ -17,6 +17,16 @@
 .many-ring{position:absolute;inset:0}
 .many-ring::before{content:"";position:absolute;inset:11%;border:2px solid var(--sun);border-radius:50%}
 .many-ring button{position:absolute;aspect-ratio:1;width:20%;border-radius:50%;border:2px solid var(--print-ink);background:var(--print-white);cursor:pointer;transform:translate(-50%,-50%);padding:3px;touch-action:manipulation;box-shadow:0 3px 0 #082b29a3}
+/* Each button already turns against the ring, keeping type and art upright together. */
+.many-stage{padding-block:max(15px,3.5%)}
+.many-caption{
+ position:absolute;left:50%;top:82%;transform:translateX(-50%);
+ width:max-content;white-space:nowrap;padding:.08em .38em .14em;
+ font:800 clamp(12px,3.6cqw,18px)/1.05 var(--print-display);
+ color:#fff6db;background:#102729;border:1px solid #fff1cb;
+ box-shadow:1px 2px #09252199;border-radius:3px;
+}
+.many-ring button[aria-pressed=true] .many-caption{color:#1e1711;background:var(--sun);border-color:#1e1711}
 .many-ring button[aria-pressed=true]{background:var(--sun);outline:3px solid var(--sun);outline-offset:1px}
 .many-ring button:is(:focus-visible,:hover),#ethnic-groups .many-centre:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:3}
 .origin-art{display:block;position:relative;overflow:hidden;aspect-ratio:1/1;background-color:var(--sea)}
@@ -174,3 +184,19 @@
 /* Preserve the illustration colours inside the site's inverted night palette. */
 html[data-look=night] .many-stage,
 html[data-look=night] :is(#stories,#origin-link) .origin-art::before{filter:invert(1) hue-rotate(180deg)}
+
+/* Room for labels as they pass the centre, the stage edges and the pause control. */
+@container (max-width:570px){
+ #main .many-centre{inset:29.5%}
+ .many-centre strong{white-space:nowrap;font-size:4cqw;max-width:none;padding-inline:.4em}
+ .many-play{height:44px;width:44px;padding:0;border-radius:50%;font-size:0;gap:0;right:1.5%;bottom:1%}
+ .many-play::before{height:14px}
+ .many-play:disabled{display:none}
+}
+@container (max-width:325px){
+ .many-caption{padding-inline:.2em;letter-spacing:-.015em;top:80%}
+ #main .many-centre{inset:30.5%}
+}
+@media(max-width:405px),(min-width:801px) and (max-width:930px){
+ .many-stage{padding-block:25px 32px}
+}

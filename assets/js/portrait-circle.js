@@ -18,6 +18,11 @@
     maroons:'How did the Maroons send messages from one hillside to another?',
     family:'Who first taught Mary Seacole to care for patients?'
   };
+  // The button's full accessible name comes from the corresponding story.
+  const captions = {
+    chinese:'Chinese', indian:'Indian', levant:'Levantine', taino:'Taíno',
+    jewish:'Jewish', german:'European', maroons:'Maroons', family:'Mixed heritage'
+  };
   const ids = Object.keys(intros);
   const stories = ids.map(key => document.getElementById('story-'+key));
   const centreIndex = ids.indexOf('african');
@@ -42,7 +47,11 @@
     const portrait = document.createElement('span');
     portrait.className = 'origin-art origin-family';
     portrait.style.setProperty('--scene',story.dataset.family);
-    button.append(portrait);
+    const caption = document.createElement('span');
+    caption.className = 'many-caption';
+    caption.setAttribute('aria-hidden','true');
+    caption.textContent = captions[ids[i]];
+    button.append(portrait,caption);
     // Stabilise targets for a mouse, touch or keyboard before activation.
     button.addEventListener('pointerenter',event => {
       if (event.pointerType==='mouse') { holding = true; schedule(); }
