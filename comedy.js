@@ -137,9 +137,17 @@
     }
   }
   function reveal() {
-    const mic = $('#mic');
-    const rect = mic.getBoundingClientRect();
-    if (rect.bottom > innerHeight-10 || rect.top < 56) mic.scrollIntoView({block:'nearest'});
+    const bio = $('#mic').getBoundingClientRect();
+    const face = faces[selected].getBoundingClientRect();
+    const headroom = $('.laugh-nav').offsetHeight + 12;
+    // On a short screen leave the links just below the fold before clipping a face.
+    // Keep the name and beginning of the story in view as well.
+    const target = Math.min(bio.top,face.top)-headroom;
+    const fits = bio.top + Math.min(175,bio.height) - target < innerHeight;
+    const below = bio.bottom - innerHeight + 10;
+    const delta = fits ? Math.min(target,Math.max(0,below)) :
+      Math.min(bio.top-headroom,Math.max(0,below));
+    if (Math.abs(delta)>1) window.scrollBy({top:delta,behavior:'instant'});
   }
   $('#prev-comic').onclick = () => select(selected-1,true);
   $('#next-comic').onclick = () => select(selected+1,true);
@@ -147,7 +155,10 @@
     const i = profiles.findIndex(p => p.slug === location.hash.slice(1));
     if (i >= 0) {
       select(i);
-      requestAnimationFrame(reveal);
+      const hash = location.hash;
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        if (location.hash === hash) reveal();
+      }));
     } else if (selected == null || !location.hash || location.hash==='#comics') select(6);
   }
   openLink();
