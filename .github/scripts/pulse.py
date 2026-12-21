@@ -287,6 +287,7 @@ def update(now,old,manual):
     return data
 
 def main():
+    import comedy
     now=datetime.now(JM)
     old=json.loads(TARGET.read_text('utf-8')) if TARGET.exists() else {}
     manual=json.loads(EDITORIAL.read_text('utf-8'))
@@ -296,10 +297,18 @@ def main():
         return sys.exit(0 if stamp and now-timedelta(hours=6)<stamp<=now and len(check['sources'])==3 else 1)
     if '--check' in sys.argv:
         validate(old,now.date())
+        comedy.validate(old.get('comedy'),now.date())
         print('Schema OK',len(old['reports']),'reports,',len(old['letters']),'letters')
         return
     existing={r['source'] for r in manual['voices']}
     data=update(now,old,existing)
+    # Same published snapshot, separate source checks. Retry missed channels only.
+    try:
+        data['comedy']=comedy.refresh(now,old.get('comedy'),get)
+    except Exception as exc:
+        print('Comedy check skipped:',type(exc).__name__)
+        if old.get('comedy'):
+            data['comedy']=old['comedy']
     print(data['checks'][0],len(data['reports']),'reports,',len(data['letters']),'letters')
     tmp=TARGET.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=1,allow_nan=False)+'\n',encoding='utf-8',newline='\n')

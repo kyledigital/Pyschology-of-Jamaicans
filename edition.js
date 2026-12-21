@@ -2,6 +2,16 @@
 (() => {
  function prepare(){
    const explore=document.querySelector('nav.lj-foot > div:first-child');
+   for(const group of [explore,document.querySelector('.fin-nav nav[aria-label="Browse topics"] > div:first-child')]){
+     const culture=group?.querySelector('a[href="/culture.html"]');
+     if(culture&&!group.querySelector('a[href="/comedy.html"]')){
+       const comedy=document.createElement('a');
+       comedy.href='/comedy.html';
+       comedy.textContent='Comedy';
+       if(location.pathname==='/comedy.html')comedy.setAttribute('aria-current','page');
+       culture.after(comedy);
+     }
+   }
    if(explore&&!explore.querySelector('a[href="/suggest.html"]')){
     const link=document.createElement('a');
     link.href='/suggest.html';link.textContent='Suggest an improvement';

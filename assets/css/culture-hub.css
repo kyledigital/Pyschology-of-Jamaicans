@@ -162,3 +162,11 @@
 .food-pair{grid-template-columns:22% minmax(0,1fr);gap:5%}
 .food-pair img{transform:rotate(3deg);box-shadow:4px 4px var(--print-ink)}
 .food-pair h2{font-size:12cqw;margin:0}
+.culture-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.culture-pair .dub{margin:0}
+.print-site .laugh-door{display:flex;align-items:center;gap:12px;padding-right:16px;color:#201c17;background:#ffbd4b;text-decoration:none}
+.laugh-door span{width:64px;aspect-ratio:1;background:url(/assets/images/laugh.webp) 0 100%/300% 300%;flex:none}
+.laugh-door b{font:900 clamp(20px,5vw,28px)/1 var(--print-display);text-transform:uppercase}
+.laugh-door strong{margin-left:auto;font:800 clamp(12px,3vw,16px)/1.3 var(--print-body);text-decoration:underline;text-underline-offset:3px}
+.laugh-door:hover b,.laugh-door:focus-visible b{text-decoration:underline}
+@media(max-width:800px){.culture-pair{grid-template-columns:1fr;gap:6px}.laugh-door span{width:50px}}

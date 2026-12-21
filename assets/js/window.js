@@ -22,6 +22,20 @@
   ['Explore','Resort areas','alive/?pins=resorts','alive/assets/stops/5.webp','resorts places to stay Jamaica Tourist Board official hotel list holidays'],
   ['Explore','New developments','alive/?pins=build','alive/assets/stops/14.webp','projects stadium waterfront park construction portmore new buildings'],
   ['Explore','Field Notes · Kyle Hector','alive/#field-notes','assets/finds/anancy.svg','photography photos album journal stories'],
+  ['Culture','Comedy · Laugh a Little','comedy.html','assets/images/laugh.webp','comedians laughs funny trending jokes stand up comedy skits'],
+  ['Culture','Kevin2woKrayzee','comedy.html#kevin2wokrayzee','assets/images/laugh-encore.webp','Kevin 2 Krazy Kevin 2 Crazy Kevin2krazy kevin2wokrayzee Swaby 2wo Krayzee comedy skits DJ','Comedy',9],
+  ['Culture','Prince Pine','comedy.html#prince-pine','assets/images/laugh.webp','comedy vlogging skits morning routine','Comedy',6],
+  ['Culture','Ity and Fancy Cat','comedy.html#ity-and-fancy-cat','assets/images/laugh.webp','comedy duo locked out ity fancycat','Comedy',2],
+  ['Culture','Kyng Tavii','comedy.html#kyng-tavii','assets/images/laugh-encore.webp','king tavi comedy hotline','Comedy',10],
+  ['Culture','Andrew Trabass','comedy.html#andrew-trabass','assets/images/laugh-encore.webp','comedy skits road rage','Comedy',11],
+  ['Culture','Julie Mango','comedy.html#julie-mango','assets/images/laugh.webp','Juliet Bodley comedy parenting','Comedy',7],
+  ['Culture','Bad Sekki','comedy.html#bad-sekki','assets/images/laugh.webp','Karlando Bailey comedy security','Comedy',3],
+  ['Culture','Dutty Berry','comedy.html#dutty-berry','assets/images/laugh.webp','comedy vlogging commentary','Comedy',5],
+  ['Culture','Quite Perry','comedy.html#quite-perry','assets/images/laugh.webp','comedy collabs skits','Comedy',4],
+  ['Culture','Dale Elliott Jr.','comedy.html#dale-elliott-jr','assets/images/laugh.webp','comedy stand up bad pickney','Comedy',8],
+  ['Culture','Miss Lou','comedy.html#miss-lou','assets/images/laugh.webp','Louise Bennett Coverley comedy storytelling','Comedy',0],
+  ['Culture','Oliver Samuels','comedy.html#oliver-samuels','assets/images/laugh.webp','comedy tv Oliver at large','Comedy',1],
+  ['Play','Guess the Punchline','comedy.html#punchline','assets/finds/anancy.svg','arcade comedy jokes Nansi game punch line anancy anansi'],
   ['Culture','Jamaica’s National Heroes','roots.html#heroes','assets/roots/heroes/nanny.webp','seven hero heritage history national heroes portraits'],
   ['Play','In Their Footsteps','heroes.html','assets/roots/artwork/footsteps.jpg','play games 3d national heroes role play bogle bustamante garvey sharpe manley nanny gordon'],
   ['Culture','Our Roots','roots.html','assets/roots/artwork/meal.webp','heritage museum history taino tools'],
@@ -150,9 +164,17 @@
   const found=topics.filter(([t,title,path,img,words])=>(cat==='All'||cat===t)&&terms.every(w=>normal(title+' '+words+' '+t).includes(w)));
   const quick=cat==='All'&&!terms.length,shown=quick?[found[0],topics.find(d=>d[1]==='Ask Anansi'),...found.slice(1,9)]:found;
   status.textContent=quick?'Start here':found.length?found.length+' match'+(found.length===1?'':'es'):'No match. Try a shorter name or another topic.';
-  results.replaceChildren(...shown.map(([t,title,path,img,words,detail])=>{
+  results.replaceChildren(...shown.map(([t,title,path,img,words,detail,tile])=>{
    const a=node('a');a.href='/'+path;
-   const picture=node('span','iw-pic');const pic=new Image();pic.loading='lazy';pic.alt='';pic.src=img.startsWith('alive/assets/')?'/'+img:urlPic(img);picture.append(pic);
+   const picture=node('span','iw-pic');
+   if(path.startsWith('comedy.html#') && Number.isInteger(tile)){
+    picture.style.width='65px';
+    picture.style.backgroundImage='url(/'+img+')';
+    picture.style.backgroundSize=tile<9?'300% 300%':'300% auto';
+    picture.style.backgroundPosition=(tile%3*50)+'% '+(tile<9?Math.floor(tile/3)*50:50)+'%';
+   } else {
+    const pic=new Image();pic.loading='lazy';pic.alt='';pic.src=img.startsWith('alive/assets/')?'/'+img:urlPic(img);picture.append(pic);
+   }
    const copy=node('span');copy.append(node('small','',detail||t),node('b','',title));
    a.append(picture,copy);a.addEventListener('click',event=>{
      dialog.close();
