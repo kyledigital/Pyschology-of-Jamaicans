@@ -1,0 +1,72 @@
+name: Tourism Pulse daily
+on:
+  schedule:
+    - cron: '37 11 * * *'  # 06:37 Jamaica
+    - cron: '37 18 * * *'  # retry when an earlier check failed
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/tourism.py'
+      - '.github/scripts/test_tourism.py'
+      - '.github/workflows/tourism.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: tourism-pulse
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check saved figures and run parser tests
+        id: verify
+        run: |
+          python3 -B .github/scripts/tourism.py --check
+          python3 -B .github/scripts/test_tourism.py
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && python3 -B .github/scripts/tourism.py --fresh; then
+            echo 'done=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install pinned PDF reader for JTB reports
+        if: steps.verify.outputs.done != 'yes'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tourism-env"
+          . "$RUNNER_TEMP/tourism-env/bin/activate"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          echo 'PyMuPDF==2.1 --hash=sha256:a9efa2e9e5f469d3b5749199329739cfef1ff1d1846538ced4885c544eecbcd9' > "$RUNNER_TEMP/tourism-requirements.txt"
+          python3 -m pip install --only-binary=:all: --require-hashes --no-deps -r "$RUNNER_TEMP/tourism-requirements.txt"
+          python3 -c 'import pymupdf'
+      - name: Read monthly JTB tables and dated JIS reports
+        id: fetch
+        if: steps.verify.outputs.done != 'yes'
+        run: |
+          set -euo pipefail
+          python3 -B .github/scripts/tourism.py | tee -a "$GITHUB_STEP_SUMMARY" || {
+            result=${PIPESTATUS[0]}
+            if [[ "$result" != 2 ]]; then exit 1; fi
+            echo 'partial=yes' >> "$GITHUB_OUTPUT"
+          }
+          python3 -B .github/scripts/tourism.py --check
+      - name: Save only the validated public data file
+        if: steps.verify.outputs.done != 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/tourism-daily.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Refresh Jamaica visitor arrivals and spending",branch:"main",sha:$sha,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+      - name: Flag incomplete checks for retry or review
+        run: |
+          test '${{ steps.fetch.outputs.partial }}' != yes
+          python3 -B .github/scripts/tourism.py --fresh

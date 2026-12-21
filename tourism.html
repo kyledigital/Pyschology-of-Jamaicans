@@ -21,6 +21,7 @@
   <script type="module" src="/tourism.js"></script>
   <script type="module" src="/tourism-economy.js"></script>
   <script type="module" src="/tourism-visitors.js"></script>
+  <script type="module" src="/tourism-year.js"></script>
 </head>
 <body data-edition="pulse" class="print-site tourism-page">
   <a class="print-skip" href="#main">Skip to content</a>
@@ -48,9 +49,9 @@
       </div>
     </header>
     <nav class="tp-ticker" aria-label="Tourism figures and visitors">
+      <a href="#figures"><b id="ty-short">≈3.09m</b><span>Visitor arrivals<small id="ty-short-date">Jan–Nov 2026</small></span></a>
+      <a href="#earnings"><b id="ty-cash-short">US$3.29bn</b><span>Tourism earnings<small id="ty-cash-short-date">Jan–Nov 2026</small></span></a>
       <a href="#visitors" class="tv-shortcut"><i aria-hidden="true" class="tv-art"></i><span>Top 5 countries<small>JTB · 2025</small></span></a>
-      <a href="#figures"><b>US$3.29bn</b><span>Tourism earnings<small>JIS · Jan–Nov ’26</small></span></a>
-      <a href="#jobs"><b>162,400</b><span>Tourism workers<small>JIS · Dec ’26 brief</small></span></a>
       <a href="#economy"><b>−2.7%</b><span>Real GDP vs ’25<small>PIOJ · Q3 ’26 est.</small></span></a>
     </nav>
     <section class="tp-stage" aria-label="Arrivals explorer">
@@ -108,6 +109,67 @@
       <a id="operator" hidden>Airport information</a>
       <a href="alive/?parish=Trelawny" id="explore">Explore Trelawny</a>
     </aside>
+    <section class="tp-year" id="figures" aria-labelledby="year-head" tabindex="-1" data-keep-clear>
+      <header class="ty-head">
+        <h2 id="year-head">This year <em>vs last year.</em></h2>
+        <p id="ty-fresh" role="status">Dated reports · Jamaica</p>
+      </header>
+      <div id="ty-backup">
+        <p>In January–November 2026, Jamaica welcomed nearly 3.09 million visitors and earned US$3.29 billion in foreign exchange from tourism. The same months in 2025 saw 3,375,510 arrivals.</p>
+        <a href="https://jis.gov.jm/hotel-room-stock-reaches-84-2-per-cent-recovery-post-hurricane-melissa/">JIS · 9 Dec 2026</a> ·
+        <a href="https://www.jtbonline.org/download/summary-of-december-2025-visitor-arrivals/?wpdmdl=76133">JTB · 10 Apr 2026</a>
+      </div>
+      <div id="ty-live" hidden>
+        <div class="ty-spread">
+          <article class="ty-arrivals">
+            <div class="ty-label"><h3>Visitor arrivals</h3><span id="ty-date"></span></div>
+            <div class="ty-filter" role="group" aria-label="Type of visit">
+              <button data-visit="all" aria-pressed="true">All visits</button>
+              <button data-visit="overnight" aria-pressed="false">Overnight</button>
+              <button data-visit="cruise" aria-pressed="false">Cruise</button>
+            </div>
+            <div class="ty-period">
+              <label for="ty-month">Compare</label>
+              <select id="ty-month"></select>
+            </div>
+            <div id="ty-result" aria-live="polite" aria-atomic="true">
+              <div class="ty-line"><span></span><strong></strong><i aria-hidden="true"></i></div>
+              <div class="ty-line"><span></span><strong></strong><i aria-hidden="true"></i></div>
+              <p id="ty-change"></p>
+            </div>
+            <p class="ty-explain" id="ty-what"></p>
+            <div id="ty-sources" class="ty-links"></div>
+          </article>
+          <article id="earnings" tabindex="-1">
+            <div class="ty-label"><h3>Tourism earnings</h3><span id="ty-cash-date"></span></div>
+            <strong id="ty-amount"></strong>
+            <p>Foreign exchange Jamaica earned from tourism, in US dollars.</p>
+            <div id="ty-cash-source" class="ty-links"></div>
+            <div id="ty-earnings-compare">
+              <h4>Same months a year earlier</h4>
+              <p id="ty-compare-note"></p>
+              <div id="ty-cash-bars"></div>
+              <p id="ty-estimate"></p>
+              <div id="ty-basis" class="ty-links"></div>
+            </div>
+          </article>
+        </div>
+        <div id="ty-direct">
+          <span class="ty-ticket" aria-hidden="true">US$</span>
+          <div><h3>What did visitors spend?</h3><p id="ty-spend-note"></p><div class="ty-links" id="ty-spend-source"></div></div>
+          <a href="#spending">How much stays in Jamaica?</a>
+        </div>
+        <details class="ty-notes">
+          <summary>Dates, sources and how to read the numbers</summary>
+          <p>Jamaica Tourist Board (JTB) totals count arrivals. One person can visit more than once. Add overnight visitors and cruise passengers to get all arrivals.</p>
+          <p id="ty-checks"></p>
+          <p id="ty-math"></p>
+          <p>Jamaica Information Service (JIS) sometimes reports a rounded total before the breakdown is out. An earlier period can have a newer publication date. The two panels show their own dates.</p>
+          <p>Tourism earnings measure foreign exchange. Visitor expenditure measures what visitors spent. The figures can cover different purchases and months. Keep them separate.</p>
+          <p><a href="https://www.jtbonline.org/report-and-statistics/monthly-summary/">JTB monthly summaries</a> · <a href="https://jis.gov.jm/category/tourism/">JIS tourism releases</a> · <a href="#jobs">Tourism workers</a></p>
+        </details>
+      </div>
+    </section>
     <section class="tp-visitors" id="visitors" aria-labelledby="visit-title" tabindex="-1">
       <header>
         <div>
@@ -152,27 +214,6 @@
           <a href="heritage.html#ethnic-groups"><b>Out of Many</b> · Jamaica’s ethnic groups</a>
           <a href="heritage.html#stories">Read nine origin stories</a>
         </nav>
-      </div>
-    </section>
-    <section id="figures" tabindex="-1" class="tp-figures" aria-label="Tourism figures">
-      <header>
-        <span>Jamaica · January–November 2026</span>
-        <h2>Nearly <em>3.09 million</em> visitors</h2>
-        <p>Tourism brought in <strong>US$3.29 billion</strong> in foreign exchange over those eleven months.</p>
-        <a href="https://jis.gov.jm/hotel-room-stock-reaches-84-2-per-cent-recovery-post-hurricane-melissa/">Jamaica Information Service · 9 Dec 2026</a>
-        <p><a href="#spending">How much of US$100 stays in Jamaica?</a></p>
-      </header>
-      <div class="tp-reports">
-        <article>
-          <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l10-4 10 4-3 5M2 14l3 5m0-6V7h14v6M9 7V3h6v4m-3 3v8M2 21q2 1 5-1 5 3 10 0 3 2 5 1"/></svg> By sea <span>Jan–Jul 2026</span></h3>
-          <p>More than <strong>736,000 cruise passengers</strong> on 234 ship visits. Every time a ship visits a port, it counts as one call.</p>
-          <a href="https://jis.gov.jm/jamaica-welcomes-more-than-736000-cruise-passengers/">JIS · 16 Sep 2026</a>
-        </article>
-        <article>
-          <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l2-4-3-2 1-1 5 1 4-5L6 3l2-1 8 3 3-3q2-1 3 0 1 1 0 3l-3 3 3 8-1 2-5-6-5 4 1 5-1 1-2-3-4 2z"/></svg> By air <span>Nov 2026</span></h3>
-          <p>Preliminary figures show more than <strong>181,000 airport arrivals</strong> across Jamaica in November alone.</p>
-          <a href="https://jis.gov.jm/hotel-room-stock-reaches-84-2-per-cent-recovery-post-hurricane-melissa/">JIS · 9 Dec 2026</a>
-        </article>
       </div>
     </section>
     <section class="tp-money" aria-labelledby="economic-heading">
@@ -224,6 +265,21 @@
         </article>
       </div>
     </section>
+    <details class="tp-sources ty-history">
+      <summary>Earlier reports from the ports and airports</summary>
+      <div class="tp-reports">
+        <article>
+          <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l10-4 10 4-3 5M2 14l3 5m0-6V7h14v6M9 7V3h6v4m-3 3v8M2 21q2 1 5-1 5 3 10 0 3 2 5 1"/></svg> By sea <span>Jan–Jul 2026</span></h3>
+          <p>More than <strong>736,000 cruise passengers</strong> on 234 ship visits. Every time a ship visits a port, it counts as one call.</p>
+          <a href="https://jis.gov.jm/jamaica-welcomes-more-than-736000-cruise-passengers/">JIS · 16 Sep 2026</a>
+        </article>
+        <article>
+          <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l2-4-3-2 1-1 5 1 4-5L6 3l2-1 8 3 3-3q2-1 3 0 1 1 0 3l-3 3 3 8-1 2-5-6-5 4 1 5-1 1-2-3-4 2z"/></svg> By air <span>Nov 2026</span></h3>
+          <p>Preliminary figures show more than <strong>181,000 airport arrivals</strong> across Jamaica in November alone.</p>
+          <a href="https://jis.gov.jm/hotel-room-stock-reaches-84-2-per-cent-recovery-post-hurricane-melissa/">JIS · 9 Dec 2026</a>
+        </article>
+      </div>
+    </details>
     <details class="tp-sources">
       <summary>How to read the map and figures</summary>
       <p>The simulation loops while it’s in view. Each scene shows one imagined arrival. The scenery, map markers and paths are illustrative. For actual routes or times, check with your airline or cruise line.</p>

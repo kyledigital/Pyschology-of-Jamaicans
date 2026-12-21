@@ -19,7 +19,12 @@ button{cursor:pointer;appearance:none;border:0;padding:0;background:none;text-al
 button:focus-visible,a:focus-visible{outline:3px solid #0868c2;outline-offset:3px;box-shadow:0 0 0 3px white}
 p,h2{margin:0}
 img{display:block;max-width:100%;height:auto}
-.spider{isolation:isolate;display:grid;align-items:end;justify-items:center;position:relative;width:70px;height:66px;transform-origin:50% 0;border-radius:50%}
+.spider{isolation:isolate;display:grid;align-items:end;justify-items:center;position:relative;width:70px;height:66px;transform-origin:50% 0;border-radius:50%;background:transparent;-webkit-appearance:none}
+/* Draw the ring separately. WebKit can paint the shared white focus shadow
+   as a rectangular backing when the story button regains focus. */
+.spider:focus-visible{box-shadow:none;outline:none}
+.spider:focus-visible::before{content:"";position:absolute;inset:-3px;border:3px solid #07599d;border-radius:50%;pointer-events:none}
+@media(forced-colors:active){.spider:focus-visible::before{border-color:Highlight}}
 .spider img{width:64px;filter:drop-shadow(0 1px 0 #ffefd2) drop-shadow(0 2px 2px #27170e3b);transform:rotate(9deg)}
 .spider span{position:absolute;top:-3px;right:-2px;z-index:1;transform:rotate(9deg);font:600 11px/1 var(--mono);letter-spacing:.03em;padding:3px 5px 4px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);background:var(--sun);box-shadow:1px 1px var(--ink)}
 .spider:is(:hover,:focus-visible) img{transform:rotate(-6deg) scale(1.08)}

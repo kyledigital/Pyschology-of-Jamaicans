@@ -1,0 +1,184 @@
+{
+  "board": {
+    "months": [
+      [
+        238556,
+        153847,
+        179848,
+        163894
+      ],
+      [
+        229679,
+        167548,
+        165586,
+        161157
+      ],
+      [
+        269148,
+        213257,
+        142772,
+        157740
+      ],
+      [
+        249009,
+        198126,
+        99051,
+        109577
+      ],
+      [
+        226836,
+        184619,
+        63476,
+        39723
+      ],
+      [
+        264940,
+        214025,
+        60937,
+        58860
+      ],
+      [
+        298434,
+        238544,
+        71503,
+        45421
+      ],
+      [
+        237209,
+        195483,
+        56995,
+        50308
+      ],
+      [
+        162498,
+        138916,
+        41310,
+        58682
+      ],
+      [
+        155700,
+        159044,
+        39055,
+        65692
+      ]
+    ],
+    "published": "2026-12-16",
+    "through": 10,
+    "url": "https://www.jtbonline.org/download/summary-of-october-2026-visitor-arrivals/?wpdmdl=76798",
+    "year": 2026
+  },
+  "boardChecked": "2026-12-20",
+  "bulletins": [
+    {
+      "change": -21.3,
+      "kind": "spend",
+      "published": "2026-05-21",
+      "start": 1,
+      "through": 3,
+      "url": "https://jis.gov.jm/economy-contracts-5-9-per-cent-in-march-2026-quarter/",
+      "usdM": 976.4,
+      "year": 2026
+    },
+    {
+      "change": -18,
+      "kind": "earnings",
+      "published": "2026-09-03",
+      "through": 8,
+      "url": "https://jis.gov.jm/jamaica-welcomes-2-34-million-visitors-earns-us2-5-billion-despite-challenges/",
+      "usdM": 2500,
+      "year": 2026
+    },
+    {
+      "arrivals": 3090000,
+      "kind": "earnings",
+      "nearly": true,
+      "published": "2026-12-09",
+      "through": 11,
+      "url": "https://jis.gov.jm/hotel-room-stock-reaches-84-2-per-cent-recovery-post-hurricane-melissa/",
+      "usdM": 3290,
+      "year": 2026
+    }
+  ],
+  "newsChecked": "2026-12-20",
+  "prior": {
+    "months": [
+      [
+        246791,
+        238556,
+        201011,
+        179848
+      ],
+      [
+        242847,
+        229679,
+        190980,
+        165586
+      ],
+      [
+        291443,
+        269148,
+        171837,
+        142772
+      ],
+      [
+        239229,
+        249009,
+        124666,
+        99051
+      ],
+      [
+        229387,
+        226836,
+        57800,
+        63476
+      ],
+      [
+        263053,
+        264940,
+        44138,
+        60937
+      ],
+      [
+        258324,
+        298434,
+        47286,
+        71503
+      ],
+      [
+        242139,
+        237209,
+        49853,
+        56995
+      ],
+      [
+        167801,
+        162498,
+        40848,
+        41310
+      ],
+      [
+        197872,
+        155700,
+        60035,
+        39055
+      ],
+      [
+        218878,
+        70081,
+        95032,
+        52887
+      ],
+      [
+        302594,
+        199326,
+        169146,
+        132941
+      ]
+    ],
+    "published": "2026-04-10",
+    "through": 12,
+    "url": "https://www.jtbonline.org/download/summary-of-december-2025-visitor-arrivals/?wpdmdl=76133",
+    "year": 2025
+  },
+  "version": 1
+}

@@ -405,3 +405,92 @@ html[data-look=night] .tp-stage :is(img,canvas){filter:none}
 @media(forced-colors:active){.tv-switch input{appearance:auto}#tv-chart i{background:ButtonText}#tv-places [aria-pressed=true]{outline:3px solid Highlight}}
 
 html[data-look=night] .tv-art::before{filter:invert(1) hue-rotate(180deg)}
+
+/* Paired bars share a zero point within each measure. */
+.tp-year{margin-top:clamp(2rem,5vw,5rem);padding:1.5rem 0 0;border-top:2px solid;scroll-margin-top:2.75rem}
+.ty-head,.ty-label,.ty-period,.ty-line,.ty-links,#ty-direct{display:flex;align-items:center;gap:.75rem}
+.ty-head,.ty-label,.ty-line{justify-content:space-between}
+.ty-head{margin-bottom:1.25rem;flex-wrap:wrap}
+.ty-head h2{font:900 clamp(3.1rem,5.8vw,5.6rem)/.95 var(--print-display);letter-spacing:-.03em;text-transform:uppercase}
+.ty-head em{font:italic 400 1.08em/1 var(--print-serif);text-transform:none;color:var(--sea);letter-spacing:-.045em}
+#ty-fresh,.ty-label span,.ty-line span,#ty-cash-bars span,.ty-period label{font:var(--mono);text-transform:uppercase}
+#ty-fresh{padding:.5rem .7rem;background:var(--deep);color:var(--pale)}
+#ty-fresh.ty-late{background:#81361e}
+.ty-spread{display:grid;grid-template-columns:1.16fr 1fr;align-items:stretch;box-shadow:3px 3px var(--deep);border:2px solid var(--deep)}
+.ty-spread article{padding:clamp(1.1rem,2.5vw,2.4rem);min-width:0}
+.ty-arrivals,#ty-backup{background:var(--pale);color:var(--deep)}
+#ty-backup{padding:1rem}
+.ty-label{flex-wrap:wrap;gap:.4rem}
+.ty-label h3,#ty-direct h3{font:900 clamp(2rem,3vw,3.1rem)/1 var(--print-display);letter-spacing:-.02em;text-transform:uppercase}
+.ty-filter{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:1px;margin:1.2rem 0 .7rem;background:var(--deep);border:1px solid var(--deep)}
+.ty-filter button{background:var(--pale);font-weight:800;font-size:1rem}
+.ty-filter button[aria-pressed="true"]{background:var(--gold)}
+.ty-filter button[aria-pressed="false"]:hover{background:#f5e5ba}
+.ty-period select{min-height:44px;border:0;border-bottom:1px solid var(--deep);background:transparent;font:inherit;font-weight:700;color:inherit;min-width:0;flex:1}
+.ty-period select:focus-visible{outline:3px solid #bb4618;outline-offset:1px}
+.ty-line{flex-wrap:wrap;gap:6px;margin-top:1rem}
+.ty-line strong{font:900 clamp(1.84rem,3.3vw,3.65rem)/1 var(--print-display);font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.ty-line i,#ty-cash-bars i{width:100%;position:relative;overflow:hidden;background:#123e3d16;height:17px}
+.ty-line i::before,#ty-cash-bars i::before{content:"";display:block;height:100%;width:var(--length);background:var(--sea)}
+.ty-line+.ty-line i::before{background:repeating-linear-gradient(-55deg,#976018 0 3px,#f3b447 3px 8px)}
+html:not([data-steady]):has(.loop-control[aria-pressed="true"]) .ty-line i::before{transition:width .35s ease-out}
+#ty-change{font-weight:800;margin:1rem 0 .35rem;line-height:1.34}
+.ty-explain,.ty-links,#ty-estimate{font-size:.91rem;line-height:1.4}
+.ty-links{flex-wrap:wrap;gap:.25rem 1rem;margin-top:.5rem;font-weight:750}
+.ty-links a{display:inline-flex;align-items:center;min-height:36px}
+#earnings{isolation:isolate;position:relative;overflow:hidden;background:var(--deep);color:var(--pale);scroll-margin-top:3rem}
+#earnings::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(ellipse at 102% -5%,transparent 0 8px,#a4dace2b 8px 9px);mask-image:radial-gradient(ellipse at right top,black 0,transparent 57%)}
+#ty-amount{display:block;font:900 clamp(3.4rem,5.5vw,5.45rem)/1 var(--print-display);letter-spacing:-.022em;color:var(--gold);margin:1rem 0 .5rem}
+#earnings p,#ty-direct p{line-height:1.4}
+#ty-earnings-compare{border-top:1px solid #fff6dc60;margin-top:1rem;padding-top:1.1rem}
+#ty-earnings-compare h4{font:800 1.35rem/1.15 var(--print-body);margin:0 0 .35rem}
+#ty-cash-bars{margin:1rem 0;display:grid;grid-template-columns:auto 1fr auto;gap:.7rem .75rem;align-items:center}
+#ty-cash-bars div{display:contents}
+#ty-cash-bars i{background:#fff6dc20;height:14px}
+#ty-cash-bars i::before{background:#77d8bf}
+#ty-cash-bars div+div i::before{background:repeating-linear-gradient(-55deg,#b48122 0 3px,#ffd360 3px 8px)}
+#ty-cash-bars b{text-align:right;font-variant-numeric:tabular-nums}
+#ty-direct{padding:1.4rem 0;gap:1.2rem}
+#ty-direct h3{font-size:clamp(1.75rem,2.2vw,2.25rem);margin:0 0 .3rem}
+#ty-direct .ty-links{margin:0}
+#ty-direct>a{font-weight:800;color:var(--sea);margin-left:auto;max-width:15rem;line-height:1.25}
+.ty-ticket{display:grid;place-items:center;color:var(--deep);background:var(--gold);font:900 2.25rem/1 var(--print-display);border:2px solid;border-radius:50%;width:5rem;aspect-ratio:1;flex:none;transform:rotate(-12deg);outline:1px dashed var(--deep);outline-offset:-7px;box-shadow:3px 3px var(--deep)}
+.ty-notes{border-block:1px solid var(--print-rule)}
+.ty-notes summary{cursor:pointer;font-weight:800;line-height:1.3;padding:1rem 0}
+.ty-notes p{max-width:80ch;margin:0 0 .9rem;line-height:1.48}
+.ty-history .tp-reports{padding-bottom:1.2rem}
+@media(max-width:860px){
+ .ty-spread{grid-template-columns:minmax(0,1fr)}
+ .ty-label{gap:.55rem}
+ .ty-line strong{font-size:2.3rem}
+ #ty-direct{display:grid;grid-template-columns:3.4rem 1fr;gap:.4rem 1rem;align-items:start}
+ #ty-direct>a{grid-column:2;max-width:none;margin:0}
+ .ty-ticket{width:3.4rem;font-size:1.5rem}
+}
+@media(max-width:510px){
+ .tp-year{padding-top:1rem}
+ .ty-head h2{font-size:clamp(2.3rem,10vw,3.15rem)}
+ .ty-head{margin-bottom:.85rem;gap:.6rem}
+ .ty-spread article{padding:1.05rem .85rem}
+ .ty-label h3{font-size:1.9rem}
+ .ty-label span{font-size:.67rem}
+ .ty-filter{margin-top:.8rem}
+ .ty-filter button,.ty-period select{font-size:.88rem}
+ .ty-links{gap:0 .8rem;font-size:.84rem}
+ .ty-period{gap:.25rem}
+ .ty-period label{font-size:.68rem}
+ .ty-line strong{font-size:clamp(1.65rem,7.8vw,2.25rem)}
+ .ty-line i{height:13px}
+ #ty-amount{font-size:clamp(2.55rem,11vw,3.6rem)}
+ #ty-cash-bars{gap:.65rem .45rem;font-size:.88rem}
+ .ty-notes summary{font-size:.98rem}
+}
+@media(max-width:359px){
+ .ty-label{display:grid}
+ .ty-period{display:grid}
+ .ty-period select{width:100%}
+ #ty-direct{grid-template-columns:1fr}
+ .ty-ticket{display:none}
+ #ty-direct>a{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){.ty-line i::before{transition:none!important}}
