@@ -2,7 +2,7 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-20T17:57:00-05:00",
+   "at": "2026-12-20T19:33:21-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
@@ -84,17 +84,17 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-20T17:57:00-05:00",
+   "checked": "2026-12-20T19:33:21-05:00",
    "items": [
     {
-     "title": "Police probing St Catherine double murder",
-     "url": "https://jamaica-gleaner.com/article/news/20261220/police-probing-st-catherine-double-murder",
-     "published": "2026-12-20T12:24:01-05:00"
+     "title": "Last place Manchester United staring at relegation after losing to Arsenal",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/last-place-manchester-united-staring-relegation-after-losing-arsenal",
+     "published": "2026-12-20T15:33:03-05:00"
     },
     {
-     "title": "Stalled again! - Kari Lake's nomination to become US ambassador to Jamaica omitted from last-minute Senate confirmation vote",
-     "url": "https://jamaica-gleaner.com/article/news/20261220/stalled-again-kari-lakes-nomination-become-us-ambassador-jamaica-omitted-last",
-     "published": "2026-12-20T12:06:04-05:00"
+     "title": "Massive storm threatens holiday travel across the Eastern half of the US",
+     "url": "https://jamaica-gleaner.com/article/news/20261220/massive-storm-threatens-holiday-travel-across-eastern-half-us",
+     "published": "2026-12-20T13:45:02-05:00"
     },
     {
      "title": "Eyes across campus - Drone, motorbike patrols boost UWI security",
@@ -119,7 +119,7 @@
    ]
   },
   "observer": {
-   "checked": "2026-12-20T17:57:00-05:00",
+   "checked": "2026-12-20T19:33:21-05:00",
    "items": [
     {
      "title": "WATCH: Jamaicans take on the Christmas lyrics challenge",
@@ -154,7 +154,7 @@
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-20T17:57:00-05:00",
+   "checked": "2026-12-20T19:33:21-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -189,7 +189,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-20T17:57:00-05:00",
+   "checked": "2026-12-20T19:33:21-05:00",
    "items": [
     {
      "title": "Jamaicans take on the Christmas lyrics challenge",
