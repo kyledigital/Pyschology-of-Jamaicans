@@ -3,6 +3,9 @@
  const list=$('#shelf'),all=[...list.children],picker=$('#browse select'),toggle=$('#layout');
  const dialog=$('#cabinet'),screen=$('#screen'),launch=$('#launch');
  const groups=[...document.querySelectorAll('[data-filter]')];
+ const field=$('#find-game'),clear=$('#clear-game'),empty=$('#no-games'),story=$('#story-mode');
+ const normalize=text=>text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const terms=new Map(all.map(item=>[item,normalize([item.querySelector('.name').textContent,item.dataset.story,item.dataset.keywords,item.dataset.group,item.querySelector('.stamp').lastElementChild.textContent].join(' '))]));
  const savedKey='lj-arcade-return',legacy={'new-games':'new','coast-games':'coast','playday-games':'playday'};
  let filter='all',current,visible=all;
  // A missing image must leave both controls and the game title intact.
@@ -26,6 +29,7 @@
    a.setAttribute('aria-label',offline?title+' needs internet':'Play '+title+(needsNetwork?' online':''));
    if(offline)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled')
   }
+  story.hidden=!current?.classList.contains('hero-story')||!navigator.onLine;
  }
  availability();
  addEventListener('online',availability);addEventListener('offline',availability);
@@ -37,11 +41,14 @@
   filter=groups.some(b=>b.dataset.filter===value)?value:'all';
   for(const b of groups)b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
   picker.value=filter;
+  const query=normalize(field.value).split(' ').filter(w=>w&&!['game','games','play'].includes(w));
+  clear.hidden=!field.value;
   visible=all.filter(item=>{
-   item.hidden=filter!=='all'&&item.dataset.group!==filter;
+   item.hidden=(filter!=='all'&&!item.dataset.group.split(' ').includes(filter))||!query.every(w=>terms.get(item).includes(w));
    return !item.hidden
   });
-  $('#browse output').textContent=visible.length+' games'
+  empty.hidden=visible.length!==0;
+  $('#browse output').textContent=visible.length+(visible.length===1?' card':' cards')
  }
  function switchTo(value){
   history.replaceState(null,'',location.pathname+location.search+(value==='all'?'':'#'+value));
@@ -49,6 +56,19 @@
  }
  for(const b of groups)b.onclick=()=>switchTo(b.dataset.filter);
  picker.onchange=()=>switchTo(picker.value);
+ field.oninput=()=>select(filter);
+ field.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&visible.length===1)visible[0].querySelector('a.play').click()
+ };
+ clear.onclick=()=>{field.value='';select(filter);field.focus()};
+ empty.querySelector('button').onclick=()=>{field.value='';switchTo('all');field.focus()};
+ $('#hero-shelf').href='#heroes';
+ $('#hero-shelf').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();field.value='';switchTo('heroes');
+  $('#browse').scrollIntoView({block:'start'});
+  visible[0]?.querySelector('.preview').focus({preventScroll:true});
+ };
  toggle.onclick=()=>layout(!list.classList.contains('compact'));
  function open(item){
   if(!item)return;
@@ -59,6 +79,8 @@
   $('#game-intro').textContent=item.dataset.story;
   $('.how span').textContent=item.dataset.how;
   launch.href=item.querySelector('a').href;
+  if(item.classList.contains('hero-story'))story.href=launch.href+'&read';
+  else story.removeAttribute('href');
   availability();
   const photo=new Image();
   screen.hidden=true;
@@ -82,18 +104,18 @@
  dialog.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
  });
- dialog.addEventListener('close',()=>{current=null});
+ dialog.addEventListener('close',()=>{if(!dialog.open)current=null});
  // Retain only this tab's shelf position until the next trip back from that game.
  function remember(item){
   const state={id:item.id,filter,compact:list.classList.contains('compact'),y:Math.round(item.getBoundingClientRect().top)};
   try{sessionStorage.setItem(savedKey,JSON.stringify(state))}catch{}
  }
  document.addEventListener('click',e=>{
-  const link=e.target.closest('a.play');
+  const link=e.target.closest('a.play,#story-mode');
   if(!link)return;
   if(link.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const item=link===launch?current:link.closest('.cart');
+  const item=link===launch||link===story?current:link.closest('.cart');
   if(item?.id==='island-style'&&window.yardView?.play){
    e.preventDefault();
    if(dialog.open)dialog.close();
@@ -116,12 +138,13 @@
     const prior=nav?.entries().find(entry=>entry.index===nav.currentEntry.index-1)?.url||document.referrer;
     const returning=game&&!item&&(prior
       ?new URL(prior).pathname===new URL(game.querySelector('a').href).pathname
-      :!key||key===game.dataset.group);
-    if(game&&(fromHistory||returning)){
+      :!key||game.dataset.group.split(' ').includes(key));
+    if(game&&(!key||key===last.filter||key===game.id)&&(fromHistory||returning)){
       state=last;item=game;layout(state.compact);
       history.replaceState(null,'',location.pathname+location.search+(state.filter==='all'?'':'#'+state.filter))
     }
   }catch{}
+  if(!state||!fromHistory)field.value='';
   select(state?.filter||legacy[key]||key);
   if(!item||item.hidden)return;
   const target=item.querySelector('a');

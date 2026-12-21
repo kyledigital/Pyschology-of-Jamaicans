@@ -1,5 +1,5 @@
 // Only the arcade is stored. All editorial and data requests stay online.
-const version = 'patty-dash-v64-style';
+const version = 'patty-dash-v65-heroes';
 const game = '/patty.html';
 const pages=['patty','arcade','domino','riddim','lunch','taxi','tax','bank','driving-school'];
 const files = [
@@ -80,6 +80,10 @@ const quiz=[
  ...['sound','food','road','sport','arts','yard'].map(x=>'/assets/images/jamaican-'+x+'.svg'),
  ...'toots shabba sister-nancy jimmy-cliff yellowman super-cat miss-lou u-roy koffee tiger lady-saw king-tubby camera millie-small marcia-griffiths spice harder dancehall-queen sprinter ghetta-life rockers smile-orange'.split(' ').map(x=>'/assets/images/yard/'+x+'.jpg')
 ];
+// Keep the shelf visible offline. The hero games still need a connection.
+for(const hero of ['nanny','sharpe','bogle','bustamante','garvey','gordon','manley']){
+ files.push('/assets/roots/heroes/'+hero+'.webp','/assets/shelf/screen-hero-'+hero+'.jpg');
+}
 // Keep network slots free for the card being played. The entry page is
 // a completion marker, so it is stored only when all its assets are ready.
 async function savePack(cache,items,entry){

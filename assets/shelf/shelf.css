@@ -130,3 +130,37 @@ figcaption{padding:22px;text-align:center}
  .details h2{font-size:22px;margin-top:2px}
  .details p{font-size:14px}
 }
+
+/* National Heroes are chapters of In Their Footsteps. */
+.banner p:has(#hero-shelf){padding:0 0 0 13px}
+#hero-shelf{display:inline-flex;align-items:center;padding:0 13px 0 4px;min-height:44px;color:var(--gold);text-underline-offset:3px}
+#browse{flex-wrap:wrap;scroll-margin-top:10px}
+.game-search{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff9e9;color:var(--ink);padding-left:11px;min-width:0;flex:1 1 240px}
+.game-search:focus-within{outline:3px solid #126052;outline-offset:2px}
+.game-search input{min-height:44px;border:0;background:transparent;color:inherit;font:600 16px/1.2 ANInk,system-ui,sans-serif;min-width:0;flex:1;outline:none;box-shadow:none}
+.game-search input::placeholder{color:#544656;opacity:1}
+.game-search input::-webkit-search-cancel-button{display:none}
+#clear-game{padding:0 10px;color:var(--sea);font-size:14px;text-decoration:underline}
+#no-games{text-align:center;padding:20px 0}
+#no-games button{padding:0 16px;border:2px solid var(--ink);background:var(--gold)}
+#story-mode{display:inline-flex;align-items:center;min-height:44px;color:#ffe083}
+.hero-story .picture img{object-position:50% 32%}
+.hero-story .stamp span:last-child{color:var(--label)}
+@media(min-width:1061px){
+ .shelves button{padding-inline:clamp(7px,.7vw,12px)}
+ .shelves{order:-1}
+ .game-search{flex-basis:228px}
+}
+@media(min-width:1061px) and (max-width:1279px){
+ .shelves{flex-basis:100%}
+}
+@media(max-width:665px){
+ .game-search{flex-basis:100%}
+}
+@media(max-width:359px){
+ .picker{min-width:0;flex:1}
+}
+
+.chapter-name{display:block;font-size:clamp(13px,1.1vw,16px);font-weight:700;line-height:1.15;padding:0 10px 8px;text-wrap:balance}
+.compact .chapter-name{display:none}
+@media(max-width:520px){.chapter-name{padding:0 6px 6px;font-size:12px}}
