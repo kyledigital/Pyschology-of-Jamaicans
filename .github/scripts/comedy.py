@@ -23,7 +23,8 @@ CHANNELS = {
     "UCSgZkoV1VqYpYYD7GflXDng": "J nel Comedy",
     "UC-VxjDKBDlJiXS7h4in_Ufw": "Andrew Trabass",
     "UCWO8yN1XabJGuPDPjzwnhNw": "Prince Pine",
-    "UCMpCpDUol6UTMgJXaJUdN-w": "Dale Elliott TV"
+    "UCMpCpDUol6UTMgJXaJUdN-w": "Dale Elliott TV",
+    "UCFXCJSGjoTqU_Zr2Bu9DiOA": "Prince Guava"
 }
 WINDOW = timedelta(days=30)
 ID = re.compile(r"[A-Za-z0-9_-]{11}")

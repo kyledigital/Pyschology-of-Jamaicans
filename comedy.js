@@ -28,7 +28,8 @@
       "J nel Comedy": "UCSgZkoV1VqYpYYD7GflXDng",
       "Andrew Trabass": "UC-VxjDKBDlJiXS7h4in_Ufw",
       "Prince Pine": "UCWO8yN1XabJGuPDPjzwnhNw",
-      "Dale Elliott TV": "UCMpCpDUol6UTMgJXaJUdN-w"
+      "Dale Elliott TV": "UCMpCpDUol6UTMgJXaJUdN-w",
+    "Prince Guava": "UCFXCJSGjoTqU_Zr2Bu9DiOA"
   };
   const profiles = [
     {
@@ -103,10 +104,24 @@
       bio:'Before the films and the music, there were the early Trabass TV sketches. In Jamaican Road Rage, the drive is almost beside the point.',
       watch:'Jamaican Road Rage', url:video('QZIygH0Q078'), account:'Andrew Trabass',
       source:['Read the interview','https://www.kaboommag.com/post/trabass-returns-to-vlogging-balancing-fatherhood-and-the-digital-world']
+    },
+    {
+      name:'Prince Guava', slug:'prince-guava', stage:'Online comedy',
+      bio:'Jeheil Pearson watched Prince Pine’s videos and decided to give comedy a try. His team turns everyday encounters into improvised scenes. One studio joke became a song.',
+      account:'Prince Guava', social:['Instagram','https://www.instagram.com/prince_guava_official/'],
+      url:video('alFeEHkE3NQ'), watch:'ABC Badness · Music video',
+      source:['Jamaica Observer','https://www.jamaicaobserver.com/2026/12/20/prince-guava-little-madness-lot-laughter-dreams-beyond-screen/'],
+      image:'/assets/images/guava-studio.webp'
     }
   ];
   const portrait = (index, tag='span') => {
     const card = el(tag, null, 'portrait');
+    // A standalone illustration never indexes either of the existing portrait sheets.
+    if (profiles[index].image) {
+      card.classList.add('studio');
+      card.style.backgroundImage='url('+profiles[index].image+')';
+      return card;
+    }
     if (index>=9) card.classList.add('encore');
     card.style.backgroundPosition = (index % 3 * 50) + '% ' + (index>=9 ? 50 : Math.floor(index / 3) * 50) + '%';
     return card;
@@ -114,6 +129,7 @@
   const faces = profiles.map(({name}, i) => {
     const face = portrait(i,'button');
     face.append(el('span', name));
+    if(profiles[i].image) face.append(el('small','Online comedy'));
     face.setAttribute('aria-controls','mic');
     face.addEventListener('click', () => select(i,true));
     $('#faces').append(face);
@@ -126,6 +142,7 @@
     faces.forEach((face,index) => face.setAttribute('aria-pressed', String(index === selected)));
     $('#format').textContent = String(selected+1).padStart(2,'0') + ' / ' + p.stage;
     const links = el('div',null,'profile-links');
+    if (document.querySelector('[data-story="'+p.slug+'"]')) links.append(link('#story-'+p.slug,'Behind the Laugh'));
     if (p.account) links.append(link(channel(accounts[p.account]),'Channel'));
     if (p.social) links.append(link(p.social[1],p.social[0]));
     links.append(link(p.source[1],p.source[0]));
@@ -143,7 +160,9 @@
     // On a short screen leave the links just below the fold before clipping a face.
     // Keep the name and beginning of the story in view as well.
     const target = Math.min(bio.top,face.top)-headroom;
-    const fits = bio.top + Math.min(175,bio.height) - target < innerHeight;
+    const intro = $('#bio p');
+    const firstLine = intro.getBoundingClientRect().top + parseFloat(getComputedStyle(intro).lineHeight);
+    const fits = firstLine - target <= innerHeight;
     const below = bio.bottom - innerHeight + 10;
     const delta = fits ? Math.min(target,Math.max(0,below)) :
       Math.min(bio.top-headroom,Math.max(0,below));
@@ -151,7 +170,52 @@
   }
   $('#prev-comic').onclick = () => select(selected-1,true);
   $('#next-comic').onclick = () => select(selected+1,true);
+  // The running order belongs to the editors. Change the starting story once
+  // per week at midnight in Jamaica, never in the middle of someone's reading.
+  const stories = [...document.querySelectorAll('.stories article')];
+  const firstEdition = Date.parse('2026-12-20T00:00:00-05:00');
+  const lead = Math.max(0,Math.floor((Date.now()-firstEdition)/(7*86400000))) % stories.length;
+  let currentStory = lead;
+  for(const story of stories) {
+    const figure=story.querySelector('figure');
+    if(!figure.querySelector('img')) {
+      const i=profiles.findIndex(p=>p.slug===story.dataset.story);
+      const face=portrait(i);
+      face.setAttribute('aria-hidden','true');
+      figure.prepend(face);
+    }
+  }
+  function showStory(n, move=false) {
+    currentStory=(n+stories.length)%stories.length;
+    stories.forEach((story,i)=>{story.hidden=i!==currentStory});
+    const story=stories[currentStory];
+    const name=story.querySelector('.story-person').textContent;
+    const count=(currentStory+1)+' / '+stories.length;
+    $('#story-count').textContent=count;
+    $('#story-count').setAttribute('aria-label',name+', story '+count);
+    if(move) {
+      const url='#story-'+story.dataset.story;
+      history.pushState(null,'',url);
+      const top=$('.story-heading').getBoundingClientRect().top;
+      if (top < $('.laugh-nav').offsetHeight) $('#behind-the-laugh').scrollIntoView();
+    }
+  }
+  $('#back-story').onclick=()=>showStory(currentStory-1,true);
+  $('#next-story').onclick=()=>showStory(currentStory+1,true);
+  $('.story-switch').hidden=false;
+  showStory(lead);
   function openLink() {
+    const target=location.hash;
+    const n=stories.findIndex(story=>'#story-'+story.dataset.story===target);
+    if(n>=0||target==='#behind-the-laugh'){
+      if(selected==null)select(6);
+      showStory(n>=0?n:lead);
+      if(n>=0) $('#behind-title').focus({preventScroll:true});
+      document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+        if(location.hash===target) $('#behind-the-laugh').scrollIntoView();
+      }));
+      return;
+    }
     const i = profiles.findIndex(p => p.slug === location.hash.slice(1));
     if (i >= 0) {
       select(i);
@@ -159,7 +223,7 @@
       document.fonts.ready.then(() => requestAnimationFrame(() => {
         if (location.hash === hash) reveal();
       }));
-    } else if (selected == null || !location.hash || location.hash==='#comics') select(6);
+    } else if (selected==null || !location.hash || location.hash==='#comics') select(6);
   }
   openLink();
   addEventListener('hashchange', openLink);
@@ -189,73 +253,83 @@
     $('#skit-list').append(a);
   }
 
-  const windowMs = 30*24*60*60*1000;
-  const date = (iso,time=false) => new Intl.DateTimeFormat('en-GB',{
+  // Each result is a video. Only compare the public totals observed on that upload.
+  const windowMs=30*86400000;
+  const date=(iso,time=false)=>new Intl.DateTimeFormat('en-GB',{
     day:'numeric',month:'short',year:'numeric',timeZone:'America/Jamaica',
     ...(time ? {hour:'2-digit',minute:'2-digit'} : {})
   }).format(new Date(iso));
-  const validCount = n => Number.isSafeInteger(n) && n>=0 && n<1e14;
-  let snapshot = null;
+  const validCount=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14;
+  let snapshot=null;
   function chart(metric) {
     $('#main').classList.toggle('can-move',!!window.islandMotion?.current?.());
-    const root = $('#ranking'), coverage = $('#checked'), note = $('#snapshot');
-    document.querySelectorAll('[data-metric]').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.metric===metric));
+    const root=$('#ranking'), coverage=$('#checked'), note=$('#snapshot');
+    const latest=metric==='latest';
+    const value=x=>latest?Date.parse(x.published):x[metric];
+    const order=(x,y)=>value(y)-value(x)||Date.parse(y.published)-Date.parse(x.published);
+    document.querySelectorAll('[data-metric]').forEach(b=>{
+      b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
     });
     root.replaceChildren();
     coverage.replaceChildren();
-    const leaders = [];
-    let success = 0;
-    for (const [name,id] of Object.entries(accounts)) {
-      const row = snapshot?.channels[id];
-      const valid = Array.isArray(row?.items) && Number.isFinite(Date.parse(row.at))
-        && row.at.slice(0,10)===snapshot.day && Date.parse(row.at)<=Date.parse(snapshot.checked);
-      const stamp = valid && Date.parse(row.at);
-      const pick = valid && row.items.filter(x => x && /^[a-zA-Z0-9_-]{11}$/.test(x.id)
-        && validCount(x[metric]) && Date.parse(x.published)>stamp-windowMs
-        && Date.parse(x.published)<=stamp).sort((a,b) => b[metric]-a[metric])[0];
-      if (valid) success++;
-      if (pick) leaders.push({name, id, pick});
-      const item = el('li');
-      item.append(link(channel(id),name),el('span', !valid ? 'Check unavailable' :
-        pick ? 'Checked '+ date(row.at,true) : 'No qualifying upload for '+metric));
+    const clips=[];
+    let success=0, earliest=snapshot?.checked;
+    for(const [name,id] of Object.entries(accounts)) {
+      const row=snapshot?.channels[id];
+      const valid=Array.isArray(row?.items)&&typeof row.at==='string'&&
+        row.at.slice(0,10)===snapshot.day&&Date.parse(row.at)<=Date.parse(snapshot.checked);
+      const stamp=valid&&Date.parse(row.at);
+      const pick=valid&&row.items.filter(x=>x&&/^[a-zA-Z0-9_-]{11}$/.test(x.id)
+        &&(latest||validCount(x[metric]))&&Date.parse(x.published)>stamp-windowMs
+        &&Date.parse(x.published)<=stamp).sort(order)[0];
+      if(valid){success++; if(row.at<earliest)earliest=row.at;}
+      if(pick) clips.push({name,id,pick});
+      const item=el('li');
+      const label=!valid?'Check unavailable':pick?'Checked '+date(row.at,true):
+        row.items.length?'No '+metric+' count available':'No uploads in this sample';
+      item.append(link(channel(id),name),el('span',label));
       coverage.append(item);
     }
-    if (!success) {
-      note.textContent = 'Chart unavailable. Open the channel list below or try our skit picks.';
+    if(!success){
+      note.textContent='Clips unavailable. Open the channel list below or try our skit picks.';
       return;
     }
-    const stale = Date.now()-Date.parse(snapshot.checked)>48*3600000;
-    note.textContent = (stale?'Archive · ':'')+'Checked '+date(snapshot.checked,true)+' Jamaica time · '+
-      success+'/'+Object.keys(accounts).length+' channels · '+leaders.length+' ranked by '+metric;
-    if (!leaders.length) {
-      note.textContent += ' · No qualifying uploads';
+    const stale=Date.now()-Date.parse(snapshot.checked)>48*3600000;
+    const range=date(earliest,true)+(earliest===snapshot.checked?'':'–'+date(snapshot.checked,true).slice(-5));
+    note.textContent=(stale?'Archive · ':'')+'Checked '+range+' Jamaica time · '+
+      success+'/'+Object.keys(accounts).length+' channels · '+clips.length+(clips.length===1?' clip':' clips');
+    if(!clips.length) {
+      note.textContent+=' · No qualifying uploads';
       return;
     }
-    leaders.sort((a,b) => b.pick[metric]-a.pick[metric] || a.name.localeCompare(b.name));
-    let rank = 0;
-    const max = leaders[0].pick[metric];
-    leaders.forEach(({name,id,pick},i) => {
-      if (!i || pick[metric]!==leaders[i-1].pick[metric]) rank = i+1;
-      const li = el('li'), copy = el('div',null,'upload');
-      const title = typeof pick.title==='string' && pick.title.trim() ? pick.title : 'Watch on YouTube';
-      copy.append(link(channel(id),name,'creator'), link(video(pick.id),title,'video'),
+    clips.sort((a,b)=>order(a.pick,b.pick)||a.name.localeCompare(b.name));
+    for(const {name,id,pick} of clips) {
+      const li=el('li'), copy=el('div',null,'upload');
+      const title=typeof pick.title==='string'&&pick.title.trim()?pick.title:'Watch on YouTube';
+      const play=link(video(pick.id),title,'video');
+      const icon=el('span','▶','play-clip');
+      icon.setAttribute('aria-hidden','true');
+      play.prepend(icon);
+      copy.append(play,link(channel(id),name,'creator'),
         el('small','Published '+date(pick.published)));
-      const stat = el('div',null,'stat');
-      const bar = el('div',null,'bar');
-      bar.style.setProperty('--amount', (max?100*pick[metric]/max:0)+'%');
-      stat.append(el('strong',pick[metric].toLocaleString('en-US')), el('span',metric), bar);
-      li.append(el('b',String(rank).padStart(2,'0')),copy,stat);
+      const stat=el('div',null,'stat');
+      for(const field of (metric==='ratings'?['ratings','views']:['views','ratings'])){
+        if(!validCount(pick[field])) continue;
+        const total=el('span');
+        total.append(el('strong',pick[field].toLocaleString('en-US')),' '+(pick[field]===1?field.slice(0,-1):field));
+        stat.append(total);
+      }
+      li.append(copy,stat);
       root.append(li);
-    });
+    }
   }
-  for (const b of document.querySelectorAll('[data-metric]')) b.onclick=()=>chart(b.dataset.metric);
+  for(const b of document.querySelectorAll('[data-metric]')) b.onclick=()=>chart(b.dataset.metric);
   fetch('/assets/pulse-auto.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{
     const src=data?.comedy;
-    if (src?.channels && typeof src.checked==='string' && src.checked.slice(0,10)===src.day &&
-      Number.isFinite(Date.parse(src.checked))) snapshot=src;
+    if(src?.channels&&typeof src.checked==='string'&&src.checked.slice(0,10)===src.day&&
+      Number.isFinite(Date.parse(src.checked)))snapshot=src;
     chart($('.metric [aria-pressed=true]').dataset.metric);
-  }).catch(()=>{snapshot=null;chart('ratings')});
+  }).catch(()=>{snapshot=null;chart($('.metric [aria-pressed=true]').dataset.metric)});
 
   // Original wordplay. There is a written ending, but a funnier answer at home still wins the room.
   const jokes = [

@@ -59,6 +59,16 @@
      <p class="helper" id="idea-help">Use 5 to 600 characters. Leave out personal details.</p>
      <p class="helper">Sending an email shares your email address with Kyle. Say if you’d like a reply.</p>
     </fieldset>
+    <fieldset id="creator-fields" hidden disabled>
+     <legend>About the creator</legend>
+     <label for="stage-name">Creator or stage name</label>
+     <input id="stage-name" type="text" maxlength="90" required autocomplete="off">
+     <label for="work-link">Public link to their work</label>
+     <input id="work-link" type="url" inputmode="url" placeholder="https://" maxlength="480" required autocapitalize="none" spellcheck="false" autocomplete="off">
+     <label for="work-why">What makes it worth featuring?</label>
+     <textarea id="work-why" maxlength="600" minlength="5" required rows="3" aria-describedby="creator-tip" placeholder="A moment, a character or the way they tell a story…"></textarea>
+     <p class="helper" id="creator-tip">Use a public link and leave out private details. If you send the draft, Kyle will see your email address.</p>
+    </fieldset>
     <button id="send-idea" type="submit" disabled>Open email draft</button>
     <button type="button" id="copy-idea" disabled>Copy note</button>
     <p class="helper direct">No email app? Copy your note and send it to <a id="suggest-to" href="mailto:kylehector12@gmail.com">kylehector12@gmail.com</a>.</p>
