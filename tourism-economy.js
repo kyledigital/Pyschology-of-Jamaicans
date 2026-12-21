@@ -29,18 +29,3 @@ document.querySelectorAll('.tp-people').forEach((strip,i)=>{
   const count=[124000,162400][i];
   strip.innerHTML='<span>'+figure.repeat(22)+'</span><span style="clip-path:inset(0 '+(100-count/162400*100)+'% 0 0)">'+figure.repeat(22)+'</span>';
 });
-const bills=document.querySelector('.tp-bills');
-bills.innerHTML='<svg viewBox="0 0 38 64"><rect x="1" y="1" width="36" height="62" rx="2" fill="currentColor"/><path d="M11 6H27Q27 12 33 12V52Q27 52 27 58H11Q11 52 5 52V12Q11 12 11 6Z" stroke="#fff5d6" fill="none" stroke-width="1.5"/><circle cx="19" cy="32" r="10" fill="#fff5d6"/><path d="M23 27Q15 24 15 29Q15 31 19 32Q23 33 23 35Q23 40 15 37M19 24V40" fill="none" stroke="currentColor" stroke-width="2"/></svg>'.repeat(10);
-const dollars=n=>'US$'+(n<1?n.toFixed(2):n);
-const examples=Array.from(document.querySelectorAll('[data-amount]'));
-for(const el of examples)el.addEventListener('click',()=>{
-  const amount=Number(el.dataset.amount);
-  for(const button of examples)button.setAttribute('aria-pressed',String(button===el));
-  document.getElementById('retained').textContent='About '+dollars(amount*.4);
-  document.getElementById('goal').textContent=dollars(amount*.5);
-  if(window.islandMotion?.current()&&bills.animate){
-    for(const [index,note] of Array.from(bills.children).slice(0,5).entries()){
-      note.animate([{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],{duration:320,delay:index*56,easing:'ease-out'});
-    }
-  }
-});

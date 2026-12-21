@@ -6,6 +6,8 @@
  ['Explore','Tourism Pulse','tourism.html','alive/assets/land.webp','visitor arrivals statistics Jamaica cruise ports ships planes flights airport tourism Falmouth Montego Bay Ocho Rios Port Antonio Port Royal'],
  ['Explore','Who visits Jamaica? Top 5 countries','tourism.html#visitors','alive/assets/land.webp','tourism arrivals visitors tourist nationalities tourists residence travellers territories countries stopovers top five origins United States Canada UK Argentina Germany Cayman Islands'],
  ['Explore','Tourist arrivals and spending','tourism.html#figures','alive/assets/land.webp','visitor numbers tourism pulse spending earnings visitors this year last year cruise overnight stopover tourists comparison'],
+ ['Explore','Ten years of tourism','tourism.html#decade','alive/assets/land.webp','10 year decade last many tourists visited Jamaica arrivals spending spent visitor expenditure trends history annual graph chart 2016 2025 cruise overnight'],
+ ['Explore','How much tourism money stays in Jamaica?','tourism.html#spending','alive/assets/land.webp','tourist spending spent actually retained locally retention earnings dollar tourism leakage linkages'],
  ['Explore','Tourism and the economy','tourism.html#economy','alive/assets/land.webp','tourism pulse real GDP growth visitor economy stopover earnings hotels employment workers jobs spending dollar'],
  ['Explore','International airport arrivals','tourism.html#mbj','alive/assets/land.webp','tourism flight plane landing airports MBJ Sangster KIN Norman Manley OCJ Ian Fleming Boscobel Kingston Montego Bay'],
  ['Explore','Finance','finance.html','wetland','stock market JSE BankSmartJA banking saving budget borrowing'],
