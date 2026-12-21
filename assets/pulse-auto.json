@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-21T04:17:56-05:00",
+   "at": "2026-12-21T15:21:32-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 3
+   "added": 10
   },
   {
    "at": "2026-12-20T19:58:31-05:00",
@@ -93,77 +93,77 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-21T04:17:56-05:00",
+   "checked": "2026-12-21T15:21:32-05:00",
    "items": [
     {
-     "title": "SUNKEN LAKE",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/sunken-lake",
-     "published": "2026-12-21T01:09:43-05:00"
+     "title": "Students encouraged to embrace emerging technologies",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/students-encouraged-embrace-emerging-technologies",
+     "published": "2026-12-21T12:30:02-05:00"
     },
     {
-     "title": "Doctor gets five years for $70m fraud",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/doctor-gets-five-years-70m-fraud",
-     "published": "2026-12-21T01:09:37-05:00"
+     "title": "Consumers urged to be careful when purchasing meat",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/consumers-urged-be-careful-when-purchasing-meat",
+     "published": "2026-12-21T11:45:02-05:00"
     },
     {
-     "title": "JN Foundation extends relief support to Mustard Seed Communities",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/jn-foundation-extends-relief-support-mustard-seed-communities",
-     "published": "2026-12-21T01:09:34-05:00"
+     "title": "St Thomas police searching for thief who robbed female pastor and deleted CCTV footage",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/st-thomas-police-searching-thief-who-robbed-female-pastor-and-deleted-cctv",
+     "published": "2026-12-21T11:27:03-05:00"
     },
     {
-     "title": "A Manpower milestone",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/manpower-milestone",
-     "published": "2026-12-21T01:09:12-05:00"
+     "title": "Ewarton woman charged over $137,500 gambling machine funds",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/ewarton-woman-charged-over-137500-gambling-machine-funds",
+     "published": "2026-12-21T11:15:01-05:00"
     },
     {
-     "title": "Inclusion without support: Are we failing our children and our teachers?",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/inclusion-without-support-are-we-failing-our-children-and-our-teachers",
-     "published": "2026-12-21T01:07:09-05:00"
+     "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/openai-halts-experiment-after-ai-agents-pursue-own-goals-including-group",
+     "published": "2026-12-21T10:03:02-05:00"
     },
     {
-     "title": "Faster isn’t safer: NEPA’s approval clock puts our communities at risk",
-     "url": "https://jamaica-gleaner.com/article/news/20261221/faster-isnt-safer-nepas-approval-clock-puts-our-communities-risk",
-     "published": "2026-12-21T01:07:07-05:00"
+     "title": "50,000 visitors in three days as Jamaica's winter season takes off",
+     "url": "https://jamaica-gleaner.com/article/news/20261222/50000-visitors-three-days-jamaicas-winter-season-takes",
+     "published": "2026-12-21T08:45:02-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-21T04:17:56-05:00",
+   "checked": "2026-12-21T15:21:32-05:00",
    "items": [
     {
-     "title": "Not enough!",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/not-enough-20261221-0511-019846/",
-     "published": "2026-12-21T00:30:00-05:00"
+     "title": "Jamaican businessman among nine slapped with US visa restrictions",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/jamaican-businessman-among-nine-slapped-us-visa-restrictions/",
+     "published": "2026-12-21T14:42:20-05:00"
     },
     {
-     "title": "Making maths fun",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/making-maths-fun-20261221-0516-269470/",
-     "published": "2026-12-21T00:28:00-05:00"
+     "title": "Foreign Affairs Ministry says media report on hurricane relief donations ‘misleading’",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/foreign-affairs-ministry-says-media-report-hurricane-relief-donations-misleading/",
+     "published": "2026-12-21T12:49:34-05:00"
     },
     {
-     "title": "Samuda floats start date for phase 2 of major water project",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/samuda-floats-start-date-phase-2-major-water-project/",
-     "published": "2026-12-21T00:26:00-05:00"
+     "title": "JCF disrupts 11 gangs, 33 charged",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/jcf-disrupts-11-gangs-33-charged/",
+     "published": "2026-12-21T11:15:30-05:00"
     },
     {
-     "title": "Grab your gloves!",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/grab-your-gloves/",
-     "published": "2026-12-21T00:24:00-05:00"
+     "title": "Campus Elite, Red Bull Jamaica bring Silent Run to UWI Mona",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/campus-elite-red-bull-jamaica-bring-silent-run-uwi-mona/",
+     "published": "2026-12-21T11:10:36-05:00"
     },
     {
-     "title": "60 years of marriage based on friendship and prayer",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/60-years-marriage-based-friendship-prayer/",
-     "published": "2026-12-21T00:22:00-05:00"
+     "title": "22-y-o man dies during Manchester bar brawl",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/22-y-o-man-dies-manchester-bar-brawl/",
+     "published": "2026-12-21T10:48:46-05:00"
     },
     {
-     "title": "The power of play",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/the-power-of-play/",
-     "published": "2026-12-21T00:20:00-05:00"
+     "title": "JN Foundation extends relief support to Mustard Seed Communities",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/jn-foundation-extends-relief-support-mustard-seed-communities/",
+     "published": "2026-12-21T10:46:17-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-21T04:17:56-05:00",
+   "checked": "2026-12-21T15:21:32-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -198,7 +198,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-21T04:17:56-05:00",
+   "checked": "2026-12-21T15:21:32-05:00",
    "items": [
     {
      "title": "Jamaicans take on the Christmas lyrics challenge",
@@ -484,6 +484,97 @@
  ],
  "reports": [
   {
+   "source": "https://jis.gov.jm/government-to-take-action-to-protect-depleting-fish-stock/",
+   "date": "2026-12-21",
+   "topics": [
+    "Food & farming"
+   ],
+   "published": "2026-12-21T14:58:37-05:00",
+   "headline": "Government to Take Action to Protect Depleting Fish Stock"
+  },
+  {
+   "source": "https://jis.gov.jm/students-encouraged-to-embrace-emerging-technologies/",
+   "date": "2026-12-21",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-21T14:51:49-05:00",
+   "headline": "Students Encouraged to Embrace Emerging Technologies"
+  },
+  {
+   "source": "https://jis.gov.jm/consumers-urged-to-be-careful-when-purchasing-meat/",
+   "date": "2026-12-21",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-21T14:46:50-05:00",
+   "headline": "Consumers Urged to Be Careful When Purchasing Meat"
+  },
+  {
+   "source": "https://nationwideradiojm.com/health-sector-employees-interdicted-under-govt-accountability-push/",
+   "date": "2026-12-21",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-21T14:29:31-05:00",
+   "headline": "Health sector employees interdicted under govt accountability push"
+  },
+  {
+   "source": "https://nationwideradiojm.com/mother-of-murder-suspect-challenges-polices-confrontation-story/",
+   "date": "2026-12-21",
+   "topics": [
+    "Safety & justice",
+    "Children & family"
+   ],
+   "published": "2026-12-21T14:29:23-05:00",
+   "headline": "Mother of murder suspect challenges police’s confrontation story"
+  },
+  {
+   "source": "https://nationwideradiojm.com/foreign-affairs-ministry-rejects-gleaners-misleading-report/",
+   "date": "2026-12-21",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-21T14:28:59-05:00",
+   "headline": "Foreign affairs ministry rejects Gleaner’s ‘misleading’ report"
+  },
+  {
+   "source": "https://nationwideradiojm.com/govt-senator-criticises-opposition-counterpart-over-stay-alive-criticism/",
+   "date": "2026-12-21",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-21T14:28:39-05:00",
+   "headline": "Gov’t senator criticises opposition counterpart over ‘Stay Alive’ criticism"
+  },
+  {
+   "source": "https://nationwideradiojm.com/bahamas-pm-sanctions-17-amid-alleged-links-to-corruption-drug-trafficking/",
+   "date": "2026-12-21",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-21T14:28:21-05:00",
+   "headline": "Bahamas PM sanctions 17 amid alleged links to corruption, drug trafficking"
+  },
+  {
+   "source": "https://nationwideradiojm.com/mobay-united-chapelton-to-open-jpl-monday-night-double-header/",
+   "date": "2026-12-21",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-21T14:27:40-05:00",
+   "headline": "MoBay United, Chapelton to open JPL Monday night double header"
+  },
+  {
+   "source": "https://nationwideradiojm.com/cwi-honours-stafanie-taylor-for-reaching-10000-runs/",
+   "date": "2026-12-21",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-21T14:26:37-05:00",
+   "headline": "CWI honours Stafanie Taylor for reaching 10,000 runs"
+  },
+  {
    "source": "https://jis.gov.jm/sdcs-economic-village-initiative-boosting-local-economies/",
    "date": "2026-12-20",
    "topics": [
@@ -499,7 +590,7 @@
     "Health care"
    ],
    "published": "2026-12-20T15:45:43-05:00",
-   "headline": "Greater Portmore Health Centre To Boost Healthcare Access"
+   "headline": "Greater Portmore Health Centre to Boost Healthcare Access"
   },
   {
    "source": "https://jis.gov.jm/tourism-minister-welcomes-inaugural-breeze-airways-flight-from-tampa-florida/",
