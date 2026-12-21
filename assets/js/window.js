@@ -3,6 +3,10 @@
  const q=(s,root=document)=>root.querySelector(s),all=(s,root=document)=>[...root.querySelectorAll(s)];
  const mast=q('.masthead-inner')||q('body>header:has(#logo)');
  const topics=[['Daily','Discover Jamaican stocks','stocks.html','assets/images/skill-desk.svg','shares ticker JSE watchlist stocks'],["Daily","Earn more","life-toolkit.html#earn-more","assets/images/market-basket.svg","extra income streams side hustle independent income self employment"],["Daily","Poultry & farming","life-toolkit.html#earn-poultry","assets/images/market-basket.svg","chicken farming agriculture poultry eggs farm"],["Daily","Local services","life-toolkit.html#earn-services","assets/images/skill-sun.svg","trades skilled services gardening"],["Daily","Digital freelancing","life-toolkit.html#earn-digital","assets/images/skill-desk.svg","freelance digital work creative marketing video"],["Daily","Make & sell","life-toolkit.html#earn-making","assets/images/scene-market-rush.svg","maker crafts creating things products selling"],["Daily","Sports support","life-toolkit.html#earn-sports","assets/images/jamaican-sport.svg","sports events football support"],['Explore','Lesser-known places','alive/?collection=lesser','wetland','hidden gems lesser known'],['Explore','Beaches by parish','alive/?pins=beaches','wetland','beach coast'],['Explore','Gardens and avenues','alive/?collection=gardens','wetland','gardens'],['Explore','Jamaica’s Garage','cars.html','populated','cars motoring hybrid petrol electric Probox'],
+ ['Explore','Tourism Pulse','tourism.html','alive/assets/land.webp','visitor arrivals statistics Jamaica cruise ports ships planes flights airport tourism Falmouth Montego Bay Ocho Rios Port Antonio Port Royal'],
+ ['Explore','Who visits Jamaica? Top 5 countries','tourism.html#visitors','alive/assets/land.webp','tourism arrivals visitors tourist nationalities tourists residence travellers territories countries stopovers top five origins United States Canada UK Argentina Germany Cayman Islands'],
+ ['Explore','Tourism and the economy','tourism.html#economy','alive/assets/land.webp','tourism pulse real GDP growth visitor economy stopover earnings hotels employment workers jobs spending dollar'],
+ ['Explore','International airport arrivals','tourism.html#mbj','alive/assets/land.webp','tourism flight plane landing airports MBJ Sangster KIN Norman Manley OCJ Ian Fleming Boscobel Kingston Montego Bay'],
  ['Explore','Finance','finance.html','wetland','stock market JSE BankSmartJA banking saving budget borrowing'],
  ['Explore','Car loan calculator','family.html#car-tool','populated','car loan vehicle monthly payment'],
  ['Explore','PATH and welfare','support.html','populated','PATH support school assistance'],
@@ -45,7 +49,9 @@
   ['Culture','Jamaica’s National Heroes','roots.html#heroes','assets/roots/heroes/nanny.webp','seven hero heritage history national heroes portraits'],
   ['Play','In Their Footsteps','heroes.html','assets/roots/artwork/footsteps.jpg','play games 3d national heroes role play bogle bustamante garvey sharpe manley nanny gordon'],
   ['Culture','Our Roots','roots.html','assets/roots/artwork/meal.webp','heritage museum history taino tools'],
-  ['Culture','Out of many','heritage.html','assets/table/moore.webp','heritage ethnic origin 2011 census'],
+  ['Culture','Out of Many, One People · Jamaica’s ethnic groups','heritage.html#ethnic-groups','assets/table/moore.webp','portraits heritage ethnicity ethnic groups origin race races population ancestry people demographics by parish 2011 census'],
+  ['Culture','Ethnic groups by parish','heritage.html#breakdown','assets/table/moore.webp','Jamaican ethnic origin 2011 census statistics comparison ethnicity races breakdown'],
+  ['Culture','Nine origin stories','heritage.html#stories','assets/table/moore.webp','out of many heritage origins African Indian Chinese Maroon Taino mixed Jamaican history families German Jewish Seacole Syrian Lebanese'],
   ['Culture',"Nanny of the Maroons",'roots.html#hero-nanny','assets/roots/heroes/nanny.webp','national hero heroes history queen nanny maroons'],
   ['Culture',"Samuel Sharpe",'roots.html#hero-sharpe','assets/roots/heroes/sharpe.webp','national hero heroes history sam sharpe christmas rebellion'],
   ['Culture',"Paul Bogle",'roots.html#hero-bogle','assets/roots/heroes/bogle.webp','national hero heroes history morant bay'],
@@ -220,7 +226,17 @@
  document.body.append(up);
  if(!q('#logo')&&!q('#start-screen')){
   const doc=document.documentElement;
-  function progress(){up.hidden=scrollY<innerHeight*.95;up.style.setProperty('--done',Math.min(100,100*scrollY/Math.max(doc.scrollHeight-innerHeight,1))+'%')}
+  // Keep the floating shortcut off the last month and the rightmost story controls.
+  const panels=Array.from(document.querySelectorAll('[data-keep-clear]'));
+  function progress(){
+   const overlaps=innerWidth<=800&&panels.some(panel=>{
+    const box=panel.getBoundingClientRect();
+    return box.top<innerHeight && box.bottom>innerHeight-62;
+   });
+   up.hidden=scrollY<innerHeight*.95||(overlaps&&document.activeElement!==up);
+   up.style.setProperty('--done',Math.min(100,100*scrollY/Math.max(doc.scrollHeight-innerHeight,1))+'%');
+  }
+  if(panels.length)addEventListener('resize',progress);
   addEventListener('scroll',progress,{passive:true});progress();
   up.onclick=()=>{q('a',mast).focus({preventScroll:true});scrollTo({top:0,behavior:window.islandMotion?.current()?'smooth':'instant'})}
  }

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#201c17">
 <link rel="canonical" href="https://learnjamaica.com/heritage.html">
-<title>Ethnic origin by parish · Out of Many | Jamaica Pulse</title>
+<title>Out of Many, One People · Jamaica’s ethnic groups | Learn Jamaica</title>
 <meta name="description" content="Explore the ethnic origins recorded in Jamaica’s 2011 census, parish by parish, and the stories behind our heritage.">
 <link rel="stylesheet" href="assets/css/print.css">
 <link rel="stylesheet" href="assets/css/window.css">
@@ -16,10 +16,12 @@
 <script defer src="assets/js/window.js"></script>
 <script defer src="assets/js/origins.js"></script>
 <script defer src="assets/js/heritage.js"></script>
+<script defer src="assets/js/origin-stories.js"></script>
+<script defer src="assets/js/portrait-circle.js"></script>
 <script defer src="/assets/finds/trail.js" data-page="heritage"></script>
 <link rel="stylesheet" href="assets/roots/heroes.css">
 <script defer src="assets/roots/heroes.js"></script>
-<link rel="stylesheet" href="assets/css/almanac.css"><link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/fin.css"><script defer src="/fin.js"></script><link href="/edition.css" rel="stylesheet"><script defer src="/edition.js"></script><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
+<link rel="stylesheet" href="assets/css/almanac.css"><link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/fin.css"><script defer src="/fin.js"></script><link href="/edition.css" rel="stylesheet"><script defer src="/edition.js"></script><link rel="stylesheet" href="/assets/yard-view.css"><link rel="stylesheet" href="/assets/css/origin-stories.css"><script src="/assets/yard-view.js"></script></head>
 <body data-edition="heritage" class="print-site">
 <a class="print-skip" href="#main">Skip to content</a>
 <header class="print-masthead">
@@ -36,19 +38,44 @@
 </header><div class="fin-nav"><div class="print-wrap"><details><summary><span aria-hidden="true">☰</span> Browse topics</summary><nav aria-label="Browse topics"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/book.html">The book</a><a href="/culture.html">Culture</a><a href="/events.html">Events</a><a href="/alive/">Jamaica Alive</a><a href="/alive/arcade.html">Arcade</a></div><div><strong>Everyday life</strong><a href="/finance.html">Finance</a><a href="/stocks.html">Jamaican stocks</a><a href="/life-toolkit.html">Life Toolkit</a><a href="/life-toolkit.html#earn-more">Earn more</a><a href="/family.html">Family guide</a><a href="/cars.html">Cars</a><a href="/alive/?collection=lesser">Lesser-known places</a><a href="/find-opportunities.html">Jobs</a><a href="/support.html">Welfare and support</a></div><div><strong>Jamaica Pulse</strong><a href="/pulse.html">Pulse</a><a href="/politics.html">Politics</a><a href="/water.html">Water Watch</a><a href="/life-costs.html">What Life Costs</a><a href="/heritage.html">Heritage</a></div></nav></details><nav class="quick-doors" aria-label="Explore Jamaica"><a href="/alive/">Alive</a><a href="/politics.html">Politics</a><a href="/alive/arcade.html">Arcade</a></nav><button class="fin-search" type="button">Search site</button></div></div>
 <main class="print-wrap" id="main">
  <div class="rail"><a href="culture.html">Culture / Heritage</a><a href="roots.html">Our Roots · Map &amp; museum</a><a href="#heroes">National Heroes</a><a href="#almanac">Four dates</a><a href="folklore.html">Duppy stories</a></div>
- <header class="banner">
-  <h1>Out of <em>many.</em></h1>
-  <p>How did Jamaicans describe their ethnic origin in the <strong>2011 census?</strong> Choose a parish or explore a category across the island.</p>
+ <header class="banner" id="ethnic-groups" tabindex="-1" data-keep-clear>
+  <div class="many-intro">
+   <h1>Out of <em>many,</em><br>one people.</h1>
+   <p>Choose a portrait to explore Jamaica’s roots.</p>
+  </div>
+  <div class="many-stage" hidden>
+   <div class="many-wheel" id="portrait-circle">
+    <div class="many-ring" role="group" aria-label="Choose a community"></div>
+    <a class="many-centre" href="#story-chinese">
+     <span class="origin-art origin-family" aria-hidden="true"></span>
+     <strong>Chinese roots</strong>
+    </a>
+   </div>
+   <button class="many-play" type="button" aria-controls="portrait-circle">Pause</button>
+  </div>
+  <div class="many-explore" hidden>
+   <div class="many-feature">
+    <span class="origin-label" id="many-date"></span>
+    <h2 id="many-name"></h2>
+    <span id="many-hook"></span>
+   </div>
+   <div class="many-actions">
+    <a class="origin-cover" href="#story-chinese">Read this story</a>
+    <a href="#breakdown">2011 census by parish</a>
+   </div>
+   <small>Fictional portraits · Families can share many roots.</small>
+  </div>
  </header>
  <noscript>Enable JavaScript for the parish comparisons. The source table and heritage stories are available below.</noscript>
- <div class="ledger" hidden>
+ <div class="ledger" id="breakdown" tabindex="-1" hidden data-keep-clear>
   <section aria-label="2011 census breakdown">
    <div class="chooser"><label for="place">Ethnic origin</label><select id="place" aria-label="Select parish"></select></div>
    <div class="total"><b id="count"></b> <span>people in this table<br>STATIN · 2011 census</span></div>
-   <div id="cloth" aria-hidden="true"></div><div id="ratio" aria-live="polite"></div>
+   <div class="origin-people"><div id="cloth" aria-hidden="true"></div><div><div id="ratio" aria-live="polite"></div><small>Each figure covers 1% of the table. Colour shows the selected share.</small></div></div>
    <div id="strip" aria-hidden="true"></div>
    <div class="cols"><span>Choose a row</span><span>People</span><span>Share</span></div>
    <div id="groups"></div>
+   <a class="back-to-circle" href="#ethnic-groups">Back to the portraits</a>
    <details><summary>How we know · Limits &amp; source</summary>
     <p>STATIN counted people in private dwellings and some institutions in this table. The categories follow the report. “Not reported” records missing answers and stays in the total. Rounding can bring the shares just above or below 100%.</p>
     <p>This is reported ethnic origin in 2011. It cannot tell you a person’s ancestry, race from appearance or what traditions they practise. We haven’t verified a comparable 2022 parish table.</p>
@@ -59,17 +86,137 @@
     <span class="stamp">14 parishes / 2011</span>
     <h2 id="group"></h2>
     <p id="finding" aria-live="polite" aria-atomic="true"></p>
+    <a id="origin-link" href="#stories"><i class="origin-art" aria-hidden="true"></i><span><small>Explore a story</small><b>Meet the communities</b></span></a>
     <div class="axis"><span>Share of each parish</span><span id="end"></span></div>
     <div id="parishes"></div>
     <div class="key"><i></i><span id="ref"></span></div>
     <a class="return" href="#place">Choose another category</a>
   </section>
  </div>
+ <section id="roots" aria-labelledby="origin-title">
+  <div id="stories" tabindex="-1">
+   <header class="origin-head">
+    <div><span class="origin-label">Out of Many · Nine illustrated stories</span>
+     <h2 id="origin-title">Where our stories <em>begin.</em></h2>
+    </div>
+    <a href="#ethnic-groups">Portrait circle</a><a href="#breakdown">Ethnic groups by parish</a>
+   </header>
+   <p class="origin-intro">These stories overlap. The census doesn’t list every community separately.</p>
+   <div class="origin-feature" data-keep-clear>
+    <div class="origin-reader">
+     <div id="origin-pages" aria-live="polite" aria-atomic="true">
+      <article id="story-taino" data-family="0% 0%">
+       <div class="origin-art" style="--scene:0% 0%" role="img" aria-label="Illustration. A dugout canoe by a sheltered bay"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Taíno roots</strong>
+        <span class="origin-label">Before 1494 · Xaymaca</span>
+        <h3>Before bammy was bammy</h3>
+        <p>Long before Columbus arrived, Taíno communities fished and grew cassava here. They made a flatbread called cazabe. If you’ve had bammy with fried fish, you’ve tasted part of that story. Even the name Jamaica echoes the Taíno name Xaymaca.</p>
+        <div class="origin-sources"><a href="https://nlj.gov.jm/history-notes-jamaica/">National Library of Jamaica</a><a href="roots.html">Our Roots</a></div>
+       </div>
+      </article>
+      <article id="story-african" data-family="50% 0%">
+       <div class="origin-art" style="--scene:100% 100%" role="img" aria-label="Illustration. A stone mill among cane fields at sunrise"></div>
+       <div class="origin-body">
+        <strong class="origin-group">African roots</strong>
+        <span class="origin-label">1831–1838 · Western Jamaica</span>
+        <h3>The strike that shook the estates</h3>
+        <p>Slave traders forced Africans across the Atlantic. In Jamaica, plantation owners exploited their labour and that of their descendants. In 1831, Samuel Sharpe organised a refusal to work without pay. The uprising helped hasten abolition. Full emancipation came on 1 August 1838.</p>
+        <div class="origin-sources"><a href="https://jis.gov.jm/stalwarts/">Jamaica Information Service</a><a href="roots.html#time-kingston">Jamaica and the Atlantic</a></div>
+       </div>
+      </article>
+      <article id="story-maroons" data-family="100% 0%">
+       <div class="origin-art" style="--scene:50% 0%" role="img" aria-label="Illustration. An abeng against the misty mountains"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Maroon communities</strong>
+        <span class="origin-label">Portland · Moore Town</span>
+        <h3>A message across the hills</h3>
+        <p>Africans who escaped enslavement built communities in Jamaica’s mountains. In Moore Town, families with roots in West and Central Africa brought different traditions together. A cow horn called the abeng carried coded messages across the hills.</p>
+        <div class="origin-sources"><a href="https://ich.unesco.org/en/RL/maroon-heritage-of-moore-town-00053">UNESCO</a><a href="https://jis.gov.jm/get-the-facts/the-maroons-and-the-abeng/">How the abeng works</a></div>
+       </div>
+      </article>
+      <article id="story-jewish" data-family="0% 50%">
+       <div class="origin-art" style="--scene:0% 100%" role="img" aria-label="Illustration. Sunlight in an illustrated synagogue"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Jewish heritage</strong>
+        <span class="origin-label">Spanish rule · Kingston, 1912</span>
+        <h3>From secret prayer to a synagogue</h3>
+        <p>Jewish families from Spain and Portugal fled the Inquisition and practised their faith in secret under Spanish rule in Jamaica. Centuries later, after the 1907 earthquake, Kingston’s Jewish community rebuilt the Shaare Shalom Synagogue in 1912.</p>
+        <div class="origin-sources"><a href="https://www.jnht.com/disndat_people.php">Jamaica National Heritage Trust</a><a href="https://www.jnht.gov.jm/documents/atlas_jm.pdf#page=31">Kingston’s synagogue</a></div>
+       </div>
+      </article>
+      <article id="story-family" data-family="50% 50%">
+       <div class="origin-art" style="--scene:100% 50%" role="img" aria-label="Illustration. A mortar, pestle and bottles by an open window"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Mixed heritage</strong>
+        <span class="origin-label">1805 · Kingston</span>
+        <h3>A lesson on East Street</h3>
+        <p>Mary Seacole was born in Kingston to a Scottish father and a Jamaican Creole mother. At her mother’s lodging house on East Street, Mary watched her care for patients. By twelve she was helping out. One family’s story says more than a single census label can.</p>
+        <div class="origin-sources"><a href="https://nlj.gov.jm/project/mary-seacole-1805-1881/">Mary Seacole · National Library</a></div>
+       </div>
+      </article>
+      <article id="story-german" data-family="100% 50%">
+       <div class="origin-art" style="--scene:50% 50%" role="img" aria-label="Illustration. A cottage in the hills of Westmoreland"></div>
+       <div class="origin-body">
+        <strong class="origin-group">European roots</strong>
+        <span class="origin-label">1835 · Westmoreland</span>
+        <h3>Why call it German Town?</h3>
+        <p>Spanish colonisation and the English conquest of 1655 brought Europeans to Jamaica. Generations later, planters recruited German workers with promises of land and work. Some families settled in Seaford Town, where traces of German architecture survive.</p>
+        <div class="origin-sources"><a href="https://nlj.gov.jm/history-notes-jamaica/">National Library of Jamaica</a><a href="https://jnht.com/site_seaford_town.php">Seaford Town</a></div>
+       </div>
+      </article>
+      <article id="story-indian" data-family="0% 100%">
+       <div class="origin-art" style="--scene:100% 0%" role="img" aria-label="Illustration. A sailing ship at anchor beyond the sugar cane"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Indian roots</strong>
+        <span class="origin-label">10 May 1845 · Old Harbour Bay</span>
+        <h3>A ship at Old Harbour Bay</h3>
+        <p>On 10 May 1845, the first group of indentured workers from India came ashore at Old Harbour Bay. Their contracts tied them to work on sugar estates for a set time. The bay marks an important starting point for the story of Indian families in Jamaica.</p>
+        <div class="origin-sources"><a href="https://jis.gov.jm/india-hails-jamaica-for-honouring-diaspora-contribution/">Jamaica Information Service</a></div>
+       </div>
+      </article>
+      <article id="story-chinese" data-family="50% 100%">
+       <div class="origin-art" style="--scene:0% 50%" role="img" aria-label="Illustration. A traveller’s trunk on a wooden wharf"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Chinese roots</strong>
+        <span class="origin-label">1854 · Panama to Jamaica</span>
+        <h3>A journey through Panama</h3>
+        <p>A small Chinese community already lived in Jamaica when a group of Chinese workers arrived from Panama in 1854. Others came by way of Trinidad and British Guiana. In 1884 another group sailed directly from China under labour contracts.</p>
+        <div class="origin-sources"><a href="https://nlj.gov.jm/history-notes-jamaica/">National Library of Jamaica</a></div>
+       </div>
+      </article>
+      <article id="story-levant" data-family="100% 100%">
+       <div class="origin-art" style="--scene:50% 100%" role="img" aria-label="Illustration. A record playing on a turquoise turntable"></div>
+       <div class="origin-body">
+        <strong class="origin-group">Levantine roots</strong>
+        <span class="origin-label">1890s onward · St. Mary and Kingston</span>
+        <h3>The recorder that changed a life</h3>
+        <p>Families from Lebanon, Syria and Palestine began arriving in the 1890s. St. Mary’s Ken Khouri had Lebanese roots on his father’s side and Cuban roots on his mother’s. He came home from Miami with a recorder and 100 discs. He started with voices, then recorded musicians in nightclubs.</p>
+        <div class="origin-sources"><a href="https://www.jnht.com/disndat_people.php">Jamaica National Heritage Trust</a><a href="https://nlj.gov.jm/project/kenneth-khouri-1917-2003/">Ken Khouri’s story</a></div>
+       </div>
+      </article>
+     </div>
+     <nav class="origin-turn" aria-label="Turn the page" hidden>
+      <button id="origin-prev" type="button" aria-controls="origin-pages">Previous</button>
+      <span id="origin-number"></span>
+      <button id="origin-next" type="button" aria-controls="origin-pages">Next story</button>
+     </nav>
+    </div>
+    <div class="origin-index" role="group" aria-label="Choose an origin story" hidden></div>
+   </div>
+   <div class="origin-tail">
+    <small>AI illustrations · Fictional portraits and imagined scenes</small>
+    <a href="roots.html#case-horn">Explore Moore Town’s abeng</a>
+    <a href="roots.html#time-kingston">Jamaica and the Atlantic</a>
+    <a href="one-table.html#stories">Out of Many, One Table</a>
+   </div>
+  </div>
+ </section>
  <section id="almanac"><div class="rail"><b>Jamaica remembered</b><a href="#gaps">What’s missing?</a></div>
 <div class="datecard"><div><img id="stamp-art" alt="" width="160" height="160"><strong id="date-label"></strong></div><article aria-live="polite"><h2 id="date-title"></h2><p id="date-copy"></p><a id="date-jump"></a> · <a id="date-credit">JIS source</a></article></div><div id="datetabs"></div>
 <details id="gaps"><summary>What the numbers leave out</summary>
 <p><b>Who’s counted?</b> This compares the seven published rows for 2011. “Not reported” records missing information. Neither “Other” nor “Mixed” tells us someone’s family history.</p>
-<p><b>Which stories are missing?</b> Taíno, Maroon, Jewish and Syrian-Lebanese experiences cannot be read from separate rows here. Communities can overlap. The stories below are a starting point. Oral histories, contemporary life and migration between parishes need more coverage.</p>
+<p><b>Which stories are missing?</b> Taíno, Maroon, Jewish and Syrian-Lebanese experiences cannot be read from separate rows here. Communities can overlap. Read the <a href="#stories">illustrated stories</a> for a starting point. Oral histories, contemporary life and migration between parishes need more coverage.</p>
 <p><b>How current is this?</b> No comparable 2022 parish table has been verified here. <a href="https://statinja.gov.jm/census/popcensus/Popcensus2022Index.aspx">See STATIN’s census releases</a>.</p></details></section>
  <section id="heroes" aria-labelledby="nh-title">
  <header class="nh-head"><div><span>Our roots &amp; heritage</span><h2 id="nh-title">Jamaica’s <em>National Heroes</em></h2></div>
@@ -87,20 +234,6 @@
   <small>Sources checked 17 December 2026</small>
  </details>
 </section>
-<section id="roots">
-  <div class="rail"><span>Heritage / Selected stories</span><a href="roots.html#time-kingston">Jamaica &amp; the Atlantic</a></div>
-  <h2>Beyond the <em>numbers.</em></h2>
-  <div class="history">
-   <figure><img src="assets/table/moore.webp" alt="Illustrated river through a green mountain valley" width="414" height="464" loading="lazy"><figcaption>Portland · AI illustration</figcaption><a href="culture.html#moore">Explore Moore Town’s Maroon heritage</a></figure>
-   <div>
-    <article><strong>Before 1494</strong><p>The name Jamaica carries a trace of <i>Xaymaca</i>, the Taíno name for the island. <a href="https://nlj.gov.jm/history-notes-jamaica/">National Library</a></p></article>
-    <article><strong>1 Aug 1838</strong><p>Colonial plantation owners forced generations of enslaved Africans and their descendants to labour here. After resistance, abolition and years of apprenticeship, full emancipation came in 1838. <a href="https://jis.gov.jm/information/emancipation-stalwarts/">JIS</a></p></article>
-    <article><strong>10 May 1845</strong><p>The first group of indentured workers from India came ashore at Old Harbour Bay to work on sugar plantations. <a href="https://jis.gov.jm/india-hails-jamaica-for-honouring-diaspora-contribution/">JIS</a></p></article>
-    <article><strong>1854</strong><p>Chinese migrants arriving from Panama joined a small Chinese community already living in Jamaica. <a href="https://nlj.gov.jm/history-notes-jamaica/">National Library</a></p></article>
-    <article><strong>1912</strong><p>Kingston’s Jewish community rebuilt the Shaare Shalom Synagogue after the earthquake. That history has no separate row in the table above. <a href="https://www.jnht.com/documents/atlas_jm.pdf#page=31">Jamaica National Heritage Trust</a></p></article>
-   </div>
-  </div>
- </section>
- <nav class="rail"><a href="people.html#people">Population &amp; births</a><a href="culture.html">Back to Culture</a></nav>
+<nav class="rail"><a href="people.html#people">Population &amp; births</a><a href="tourism.html#visitors">Who visits Jamaica?</a><a href="culture.html">Back to Culture</a></nav>
 </main>
 <nav class="lj-foot" aria-label="Site directory"><div><b>Explore</b><a href="/alive/">Jamaica Alive</a><a href="/culture.html">Culture</a></div><div><b>Read &amp; play</b><a href="/book.html">The Book</a><a href="/alive/arcade.html">Arcade</a></div><div><b>Plan</b><a href="/finance.html">Finance</a><a href="/life-toolkit.html">Tools</a><a href="/find-opportunities.html">Job Board</a></div></nav></body></html>

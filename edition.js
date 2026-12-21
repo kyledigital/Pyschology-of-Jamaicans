@@ -1,6 +1,14 @@
 // Reuse the existing preferences button. Its consent handler and panel stay unchanged.
 (() => {
  function prepare(){
+   const pulse=document.querySelector('.fin-nav nav[aria-label="Browse topics"] a[href="/pulse.html"]');
+   if(pulse&&!pulse.parentElement.querySelector('a[href="/tourism.html"]')){
+     const link=document.createElement('a');
+     link.href='/tourism.html';
+     link.textContent='Tourism Pulse';
+     if(location.pathname==='/tourism.html')link.setAttribute('aria-current','page');
+     pulse.after(link);
+   }
    const explore=document.querySelector('nav.lj-foot > div:first-child');
    for(const group of [explore,document.querySelector('.fin-nav nav[aria-label="Browse topics"] > div:first-child')]){
      const culture=group?.querySelector('a[href="/culture.html"]');

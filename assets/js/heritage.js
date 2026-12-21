@@ -9,7 +9,7 @@
  const query = new URLSearchParams(location.search);
  let parish = Math.max(0,rows.findIndex(r=>slug(r[0])===query.get('parish')));
  let category = keys.findIndex(k=>slug(k)===query.get('origin'));
- if(category===-1)category=2;
+ if(category===-1)category=0;
  const share = (row,i=category) => 100*row[i+2]/row[1];
  const order = [0,2,3,1,4,5,6];
  const buttons = order.map(i => {
@@ -69,6 +69,15 @@
    const scale=[.1,.25,.5,1,2,3,5,10,15,20,50,100].find(x=>x>=high);
    byId('end').textContent=`0 to ${scale}%`;
    byId('group').textContent=name;
+   // These are reading suggestions, not identities assigned to anyone in the table.
+   const links = ['african','chinese','family','indian','german'];
+   const story = byId('story-'+links[category]);
+   const link = byId('origin-link');
+   link.href = story ? '#'+story.id : '#stories';
+   link.querySelector('b').textContent = story ? story.querySelector('h3').textContent : 'Explore all nine origin stories';
+   link.querySelector('small').textContent = story ? 'One story to read' : 'Beyond the census';
+   link.querySelector('i').classList.toggle('origin-family',!!story);
+   link.querySelector('i').style.setProperty('--scene', story?.dataset.family || '0 0');
    byId('ref').textContent=`Jamaica overall · ${pct(base)}`;
    byId('comparison').style.setProperty('--national',100*base/scale+'%');
    byId('finding').textContent=parish?
@@ -85,13 +94,13 @@
      const url=new URL(location.href);
      url.searchParams.set('parish',slug(row[0]));
      url.searchParams.set('origin',slug(name));
-     url.hash='';
+     url.hash='breakdown';
      history.replaceState(history.state,'',url);
    }
  }
  const dates=[
  ['07 Sep 1919','Kingston','Miss Lou was born here. Hear Louise Bennett-Coverley turn a pause into part of a story.','archive','Watch Miss Lou','folklore.html#miss-lou','the-hon-louise-bennett-coverley-has-died/'],
- ['10 May 1845','Old Harbour Bay','The first group of indentured workers from India arrived to work on sugar plantations. What would their journey look like on a map?','boat','Explore our histories','#roots','india-hails-jamaica-for-honouring-diaspora-contribution/'],
+ ['10 May 1845','Old Harbour Bay','The first group of indentured workers from India arrived to work on sugar plantations. What would their journey look like on a map?','boat','Read the story','#story-indian','india-hails-jamaica-for-honouring-diaspora-contribution/'],
  ['01 Aug 1838','Emancipation','People gathered in churches and town centres to celebrate full freedom after slavery and apprenticeship. Meet the people who fought for it.','ridge','National Heroes','#heroes','information/emancipation-stalwarts/'],
  ['06 Aug 1962','Independence','Jamaica became independent. Think about the everyday objects a new country needs, right down to a passport.','gold','Explore the island','alive/','information/independence/']
  ];

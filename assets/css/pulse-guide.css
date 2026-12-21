@@ -81,3 +81,10 @@
   .preview-axis { font-size: 14px; }
   .preview-value { font-size: 18px; }
 }
+
+/* Entry to the air and sea arrival scenes. */
+.hub-mast:has(.pulse-doors){align-items:center;flex-wrap:wrap}
+.hub-mast .pulse-doors{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.65rem);flex-wrap:wrap}
+.hub-mast .pulse-doors a{display:inline-flex;align-items:center;gap:.5rem;font:750 clamp(.84rem,2vw,1rem)/1.1 var(--print-body);color:var(--print-ink);min-height:44px}
+.hub-mast .pulse-doors a:first-child{background:var(--print-gold);border:1.5px solid;box-shadow:2px 2px var(--print-ink);padding:.4rem .72rem;text-decoration:none}
+.hub-mast .pulse-doors a:first-child:hover{background:var(--print-ink);color:var(--print-white)}
