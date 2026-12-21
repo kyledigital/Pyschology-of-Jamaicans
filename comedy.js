@@ -29,7 +29,7 @@
       "Andrew Trabass": "UC-VxjDKBDlJiXS7h4in_Ufw",
       "Prince Pine": "UCWO8yN1XabJGuPDPjzwnhNw",
       "Dale Elliott TV": "UCMpCpDUol6UTMgJXaJUdN-w",
-    "Prince Guava": "UCFXCJSGjoTqU_Zr2Bu9DiOA"
+      "Prince Guava": "UCFXCJSGjoTqU_Zr2Bu9DiOA"
   };
   const profiles = [
     {
@@ -53,17 +53,17 @@
     {
       name:'Bad Sekki', slug:'bad-sekki', stage:'Social comedy',
       bio:'Before the skits, Karlando Bailey worked in security. Hear the man behind Bad Sekki talk about taking his comedy from Jamaica to New York.',
-      watch:'TVJ interview', url:video('vT3BWZ5I6Jo'), social:['Instagram','https://www.instagram.com/bad_sekki/'],
+      watch:'TVJ interview', url:video('vT3BWZ5I6Jo'),
       source:['Jamaica Observer','https://www.jamaicaobserver.com/2026/10/27/bad-sekki-jets-ny/']
     },
     {
-      name:'Quite Perry', slug:'quite-perry', stage:'Creator collaborations',
+      name:'Quite Perry', slug:'quite-perry', stage:'Creator collaborations', account:'Quite Perry',
       bio:'What changes when a sketch comic puts a whole group in front of the camera? Quite Perry lets his guests’ stories and reactions play off each other.',
       watch:'Quite Perry on YouTube', url:channel(accounts['Quite Perry']),
       source:['Jamaica Observer','https://www.jamaicaobserver.com/2020/09/17/quite-perry-talks-youtube-rise-and-changing-the-game-through-collaboration/']
     },
     {
-      name:'Dutty Berry', slug:'dutty-berry', stage:'Commentary',
+      name:'Dutty Berry', slug:'dutty-berry', stage:'Commentary', account:'TheDuttyBerryShow',
       bio:'Tessanne Chin sang on The Voice. Dutty Berry turned the recap into its own show, complete with Jamaican running jokes and a place for fans to weigh in.',
       watch:'The Dutty Berry Show', url:channel(accounts.TheDuttyBerryShow),
       source:['Read the interview','https://jamaicans.com/interviewduttyberry/']
@@ -72,7 +72,6 @@
       name:'Prince Pine', slug:'prince-pine', stage:'Video comedy',
       bio:'A morning routine. A visit from Granny’s friend. Prince Pine turned the small dramas of home into skits and a hobby into a career.',
       watch:'Morning Routine', url:video('IxlwMhh0Jtk'), account:'Prince Pine',
-      social:['Instagram','https://www.instagram.com/prince_pine/'],
       source:['Jamaica Observer','https://www.jamaicaobserver.com/2016/03/31/jas-prince-of-vlogging/']
     },
     {
@@ -108,12 +107,32 @@
     {
       name:'Prince Guava', slug:'prince-guava', stage:'Online comedy',
       bio:'Jeheil Pearson watched Prince Pine’s videos and decided to give comedy a try. His team turns everyday encounters into improvised scenes. One studio joke became a song.',
-      account:'Prince Guava', social:['Instagram','https://www.instagram.com/prince_guava_official/'],
+      account:'Prince Guava',
       url:video('alFeEHkE3NQ'), watch:'ABC Badness · Music video',
       source:['Jamaica Observer','https://www.jamaicaobserver.com/2026/12/20/prince-guava-little-madness-lot-laughter-dreams-beyond-screen/'],
       image:'/assets/images/guava-studio.webp'
     }
   ];
+  // Public profile links from the creators’ own sites, channel descriptions
+  // and TikTok's profile oEmbed. Editorial order is independent of the feed.
+  const shortPicks = [
+    ['julie-mango','iamjuliemango','iamjuliemango','One woman, both sides of the argument. Catch the exact moment Julie switches from the child to the parent.'],
+    ['bad-sekki','bad_sekki','dr.hon.bad_sekki','Watch the pause before Bad Sekki answers. You can almost hear the comeback before he says a word.'],
+    ['prince-guava','prince_guava_official','prince_guava','Watch how seriously the crew takes a ridiculous idea. That straight face is half the joke.'],
+    ['kevin2wokrayzee','kevin2wokrayzee',null,'Start with Kevin in DJ mode. How much of a whole dance can one man fit into a few seconds?'],
+    ['prince-pine','prince_pine','princepine876','A morning routine, a friend of Granny’s, a look across the room. See which little detail gives you a flashback.'],
+    ['quite-perry','quiteperry','perryquite','Watch the people around Perry. Sometimes the best part of the story is the person trying hard to keep quiet.'],
+    ['dale-elliott-jr','daleelliottjr','daleelliottjr','Listen for the voice change when a childhood story goes from his side to the grown-ups’ version.'],
+    ['kyng-tavii','taviidon__','kyngtavii','Give Tavii an ordinary phone call. How long before the conversation goes completely sideways?'],
+    ['dutty-berry','duttyberryshow',null,'Hear how a familiar TV moment changes once Dutty Berry puts a Jamaican running commentary over it.'],
+    ['andrew-trabass','trabass',null,'Watch how an everyday disagreement escalates. You may recognise somebody from your own group chat.']
+  ].map(([slug,instagram,tiktok,tip])=>({slug,instagram,tiktok,tip}));
+  const shortBySlug = new Map(shortPicks.map(p=>[p.slug,p]));
+  function socialLinks(parent,pick,reels=false) {
+    if(!pick)return;
+    if(pick.tiktok)parent.append(link('https://www.tiktok.com/@'+pick.tiktok,'TikTok'));
+    if(pick.instagram)parent.append(link('https://www.instagram.com/'+pick.instagram+'/'+(reels?'reels/':''),reels?'Instagram Reels':'Instagram'));
+  }
   const portrait = (index, tag='span') => {
     const card = el(tag, null, 'portrait');
     // A standalone illustration never indexes either of the existing portrait sheets.
@@ -143,8 +162,8 @@
     $('#format').textContent = String(selected+1).padStart(2,'0') + ' / ' + p.stage;
     const links = el('div',null,'profile-links');
     if (document.querySelector('[data-story="'+p.slug+'"]')) links.append(link('#story-'+p.slug,'Behind the Laugh'));
-    if (p.account) links.append(link(channel(accounts[p.account]),'Channel'));
-    if (p.social) links.append(link(p.social[1],p.social[0]));
+    if (p.account&&p.url!==channel(accounts[p.account])) links.append(link(channel(accounts[p.account]),'Channel'));
+    socialLinks(links,shortBySlug.get(p.slug));
     links.append(link(p.source[1],p.source[0]));
     const play = link(p.url, 'Watch ' + p.watch, 'watch');
     $('#bio').replaceChildren(el('h2',p.name),el('p',p.bio),play,links);
@@ -260,8 +279,177 @@
     ...(time ? {hour:'2-digit',minute:'2-digit'} : {})
   }).format(new Date(iso));
   const validCount=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14;
-  let snapshot=null;
-  function chart(metric) {
+  // Music-style sleeves, with a measured clip chart and two editorial collections.
+  const classics=[
+    ['oliver-samuels','Oliver at Large · Mad Max','Watch Oliver’s face as trouble catches up with him.','-cOuAkwVKWs','Jet Star Music','Mad Max'],
+    ['miss-lou','Miss Lou on Jamaican Proverbs','How much of a story can fit in a single saying? Listen for the little lesson tucked into the laugh.','ZYAxQ3BIF3g','National Library of Jamaica','Proverbs'],
+    ['ity-and-fancy-cat','Locked Out','Watch the one who isn’t talking. The reaction tells its own story.','Y_ac6hwpneE','Ity and Fancy Cat','Locked Out'],
+    ['miss-lou','Anancy and Pattoo','Listen for the voices Miss Lou gives the characters as the trick unfolds.','OsSNCrxvUqU','National Library of Jamaica','Anancy'],
+    ['oliver-samuels','Oliver & Volier · TVJ interview','Two scene partners look back on the work behind the laughs.','uWiJJRhQSRY','Television Jamaica','Oliver & Volier'],
+    ['ity-and-fancy-cat','Who Is the Bigger Boss?','Keep an eye on who thinks they’re in charge. Does that change by the end?','555vxmxrqMQ','Ity and Fancy Cat','Bigger Boss']
+  ].map(([slug,title,tip,id,credit,label])=>({slug,title,tip,id,credit,label}));
+  const decks={
+    'short-form':['Short-form','picks.','Editor’s picks · Creator profiles','Choose a short-form creator'],
+    trending:['Clip','chart.','YouTube · Worldwide counts · Uploads in the past 30 days','Choose a YouTube clip'],
+    classics:['Comedy','classics.','From the archive · Editor’s picks','Choose a classic']
+  };
+  const covers={RushCam:'yard/camera',Dextazlab:'schoolyard/4','Yaadman Etan':'yard/patty','White Yardie':'yard/dominoes','J nel Comedy':'schoolyard/6'};
+  const stage=$('#feature'),rack=$('#sleeves'),scope=$('#deck-scope');
+  const pad=n=>String(n).padStart(2,'0');
+  let mode='trending',network='all',metric='views',videos=[],items=[],position=0,snapshot=null;
+  function art(item){
+    const face=profiles.indexOf(item.person);
+    const art=face<0?el('span',null,'portrait'):portrait(face);
+    if(face<0)art.style.backgroundImage='url(/assets/images/'+(covers[item.name]||'yard/camera')+'.jpg)';
+    if(face<0||item.person.image)art.classList.add('single-print');
+    art.setAttribute('aria-hidden','true');
+    return art;
+  }
+  function showPick(i,move=false){
+    if(!items.length)return;
+    position=(i+items.length)%items.length;
+    const item=items[position],person=item.person;
+    const ranked=mode==='trending',short=mode==='short-form';
+    const name=person?.name||item.name;
+    const frame=el('div',null,'cover-print');
+    frame.append(art(item),el('small',person?'AI illustration':'Cover illustration'));
+    const copy=el('div',null,'feature-copy');
+    const strip=el('div',null,'deck-label');
+    const order=ranked&&metric!=='latest'?'Clip No. '+pad(position+1):short?'Short form':ranked?'New uploads':'Archive';
+    const tag=ranked?'Posted '+date(item.pick.published):short?person.stage:item.credit;
+    strip.append(el('b',order),el('span'),el('small',tag));
+    const heading=el('h3',name,name.length>13?'long-name':null);
+    if(name==='Kevin2woKrayzee')heading.replaceChildren('Kevin2wo',el('wbr'),'Krayzee');
+    copy.append(strip,heading);
+    const actions=el('div',null,'watch-actions'),more=el('div',null,'watch-more');
+    if(ranked){
+      const v=item.pick;
+      const count=metric==='ratings'?'ratings':'views';
+      if(validCount(v[count])){
+        const tally=el('div',null,'tally');
+        const number=el('b',v[count].toLocaleString('en-US')+' '+(v[count]===1?count.slice(0,-1):count));
+        tally.append(number);
+        if(metric!=='latest'&&items[0].pick[count]>0){
+          const bar=el('span');
+          bar.style.setProperty('--fill',(v[count]/items[0].pick[count]*100)+'%');
+          bar.setAttribute('aria-hidden','true');tally.append(bar);
+        }
+        copy.append(tally);
+      }
+      copy.append(el('p',v.title||'Watch on YouTube','clip-name'));
+      actions.append(link(video(v.id),'Watch on YouTube','watch'));
+      more.append(link(channel(item.id),'Channel'));
+      socialLinks(more,shortBySlug.get(person?.slug));
+    }else{
+      if(!short)copy.append(el('b',item.title,'archive-title'));
+      copy.append(el('p',item.tip));
+      if(short){
+        socialLinks(actions,item,true);
+        if(network==='instagram') actions.prepend(actions.lastElementChild);
+      }else actions.append(link(video(item.id),'Watch on YouTube','watch'));
+    }
+    if(person)more.append(link('#'+person.slug,'Profile'));
+    if(!ranked&&person&&document.querySelector('[data-story="'+person.slug+'"]'))more.append(link('#story-'+person.slug,'Behind the Laugh'));
+    copy.append(actions,more);
+    stage.replaceChildren(frame,copy);
+    [...rack.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(j===position)));
+    $('#deck-count').textContent=(position+1)+' / '+items.length+' · '+(item.label||name);
+    if(rack.scrollWidth>rack.clientWidth){
+      const child=rack.children[position].getBoundingClientRect(),box=rack.getBoundingClientRect();
+      if(child.left<box.left||child.right>box.right)rack.scrollLeft+=child.left-box.left-(box.width-child.width)/2;
+    }
+    if(move&&stage.getBoundingClientRect().top<$('.laugh-nav').offsetHeight){
+      stage.scrollIntoView({behavior:'instant',block:'start'});
+    }
+  }
+  function drawDeck(){
+    const ranked=mode==='trending';
+    const source=ranked?videos:mode==='classics'?classics:shortPicks.filter(row=>network==='all'||row[network]);
+    items=source.map(row=>({...row,person:profiles.find(p=>ranked?p.account===row.name:p.slug===row.slug)}));
+    $('#showcase').hidden=$('.turn-deck').hidden=!items.length;
+    $('#deck-prev').disabled=$('#deck-next').disabled=items.length<2;
+    rack.replaceChildren();stage.replaceChildren();
+    rack.setAttribute('aria-label',decks[mode][3]);
+    for(const [i,item] of items.entries()){
+      const name=item.person?.name||item.name;
+      const button=el('button');
+      button.type='button';
+      button.setAttribute('aria-controls','feature');
+      button.setAttribute('aria-label',[name,item.title||item.pick?.title].filter(Boolean).join(' · '));
+      const text=el('span',item.label||name,'cut-label');
+      if(name==='Kevin2woKrayzee')text.replaceChildren('Kevin2wo',el('wbr'),'Krayzee');
+      button.append(art(item),text);
+      if(ranked&&metric!=='latest')button.append(el('strong',pad(i+1)));
+      button.onclick=()=>showPick(i,true);
+      rack.append(button);
+    }
+    showPick(0);
+  }
+  function activateDeck(scroll=false){
+    const hash=location.hash.slice(1);
+    if(!Object.hasOwn(decks,hash)&&scroll)return;
+    mode=Object.hasOwn(decks,hash)?hash:'trending';
+    const [label,end,subtitle]=decks[mode];
+    $('#trend-title').replaceChildren(label+' ',el('em',end));
+    scope.textContent=subtitle;
+    if(mode==='trending'&&snapshot){
+      const archived=Date.now()-Date.parse(snapshot.checked)>48*3600000;
+      scope.textContent=(archived?'Archive · ':'')+date(snapshot.checked)+' · Worldwide · Posted in the last 30 days';
+    }
+    const isChart=mode==='trending';
+    $('#chart-data').hidden=$('[data-metric]').parentElement.hidden=!isChart;
+    $('.platforms').hidden=mode!=='short-form';
+    const note=$('#guide-note');
+    note.hidden=isChart;
+    note.textContent=mode==='classics'?'We pick the performance, whatever the upload date. The clips open on YouTube.':'These are handpicked creators. Open their TikTok or Instagram Reels to watch. The apps may ask you to sign in.';
+    document.querySelectorAll('.watch-modes a').forEach(a=>{
+      if(a.hash==='#'+mode)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+    drawDeck();
+    if(scroll)$('#trending').scrollIntoView({behavior:'instant'});
+  }
+  $('#deck-prev').onclick=()=>showPick(position-1,true);
+  $('#deck-next').onclick=()=>showPick(position+1,true);
+  rack.addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const target=e.key==='Home'?0:e.key==='End'?items.length-1:position+(e.key==='ArrowRight'?1:-1);
+    showPick(target);rack.children[position].focus({preventScroll:true});
+  });
+  let swipe;
+  // Keep the touched element mounted through touchend. Otherwise a browser may
+  // swallow the next tap while it is still finishing the previous gesture.
+  stage.addEventListener('touchstart',e=>{
+    swipe=e.touches.length===1&&!e.target.closest('a')?e.touches[0]:null;
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{swipe=null});
+  stage.addEventListener('touchmove',e=>{
+    if(!swipe||e.touches.length!==1)return;
+    const dx=Math.abs(e.touches[0].clientX-swipe.clientX);
+    const dy=Math.abs(e.touches[0].clientY-swipe.clientY);
+    if(dy>12&&dy>dx)swipe=null;
+    else if(e.cancelable&&dx>8&&dx>dy*1.7)e.preventDefault();
+  },{passive:false});
+  stage.addEventListener('touchend',e=>{
+    if(!swipe||e.touches.length||swipe.identifier!==e.changedTouches[0].identifier)return;
+    const end=e.changedTouches[0];
+    const dx=end.clientX-swipe.clientX,dy=end.clientY-swipe.clientY;
+    swipe=null;
+    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.7){
+      if(e.cancelable)e.preventDefault();
+      showPick(position+(dx<0?1:-1));
+    }
+  },{passive:false});
+  for(const filter of document.querySelectorAll('[data-network]'))filter.onclick=()=>{
+    network=filter.dataset.network;
+    for(const b of document.querySelectorAll('[data-network]'))b.setAttribute('aria-pressed',String(b===filter));
+    drawDeck();
+  };
+  activateDeck();
+  addEventListener('hashchange',()=>activateDeck(true));
+  function chart(sortBy) {
+    metric=sortBy;
     $('#main').classList.toggle('can-move',!!window.islandMotion?.current?.());
     const root=$('#ranking'), coverage=$('#checked'), note=$('#snapshot');
     const latest=metric==='latest';
@@ -290,6 +478,9 @@
       item.append(link(channel(id),name),el('span',label));
       coverage.append(item);
     }
+    videos=clips.sort((a,b)=>order(a.pick,b.pick)||a.name.localeCompare(b.name));
+    $('#clip-list').hidden=!videos.length;
+    if(mode==='trending')activateDeck();
     if(!success){
       note.textContent='Clips unavailable. Open the channel list below or try our skit picks.';
       return;
@@ -302,12 +493,11 @@
       note.textContent+=' · No qualifying uploads';
       return;
     }
-    clips.sort((a,b)=>order(a.pick,b.pick)||a.name.localeCompare(b.name));
-    for(const {name,id,pick} of clips) {
+    for(const [index,{name,id,pick}] of clips.entries()) {
       const li=el('li'), copy=el('div',null,'upload');
       const title=typeof pick.title==='string'&&pick.title.trim()?pick.title:'Watch on YouTube';
       const play=link(video(pick.id),title,'video');
-      const icon=el('span','▶','play-clip');
+      const icon=el('span',latest?'▶':pad(index+1),'play-clip');
       icon.setAttribute('aria-hidden','true');
       play.prepend(icon);
       copy.append(play,link(channel(id),name,'creator'),
@@ -324,12 +514,12 @@
     }
   }
   for(const b of document.querySelectorAll('[data-metric]')) b.onclick=()=>chart(b.dataset.metric);
-  fetch('/assets/pulse-auto.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{
+  const chartReady=fetch('/assets/pulse-auto.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{
     const src=data?.comedy;
     if(src?.channels&&typeof src.checked==='string'&&src.checked.slice(0,10)===src.day&&
       Number.isFinite(Date.parse(src.checked)))snapshot=src;
-    chart($('.metric [aria-pressed=true]').dataset.metric);
-  }).catch(()=>{snapshot=null;chart($('.metric [aria-pressed=true]').dataset.metric)});
+    chart(metric);
+  }).catch(()=>{snapshot=null;chart(metric)});
 
   // Original wordplay. There is a written ending, but a funnier answer at home still wins the room.
   const jokes = [
@@ -427,4 +617,19 @@
     }catch(error){if(error.name!=='AbortError')status.textContent=url}
   };
   start(false);
+  // A reload can restore the previous scroll offset before the chart expands.
+  // Realign a shared link below the chart only if the reader hasn't moved on.
+  const initialHash=location.hash;
+  if(['#punchline','#skits'].includes(initialHash)){
+    const guard=new AbortController();
+    for(const event of ['pointerdown','wheel','keydown','touchstart','hashchange']){
+      addEventListener(event,()=>guard.abort(),{signal:guard.signal,passive:true});
+    }
+    Promise.all([chartReady,document.fonts.ready]).then(()=>requestAnimationFrame(()=>{
+      if(!guard.signal.aborted&&location.hash===initialHash){
+        $(initialHash).scrollIntoView({block:'start',behavior:'instant'});
+      }
+      guard.abort();
+    }));
+  }
 })();

@@ -39,14 +39,15 @@
   </header><div class="fin-nav"><div class="print-wrap"><details><summary><span aria-hidden="true">☰</span> Browse topics</summary><nav aria-label="Browse topics"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/book.html">The book</a><a href="/culture.html">Culture</a><a href="/events.html">Events</a><a href="/alive/">Jamaica Alive</a><a href="/alive/arcade.html">Arcade</a></div><div><strong>Everyday life</strong><a href="/finance.html">Finance</a><a href="/stocks.html">Jamaican stocks</a><a href="/life-toolkit.html">Life Toolkit</a><a href="/life-toolkit.html#earn-more">Earn more</a><a href="/family.html">Family guide</a><a href="/cars.html">Cars</a><a href="/alive/?collection=lesser">Lesser-known places</a><a href="/find-opportunities.html">Jobs</a><a href="/support.html">Welfare and support</a></div><div><strong>Jamaica Pulse</strong><a href="/pulse.html">Pulse</a><a href="/politics.html">Politics</a><a href="/water.html">Water Watch</a><a href="/life-costs.html">What Life Costs</a><a href="/heritage.html">Heritage</a></div></nav></details><nav class="quick-doors" aria-label="Explore Jamaica"><a href="/alive/">Alive</a><a href="/politics.html">Politics</a><a href="/alive/arcade.html">Arcade</a></nav><button class="fin-search" type="button">Search site</button></div></div>
   <main id="main" class="print-wrap comedy">
     <nav class="laugh-nav" aria-label="Comedy">
-      <a href="/culture.html">Culture</a><a href="#comics">Comics</a><a href="#behind-the-laugh">Stories</a><a href="#skits">Skits</a><a href="#punchline">Play</a>
+      <a href="/culture.html">Culture</a><a href="#comics">Comics</a><a href="#behind-the-laugh">Stories</a><a href="#trending">Chart</a><a href="#punchline">Play</a>
     </nav>
     <section class="laugh-cover" id="comics" aria-labelledby="laugh-title">
       <div class="laugh-head">
         <p class="laugh-label"><span aria-hidden="true">✦</span> Jamaican comedy</p>
         <h1 id="laugh-title">Laugh <em>a little.</em></h1>
-        <p>From Miss Lou’s storytelling to Prince Pine’s skits. Pick a name to meet the people behind the jokes.</p>
-        <div class="laugh-links"><a href="#behind-the-laugh">Behind the Laugh</a><a href="#trending">Recent clips</a><a href="/suggest.html#creator">Recommend a creator</a></div>
+        <p>Pick a face to meet the comic. Find a skit for the group chat or watch a classic with the family.</p>
+        <nav class="watch-modes" aria-label="Jump to comedy"><a href="#short-form">TikTok &amp; Reels</a><a href="#trending">YouTube chart</a><a href="#classics">Classics</a></nav>
+        <div class="laugh-links"><a href="#behind-the-laugh">Behind the Laugh</a><a href="#skits">Skits</a><a href="/suggest.html#creator">Recommend a creator</a></div>
       </div>
       <div class="gallery">
         <div class="faces" role="group" aria-label="Choose a comedian" id="faces"></div>
@@ -138,28 +139,52 @@
       </aside>
     </section>
     <a href="#punchline" class="play-tease"><img src="/assets/finds/anancy.svg" alt="" width="78" height="74"><span><small>Play with Nansi</small>Guess the Punchline</span><b>Play now</b></a>
-    <section id="trending" class="laugh-section" aria-labelledby="trend-title">
-      <div class="kicker"><span>Video discovery</span><span>Daily check</span></div>
-      <div class="trend-intro">
-        <div>
-          <h2 id="trend-title">Recent clips <em>on YouTube</em></h2>
-          <p>One upload per channel from the past 30 days. Counts reflect worldwide activity on each video.</p>
-        </div>
-        <div class="metric" role="group" aria-label="Choose one clip per channel">
-          <button data-metric="latest" aria-pressed="true">Newest</button>
-          <button data-metric="views" aria-pressed="false">Most views</button>
+    <section id="trending" class="laugh-section discover" aria-labelledby="trend-title">
+      <span class="deck-anchor" id="short-form"></span><span class="deck-anchor" id="classics"></span>
+      <div class="kicker"><span>Comedy guide</span><a href="#skits">Skits &amp; stand-up</a></div>
+      <div class="deck-top">
+        <h2 id="trend-title">Clip <em>chart.</em></h2>
+        <nav class="watch-modes" aria-label="Ways to watch">
+          <a href="#short-form">TikTok &amp; Reels</a>
+          <a href="#trending" aria-current="location">YouTube chart</a>
+          <a href="#classics">Classics</a>
+        </nav>
+      </div>
+      <div class="deck-strip">
+        <div id="deck-scope">YouTube · Worldwide counts · Uploads in the past 30 days</div>
+        <div class="metric" role="group" aria-label="Order YouTube clips">
+          <button data-metric="views" aria-pressed="true">Most views</button>
           <button data-metric="ratings" aria-pressed="false">Most ratings</button>
+          <button data-metric="latest" aria-pressed="false">Newest</button>
+        </div>
+        <div class="metric platforms" role="group" aria-label="Filter short-form creators" hidden>
+          <button data-network="all" aria-pressed="true">All</button>
+          <button data-network="tiktok" aria-pressed="false">TikTok</button>
+          <button data-network="instagram" aria-pressed="false">Instagram</button>
         </div>
       </div>
-      <div class="snapshot" id="snapshot" role="status">Checking recent uploads…</div>
-      <ul id="ranking" class="ranking" aria-label="Recent YouTube videos"></ul>
-      <details class="chart-notes">
-        <summary>How we choose clips and which channels we check</summary>
-        <p>Each day we check up to 15 recent public uploads per selected YouTube channel. Choose the newest video or the one with the most views or ratings in that sample. You may see vlogs, Shorts and interviews alongside sketches.</p>
-        <p>Views and ratings are totals when we checked. Older videos have had longer to accumulate them. A single count can’t show growth since yesterday or tell us which comics Jamaicans prefer.</p>
-        <p>Editors choose the stories above independently. YouTube is just one place to discover creators. Find Bad Sekki’s Instagram on <a href="#bad-sekki">his profile</a>.</p>
-        <ul id="checked"></ul>
-      </details>
+      <div class="showcase" id="showcase" hidden>
+        <div class="feature" id="feature"></div>
+        <div class="sleeves" id="sleeves" role="group" aria-label="Choose a clip"></div>
+      </div>
+      <div class="turn-deck" hidden>
+        <span id="deck-count" role="status" aria-atomic="true"></span>
+        <button id="deck-prev" type="button">Previous</button>
+        <button id="deck-next" type="button">Next</button>
+      </div>
+      <div id="chart-data">
+        <div class="snapshot" id="snapshot" role="status">Checking recent uploads…</div>
+        <details class="chart-notes" id="clip-list"><summary>See the full clip list</summary>
+          <ul id="ranking" class="ranking" aria-label="Recent YouTube videos"></ul>
+        </details>
+        <details class="chart-notes">
+          <summary>How the chart works and which channels we check</summary>
+          <p>We check up to 15 public uploads per selected YouTube channel daily. We take one video per channel from the last 30 days and order the clips by your choice of views, ratings or upload date. A tie goes to the newer upload, then to the channel name in alphabetical order.</p>
+          <p>Views and ratings are worldwide totals when checked. Ratings count responses, regardless of sentiment. Older clips have had longer to collect them. The chart includes Shorts, vlogs and interviews. It can’t tell us which comedians Jamaicans prefer.</p>
+          <ul id="checked"></ul>
+        </details>
+      </div>
+      <p class="deck-note" id="guide-note" hidden></p>
     </section>
     <section id="skits" class="laugh-section" aria-labelledby="skit-title">
       <div class="kicker"><span>Our picks</span><span>Watch on YouTube</span></div>
