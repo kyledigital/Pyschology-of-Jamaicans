@@ -20,18 +20,23 @@
   };
   const ids = Object.keys(intros);
   const stories = ids.map(key => document.getElementById('story-'+key));
+  const centreIndex = ids.indexOf('african');
+  const orbit = stories.map((story,i) => ({story,i})).filter(({i}) => i!==centreIndex);
+  const anchorStory = stories[centreIndex];
+  centre.querySelector('.origin-family').style.setProperty('--scene',anchorStory.dataset.family);
+  centre.setAttribute('aria-label','African roots · '+anchorStory.querySelector('h3').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const permitted = () => !reduced.matches && window.islandMotion.current();
   const interval = 8000; // 8 seconds per story and a 72-second circuit.
   let current = 0, rotationTime = 0, elapsed = 0, frame, last;
   let paused = false, holding = false, inView = true;
 
-  const portraits = stories.map((story,i) => {
+  const portraits = orbit.map(({story,i},position) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label',story.querySelector('.origin-group').textContent);
     button.setAttribute('aria-controls','many-name');
-    const angle = -i*2*Math.PI/stories.length;
+    const angle = -position*2*Math.PI/orbit.length;
     button.style.left = (50+39*Math.sin(angle))+'%';
     button.style.top = (50-39*Math.cos(angle))+'%';
     const portrait = document.createElement('span');
@@ -62,17 +67,12 @@
     const story = stories[i];
     const group = story.querySelector('.origin-group').textContent;
     const title = story.querySelector('h3').textContent;
-    const portrait = centre.querySelector('.origin-family');
-    portrait.style.setProperty('--scene',portraits[i].firstChild.style.getPropertyValue('--scene'));
-    centre.querySelector('strong').textContent = group==='Maroon communities' ? 'Maroon roots' : group;
-    read.href = centre.href = '#'+story.id;
+    read.href = '#'+story.id;
     read.setAttribute('aria-label','Read this story · '+group);
-    centre.setAttribute('aria-label',group+' · '+title);
     banner.querySelector('#many-date').textContent = story.querySelector('.origin-label').textContent;
     banner.querySelector('#many-name').textContent = title;
     banner.querySelector('#many-hook').textContent = intros[ids[i]];
-    portraits.forEach((button,j) => button.setAttribute('aria-pressed',String(i===j)));
-    if (permitted()) portrait.animate([{opacity:.52},{opacity:1}],{duration:300,easing:'ease-out'});
+    portraits.forEach((button,j) => button.setAttribute('aria-pressed',String(i===orbit[j].i)));
   }
 
   function advance(now) {
@@ -112,7 +112,7 @@
   }
   stage.hidden = false;
   banner.querySelector('.many-explore').hidden = false;
-  display(0);
+  display(centreIndex);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio>=0.25;
