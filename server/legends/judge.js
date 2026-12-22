@@ -18,8 +18,8 @@ function tag(row){
 async function solo(mode,proof,age){
  const [ticks,pattern,moves]=list(proof,3,3);
  clock(int(ticks,200,144000)/120,age);
- const {Round}=await import('../../assets/shandy/round.js');
- const {ThrowRound}=await import('../../assets/shandy/throw.js');
+ const {Round}=await import('../../assets/shandy/round.mjs');
+ const {ThrowRound}=await import('../../assets/shandy/throw.mjs');
  const throwing=mode==='throw';
  const g=new (throwing?ThrowRound:Round)(()=>{});
  g.start();
@@ -44,7 +44,7 @@ async function solo(mode,proof,age){
  return g.points;
 }
 async function derby(xs,age){
- const {step,finish,newRun}=await import('../../assets/derby/course.js');
+ const {step,finish,newRun}=await import('../../assets/derby/course.mjs');
  const r=newRun();let ticks=0;
  for(const n of list(xs,1,6500)){
   int(n,6,864005);

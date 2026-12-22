@@ -43,6 +43,15 @@ test('fixed-step scoring must replay to the exact finish',async()=>{
  assert.equal(await judge(boards.pushcart,[ticks*6+1],600),Math.round(r.time*100));
  await assert.rejects(judge(boards.pushcart,[(ticks-1)*6+1],600));
 });
+test('a finished zero-point round is scored, then excluded from posting',async()=>{
+ const {Round}=await import('../../assets/shandy/round.js');
+ const game=new Round(()=>{});game.start();game.input('duck');
+ let ticks=0;
+ while(game.stage!=='finished'&&ticks<1500){game.update(1/120);ticks++}
+ const proof=[ticks,game.pattern.map(k=>k[0]).join(''),[[0,3]]];
+ assert.equal(game.points,0);
+ assert.equal(await judge(boards['dandy-shandy.dodge'],proof,ticks/120),0);
+});
 test('every mode has a working scoring rule and rejects a bare total',async()=>{
  const examples={
   'dandy-shandy.duo':[[1,Array(12).fill(['body',0,0,0,0])],6],
