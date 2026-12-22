@@ -31,10 +31,13 @@ function fruitSkin(){
  }),true);
  const m=finish('#ffedc3',t,28,'#60401b');m.bumpMap=t;m.bumpScale=.0008;return m;
 }
-export function buildCart(scene,createRider=racer){
+export function buildCart(scene,createRider=racer,ridge=null){
  const base=group(scene),body=group(base),bed=group(body),crate=group(body,0,.367,-.67);
  const jade=wood('#21766a',285),gold=wood('#d6a025',182),pine=wood('#ac7547',83),dark=wood('#553c2d',40);
+ // Optional finish and suspension belong to Citrus Ridge only. Handcart keeps its kit.
+ if(ridge)ridge.finishBoards(jade,gold,pine,dark);
  const bolt=finish('#887e68',null,24,'#998573');
+ let axleDistance=0,twist=0,lean=0,dip=0;
  const wheels=[],arms=[],rubber=finish('#262120'),orange=fruitSkin();
  soft(base,0,.021,.141,1.78,3.23,.97,'#0e1019',4);
  soft(base,.174,.024,.189,1.82,3.23,.61,'#141521',6);
@@ -78,6 +81,20 @@ export function buildCart(scene,createRider=racer){
    }
    torus(tire,i*.059,0,0,.11,.006,gold,24).rotation.y=PI/2;
    box(tire,0,.181,0,.065,.004,.012,'#938770');
+   if(ridge){
+    // Twin tread bands, rolled sidewall, stamped steel hub and a valve stem.
+    for(const side of sides){
+     cyl(tire,side*.031,0,0,.177,.177,.029,'#17191a',32).rotation.z=PI/2;
+     torus(tire,i*(.071+.002*side),0,0,.127+side*.007,.002,'#59524a',32,5).rotation.y=PI/2
+    }
+    for(let k=0;k<5;k++){
+     const angle=(k+.5)*TAU/5;
+     cyl(tire,i*.066,.061*cos(angle),.061*sin(angle),.014,.014,.01,'#121616',9).rotation.z=PI/2
+    }
+    cyl(tire,i*.114,0,0,.024,.024,.012,iron,6).rotation.z=PI/2;
+    rod(tire,[i*.064,.075,0],[i*.086,.068,0],.006,'#373330',.005,7);
+    tire.userData.side=i
+   }
    batch(tire);wheels.push(tire)
   }
  }
@@ -147,9 +164,16 @@ export function buildCart(scene,createRider=racer){
    for(const s of sides)cyl(cargo,s*.402,.053+.092*j,i*.241,.008,.008,.01,iron,9).rotation.x=PI*.5
   }
   const x=i*.246;
-  box(cargo,x,.401,0,.044,.013,.524,strap);
+  if(ridge){
+   const strapTop=group(cargo,x,.382,0);
+   box(strapTop,0,.003,0,.044,.013,.314,strap);
+   for(const s of sides){
+    box(strapTop,0,-.039,s*.211,.044,.013,.14,strap).rotation.x=s*.68;
+    box(strapTop,0,-.053,s*.246,.053,.019,.025,iron);
+   }
+  }else box(cargo,x,.401,0,.044,.013,.524,strap);
   for(const s of sides){
-   box(cargo,x,.205,s*.256,.044,.405,.013,strap);
+   box(cargo,x,ridge?.16:.205,s*.256,.044,ridge?.323:.405,.013,strap);
    round(cargo,x,.129,s*.266,.061,.066,.018,.006,bolt);
    box(cargo,x,.13,s*.278,.042,.041,.009,grip);
   }
@@ -175,6 +199,22 @@ export function buildCart(scene,createRider=racer){
   flag(c,29,56,143,72);c.fillStyle='#ffcc46';c.textAlign='center';c.font='900 125px Arial';c.fillText('JA 07',365,139,342);
  });
  const tagBoard=plane(cargo,0,.15,.246,.376,.125,plate);
+ if(ridge){
+  for(const s of sides){
+   // Weathered corner irons, rear crate tied into the chassis and a hand brake linkage.
+   for(const end of [-.62,.88]){
+    box(bed,s*.466,.43,end,.029,.327,.061,iron);
+    for(const h of [.295,.559])cyl(bed,s*.483,h,end,.013,.013,.015,bolt,6).rotation.z=PI/2
+   }
+   for(const end of sides){
+    box(cargo,s*.421,.141,end*.236,.041,.266,.035,steel);
+    for(const h of [.061,.225])cyl(cargo,s*.418,h,end*.258,.008,.008,.015,bolt,6).rotation.x=PI/2
+   }
+   rod(bed,[s*.419,.199,.34],[s*.429,.367,1.327],.026,steel,.027,8);
+   rod(bed,[s*.384,.179,-.33],[s*.392,.153,.94],.008,'#261f18',.009,6);
+   box(bed,s*.392,.222,.917,.068,.162,.25,iron)
+  }
+ }
  batch(cargo);batch(crate);batch(bed);
  const denim=finish('#545052'),skin=finish('#92492a',null,13,'#3d2416'),palm=finish('#a65a38');
  const poseDriver=createRider(body,skin,palm);
@@ -208,7 +248,21 @@ export function buildCart(scene,createRider=racer){
   body.position.y=jiggle+.002*r.brake;
   crate.rotation.x=cargo.rotation.x=quiet?0:r.impact*.043*sin(r.time*38)+jiggle*.9;
   cargo.rotation.z=quiet?0:.012*load;
-  for(const tire of wheels)tire.rotation.x=-r.d/.18;
+  if(ridge){
+   // A solid front bogie and flex in the loaded timber bed. Wheel travel is
+   // measured along each side of the bend, independent of rendering cadence.
+   const delta=r.d-axleDistance,fresh=delta<0||delta>6||r.d===0;
+   const k=fresh?1:1-Math.exp(-18*delta/r.v);
+   axleDistance=r.d;
+   twist=fresh?0:twist+delta*ridge.curve(r.d);
+   lean+=(load-lean)*k;dip+=(r.brake-dip)*k;
+   const heave=quiet?0:(ridge.ripple(r.d-.95)+ridge.ripple(r.d+.77))*.49+jiggle*.38;
+   body.position.y=heave-.006*dip;
+   body.rotation.z=quiet?0:.043*lean+clamp(r.slide*.013,-.029,.029)+heave;
+   body.rotation.x=-dip*.043+heave*.69;
+   cargo.rotation.z=quiet?0:.009*lean;
+   for(const tire of wheels)tire.rotation.x=-(r.d-tire.userData.side*twist*.55)/.18;
+  }else for(const tire of wheels)tire.rotation.x=-r.d/.18;
   nose.rotation.y=-r.steer*.225;
   for(const {lever,side,hand,fore} of arms){
    lever.rotation.x=-.17+side*r.steer*.22+r.brake*.19;

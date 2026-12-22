@@ -1,13 +1,13 @@
 import {trackView} from './scene.js';
 import {step,newRun,clock,bends,finish} from './course.js';
-import {soundKit} from '../club/sound.js';
+import {soundKit} from './sound.js';
 const $=id=>document.getElementById(id),sound=soundKit($('sound')),key='lj-derby-citrus-v1';
 const set=(id,val)=>{if($(id).textContent!==val)$(id).textContent=val};
 const held=new Map(),keys={KeyA:'left',KeyD:'right',ArrowLeft:'left',ArrowRight:'right',ArrowDown:'brake',Space:'brake'};
 let cockpit=false,run=newRun(),status='ready',view,prev=0,carry=0,lastDraw=-Infinity,best=0,quiet=!islandMotion.current(),splits=[],lastNoise=0;
 try{best=Number(localStorage.getItem(key))||0}catch{}
 function state(name){
- held.clear();status=name;$('derby').dataset.state=name;
+ held.clear();drag=null;status=name;$('derby').dataset.state=name;
  $('intro').hidden=$('pit').hidden=name!=='ready';
  $('overlay').hidden=name==='race'||name==='ready';
  $('hud').hidden=$('driving').hidden=name!=='race';
@@ -49,12 +49,33 @@ for(const id of ['left','right','brake']){
  b.addEventListener('click',e=>{if(e.detail===0&&status==='race'){const id2=Symbol();held.set(id2,id);setTimeout(()=>held.delete(id2),270)}});
  b.oncontextmenu=e=>e.preventDefault()
 }
+// Drag on the road. Relative steering stays held until release. Travel back
+// through centre, or reverse by a thumb width, without lifting to re-centre.
+let drag=null;
+const world=$('world');
+world.addEventListener('pointerdown',e=>{
+ if(status!=='race'||e.button!==0||drag)return;
+ e.preventDefault();world.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,anchor:e.clientX}
+});
+world.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId||status!=='race')return;
+ const width=Math.max(11,Math.min(innerWidth*.036,25)),dx=e.clientX-drag.anchor;
+ if(Math.abs(dx)>width){
+  held.set(e.pointerId,dx>0?'right':'left');
+  if(Math.abs(dx)>width*1.74)drag.anchor=e.clientX-Math.sign(dx)*width*1.74
+ }else if(Math.abs(dx)<width*.59)held.delete(e.pointerId)
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(type,e=>{
+ if(drag?.id===e.pointerId){held.delete(drag.id);drag=null}
+});
+world.oncontextmenu=e=>e.preventDefault();
 addEventListener('keydown',e=>{
- if(e.repeat||e.target.matches('input,select'))return;
+ if(e.repeat||e.target.matches('input,select,textarea')||e.target.closest('dialog,[role=dialog]'))return;
  if(e.code==='KeyC'&&status!=='ready'&&status!=='end')switchCamera();
  if(e.code==='KeyR'&&status!=='ready')begin();
  if(e.code==='Escape'||e.code==='KeyP'){if(status==='race')pause();else if(status==='pause')resume()}
- if(e.target.closest('button')&&['Enter','Space'].includes(e.code))return;
+ if(e.target.closest('button,a')&&['Enter','Space'].includes(e.code))return;
  if(e.code==='Enter'&&status!=='race'){if(status==='ready')begin();else resume()}
  if(status==='race'&&keys[e.code]){e.preventDefault();held.set(e.code,keys[e.code])}
 });
@@ -65,10 +86,12 @@ addEventListener('resize',()=>lastDraw=-Infinity);
 $('start').onclick=$('reset').onclick=begin;$('go').onclick=resume;$('pause').onclick=pause;
 function switchCamera(){
  cockpit=!cockpit;lastDraw=-Infinity;
+ $('camera').setAttribute('aria-label',cockpit?'Use chase view':'Use rider view');
  set('view',cockpit?'Use chase view':'Use rider view');
+ if(status==='race'&&document.activeElement===$('camera')&&!$('camera').matches(':focus-visible'))$('camera').blur();
  set('announce',cockpit?'Rider view':'Chase view')
 }
-$('view').onclick=switchCamera;
+$('camera').onclick=$('view').onclick=switchCamera;
 function display(){
  const b=bends[run.bend],d=run.d;
  const show=b&&b[0]-d<53,turn=show?Math.sign(b[2]):0,until=show?Math.max(0,b[0]-d):finish-d;
@@ -96,10 +119,10 @@ function tick(t){
     if(steps.at(-1)%6===keys)steps[steps.length-1]+=6;else steps.push(keys+6);
     step(run,steering,down.has('brake'),1/120);
    }carry-=1/120}
-  if(run.bumps!==bumps)sound.play('scrape');
+  if(run.bumps!==bumps)sound.play('scrape',run);
   if(run.clean!==clean)sound.play('point');
   if(run.d-lastNoise>3.1){lastNoise=run.d;sound.play('clack')}
-  sound.roll(run.v/22,down.has('brake'));
+  sound.roll(run.v/22,down.has('brake'),run);
   if(splits.length<2&&run.d>=finish*(splits.length+1)*.33){splits.push(run.time);run.feedback='Split '+splits.length+' · '+clock(run.time);run.until=run.time+1.4;sound.play('start')}
   display();if(run.d===finish)done();
  }

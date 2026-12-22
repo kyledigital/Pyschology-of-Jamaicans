@@ -15,14 +15,15 @@
 <span class="kicker">Citrus Ridge &nbsp; / &nbsp; Time trial</span>
 <h1>Pushcart<br><em>Derby</em></h1></section>
 <div id="hud" hidden>
- <div class="numbers"><div><span class="kicker">km/h</span><strong id="speed">0</strong></div><div><span class="kicker">Your time</span><strong id="clock">0:00.00</strong></div><button id="pause">Pause</button></div>
+ <div class="numbers"><div><strong id="speed">0</strong><span class="kicker">km/h</span></div><div><span class="kicker">Time</span><strong id="clock">0:00.00</strong></div></div>
+ <div class="actions"><button id="camera" type="button" aria-label="Use rider view" title="Switch view (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="pause" aria-label="Pause race" title="Pause (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 4v16m8-16v16"/></svg></button></div>
  <div class="bar"><div id="run"></div></div>
  <div class="sign"><svg viewBox="0 0 40 38" aria-hidden="true"><path id="bend" fill="none" stroke="currentColor" stroke-width="5"/></svg><span id="corner">Straight</span><span id="metres">606 m</span></div>
  <div id="alert" hidden></div>
 </div>
 <section id="overlay" hidden><div><p class="kicker" id="outcome"></p><h2 id="run-time"></h2><p id="stats"></p><div id="splits"></div><button class="gold" id="go">Resume</button><button id="reset">Restart</button><button id="view">Use rider view</button></div></section>
-<section id="pit"><div><p class="kicker" id="best">606 m · 8 bends</p><p id="tip">Hold left or right to steer. Brake before tight bends. <span class="keys">A / D to steer · Space to brake · C for camera · R to restart</span></p></div><button class="gold" id="start" disabled>Loading course</button></section>
+<section id="pit"><div><p class="kicker" id="best">606 m · 8 bends</p><p id="tip">Drag to steer or hold an arrow. Brake before tight bends. <span class="keys">A / D to steer · Space to brake · C for camera · R to restart</span></p></div><button class="gold" id="start" disabled>Loading course</button></section>
 <div id="driving" hidden><button id="left" aria-label="Steer left"><svg viewBox="0 0 56 34"><path d="M29 4L14 17 29 30M44 4L29 17 44 30"/></svg></button><button id="brake">Brake</button><button id="right" aria-label="Steer right"><svg viewBox="0 0 56 34"><path d="M12 4L27 17 12 30M27 4L42 17 27 30"/></svg></button></div>
-<button id="sound" aria-pressed="true">Sound on</button>
+<button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="live" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button>
 <div id="announce" role="status"></div></main>
 <script type="module" src="/assets/derby/play.js"></script></body></html>

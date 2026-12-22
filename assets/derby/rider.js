@@ -1,4 +1,4 @@
-import {T,group,ell,rod,round,torus,profile,plane,ink,flag,batch,PI,clamp} from '../probox3d/kit.js';
+import {T,group,ell,rod,round,torus,profile,plane,ink,flag,batch,PI,clamp,sin,cos} from '../probox3d/kit.js';
 
 // Seated rider. Steering grips move with the front bogie while the rider leans independently.
 export function racer(body){
@@ -32,6 +32,17 @@ export function racer(body){
  // A vented, two-tone bicycle helmet, with a fabric strap and a reflective band.
  ell(head,0,-.006,0,.112,.137,.115,skin,24);
  ell(head,0,-.025,.04,.115,.108,.104,inkBlack,18);
+ // Chin band, cheekbones and wraparound road glasses below the sun visor.
+ ell(head,0,-.059,-.078,.09,.088,.057,skin,16);
+ ell(head,0,-.055,-.13,.02,.024,.019,'#a15b36',10);
+ ell(head,0,-.093,-.127,.032,.006,.006,'#4a241c',10);
+ const lens=new T.MeshPhongMaterial({color:'#082634',specular:'#60c8cf',shininess:47});
+ for(const s of sides){
+  ell(head,s*.049,-.019,-.113,.064,.037,.029,inkBlack,14).rotation.y=-s*.35;
+  ell(head,s*.049,-.019,-.117,.057,.031,.03,lens,14).rotation.y=-s*.35;
+  rod(head,[s*.089,0,-.115],[s*.124,.008,0],.008,inkBlack)
+ }
+ rod(head,[-.028,-.015,-.135],[.028,-.015,-.135],.008,inkBlack);
  const lacquer=new T.MeshPhongMaterial({color:yellow,shininess:49,specular:'#856b48'});
  ell(head,0,.044,0,.143,.128,.168,inkBlack,28);
  ell(head,0,.066,-.008,.148,.119,.175,lacquer,28);
@@ -43,6 +54,13 @@ export function racer(body){
   ell(head,s*.06,.164,-.018,.017,.012,.091,forest,15).rotation.z=-s*.37;
   ell(head,s*.11,.105,.096,.012,.019,.047,inkBlack,14).rotation.y=s*.59;
   ell(head,s*.105,.051,.097,.012,.014,.047,seam,10).rotation.y=s*.59;
+ }
+ for(const s of sides){
+  for(let j=0;j<3;j++){
+   const theta=.52+.26*j;
+   ell(head,s*.142*sin(theta),.097,.155*cos(theta),.013,.029,.022,forest,11).rotation.y=s*theta
+  }
+  rod(trunk,[s*.08,.497,.079],[s*.184,.461,.066],.006,forest)
  }
  ell(head,0,.055,.154,.08,.03,.015,forest,20);
  plane(head,0,.055,.173,.072,.036,ink('rider-flag',128,64,c=>flag(c,0,0,128,64)));
