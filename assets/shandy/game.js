@@ -2,6 +2,8 @@ import {Round,cues,throws,lane} from './round.js';
 import {ThrowRound} from './throw.js';
 import {buildCourt} from './court.js';
 import {soundscape} from './sound.js';
+import {Friends} from './friends.js';
+import {perHalf,heights} from './duel.js';
 
 const $=s=>document.querySelector(s);
 const canvas=$('#game'),main=$('main'),call=$('#call'),bar=$('#clock i');
@@ -17,6 +19,30 @@ const touchLayout=matchMedia('(any-pointer:coarse), (max-width:730px), (max-heig
 const pad=[...document.querySelectorAll('[data-act]')];
 const byAction=Object.fromEntries(pad.map(b=>[b.dataset.act,b]));
 const pauseButton=$('#pause'),soundButton=$('#sound');
+const heightPad=$('#height-picker'),heightKeys=[...heightPad.querySelectorAll('button')];
+const friends=new Friends({
+  event,listen,
+  menu(){change('room');audio?.suspend().catch(()=>{})},
+  finish(win){cue(win?'finish':'out')},
+  home(){pick($('#throw-mode').getAttribute('aria-pressed')==='true');$('#play-friend').focus({preventScroll:true})},
+  play(next,resume){
+    if(!resume)selectRole(next.throwing,next);
+    play(resume);
+  }
+});
+$('#play-friend').onclick=()=>{
+  history.replaceState(history.state,'',location.pathname+location.search+'#friends');
+  friends.enter();
+};
+for(const button of heightKeys)button.onclick=()=>{
+  if(state==='playing'){
+    round.height?.(button.dataset.height);
+    canvas.focus({preventScroll:true});
+  }
+};
+function showHeight(){
+  for(const b of heightKeys)b.setAttribute('aria-pressed',String(round.kind===b.dataset.height));
+}
 function cue(name,pan=0){
   if(muted||!fx||audio.state!=='running')return;
   fx.cue(name,pan);
@@ -40,6 +66,16 @@ soundButton.onclick=()=>{
   else {listen();if(state!=='playing')fx?.cue('resume')}
 };
 function score(){
+  if(round.duel){
+    $('#points').textContent=friends.mine;
+    $('.score small').textContent='YOU';
+    $('#lives').textContent='Friend '+friends.theirs;
+    $('#lives').setAttribute('aria-label','Friend '+friends.theirs);
+    $('#count').textContent=(round.throwing?'Throw ':'Dodge ')+round.no+' / '+perHalf;
+    $('#chain').textContent=friends.leg%2?'2nd':'1st';
+    return;
+  }
+  $('.score small').textContent='PTS';
   $('#points').textContent=round.points;
   $('#count').textContent='Throw '+round.no+' / '+throws;
   $('#chain').textContent=round.streak>1?round.streak+' streak':'';
@@ -64,6 +100,37 @@ function lightButtons(...actions){
 function event(k){
   court.effect(k);
   const g=round;
+  if(g.duel){
+    if(k==='height'){showHeight();cue('step');return}
+    if(k==='aim'){
+      lightButtons();score();showHeight();
+      heightPad.hidden=!g.throwing;
+      $('#controls').classList.remove('waiting');
+    }
+    // A prepared jump also emits "load" on the other screen. Leave the
+    // thrower's controls inactive until the carton reaches the far end.
+    if(k==='load'&&g.throwing&&g.stage!=='aim')return;
+    if((k==='load'&&g.throwing)||k==='toss')heightPad.hidden=true;
+    if(!g.throwing&&(k==='aim'||k==='notice'||(k==='edge'&&g.stage==='aim'))){
+      const charging=g.charging;
+      callout(charging?'Friend winding up':'Friend aiming',charging?'Get ready!':'Keep moving','sent');
+      if(charging)cue('wind');
+      return;
+    }
+    if(!g.throwing&&k==='wind'&&g.kind==='body'){
+      const gap=g.target-g.spot*lane;
+      if(Math.abs(gap)>.42){
+        callout('Off target','Hold your spot');cue('wind');return;
+      }
+    }
+    if(k==='tagged'||k==='escaped'){
+      const hit=k==='tagged',won=hit===g.throwing;
+      friends.point(won);score();lightButtons();
+      const message=hit?(won?'Got them!':'Tagged!'):(won?(g.skill?'Nice move!':'Missed me!'):'Dodged it!');
+      callout(won?'Your point':'Friend’s point',message,won?'good':'hit');
+      cue(won?'clear':'hit');return;
+    }
+  }
   switch(k){
     case 'aim':
       callout('Tag the player in yellow','Drag to aim');
@@ -75,7 +142,7 @@ function event(k){
       score();break;
     case 'load':
       if(g.throwing){
-        callout('Hold for speed','Let go to throw');
+        callout(g.duel?g.kind+' · Hold for speed':'Hold for speed','Let go to throw');
         throwButton.classList.add('pressed');
       }
       cue(k);break;
@@ -133,15 +200,18 @@ function event(k){
 function change(next){
   drag=null;holder=null;thumb=null;round.cancel?.();mark.hidden=true;
   state=next;main.dataset.state=next;refresh=true;
+  $('#yard-room').hidden=next!=='room';
+  heightPad.hidden=next!=='playing'||!round.duel||!round.throwing||round.stage!=='aim'||round.locked;
   $('.intro').hidden=next!=='intro';
   $('.options').hidden=!['playing','intro'].includes(next);
   $('#overlay').hidden=next!=='panel';
   pauseButton.hidden=$('#controls').hidden=$('#board').hidden=next!=='playing';
   for(const p of document.querySelectorAll('.best'))p.textContent=best?(round.throwing?'Throw best':'Dodge best')+' on this device · '+best+' pts':'';
 }
-function selectRole(throwing){
-  audio?.suspend().catch(()=>{});
-  round=throwing?new ThrowRound(event):new Round(event);
+function selectRole(throwing,duel=null){
+  if(!duel)audio?.suspend().catch(()=>{});
+  round=duel||(throwing?new ThrowRound(event):new Round(event));
+  main.classList.toggle('duel',!!duel);
   key=throwing?throwKey:dodgeKey;best=Math.max(0,Number(read(key))||0);
   court.setRound(round);
   main.dataset.role=throwing?'throw':'dodge';
@@ -153,7 +223,7 @@ function selectRole(throwing){
   $('#evade').hidden=$('#dodge-help').hidden=throwing;
   $('#controls').classList.remove('waiting');
   $('#controls').setAttribute('aria-label',throwing?'Aim and throw':'Dodge controls');
-  $('#hint').textContent=throwing?'Arrow keys to aim · Space to throw':'Swipe or use arrow keys';
+  $('#hint').textContent=duel&&throwing?'1–3 height · Arrows aim · Space throws':throwing?'Arrow keys to aim · Space to throw':'Swipe or use arrow keys';
   for(const side of ['left','right'])byAction[side].setAttribute('aria-label',(throwing?'Aim ':'Step ')+side);
   canvas.setAttribute('aria-label',throwing?'Tag the player in yellow. Drag to aim, release to throw. Or use Left and Right and hold Space for speed. Press P to pause.':dodgeLabel);
   $('#swap').textContent=throwing?'Switch to Dodge':'Switch to Throw';
@@ -173,9 +243,12 @@ function pick(throwing){
 $('#dodge-mode').onclick=()=>pick(false);
 $('#throw-mode').onclick=()=>pick(true);
 $('#swap').onclick=()=>{pick(!round.throwing);$('#start').focus({preventScroll:true})};
-window.addEventListener('hashchange',()=>{
-  if(court&&state!=='loading')selectRole(location.hash==='#throw');
-});
+function loadRoute(){
+  friends.drop();friends.view='';
+  selectRole(location.hash==='#throw');
+  if(location.hash==='#friends'||location.hash.startsWith('#friend='))friends.enter(location.hash.slice(8));
+}
+window.addEventListener('hashchange',()=>{if(court&&state!=='loading')loadRoute()});
 function panel(name,title,tag,primary,secondary){
   mode=name;
   $('#swap').hidden=name==='help';
@@ -192,6 +265,7 @@ function play(resuming=false){
 }
 function pause(){
   if(state!=='playing')return;
+  if(round.duel){friends.pause();return}
   audio?.suspend().catch(()=>{});
   panel('pause','Time out','Throw '+round.no+' of '+throws,'Resume','Restart');
 }
@@ -284,6 +358,13 @@ canvas.oncontextmenu=e=>e.preventDefault();
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'duck',ArrowUp:'jump',KeyA:'left',KeyD:'right',KeyS:'duck',KeyW:'jump',Space:'jump'};
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.altKey||e.ctrlKey)return;
+  if(state==='room'){
+    if(e.code==='Escape'&&friends.view==='entry')friends.leave();
+    return;
+  }
+  if(state==='playing'&&round.duel&&round.throwing&&/^[123]$/.test(e.key)){
+    e.preventDefault();if(!e.repeat)round.height(heights[Number(e.key)-1]);return;
+  }
   if(e.code==='Escape'||e.code==='KeyP'){
     if(e.repeat)return;
     if(state==='playing')pause();
@@ -299,7 +380,13 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space')endThrow('space')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();audio?.suspend().catch(()=>{})}});
-window.addEventListener('blur',pause);
+window.addEventListener('blur',()=>{
+  if(!round.duel){pause();return}
+  // A side-by-side window can lose keyboard focus without leaving the match.
+  // Cancel held input on blur. Hiding the page still pauses both players.
+  if(holder!==null)endThrow(holder,true);
+  drag=null;
+});
 window.addEventListener('pageshow',()=>refresh=true);
 window.addEventListener('resize',()=>refresh=true);
 touchLayout.addEventListener('change',setInstructions);
@@ -327,8 +414,8 @@ function frame(time){
     }
     sampleTime+=elapsed;
   }
-  court.render(dt,state==='intro'||(state==='panel'&&mode==='help'));
-  if(state==='playing'&&round.stage==='aim'){
+  court.render(dt,state==='intro'||(state==='room'&&round.stage==='idle')||(state==='panel'&&mode==='help'));
+  if(state==='playing'&&round.throwing&&round.stage==='aim'&&!round.locked){
     const point=court.aimMark();
     mark.hidden=false;
     mark.style.left=(50+50*point.x)+'%';mark.style.top=(50-50*point.y)+'%';
@@ -349,7 +436,7 @@ async function boot(){
     canvas.addEventListener('webglcontextlost',()=>{pause();fail()});
     $('#loader').hidden=true;syncSound();
     document.querySelector('#arcade-nav .an-home').href='/alive/arcade.html#dandy-shandy';
-    selectRole(location.hash==='#throw');court.render(0,true);requestAnimationFrame(frame);
+    loadRoute();court.render(0,true);requestAnimationFrame(frame);
   }catch(e){console.error(e);fail()}
 }
 boot();

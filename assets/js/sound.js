@@ -1,6 +1,17 @@
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id), {artists,eras,cuts}=window.soundEdition;
+const $=id=>document.getElementById(id), {artists,cuts}=window.soundEdition;
+const eras=window.soundEdition.eras.slice();
+// Both views read the same entries. Never insert an editorial pick into the chart.
+const icons=new Map((window.musicIcons||[]).map(record=>[record.key,record]));
+const iconPrint=cell=>`<span aria-hidden="true" class="press-art icon-print" style="--art-x:${cell%3*50}%;--art-y:${Math.floor(cell/3)*50}%"></span>`;
+for(const icon of icons.values()){
+ const {year,name,genre,intro,key,tracks,sources}=icon;
+ eras.push([year,name,tracks[0][0],genre,intro,key,null,null,...sources[0]]);
+}
+eras.sort((a,b)=>a[0]-b[0]);
+const leadIcon=eras.findIndex(a=>a[5]==='yellowman');
+
 const sides=window.CULTURE_SIDES;
 const plates=['masicka','kartel','alkaline','koffee','malie','skippa','rajah','spice','toots','bob','shabba','sean'];
 const svg=(body)=>`<svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
@@ -19,16 +30,49 @@ const sleeves={
  keys:['#bc6655','#fab944',group('rotate(-12 150 150)',rect(10,70,284,176,ink,9)+rect(19,78,266,150,'#394763',4)+rep(16,i=>rect(24+i*16,147,14,74,cream,1))+rep(15,i=>[2,6].includes(i%7)?'':rect(34+i*16,144,9,43,ink,1))+rep(11,i=>rect(31+i*14,113,10,14,i<4?red:gold,1))+rep(9,i=>rect(205,89+i*5,62,3,ink))+rect(31,91,74,14,ink)+rect(37,95,59,5,'#83c18c'))]
 };
 function art(key){
+ const icon=icons.get(key);
+ if(icon)return iconPrint(icon.cell);
  const pos=plates.indexOf(key);
  if(pos>=0)return `<span aria-hidden="true" class="press-art press-${1+Math.floor(pos/4)} tile-${pos%4}"></span>`;
  const [paper,accent,shape]=sleeves[key];
  return `<span aria-hidden="true" class="press-art drawn">${svg(rect(0,0,300,300,paper)+rep(22,i=>group('rotate('+i*16.364+' 150 150)',`<path d="M150 150L125 -80H174Z" fill="${accent}" opacity=".6"/>`))+shape)}</span>`;
 }
-const caption=key=>plates.includes(key)?'AI illustration':'Sleeve illustration';
+const caption=key=>plates.includes(key)||icons.has(key)?'AI illustration':'Sleeve illustration';
 const ext=(url,txt,cls='')=>`<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${url}">${txt}</a>`;
 const spotify=svg('<circle cx="150" cy="150" r="137" fill="currentColor"/><path d="M68 111Q148 82 237 127M78 153Q154 133 219 168M87 193Q148 180 209 207" stroke="var(--badge)" stroke-width="18"/>');
 const youtube=svg('<rect x="3" y="50" width="294" height="200" rx="52" fill="currentColor"/><path d="M123 100V200L207 150Z" fill="var(--badge)"/>');
 let closePlayer;
+// Keep a single action per track. An available watch page doesn't guarantee
+// that a third-party embed will play in a visitor's browser.
+function listenToIcon(area,icon){
+ if(area.querySelector('iframe'))closePlayer?.();
+ area.classList.add('icon-tracks');
+ area.replaceChildren();
+ icon.tracks.forEach(([song,source,credit],n)=>{
+   if(n<2){
+     const intro=document.createElement('div');
+     intro.className='side-label';
+     intro.textContent=n?'Keep listening':'Start here';
+     area.append(intro);
+   }
+   const bandcamp=source.startsWith('https://');
+   const url=bandcamp?source:'https://www.youtube.com/watch?v='+source;
+   const service=bandcamp?'Bandcamp':'YouTube';
+   const row=document.createElement('div');
+   row.className='icon-song'+(n?'':' featured');
+   const label=`<span class="spin" aria-hidden="true"></span><span class="song-name">${song}<small>${credit}</small></span><span class="external">${service}</span>`;
+   row.innerHTML=ext(url,label,'label-track');
+   row.firstChild.setAttribute('aria-label',song+' · '+credit+'. Open on '+service+' in a new tab');
+   area.append(row);
+ });
+ const [path,name,format]=icon.spotify;
+ area.insertAdjacentHTML('beforeend',ext('https://open.spotify.com/'+path,spotify+'<span>Spotify</span>','more-spotify'));
+ const sp=area.lastChild;
+ sp.title=name;
+ sp.setAttribute('aria-label','Spotify · '+name+(format&&!name.includes(format)?' '+format:'')+'. Opens in a new tab');
+ if(format)sp.lastChild.textContent+=' · '+format;
+}
+
 function listen(id,spot,video,title,track=false){
  const area=$(id);
  if(area.querySelector('iframe'))closePlayer();
@@ -68,7 +112,7 @@ const digit=n=>String(n).padStart(2,'0');
 $('chart-links').insertAdjacentHTML('beforebegin','<p class="chart-mobile-note" aria-hidden="true" id="mobile-why"></p>');
 const note=["36 entries. Apple Music accounts for 124 of his 166 points.", "18 entries. Of his 73 points, 18 come from Deezer.", "20 entries across Apple Music and YouTube. Just one point behind Malie Donn.", "14 entries, with all 45 points on Apple Music.", "11 entries. All 34 points come from Apple Music.", "Six entries. Deezer contributes 17 points.", "Five entries on Apple Music. Level on points with Mariah Carey, listed seventh by the publisher.", "Five entries across three platforms. YouTube contributes 11 points.", "Six entries on Apple Music. Up one place.", "Six entries. All 18 points come from Deezer."];
 let chart=0,era=eras.findIndex(row=>row[0]===2010),filtered=false,style='all';
-const highlights=()=>eras.map((a,i)=>style==='all'||a[3].toLowerCase().includes(style)?i:-1).filter(i=>i>=0);
+const highlights=()=>eras.map((a,i)=>(style==='icons'?icons.has(a[5]):style==='all'||a[3].toLowerCase().includes(style))?i:-1).filter(i=>i>=0);
 const visible=()=>artists.map((a,i)=>filtered&&!a[7]?-1:i).filter(i=>i>=0);
 function flash(el){
  if(!document.body.classList.contains('animated')||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
@@ -79,7 +123,11 @@ function buttons(node,items,fn){
  items.forEach((item,i)=>{
   const b=document.createElement('button');
   b.type='button';b.innerHTML=fn(item,i);
-  b.addEventListener('click',()=>items===artists?showChart(i,true):showEra(i,true));
+  b.addEventListener('click',()=>{
+   if(items===artists)return showChart(i,true);
+   showEra(i,true);
+   revealPick();
+  });
   node.append(b);
  });
 }
@@ -120,12 +168,16 @@ function applyFilter(yes,i,update){
  showChart(ids.includes(i)?i:ids[0],update);
 }
 function filterEra(value,i,update){
+ if(value==='icons'&&!icons.size)value='all';
  style=value;
+ const wall=style==='icons';
  const ids=highlights();
  document.querySelectorAll('[data-style]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===style)));
  Array.from($('era-years').children).forEach((b,n)=>b.hidden=!ids.includes(n));
- $('era-years').classList.toggle('limited',style!=='all');
- if(!ids.includes(i))i=ids[0];
+ $('eras').classList.toggle('portrait-mode',wall);
+ $('era-caption').textContent=wall?'Pick a portrait. Hear the songs.':'Choose a year to hear the record.';
+ $('era-range').textContent=eras[ids[0]][0]+'–'+eras[ids[ids.length-1]][0];
+ if(!ids.includes(i))i=wall?leadIcon:ids[0];
  showEra(i,update);
 }
 function showEra(i,update){
@@ -133,35 +185,60 @@ function showEra(i,update){
  era=i;
  const [year,artist,title,kind,fact,key,spot,video,credit,url]=eras[i];
  const old=sides.find(row=>row.year===year);
+ const icon=icons.get(key), wall=style==='icons';
  $('era-img').innerHTML=art(key);$('era-label').textContent=caption(key);
+ $('era-img').parentElement.setAttribute('aria-hidden',String(wall));
  $('era-date').textContent=year+'   /   '+kind;
  $('era-artist').textContent=artist;
  $('era-fact').textContent=fact;
  $('era-reference').textContent=credit||old.outlet;
  $('era-reference').href=url||old.url;
- const ids=highlights(), at=ids.indexOf(i);
- $('era-info').innerHTML=`${year} · ${at+1} of ${ids.length} <span class="sr">${artist}. ${title}</span>`;
- document.querySelector('[data-era-step="-1"]').setAttribute('aria-disabled',String(at===0));
- document.querySelector('[data-era-step="1"]').setAttribute('aria-disabled',String(at===ids.length-1));
- listen('era-links',spot||cuts[year][0],video||cuts[year][1],title,!spot);
+ $('era-reference').parentElement.hidden=!!icon;
+ const story=$('era-story');
+ story.open=false;story.hidden=!icon;
+ if(icon){
+   story.querySelector('p').textContent=icon.story;
+   story.querySelector('div').innerHTML=icon.sources.map(([name,link])=>ext(link,name)).join('');
+ }
+ const ids=highlights(),at=ids.indexOf(i);
+ $('era-info').innerHTML=`${digit(at+1)} / ${digit(ids.length)} <span class="sr">${artist}. ${year}. ${title}.</span>`;
+ document.querySelector('[data-era-step="-1"]').setAttribute('aria-disabled',String(!wall&&at===0));
+ document.querySelector('[data-era-step="1"]').setAttribute('aria-disabled',String(!wall&&at===ids.length-1));
+ if(icon)listenToIcon($('era-links'),icon);
+ else {
+  $('era-links').classList.remove('icon-tracks');
+  listen('era-links',spot||cuts[year][0],video||cuts[year][1],title,!spot);
+ }
  choices('era-years',i);
  if(update){
-  history.replaceState(null,'','#era-'+year+(style==='all'?'':'-'+style));
-  flash($('era-img'));flash($('era-artist'));
+  history.replaceState(null,'',wall?'#icon-'+key:'#era-'+year+(style==='all'?'':'-'+style));
+  flash($('era-artist'));
  }
 }
+function revealPick(){
+ // Keep the whole selector in reach when it fits. On short screens, expose the song.
+ const pick=$('era-stage'), top=pick.getBoundingClientRect().top;
+ if(matchMedia('(max-width:780px)').matches){
+  const remaining=$('era-info').parentElement.getBoundingClientRect().bottom+8-innerHeight;
+  if(remaining>0&&top>0)window.scrollBy({top:Math.min(remaining,top-8),behavior:'instant'});
+  else if(top < -10)pick.scrollIntoView({block:'start',behavior:'instant'});
+ }else if(top>innerHeight-245||top < -60)$('era-display').scrollIntoView({block:'start',behavior:'instant'});
+}
+
 function step(dir,isChart,focus=false){
  const ids=isChart?visible():highlights();
- if(!isChart&&!Number.isInteger(ids[ids.indexOf(era)+dir]))return;
+ if(!isChart&&style!=='icons'&&!Number.isInteger(ids[ids.indexOf(era)+dir]))return;
  const i=ids[(ids.indexOf(isChart?chart:era)+dir+ids.length)%ids.length];
  if(isChart)showChart(i,true);else showEra(i,true);
  if(focus)$(isChart?'chart-rows':'era-years').children[i].focus();
+ else if(!isChart)revealPick();
 }
 function wire(row,scene,isChart){
  $(row).addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   const ids=isChart?visible():highlights(),at=ids.indexOf(isChart?chart:era);
   const commands={ArrowLeft:-1,ArrowRight:1,Home:-at,End:ids.length-at-1};
+  if(!isChart && style==='icons')Object.assign(commands,{ArrowUp:-3,ArrowDown:3});
   if(!Object.hasOwn(commands,e.key))return;
   e.preventDefault();step(commands[e.key],isChart,true);
  });
@@ -187,7 +264,7 @@ function wire(row,scene,isChart){
  },{passive:false});
 }
 buttons($('chart-rows'),artists,([name,,,key],i)=>`${art(key)}<strong>${digit(i+1)}</strong><span class="cut-name">${name}</span>`);
-buttons($('era-years'),eras,([year,name,,,,key])=>`${art(key)}<span>${year}</span><span class="sr">${name}</span>`);
+buttons($('era-years'),eras,([year,name,,,,key])=>`${art(key)}<span class="pick-year">${year}</span><span class="pick-name">${name}</span>`);
 $('genre-proof').innerHTML='Artist references · '+artists.filter(a=>a[7]).map(a=>ext(a[7],a[0])).join(', ')+'.';
 wire('chart-rows','chart-scene',true);wire('era-years','era-stage',false);
 for(const b of document.querySelectorAll('[data-genre]'))b.onclick=()=>applyFilter(b.dataset.genre==='dancehall',chart,true);
@@ -195,13 +272,18 @@ for(const b of document.querySelectorAll('[data-style]'))b.onclick=()=>filterEra
 for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>step(Number(b.dataset.step),true);
 for(const b of document.querySelectorAll('[data-era-step]'))b.onclick=()=>step(Number(b.dataset.eraStep),false);
 $('music').hidden=false;$('eras').hidden=false;
-showChart(chart,false);filterEra('all',era,false);
+document.querySelector('#eras [data-style="icons"]').hidden=!icons.size;
+showChart(chart,false);filterEra('icons',leadIcon,false);
 function deepLink(){
  const match=location.hash.match(/^#rank-(10|[1-9])(-dancehall)?$/);
  const eraHash=location.hash.match(/^#era-(\d{4})(?:-(dancehall|reggae))?$/);
  const y=eras.findIndex(row=>row[0]===Number(eraHash?.[1]));
  if(match){applyFilter(!!match[2],Number(match[1])-1,false);$('music').scrollIntoView()}
  else if(y!==-1){filterEra(eraHash[2]||'all',y,false);$('eras').scrollIntoView()}
+ else if(location.hash==='#eras'){filterEra('all',eras.findIndex(a=>a[0]===2010),false);$('eras').scrollIntoView()}
+ else if(location.hash==='#music-icons'||(location.hash.startsWith('#icon-')&&icons.has(location.hash.slice(6)))){
+  const i=eras.findIndex(a=>a[5]===location.hash.slice(6));filterEra('icons',i<0?leadIcon:i,false);$('music-icons').scrollIntoView();
+ }
 }
 deepLink();window.addEventListener('hashchange',deepLink);
 })();

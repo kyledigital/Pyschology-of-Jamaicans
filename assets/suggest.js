@@ -6,25 +6,55 @@
  const topics = {feature:'New feature', improve:'Improve something', problem:'Report a problem'};
  const stage=$('stage-name'), work=$('work-link'), why=$('work-why');
  const creatorFields=$('creator-fields');
+ const formLabel=id=>creatorFields.querySelector('label[for="'+id+'"]');
+ const formats={
+  '#creator':{
+   title:'Recommend a creator',heading:'Recommend <em>a creator</em>',greeting:'Who mek yuh laugh?',
+   href:'/comedy.html#behind-the-laugh',back:'Back to Behind the Laugh',
+   scope:'Put yourself or another creator forward, even for a first skit. Open a private draft to Kyle, then decide whether to send it in your email app. This site saves and publishes nothing you enter.',
+   legend:'About the creator',name:'Creator or stage name',link:'Public link to their work',
+   prompt:'What makes it worth featuring?',example:'A moment, a character or the way they tell a story…'
+  },
+  '#artist':{
+   title:'Recommend an artiste',heading:'Recommend <em>an artiste</em>',greeting:'Which tune mi fi play first?',
+   href:'/culture.html#music-icons',back:'Back to Music icons',
+   scope:'Tell me about an artiste, band or producer who deserves a feature. You can suggest your own music too.',
+   legend:'About the music',name:'Artiste, band or producer',link:'Public link to the music (optional)',
+   prompt:'Which tune should I hear first, and why?',example:'Name the song and tell me what to listen for…'
+  }
+ };
+ // Keep the two unfinished drafts apart, in memory for this page only.
+ const fields=[stage,work,why],drafts=new Map();
+ let format=null;
  const original={
   heading:$('question').innerHTML, title:document.title, greeting:$('greeting').textContent,
   scope:document.querySelector('.ideas .scope').textContent,
   trail:document.querySelector('.ideas .eyebrow').innerHTML
  };
  function setTopic(){
-  const creator=location.hash==='#creator';
-  creatorFields.hidden=creatorFields.disabled=!creator;
-  $('idea-fields').hidden=$('idea-fields').disabled=creator;
-  document.title=creator?'Recommend a creator | Learn Jamaica':original.title;
-  $('question').innerHTML=creator?'Recommend <em>a creator</em>':original.heading;
-  $('greeting').textContent=creator?'Who mek yuh laugh?':original.greeting;
-  document.querySelector('.ideas .eyebrow').innerHTML=creator?
-   '<a href="/comedy.html#behind-the-laugh">Back to Behind the Laugh</a>':original.trail;
-  document.querySelector('.ideas .scope').textContent=creator?
-   'Put yourself or another creator forward, even for a first skit. Open a private draft to Kyle, then decide whether to send it in your email app. This site saves and publishes nothing you enter.':original.scope;
+  if(format) drafts.set(format,fields.map(f=>f.value));
+  format=formats[location.hash];
+  creatorFields.hidden=creatorFields.disabled=!format;
+  $('idea-fields').hidden=$('idea-fields').disabled=!!format;
+  document.title=format?format.title+' | Learn Jamaica':original.title;
+  $('question').innerHTML=format?.heading||original.heading;
+  $('greeting').textContent=format?.greeting||original.greeting;
+  document.querySelector('.ideas .eyebrow').innerHTML=format?
+   '<a href="'+format.href+'">'+format.back+'</a>':original.trail;
+  document.querySelector('.ideas .scope').textContent=format?
+   format.scope+(format===formats['#artist']?' Review the private draft and send it to Kyle in your email app. Nothing is posted here.':''):original.scope;
+  if(format){
+   fields.forEach((f,i)=>{f.value=drafts.get(format)?.[i]||''});
+   creatorFields.querySelector('legend').textContent=format.legend;
+   formLabel(stage.id).textContent=format.name;
+   formLabel(work.id).textContent=format.link;
+   formLabel(why.id).textContent=format.prompt;
+   why.placeholder=format.example;
+   work.required=format===formats['#creator'];
+  }
   update();
  }
- addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#creator')setTopic()});
+ addEventListener('hashchange',()=>{if(!location.hash||formats[location.hash])setTopic()});
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  function enableMotion(){
   $('idea-host').classList.toggle('moves',window.islandMotion?.current() !== false && !motion.matches);
@@ -44,16 +74,18 @@
  function note(){
   if(!creatorFields.disabled){
    const name=stage.value.trim(),url=work.value.trim(),reason=why.value.trim();
-   if(!name) stage.setCustomValidity('Enter a creator or stage name.');
-   try{
-    const parsed=new URL(url);
-    if(!['https:','http:'].includes(parsed.protocol)||!parsed.hostname||parsed.username||parsed.password)
-      throw new Error();
-   }catch{work.setCustomValidity('Use a public link starting with https:// or http://.')}
+   if(!name) stage.setCustomValidity('Please enter a name.');
+   if(work.required||url){
+    try{
+     const parsed=new URL(url);
+     if(!['https:','http:'].includes(parsed.protocol)||!parsed.hostname||parsed.username||parsed.password)
+       throw new Error();
+    }catch{work.setCustomValidity('Use a public link starting with https:// or http://.')}
+   }
    if(reason.length<5) why.setCustomValidity('Tell us what stands out in at least five characters.');
    if(!form.reportValidity()) return;
-   const body=['Creator or stage name',name,'','Public work',url,'','Why it stands out',reason].join('\n');
-   return {subject:'Learn Jamaica · Recommend a creator',body};
+   const body=[format.name,name,'',...(url?['Public work',url,'']:[]),format.prompt,reason].join('\n');
+   return {subject:'Learn Jamaica · '+format.title,body};
   }
   const body = text.value.trim();
   if(body.length < 5) text.setCustomValidity('Please write at least five characters.');

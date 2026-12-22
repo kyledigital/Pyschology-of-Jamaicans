@@ -84,6 +84,10 @@ export class ThrowRound extends Round{
       this.emit('miss');
     }
   }
+  completeTurn(){
+    if(this.no===throws){this.stage='finished';this.emit('finish')}
+    else this.next();
+  }
   update(dt){
     if(this.stage==='idle'||this.stage==='finished')return;
     this.clock+=dt;
@@ -108,10 +112,7 @@ export class ThrowRound extends Round{
       const step=smooth((elapsed-2*this.flight)/.62);
       this.throwers[receiver]=mix(this.receiveTo,0,step);
       this.throwers[this.shooter]=mix(0,this.side*1.04,step);
-      if(step===1){
-        if(this.no===throws){this.stage='finished';this.emit('finish')}
-        else this.next();
-      }
+      if(step===1)this.completeTurn();
     }
   }
 }

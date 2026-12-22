@@ -37,6 +37,7 @@
   ['Culture','Prince Guava','comedy.html#prince-guava','assets/images/guava-studio.webp','Jeheil Pearson online comedy creator ABC Badness skit OTP Control Steel Chest'],
   ['Culture','Behind the Laugh','comedy.html#behind-the-laugh','assets/images/guava-studio.webp','comedy creator stories Guava Pine Miss Lou studio'],
   ['Culture','Recommend a creator','suggest.html#creator','assets/images/guava-studio.webp','nominate self nomination suggest comedian skit comedy creator'],
+  ['Culture','Recommend an artiste','suggest.html#artist','assets/images/yard/sister-nancy.jpg','music artist singer song band producer suggest nominate who did we miss missing someone'],
   ['Culture','Prince Pine','comedy.html#prince-pine','assets/images/laugh.webp','comedy vlogging skits morning routine','Comedy',6],
   ['Culture','Ity and Fancy Cat','comedy.html#ity-and-fancy-cat','assets/images/laugh.webp','comedy duo locked out ity fancycat','Comedy',2],
   ['Culture','Kyng Tavii','comedy.html#kyng-tavii','assets/images/laugh-encore.webp','king tavi comedy hotline','Comedy',10],
@@ -85,6 +86,18 @@
   ['Daily','Tax since 1962','tax-history.html','town-post','economy gct receipt income tax budget prime ministers'],
   ['Play','Island Arcade','alive/arcade.html','scene-baton-dash','games sports all games'],
   ['Culture','Who ran the year?','culture.html#decade','assets/images/years/2010.jpg','music culture dancehall reggae artists 2010 2025 songs vybz kartel spice popcaan shenseea koffee'],
+  ['Culture','Reggae & dancehall · How the message travels','culture.html#how-the-message-travels','assets/images/message-travels.webp','sound system dub roots selector deejay microphone riddim original music Kingston Peter Tosh Equal Rights Coxsone Dodd'],
+  ['Culture','Under Mi Sleng Teng','culture.html#sleng-teng','assets/images/message-travels.webp','Wayne Smith King Jammy Noel Davey Hiroko Okuda keyboard Casio 1985 digital dancehall reggae history'],
+  ['Culture','Music icons','culture.html#music-icons','assets/images/music-icons.webp','reggae ska dancehall rocksteady dub history songs artists by year Jamaican music singers 1960s 1970s 1980s 1990s 2000s'],
+  ["Culture","Millie Small","culture.html#icon-millie-small","assets/images/music-icons.webp","ska 1964 my boy lollipop sweet william","Music icons",0],
+  ["Culture","Phyllis Dillon","culture.html#icon-phyllis-dillon","assets/images/music-icons.webp","rocksteady 1967 perfidia don’t stay away","Music icons",1],
+  ["Culture","U-Roy","culture.html#icon-u-roy","assets/images/music-icons.webp","reggae · toasting 1970 wake the town wear you to the ball version galore uroy","Music icons",2],
+  ["Culture","King Tubby","culture.html#icon-king-tubby","assets/images/music-icons.webp","dub reggae 1975 king tubby meets the rockers uptown 555 dub street","Music icons",3],
+  ["Culture","Sister Nancy","culture.html#icon-sister-nancy","assets/images/music-icons.webp","dancehall 1982 bam bam one two transport connection","Music icons",4],
+  ["Culture","Yellowman","culture.html#icon-yellowman","assets/images/music-icons.webp","dancehall 1983 zungguzungguguzungguzeng nobody move nobody get hurt lost mi love","Music icons",5],
+  ["Culture","Bounty Killer","culture.html#icon-bounty-killer","assets/images/music-icons.webp","dancehall 1994 down in the ghetto living dangerously","Music icons",6],
+  ["Culture","Lady Saw","culture.html#icon-lady-saw","assets/images/music-icons.webp","dancehall 1996 give me the reason sycamore tree","Music icons",7],
+  ["Culture","Etana","culture.html#icon-etana","assets/images/music-icons.webp","roots reggae 2008 i am not afraid wrong address roots","Music icons",8],
   ['Culture','Jamaica’s Top 10','culture.html#music','jamaican-sound','music culture dancehall reggae artists eras spotify pop music songs chart'],
   ['Daily','Education & scholarships','people.html#lens-education','town-library','university study uwi utech heart school funding bursaries training'],
   ['Daily','Find an opportunity','opportunities.html','town-market','work jobs training start a business grants enterprise'],
@@ -189,7 +202,7 @@
   results.replaceChildren(...shown.map(([t,title,path,img,words,detail,tile])=>{
    const a=node('a');a.href='/'+path;
    const picture=node('span','iw-pic');
-   if(path.startsWith('comedy.html#') && Number.isInteger(tile)){
+   if((path.startsWith('comedy.html#')||path.startsWith('culture.html#icon-')) && Number.isInteger(tile)){
     picture.style.width='65px';
     picture.style.backgroundImage='url(/'+img+')';
     picture.style.backgroundSize=tile<9?'300% 300%':'300% auto';

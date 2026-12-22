@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dandy Shandy | Learn Jamaica Arcade</title>
-<meta name="description" content="Dodge the juice box or take turns throwing from both ends in this 3D Jamaican schoolyard game.">
+<meta name="description" content="Throw or dodge the juice box in a Jamaican schoolyard. Play solo or invite a friend online and swap roles after six throws.">
 <meta name="theme-color" content="#102f31">
 <link rel="icon" href="/assets/lj.svg">
 <link rel="stylesheet" href="/assets/arcade-nav.css">
 <link rel="stylesheet" href="/assets/shandy/game.css">
+<link rel="stylesheet" href="/assets/shandy/friends.css">
 <script src="/assets/motion.js"></script>
 <script defer src="/assets/arcade-nav.js"></script>
 <script type="module" src="/assets/shandy/game.js"></script>
@@ -34,7 +35,39 @@
    </div>
    <p class="tag">Two throwers. One juice box. <br>You’re in the middle.</p>
    <div class="actions"><button class="play" id="start">Play round</button><button class="rules" id="how">How to play</button></div>
+   <button type="button" id="play-friend"><svg viewBox="0 0 26 23" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21c0-10 16-10 16 0m0-18a4 4 0 0 1 0 8m2 3q5 1 5 7"/></svg>Play a friend <span>Online</span></button>
    <p class="best"></p>
+ </section>
+ <section class="panel" id="yard-room" aria-labelledby="room-title" hidden>
+   <div class="paper">
+     <div class="strap"><span></span>Dandy Shandy · Online</div>
+     <h2 id="room-title" tabindex="-1">Play a friend</h2>
+     <div id="duel-score" hidden>
+       <div>You<strong id="my-total">0</strong></div>
+       <b>VS</b><div>Friend<strong id="their-total">0</strong></div>
+     </div>
+     <p id="room-note"></p>
+     <div id="room-entry">
+       <button type="button" class="play" id="create-room">Create room</button>
+       <form id="join-form">
+         <label for="join-code">Have a room code?</label>
+         <div><input id="join-code" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="16" placeholder="XXXXX XXXXX" aria-describedby="room-status" required><button type="submit" class="rules">Join room</button></div>
+       </form>
+       <small>Invite someone you trust. Your browsers connect directly for gameplay. No camera or mic.</small>
+     </div>
+     <div id="room-invite" hidden>
+       <output id="room-code" aria-label="Room code"></output>
+       <div class="actions">
+         <button type="button" class="play" id="copy-room">Copy link</button>
+         <button type="button" class="rules" id="share-room" hidden>Share invite</button>
+       </div>
+       <input id="invite-link" readonly hidden aria-label="Invitation link">
+       <small id="local-room-note" hidden>Private preview · Open this link in a second browser window on this computer.</small>
+     </div>
+     <button class="play" type="button" id="room-ready" hidden>Ready</button>
+     <p id="room-status" role="status"></p>
+     <button type="button" id="room-exit">Back to solo</button>
+   </div>
  </section>
  <section id="board" aria-label="Your round" hidden>
    <div id="aim-mark" hidden aria-hidden="true"><i></i></div>
@@ -43,6 +76,11 @@
    <div id="call" role="status"><span id="clue"></span><strong id="move"></strong><div id="clock"><i></i></div></div>
  </section>
  <section id="controls" aria-label="Dodge controls" hidden>
+   <div id="height-picker" role="group" aria-label="Throw height" hidden>
+    <button data-height="low" aria-pressed="false" aria-keyshortcuts="1">Low</button>
+    <button data-height="body" aria-pressed="true" aria-keyshortcuts="2">Body</button>
+    <button data-height="high" aria-pressed="false" aria-keyshortcuts="3">High</button>
+   </div>
    <div class="pair" id="moves">
     <button data-act="left" aria-label="Step left"><svg viewBox="0 0 28 28"><path d="M23 14H5m8-8-8 8 8 8"/></svg><span>Left</span></button>
     <button data-act="right" aria-label="Step right"><svg viewBox="0 0 28 28"><path d="M5 14h18m-8-8 8 8-8 8"/></svg><span>Right</span></button>

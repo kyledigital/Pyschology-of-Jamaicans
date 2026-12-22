@@ -1,0 +1,100 @@
+/* Use the same court, ink and score paper as a solo round. */
+#play-friend{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;width:100%;max-width:390px;padding:0 14px;margin-top:14px;
+  pointer-events:auto;background:#89edcb;color:var(--deep);
+  border-radius:9px;border:2px solid var(--deep);box-shadow:0 4px var(--deep);
+  font-size:clamp(16px,1.25vw,19px);font-weight:900
+}
+#play-friend span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--deep);color:#adf5d5;border-radius:5px;padding:4px 7px}
+#play-friend svg{width:24px}
+#yard-room{background:linear-gradient(130deg,#031d1db8,#08332971);padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+#yard-room .paper{
+  position:relative;isolation:isolate;
+  background:radial-gradient(#b79b491e 1px,transparent 1px) 0 0/4px 4px,var(--paper);
+  border-top:8px solid var(--gold);
+}
+#room-title{font-size:clamp(39px,9.5vw,59px);margin:12px 0;outline:none;box-shadow:none!important;text-wrap:balance}
+#room-note{font-weight:680;font-size:clamp(15px,3.8vw,17px);line-height:1.36;text-wrap:pretty}
+#room-entry,#room-invite{margin-top:18px}
+#yard-room button{min-height:47px;border-radius:9px;font-size:16px;border:2px solid var(--deep);box-shadow:0 3px 0 var(--deep)}
+#create-room,#room-ready{width:100%}
+#room-ready{margin-top:20px}
+#room-ready:disabled{background:#d2e3cf;box-shadow:none;cursor:default}
+#room-status{font-size:14px;line-height:1.28;color:#006049;font-weight:850;margin-top:17px}
+#room-status:empty{margin:0}
+#yard-room #room-exit{display:block;margin:9px auto -9px;min-width:130px;text-underline-offset:4px;text-decoration:underline;border:none;background:transparent;box-shadow:none;font-size:15px}
+#join-form{border-top:1px solid #0b33364d;padding-top:15px;margin:21px 0 13px}
+#join-form label{display:block;font-weight:850;font-size:15px;margin-bottom:7px}
+#join-form div{display:flex;gap:8px}
+#join-form button{padding-inline:12px;font-size:15px}
+#yard-room input{
+  width:100%;min-width:0;flex:1;background:#fffdf6;color:#102d2b;
+  font:800 17px/1.1 ANInk,sans-serif;padding:10px;
+  border:2px solid var(--deep);border-radius:8px;user-select:text;-webkit-user-select:text;
+}
+#join-code{text-transform:uppercase}
+#join-code[aria-invalid]{border-color:#9e3518}
+#invite-link{margin-top:15px}
+#local-room-note{display:block;font-weight:650;line-height:1.35;margin-top:17px}
+#room-entry small{display:block;font-size:13px;line-height:1.35;font-weight:650;color:#405853}
+#room-code{
+  display:block;padding:16px 4px;text-align:center;background:var(--deep);color:var(--gold);
+  font:900 clamp(29px,7vw,41px)/1.1 ANHead,sans-serif;letter-spacing:.075em;
+  border-radius:9px;user-select:all;-webkit-user-select:all
+}
+#duel-score{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;border:3px solid var(--deep);border-radius:10px;overflow:hidden;background:var(--deep);margin:12px 0 15px}
+#duel-score div{background:var(--gold);text-align:center;padding:8px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+#duel-score div:last-child{background:#83e4c4}
+#duel-score strong{display:block;font:900 clamp(40px,8vh,57px)/1 ANHead,sans-serif}
+#duel-score b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);color:var(--paper);background:var(--deep);padding:6px 8px;border-radius:6px}
+.duel #lives{border-radius:5px;background:#225549;color:#fff7ad;font-size:12px;padding:4px 6px;text-transform:uppercase;font-weight:900}
+.duel .score small{margin-inline:0 6px;align-self:center}
+.duel #clue{padding-inline:8px}
+#height-picker{position:absolute;bottom:calc(100% + 10px);right:0;pointer-events:auto;display:flex;gap:3px;border:2px solid #fdf4c9;border-radius:14px;padding:3px;background:var(--deep);box-shadow:0 3px 0 #071e23a3}
+#controls #height-picker button{width:clamp(58px,6.5vw,84px);height:44px;border-radius:9px;border:0;font-size:15px;padding:0;color:var(--paper);box-shadow:none}
+#controls #height-picker button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+@media(min-width:731px) and (min-height:531px) and (min-aspect-ratio:4/5){
+ .intro{transform:translateY(-50%)}
+ .intro h1{font-size:clamp(64px,min(10.6vw,15vh),181px)}
+ .intro .actions{margin-top:16px;width:100%;max-width:390px}
+ .intro .actions button{flex:1;padding-inline:9px}
+ .intro{min-width:320px}
+ .intro .best{margin-top:12px}
+}
+@media(max-width:730px),(max-aspect-ratio:4/5){
+ #play-friend{margin-top:11px}
+ .intro{padding-bottom:max(19px,calc(env(safe-area-inset-bottom) + 8px))}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .intro .tag{min-height:0;max-width:100%}
+ .intro h1{margin-bottom:.19em}
+ #play-friend{min-height:44px}
+ .intro .best{font-size:11px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .intro{top:50%}
+ .intro h1{font-size:min(12vh,9vw);margin-bottom:.22em}
+ #play-friend{min-height:44px;margin-top:10px;font-size:15px}
+ .intro .actions,.intro .roles{width:100%}
+ .intro .actions button,.intro .roles button{flex:1;padding-inline:6px}
+ #height-picker{bottom:0;right:50%;transform:translateX(50%)}
+ #controls #height-picker button{width:clamp(47px,8.8vw,65px);font-size:14px}
+ .duel #call{top:8px;min-width:130px}
+ .duel #call strong{font-size:22px;padding-inline:8px}
+ #yard-room .paper{padding:14px 18px}
+ #room-title{font-size:35px;margin-block:6px}
+ #duel-score{margin-block:7px}
+ #duel-score div{padding-block:3px}
+ #duel-score strong{font-size:35px}
+}
+@media(max-height:530px) and (orientation:landscape) and (max-width:550px){
+ #height-picker{bottom:calc(100% + 5px);right:0;transform:none}
+}
+@media(max-width:350px){
+ .duel .stats{min-width:136px;padding:5px 8px}
+ .duel #lives{font-size:11px}
+ .duel #call strong{font-size:25px}
+ #join-form button{padding-inline:8px;font-size:14px}
+ #yard-room #join-code{font-size:16px;padding-inline:5px}
+}

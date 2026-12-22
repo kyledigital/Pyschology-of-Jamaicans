@@ -143,7 +143,7 @@ export async function buildCourt(canvas,game){
     out.lerpVectors(start,end,u);
     // Use the same crossing point as the scoring test even when the receiving
     // player's palm is slightly closer to the middle chalk line.
-    if(game.throwing)out.z=u<.5?start.z*(1-2*u):end.z*(2*u-1);
+    if(game.throwing||game.duel)out.z=u<.5?start.z*(1-2*u):end.z*(2*u-1);
     const y=game.kind==='high'?1.45:game.kind==='low'?.225:.856;
     if(u<=.5){
       const f=u*2;
@@ -170,11 +170,11 @@ export async function buildCourt(canvas,game){
     const h=g.clock,c=g.shooter,side=g.side;
     const flying=g.stage==='flight'||g.stage==='past';
     const u=flying?clamp((h-g.wind)/(2*g.flight)):0;
-    const atRest=g.stage==='idle'||g.stage==='finished',caught=g.stage==='settle'||g.stage==='finished';
+    const atRest=g.stage==='idle'||g.stage==='finished',caught=g.stage==='settle'||g.stage==='finished'||g.stage==='waiting';
     const wind=g.stage==='wind'?h/g.wind:0;
-    const liningUp=g.throwing&&(g.stage==='aim'||g.stage==='idle'||g.stage==='wind');
+    const liningUp=(g.throwing||g.duel)&&(g.stage==='aim'||g.stage==='idle'||g.stage==='wind');
     const charge=liningUp?mix(.55+.45*g.power,1,smooth(wind*2)):smooth((wind-.12)/.6);
-    const fire=g.throwing?smooth((wind-.32)/.68):smooth((wind-.76)/.24);
+    const fire=g.throwing||g.duel?smooth((wind-.32)/.68):smooth((wind-.76)/.24);
     const follow=flying?smooth(u*6):0;
     const take=flying?smooth((u-.69)/.31):caught?1-smooth((h-g.impact-g.flight)/.36):0;
     throwPose(c,charge*(1-fire),fire+(flying?1-follow:0),follow*(1-smooth((u-.25)*2.1)),0,dt);
@@ -182,11 +182,11 @@ export async function buildCourt(canvas,game){
     if(!flying)ai[caught?1-c:c].hand.getWorldPosition(pos);
     else {path(u,pos);path(clamp(u-.104),prev)}
     juice.update(pos,flying?(h-g.wind):0,flying,prev,still);
-    guide.visible=g.stage==='aim';
+    guide.visible=g.throwing&&g.stage==='aim'&&!g.locked;
     if(guide.visible){
       for(let i=0;i<beads.count;i++){
         const a=(i+1)/9;
-        bead.makeTranslation(mix(.14*side,g.target,a),mix(1.29,.856,a)+.51*a*(1-a),-side*4.7*(1-a));
+        bead.makeTranslation(mix(.14*side,g.target,a),mix(1.29,aimHeight(),a)+.51*a*(1-a),-side*4.7*(1-a));
         beads.setMatrixAt(i,bead);
       }
       beads.instanceMatrix.needsUpdate=true;
@@ -204,7 +204,7 @@ export async function buildCourt(canvas,game){
     const viewX=g.x*side,dist=3.37+portrait*.37;
     const lateral=mix(1.73,.984,portrait);
     const pan=intro&&!still?.17*Math.sin(t*.57):0;
-    zoom=mix(zoom,still||intro||g.throwing?0:Math.sin(clamp(h/g.impact)*pi)*.148,1-Math.exp(-dt*7.2));
+    zoom=mix(zoom,still||intro||g.throwing||!g.impact?0:Math.sin(clamp(h/g.impact)*pi)*.148,1-Math.exp(-dt*7.2));
     shake*=Math.exp(-8*dt);
     const shiver=still?0:shake*Math.sin(81*t);
     if(g.throwing){
@@ -233,7 +233,8 @@ export async function buildCourt(canvas,game){
     const m=view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).elements;
     return ((m[7]*.856+m[15])*ndc-m[4]*.856-m[12])/(m[0]-ndc*m[3]);
   }
-  function aimMark(){return sight.set(game.target,.856,0).project(camera)}
+  function aimHeight(){return game.kind==='low'?.225:game.kind==='high'?1.45:.856}
+  function aimMark(){return sight.set(game.target,aimHeight(),0).project(camera)}
   function setRound(round){
     game=round;shake=zoom=0;
     players.forEach((p,i)=>p.x=round.throwers[i]);

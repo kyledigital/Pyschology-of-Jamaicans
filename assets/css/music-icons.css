@@ -1,0 +1,152 @@
+/* Two views of the same listening guide, using Culture's print stock and type. */
+#music-icons{scroll-margin-top:.45rem}
+#music-icons #recommend-music{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;
+ margin-top:.65rem;padding:clamp(1.1rem,2.4cqw,2.15rem);background:var(--groove);color:var(--liner);
+ border:2px solid var(--ink);scroll-margin-top:1.5rem}
+#music-icons #recommend-music h3{margin:0;color:var(--label);text-transform:uppercase;
+ font:900 clamp(1.85rem,3.6cqw,2.9rem)/1 var(--print-display);letter-spacing:-.015em}
+#music-icons #recommend-music p{margin:.5rem 0 0;font:500 clamp(1rem,1.48cqw,1.2rem)/1.4 var(--print-body);max-width:59ch;text-wrap:pretty}
+#music-icons #recommend-music a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none;
+ color:var(--ink);background:var(--label);font:800 1rem/1.2 var(--print-body);padding:.75rem 1rem;min-height:48px;
+ box-shadow:3px 3px var(--ink);border:2px solid var(--ink)}
+#music-icons #recommend-music a:hover{background:var(--liner);text-decoration:underline}
+@media(max-width:750px){#music-icons #recommend-music{align-items:stretch;flex-direction:column}}
+#eras{--groove:#123a36;--liner:#fff6de;--label:#ffcd45;--ink:#201b18;padding-top:1.25rem}
+#eras .sleeve-head,#eras .sleeve-context,#eras .sleeve-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+#eras .sleeve-head{padding:.1rem 0 1.15rem}
+#eras #era-title{font-size:clamp(3.5rem,7.95cqw,7.6rem);margin:0;letter-spacing:-.035em;line-height:.97}
+#eras #era-title em{font-size:1.04em}
+#eras .era-options{margin:0;gap:0;border:1px solid var(--ink);background:var(--liner)}
+#eras .era-options button{border:0;font-size:clamp(.9rem,1.37cqw,1.1rem);font-weight:780;padding:.5rem 1.25cqw;line-height:1.2;min-height:45px;color:var(--ink)}
+#eras .era-options button+button{border-left:1px solid var(--ink)}
+#eras .era-options [aria-pressed=true]{background:var(--groove);color:#fff7df}
+#eras .sleeve-context,#eras .side-label,#eras #era-date{font:650 clamp(.75rem,1.1cqw,.92rem)/1.3 var(--print-mono);text-transform:uppercase;letter-spacing:.05em}
+#eras .sleeve-context{padding:.63rem 0;border-top:var(--line)}
+#era-display{border:var(--line);background:var(--liner)}
+#era-display>*,#era-stage>*,#eras .icon-song>*{min-width:0}
+#eras #era-years{background:var(--ink);gap:1px;border:0;border-bottom:1px solid var(--ink);grid-template-columns:repeat(9,minmax(0,1fr))}
+#eras #era-years button{border:0;position:relative;display:grid;grid-template-columns:43% 1fr;background:var(--liner);color:var(--ink);font-size:clamp(1rem,1.9cqw,1.6rem);text-decoration:none;min-height:45px}
+#eras #era-years button[aria-pressed=true]{background:var(--label)}
+#eras #era-years button[aria-pressed=true]:after{border:2px solid var(--label)}
+#eras #era-years button:focus-visible,#eras :is(button,a,summary):focus-visible{outline:3px solid #0078d6;outline-offset:2px;z-index:2;position:relative;box-shadow:0 0 0 3px #fff}
+#eras #era-years button:focus-visible{outline-offset:-5px}
+#eras:not(.portrait-mode) #era-years{display:flex;flex-wrap:wrap}
+#eras:not(.portrait-mode) #era-years button{flex:1 0 calc(11.11% - 1px);grid-template-columns:min(44%,4.1rem) 1fr}
+#eras:not(.portrait-mode) #era-years button .press-art{max-height:4.1rem}
+#eras:not(.portrait-mode) #era-years button .pick-year{justify-self:center}
+#eras:not(.portrait-mode) .pick-name{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#eras .icon-print{background-image:url("../images/music-icons.webp");background-size:302% 302%;background-position:var(--art-x) var(--art-y)}
+#eras .archive-main{border:0;scroll-margin-top:.5rem}
+#eras .music-links .open-music a,#eras .record-note a{display:inline-flex;min-height:44px;align-items:center}
+#eras .era-copy{min-width:0}
+#eras #era-artist{font-size:clamp(2.4rem,5.7cqw,5.25rem);line-height:.93;margin:.45rem 0 .8rem}
+#eras .era-summary{font-size:clamp(1rem,1.48cqw,1.21rem);line-height:1.42;text-wrap:pretty}
+#eras .sound-tools{border:var(--line);border-top:0;background:var(--groove);color:var(--liner);gap:0}
+#eras .sound-tools>span{flex:1;padding:0 1rem;color:inherit;font:700 .9rem var(--print-mono)}
+#eras .sound-tools button{color:inherit;border-color:#fffa;min-height:46px;padding:0 1.6rem}
+#eras .sound-tools button[aria-disabled=true]{color:#bed2ca}
+@media(min-width:801px) and (max-width:1510px){
+ #eras .sound-tools{padding-right:2.3rem}
+ #eras .era-options button:last-child{padding-right:1.85rem}
+}
+#eras .sleeve-foot{padding:.65rem 0;line-height:1.45;font-size:.88rem}
+#eras .sleeve-foot a{flex:none;display:flex;min-height:44px;align-items:center;font-weight:750}
+#eras.portrait-mode #era-display{display:grid;grid-template-columns:49% minmax(0,1fr)}
+#eras.portrait-mode #era-years{align-self:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--liner);border:0}
+#eras.portrait-mode #era-years button{display:block;background:var(--ink);color:var(--liner);text-align:left}
+#eras.portrait-mode .pick-name{position:absolute;left:0;bottom:0;font:800 clamp(1rem,1.83cqw,1.65rem)/1 var(--print-display);letter-spacing:.012em;background:var(--ink);padding:.16em .41em .2em;text-transform:uppercase}
+#eras.portrait-mode [aria-pressed=true] .pick-name{background:var(--label);color:var(--ink)}
+#eras.portrait-mode #era-years button[aria-pressed=true]:after{border-width:clamp(4px,.5cqw,7px)}
+#eras.portrait-mode .pick-year,#eras.portrait-mode .archive-pic{display:none}
+#eras.portrait-mode .archive-main{display:flex;align-items:center;border-left:var(--line)}
+#eras.portrait-mode .era-copy{display:block;padding:clamp(1.25rem,2.8cqw,3rem);width:100%}
+#eras #era-date{display:flex;align-items:center;gap:.8rem;color:var(--rust)}
+#eras #era-date:after{content:"";height:.7em;flex:1;background:repeating-linear-gradient(-65deg,currentColor 0 2px,transparent 2px 6px)}
+#eras #era-links.icon-tracks{display:block;min-width:0;margin-top:1.15rem;margin-bottom:0}
+#eras .side-label{display:block;font-size:clamp(.72rem,.94cqw,.85rem);margin:.88rem 0 .36rem;color:var(--groove)}
+#eras .icon-song{display:flex;align-items:stretch;border-block-start:1px solid #211b214b;scroll-margin-top:.75rem}
+#eras .icon-song.featured{border:1px solid var(--ink);background:var(--label)}
+#eras .icon-song a,#eras .more-spotify{display:flex;align-items:center;background:none;border:0;border-radius:0;padding:.55rem .52rem;gap:.8rem;text-align:left;min-height:47px;color:var(--ink);white-space:normal}
+#eras .icon-song .label-track{flex:1;justify-content:flex-start;text-decoration:none}
+#eras .icon-song .spin{display:grid;place-items:center;flex:none;width:1.95rem;aspect-ratio:1;background:var(--groove);border-radius:50%}
+#eras .spin:after{content:"";border-left:.55rem solid #fff6dc;border-block:.36rem solid transparent;margin-left:.14rem}
+#eras .song-name{flex:1;font-weight:800;overflow-wrap:anywhere;font-size:clamp(.99rem,1.46cqw,1.28rem);line-height:1.22;letter-spacing:-.018em;min-width:0}
+#eras .featured .song-name{font-size:clamp(1.02rem,1.72cqw,1.47rem)}
+#eras .song-name small{display:block;font-weight:560;font-size:clamp(.76rem,1.02cqw,.88rem);margin-top:.14rem;line-height:1.27;letter-spacing:0}
+#eras .icon-song .external{font-weight:700;min-width:44px;font-size:.82rem;text-decoration:underline;text-underline-offset:.19em;justify-content:center}
+#eras .more-spotify{display:inline-flex;gap:.4rem;padding:0;font-size:.89rem;--badge:var(--liner);color:var(--groove);text-decoration:underline}
+#era-story{border-top:1px solid #211b2166;grid-column:1/-1}
+#era-story summary{display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:44px;font-weight:770;font-size:.93rem}
+#era-story summary::-webkit-details-marker{display:none}
+#era-story summary:after{content:"+";font-size:1.5rem}
+#era-story[open] summary:after{content:"−"}
+#era-story p{font-size:.97rem;line-height:1.52;max-width:60ch}
+#era-story a{display:inline-flex;align-items:center;font-size:.88rem;min-height:44px;margin-right:1rem;color:var(--groove);font-weight:730}
+@media(hover:hover){
+ #eras .icon-song a:hover .song-name,#eras #era-years button:hover .pick-name{text-decoration:underline;text-underline-offset:.12em}
+ #eras #era-years button:hover:not([aria-pressed=true]){box-shadow:inset 0 -3px var(--ink)}
+}
+@media(min-width:781px) and (max-width:1030px){
+ #eras:not(.portrait-mode) #era-years button{flex-basis:calc(16.65% - 1px)}
+ #eras.portrait-mode #era-display{grid-template-columns:45% 1fr}
+ #eras.portrait-mode #era-years{align-self:center}
+ #eras.portrait-mode .era-copy{padding:1rem 1.25rem}
+ #eras .icon-song .label-track{gap:.5rem;padding-left:.38rem}
+}
+@media(max-width:780px){
+ #eras .sleeve-head{flex-wrap:wrap;gap:.85rem;padding-bottom:.74rem}
+ #eras #era-title{font-size:clamp(3.5rem,15.4cqw,4.2rem)}
+ #eras .era-options{width:100%}
+ #eras .era-options button{flex:1 1 auto;font-size:clamp(.8rem,3.8cqw,.96rem);padding:.42rem .28rem}
+ #eras .sleeve-context{font-size:clamp(.65rem,2.96cqw,.81rem);letter-spacing:.005em;gap:.32rem}
+ #eras:not(.portrait-mode) #era-years button{flex-basis:calc(20% - 1px);grid-template-columns:min(44%,3rem) 1fr}
+ #eras #era-years button{font-size:clamp(.99rem,4.05cqw,1.45rem)}
+ #eras.portrait-mode #era-display{display:block}
+ #eras.portrait-mode #era-years{gap:2px}
+ #eras.portrait-mode .pick-name{font-size:clamp(.84rem,4.2cqw,1.28rem)}
+ #eras.portrait-mode .archive-main{border:0;border-top:var(--line);display:grid;grid-template-columns:minmax(0,1fr) min(18%,5rem);padding:1rem .92rem .25rem}
+ #eras.portrait-mode .era-copy{display:contents}
+ #eras.portrait-mode .archive-pic{display:block;grid-area:1/2/3/3;background:none;border:1px solid var(--ink);box-shadow:2px 2px var(--ink);transform:rotate(3deg)}
+ #eras.portrait-mode #era-label{display:none}
+ #eras.portrait-mode #era-img{width:100%;border:2px solid var(--liner);box-shadow:none;transform:none;margin:0}
+ #eras.portrait-mode #era-date{grid-area:1/1;align-self:end}
+ #eras.portrait-mode .era-summary,#eras.portrait-mode #era-links{grid-column:1/-1}
+ #eras.portrait-mode #era-artist,#eras.portrait-mode #era-date,#eras.portrait-mode .era-summary,#eras.portrait-mode #era-links{padding:0;margin:0}
+ #eras.portrait-mode #era-artist{font-size:clamp(2.1rem,11.3cqw,4.25rem);margin:.29rem .55rem 0 0;grid-area:2/1}
+ #eras.portrait-mode #era-date{margin-right:.6rem}
+ #eras.portrait-mode .era-summary{margin-top:.85rem}
+ #eras #era-date{font-size:.75rem}
+ #eras .sleeve-foot{display:block;font-size:.8rem}
+ #eras .sound-tools button{padding:0 .96rem}
+ #eras .icon-song .label-track{gap:.52rem;padding:.65rem .34rem}
+ #eras .icon-song .spin{width:1.65rem}
+ #eras .icon-song .external{font-size:.77rem}
+ #eras .featured .song-name{font-size:clamp(.95rem,4.35cqw,1.15rem)}
+ #eras .song-name small{font-size:.75rem}
+ #eras .icon-song{position:relative;flex-wrap:wrap}
+ #eras .icon-song .label-track{flex-wrap:wrap}
+ #eras .label-track .song-name{flex-basis:61%}
+ #eras .icon-song.featured .song-name{flex-basis:80%}
+ #eras .label-track .external{margin-left:auto;padding-right:.4rem}
+ #eras .featured .label-track{row-gap:.18rem}
+ #eras .featured .label-track .external{margin:0 0 0 2.16rem}
+ #eras .featured .label-track .external:before{content:"Open on "}
+ #eras .sleeve-head .era-options button:focus-visible{outline-offset:-4px}
+}
+@media(max-width:650px){
+ #eras:not(.portrait-mode) #era-artist{margin:2rem 0 .75rem;font-size:clamp(1.65rem,7.8cqw,3rem)}
+ #eras:not(.portrait-mode) #era-date:after{display:none}
+ #eras:not(.portrait-mode) #era-story{margin:0 .82rem .25rem}
+ #eras:not(.portrait-mode) #era-stage .archive-pic{min-height:8rem}
+}
+@media(max-width:370px){
+ #eras:not(.portrait-mode) #era-years button{flex-basis:calc(33.3% - 1px)}
+ #eras .sleeve-context{font-size:.635rem}
+ #eras .icon-song .spin{width:1.48rem}
+ #eras .song-name{font-size:.92rem}
+ #eras .sound-tools button{padding:0 .8rem}
+}
+@media(forced-colors:active){
+ #eras [aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}
+ #eras .icon-print{forced-color-adjust:none}
+}
