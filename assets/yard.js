@@ -227,7 +227,7 @@
     const title=make('h2',q.question);
     const choices=answers(q,state.order[index],n=>{
       if(index!==state.index||state.picks.length!==index||state.hand[index]!==q)return;
-      if(!state.picks.length)window.YardLegends?.begin();state.picks.push(n);collect(q);render();
+      if(!state.picks.length){window.YardLegends?.begin();window.LearnAnalytics?.start();}state.picks.push(n);collect(q);render();
       if(state.picks.length===size)window.LearnAnalytics?.record('quiz_complete',{pack:mode});
       if(motionAllowed()){
         stage.querySelector('.face').animate([

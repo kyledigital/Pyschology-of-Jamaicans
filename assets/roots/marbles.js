@@ -77,11 +77,11 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
   say(feedback+(finished?(players===1?'Round complete. '+points[0]+' points.':points[0]===points[1]?'Tie game!':'Player '+(points[0]>points[1]?1:2)+' wins!'):players>1?'Player '+(turn%2+1)+' takes the next flick.':shotPts?'Try another angle.':'Line up the dotted path.'));
   if(finished)stamp();
   if(finished&&players===1)window.YardLegends?.finish('',points[0],flicks,'prompt');
-  if(finished)window.YardFinale?.("marbles",players===2?1:points[0]?2:0);sync()
+  if(finished)window.LearnAnalytics?.finish();if(finished)window.YardFinale?.("marbles",players===2?1:points[0]?2:0);sync()
  }
  function fire(){
   if(active)return;if(finished){clean(players);return}
-  shotPts=0;active=true;aim.disabled=power.disabled=true;
+  window.LearnAnalytics?.start(players===2?'local':'solo');shotPts=0;active=true;aim.disabled=power.disabled=true;
   const v=power.value*9.8;balls[0].vx=v*M.sin(angle());balls[0].vy=-v*M.cos(angle());shoot.textContent='Rolling…';say('');
   let last=performance.now(),acc=0,steps=0;
   const tick=now=>{

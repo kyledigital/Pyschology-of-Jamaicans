@@ -168,7 +168,7 @@
  function start(){
   if(!scene.loaded())return;
   runID=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
-  window.YardLegends?.begin();enableAudio();fx('start');run=new TaxiRun(shift,signal,Date.now(),route,TaxiGarage.active());messageUntil=4;
+  window.YardLegends?.begin();window.LearnAnalytics?.start();enableAudio();fx('start');run=new TaxiRun(shift,signal,Date.now(),route,TaxiGarage.active());messageUntil=4;
   call('Stand','“One and ready!” Left for fares.');
   show('race')
  }
@@ -190,7 +190,7 @@
   const r=run;
   show('over');write($('hornKey'),'Space');
   if(!r.stalled)window.YardLegends?.finish(route.id+'-'+shift,r.net,[r.fares,r.loads,r.bonus,r.dodgePay,r.clean,r.paid,r.fines],'summary');
-  window.YardFinale?.("taxi",r.stalled?0:r.won?2:1);fx(r.won?'win':'slow');
+  window.LearnAnalytics?.finish();window.YardFinale?.("taxi",r.stalled?0:r.won?2:1);fx(r.won?'win':'slow');
   const key='taxi-best-'+shift+(route.id==='kingston'?'':'-'+route.id);
   const settlement=r.stalled?null:TaxiGarage.settle(runID,r.net);
   let best=null;

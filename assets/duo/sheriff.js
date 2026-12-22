@@ -63,7 +63,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
  function start(){
   window.YardLegends?.begin();clear();duo=$('mode').value==='two';document.body.classList.toggle('versus',duo);
   players=duo?[person(),person()]:[person()];life=4;stage=idx=t=beat=focus=trial=0;last=-1;
-  isOnline=net.on;leg=0;readyLocal=false;remoteReady=-1;netWait=false;
+  isOnline=net.on;window.LearnAnalytics?.start(isOnline?'duo':duo?'local':'solo');leg=0;readyLocal=false;remoteReady=-1;netWait=false;
   rival={...person(),leg:0};roll=rng(isOnline?net.seed:seed());caseFile=lineup(isOnline?(net.seed^0x7afae222):seed());speed=[.71,1,1.37][ui.choice];
   caseFile.cards.forEach((b,i)=>b.onclick=()=>choose(i));
   if(duel())openRound();else{tone(392,392,.21,.095,'triangle');tone(588,588,.25,.09,'triangle',.125);meetBoss()}
@@ -241,7 +241,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   for(const p of players){p.shots=6;p.wait=0}
   ui.say('Tie · Quick draw!',1.6)
  }
- function result(title){
+ function result(title){window.LearnAnalytics?.finish();
   window.YardFinale?.("sheriff",duo?1:['You win!','Case closed!'].includes(title)?2:0);
   phase='over';signal('win');
   const [p,q]=players;

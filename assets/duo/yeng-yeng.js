@@ -66,7 +66,7 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   if(s.done===3){
 
   if(!other)window.YardLegends?.finish('',s.total,s.receipts,'rules');
-  window.YardFinale?.("yeng-yeng",s.total>960?2:1);ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();menu=false});return
+  window.YardFinale?.("yeng-yeng",s.total>960?2:1);ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();window.LearnAnalytics?.start();menu=false});return
   }
   s.idx=(s.idx+1)%meals.length;s.bonus=s.damage=s.chain=0;
   say('J$'+fee+' · Next up, '+meals[s.idx][0],1.55)
@@ -113,5 +113,5 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
   rival.root.visible=d<105&&d>.72&&(forward>0||Math.abs(across)>1.05||forward< -7);
   rival.pose(other,ui.quiet?0:state.time);city.move(state.time)
  }
- return league(ui,'ride',{preview,start(){preview();menu=false},step,render},duel)
+ return league(ui,'ride',{preview,start(){preview();window.LearnAnalytics?.start();menu=false},step,render},duel)
 }})

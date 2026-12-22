@@ -192,7 +192,7 @@ function pause(){
 function play(){
  if(phase==='playing')return;
  if(phase!=='paused'){
-  catches=[];window.YardLegends?.begin();x=W/2;streak=gold=juice=score=elapsed=serial=0;next=.24;roundNo=1;lives=3;shield=false;fall=[];sparks=[];seed=Date.now()|0;
+  catches=[];window.YardLegends?.begin();window.LearnAnalytics?.start();x=W/2;streak=gold=juice=score=elapsed=serial=0;next=.24;roundNo=1;lives=3;shield=false;fall=[];sparks=[];seed=Date.now()|0;
  }
  release();phase='playing';hud();status();$('banner').hidden=true;$('pause').disabled=false;last=performance.now();game.focus({preventScroll:true});run()
 }

@@ -70,7 +70,7 @@ function end(blocked,focus){
  done=true;pass=false;if(winner!==null)wins[winner]++;
  match=wins.includes(2);
   if(match&&winner===0)window.YardLegends?.finish('',round,[...wins,round],'note');
-  if(match)window.YardFinale?.("domino",winner===0?2:0);
+  if(match)window.LearnAnalytics?.finish();if(match)window.YardFinale?.("domino",winner===0?2:0);
  headline=winner===null?'Tie hand':(winner?'Miss Val wins':'You win')+(match?' the match!':' the hand!');
  note=blocked?'Blocked! You have '+a+' dots, Miss Val has '+b+'.':winner?'Miss Val played her last tile.':'You cleared your hand!';
  draw(focus)
@@ -112,7 +112,7 @@ function computer(msg,focus){
 function pick(i,focus){
  if(turn||done||!players[0][i])return;
  const sides=choices(players[0][i]);if(!sides.length)return;
- if(sides.length===1||open()[0]===open()[1])return play(i,sides[0],focus);
+ window.LearnAnalytics?.start();if(sides.length===1||open()[0]===open()[1])return play(i,sides[0],focus);
  pending=pending===i?null:i;
  headline=pending===null?'Your turn':'Which end?';
  note=pending===null?'Match either end.':name(players[0][i])+' fits both. Choose left or right.';

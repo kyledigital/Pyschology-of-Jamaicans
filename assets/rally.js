@@ -108,7 +108,7 @@ function report(win){
   s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.perfect+' perfect checks'+(win?' · J$'+Math.floor(s.secs)*10+' time bonus':'')+'<br>'+(win?(s.tickets?'That was an expensive shortcut.':'Clean licence. Keep the change.'):(s.cash<0?'The fines ate your lunch money.':'You could have taken the old road.'));
  if(lesson){askRoad();return}
   if(road&&!lesson)window.YardLegends?.finish('',s.points,s.log,'summary');
-  window.YardFinale?.("potholes",win?2:0);sound(win?[392,494,587,784]:[300,210,130]);mode('end');
+  window.LearnAnalytics?.finish();window.YardFinale?.("potholes",win?2:0);sound(win?[392,494,587,784]:[300,210,130]);mode('end');
 }
 function step(dt){
  const l=[...presses.values()].includes(0),r=[...presses.values()].includes(1);
@@ -189,7 +189,7 @@ function mode(state){
 }
 function start(){
  try{ctx=ctx||new AudioContext();if(ctx.state==='suspended')ctx.resume()}catch{}
- if(s.state!=='pause'){reset();feedback(lesson?'One tap per lane':road?'Keep your tyres':'Aim for 60–70',1.2)}
+ if(s.state!=='pause'){reset();window.LearnAnalytics?.start();feedback(lesson?'One tap per lane':road?'Keep your tyres':'Aim for 60–70',1.2)}
  last=performance.now();mode('play');sound([330,495])
 }
 function pause(){if(s.state==='play')mode('pause')}

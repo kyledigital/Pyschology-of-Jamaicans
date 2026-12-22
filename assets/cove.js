@@ -122,7 +122,7 @@ function idle(note=''){
  if(g.zone===1&&g.reef===100){act.disabled=true;grounds[0].focus({preventScroll:true})}
  else act.focus({preventScroll:true})
 }
-function begin(){select(g.mode);idle();ping(392)}
+function begin(){select(g.mode);window.LearnAnalytics?.start();idle();ping(392)}
 crew.forEach((b,i)=>{
  const original=b.querySelector('canvas'), photo=new Image(72,72);
  CoveArt.drawFace(original,i);
@@ -135,7 +135,7 @@ $('start').onclick=begin;
 const endButtons=[['Play again',begin],['Change crew',menu]];
 function wrap(){
   if(g.mode||g.days.length===3)window.YardLegends?.finish(['work','release','marlin'][g.mode],g.mode?g.best:g.bank,g.mode?[g.best,g.count]:[...g.days,Number(g.access==='detour')],'body');
-  window.YardFinale?.("fishing",g.mode?(g.count>=2?2:g.count?1:0):g.bank>=6500?2:0);
+  window.LearnAnalytics?.finish();window.YardFinale?.("fishing",g.mode?(g.count>=2?2:g.count?1:0):g.bank>=6500?2:0);
  if(g.mode){sheet(names[g.mode],g.mode===1?'Back for lunch':g.count>=2?'Club champions':'Back at the dock',
  line(g.mode===1?'Fish released':'Marlin tagged',g.count)+line('Longest fish',g.best+' cm')+'<p>Every fish went back in the water.</p>',endButtons);return}
  const success=g.bank>=6500;
@@ -437,7 +437,7 @@ function frame(dt){
   if(phase==='travel'&&g.travel>(motion?.85:.1))idle();
   if(phase==='incident'&&g.travel>1.4){
 
-  window.YardFinale?.("boat",1);g.phase='done';sheet('Fictional ending · Far edge','The boat is lost','<p>A U.S. air strike sinks Pearl’s boat. A passing crew brings everyone home. Today’s catch and the family’s way to earn are gone.</p>'+line('Previously taken home',money(g.bank)),endButtons)
+  window.LearnAnalytics?.finish();window.YardFinale?.("boat",1);g.phase='done';sheet('Fictional ending · Far edge','The boat is lost','<p>A U.S. air strike sinks Pearl’s boat. A passing crew brings everyone home. Today’s catch and the family’s way to earn are gone.</p>'+line('Previously taken home',money(g.bank)),endButtons)
   }
   return
  }

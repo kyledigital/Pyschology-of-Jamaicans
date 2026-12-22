@@ -68,7 +68,7 @@ function point(i,why){
  if(stopped){
   $('finish').hidden=false;text('champ',won);text('record',scores.join(' – ')+'  ·  Longest rally '+best);$('again').focus({preventScroll:true});
   if(i===0&&mode.value==='cpu')window.YardLegends?.finish('',best,[...scores,best],'record');
-  window.YardFinale?.('pickleball',i===0||mode.value==='local'?2:0);
+  window.LearnAnalytics?.finish();window.YardFinale?.('pickleball',i===0||mode.value==='local'?2:0);
  }
 }
 const phase=()=>moving?Math.max(0,(now-moving.t)/moving.dur):0;
@@ -102,7 +102,7 @@ function strike(g){
  if(!moving){
   const s=fromRight(i),pow=g?.power??.66,dir=g?.x??(cpu?0:+aim.value);
   // The server always begins behind the correct baseline and aims into the diagonal service box.
-  flight(i,-s*clamp(5-s*dir*.42,1.1,8.9),-sign(i)*(11+pow*8.6),'serve',pow,true);
+  window.LearnAnalytics?.start(mode.value==='local'?'local':'solo');flight(i,-s*clamp(5-s*dir*.42,1.1,8.9),-sign(i)*(11+pow*8.6),'serve',pow,true);
   say('Diagonal serve · let the ball bounce on the receiving side.');return
  }
  const b=moving,loc=ballPosition(),before=p<1;

@@ -41,7 +41,7 @@ function selectPeriod(){
  if(table.own){
   $('personal').hidden=false;
   $('play').textContent='Play again';
-  $('share').href=challenge(b,table.own);$('save').onclick=()=>card(b,table.own).catch(()=>$('status').textContent='Couldn’t save the card.');
+  $('share').href=challenge(b,table.own);$('share').onclick=()=>window.LearnAnalytics?.share('whatsapp',b.id);$('save').onclick=()=>card(b,table.own).catch(()=>$('status').textContent='Couldn’t save the card.');
  }
 }
 async function load(action='board'){

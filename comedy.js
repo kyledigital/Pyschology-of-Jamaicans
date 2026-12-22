@@ -570,7 +570,7 @@
       const choice=el('button',line);
       choice.onclick=()=>{
         if (!next.hidden) return;
-        const yes=line===ending;
+        window.LearnAnalytics?.start();const yes=line===ending;
         if(yes) score++;
         for(const button of answers.children){
           button.disabled=true;

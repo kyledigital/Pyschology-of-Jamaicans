@@ -111,7 +111,11 @@ function rows(host,b,table,full=false){
  show(0);
 }
 function challenge(b,record){
- const url=new URL(href(b),location.origin).href;
+ const link=new URL(href(b),location.origin);
+ link.searchParams.set('utm_source','whatsapp');
+ link.searchParams.set('utm_medium','social');
+ link.searchParams.set('utm_campaign','challenge');
+ const url=link.href;
  const text=(record?record.name+' put up '+format(b,record.value)+' in ':'Come play ')+b.name+' ('+b.label+'). Can you beat it?';
  return 'https://wa.me/?text='+encodeURIComponent(text+' '+url);
 }

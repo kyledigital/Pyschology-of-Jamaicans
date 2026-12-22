@@ -90,7 +90,7 @@ async function play(){
      go.focus({preventScroll:true});go.scrollIntoView({block:'nearest'});
    });
  }
- function finish(){
+ function finish(){window.LearnAnalytics?.finish();
   window.YardFinale?.("footsteps",1);
    try{localStorage.setItem('jp-steps-v1:'+key,'1')}catch{}
    const next=keys.find(id=>id!==key&&!done(id))||keys[(keys.indexOf(key)+1)%7];
@@ -98,7 +98,7 @@ async function play(){
  }
  function act(){
    if(mode!=='walking'||action.disabled)return;
-   if(aided||world.ready())task();else world.walk();
+   window.LearnAnalytics?.start();if(aided||world.ready())task();else world.walk();
  }
  function change(){if(!aided&&mode==='walking'){$('camera').setAttribute('aria-pressed',String(world.camera()));say('Camera changed')}}
  action.onclick=marker.onclick=act;$('pause').onclick=pause;$('camera').onclick=change;

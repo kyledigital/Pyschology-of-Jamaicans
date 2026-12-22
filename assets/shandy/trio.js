@@ -153,7 +153,7 @@ export class Trio{
       const resume=r.view==='pause';
       r.view='play';
       if(!resume){
-        if(r.leg%3===0){this.history=[];this.totals.fill(0);window.YardLegends?.begin()}
+        if(r.leg%3===0){this.history=[];this.totals.fill(0);window.YardLegends?.begin();window.LearnAnalytics?.start('trio');}
         r.round=new ThreeWayRound(r.ui.event,this.seat,r.leg,p=>this.request(p),()=>{
           r.leg++;r.pauseNo=0;
           r.ui.finish(this.totals[this.seat]===this.best);

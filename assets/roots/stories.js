@@ -2,7 +2,7 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
  const plate=(name,label)=>'<img class="v-plate" src="assets/roots/artwork/'+name+'.webp" alt=""><span class="story-label">'+label+'</span>';
  const button=(id,label,solid=false)=>`<button id="${id}" ${solid?'class="solid"':''}>${label}</button>`;
  const focus=id=>$(id).focus({preventScroll:true});
- const options=(list,cb)=>{control.innerHTML=list.map((t,i)=>button('choice'+i,t)).join('');list.forEach((t,i)=>$('choice'+i).onclick=()=>cb(i))};
+ const options=(list,cb)=>{control.innerHTML=list.map((t,i)=>button('choice'+i,t)).join('');list.forEach((t,i)=>$('choice'+i).onclick=()=>{window.LearnAnalytics?.start();cb(i)})};
  const stages=[
   ['Early light','Rain in the garden','Choose the feature that helps water drain away from your crop.',['pot','mound','hammock'],'mound','Raised planting mounds, or conucos, helped water drain and slowed erosion. A pot can store water, but it cannot drain a field.'],
   ['Midmorning','Bring water home','Which object can hold water for the household?',['pot','griddle','hammock'],'pot','A deep pottery vessel keeps water in. The wide, flat griddle has a different job.'],
@@ -20,13 +20,13 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
   const names={griddle:'Griddle',pot:'Pot',mound:'Mound',hammock:'Hammock'};
   for(const [k,item] of objects.entries()){
    const b=document.createElement('button');b.className='prop';b.id=item;b.style.left=3.5+k*32+'%';b.innerHTML='<img alt="" src="assets/roots/artwork/'+item+'.webp"><span>'+names[item]+'</span>';scene.append(b);
-   b.onclick=()=>{
+   b.onclick=()=>{window.LearnAnalytics?.start();
     for(const p of scene.querySelectorAll('button')){p.disabled=true;if(p!==$(right))p.style.opacity='.64';else p.style.border='3px solid #ffca47'}
     if(!quiet())$(right).animate([{transform:'translateY(0)'},{transform:'translateY(-9px)'},{transform:'none'}],{duration:320});
     say((right===item?'That fits. ':'Look at the '+names[right].toLowerCase()+'. ')+lesson);
     if(i===stages.length-1){
 
-  window.YardFinale?.("village",1);stamp();control.innerHTML='<a class="solid" id="next" href="roots.html#time-maima">See what happened at Maima</a>'+button('retry','Play again');$('retry').onclick=()=>village(0,true)
+  window.LearnAnalytics?.finish();window.YardFinale?.("village",1);stamp();control.innerHTML='<a class="solid" id="next" href="roots.html#time-maima">See what happened at Maima</a>'+button('retry','Play again');$('retry').onclick=()=>village(0,true)
     }else{control.innerHTML=button('next',stages[i+1][0],true);$('next').onclick=()=>village(i+1,true)}
     window.YardReply?.show($('news'),right===item,'roots',{still:quiet()});
     focus('next');
@@ -80,7 +80,7 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
    options(['Open the historical record'],()=>cane(4))
   }else{
 
-  window.YardFinale?.("cane",1);head('Historical record','What followed','Samuel Sharpe helped organise a strike against unpaid labour. The 1831 rebellion spread. Colonial authorities executed him in May 1832. Full emancipation in Jamaica came in 1838.');
+  window.LearnAnalytics?.finish();window.YardFinale?.("cane",1);head('Historical record','What followed','Samuel Sharpe helped organise a strike against unpaid labour. The 1831 rebellion spread. Colonial authorities executed him in May 1832. Full emancipation in Jamaica came in 1838.');
    control.innerHTML=button('choice0','Return to the conversation');$('choice0').onclick=()=>{cane(0);focus('choice0')};
    say('What can a record of the strike tell us? Whose private fears and decisions might never have been written down?')
   }
@@ -97,7 +97,7 @@ window.dayStories=({$,scene,control,say,head,hud,proof,quiet,stamp},game)=>{
    say(i?'You both have the same terms on your phones. Would that message feel like courtesy or distrust?':'You expected the paint to be included. Your neighbour thought you had it already. What could you have asked before work began?');
    control.innerHTML='<a class="solid" id="read" href="excerpt.html#chapter-24">Trust, Contracts, and Receipts</a>'+button('retry','Compare the other choice');
 
-  window.YardFinale?.("receipt",1);$('retry').onclick=()=>{deal();focus('choice'+(1-i))};focus('read')
+  window.LearnAnalytics?.finish();window.YardFinale?.("receipt",1);$('retry').onclick=()=>{deal();focus('choice'+(1-i))};focus('read')
   })
  }
  if(game==='village')village();else if(game==='cane')day();else deal()

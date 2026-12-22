@@ -66,7 +66,7 @@ export function league(ui,game,solo,drawMatch){
   $('live').hidden=$('leave').hidden=true;$('help').hidden=false;
   write('go','');if($('tell'))write('tell','')
  }
- function finish(msg){
+ function finish(msg){window.LearnAnalytics?.finish();
   const {state,board,note}=msg;
   const p=state.players[side],q=state.players[1-side],win=state.result.winner;
 
@@ -142,7 +142,7 @@ export function league(ui,game,solo,drawMatch){
    }
    write('closeRoom','Cancel')
   }else if(m.op==='pair')pair(m);
-  else if(m.op==='start'){
+  else if(m.op==='start'){window.LearnAnalytics?.reset();window.LearnAnalytics?.start('duo');
    win.close();active=true;latest=previous=null;eventId=0;frame(m.state);ui.beginMatch();
    document.body.classList.add('inMatch');$('help').hidden=$('pause').hidden=true;
    $('live').hidden=$('leave').hidden=false;$('duelScore').hidden=!ride;

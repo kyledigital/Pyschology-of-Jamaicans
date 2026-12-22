@@ -22,7 +22,7 @@ window.bayGame=({$,scene,control,say,head,hud,proof,quiet})=>{
    head('A later voyage','Two ships <em>stranded</em>','In 1503 Columbus came back. His ships could no longer sail. Which nearby Taíno village supplied the stranded crew?');
    control.innerHTML='<div class="duo"><button id="port">Sevilla la Nueva</button><button id="town">Maima</button></div>';
    const finish=ok=>{
-  window.YardFinale?.("sail",ok?2:0);
+  window.LearnAnalytics?.finish();window.YardFinale?.("sail",ok?2:0);
     window.YardReply?.show($('news'),ok,'roots',{still:quiet(),finale:!!window.YardFinale});
     say((ok?'Yes, Maima. ':'It was Maima. ')+'The crew relied on Taíno provisions until rescue in 1504. Spanish settlers founded Sevilla la Nueva in 1509.');
     control.innerHTML='<a class="solid" href="?game=village">Explore Taíno daily life</a><button id="replay">Sail again</button>';
@@ -41,10 +41,10 @@ window.bayGame=({$,scene,control,say,head,hud,proof,quiet})=>{
   say(hint+'. Current pushes '+(w<0?'left.':'right.'));
   if(!leg){
    control.innerHTML='<div class="choices"><button id="left">Left</button><button id="hold">Straight</button><button id="right">Right</button></div><button id="replay">Reset crossing</button>';
-   ['left','hold','right'].forEach((id,i)=>$(id).onclick=()=>{x=Math.max(0,Math.min(6,x+i-1+drifts[leg]));leg++;draw()});$('replay').onclick=reset;
+   ['left','hold','right'].forEach((id,i)=>$(id).onclick=()=>{window.LearnAnalytics?.start();x=Math.max(0,Math.min(6,x+i-1+drifts[leg]));leg++;draw()});$('replay').onclick=reset;
   }
  }
- function reset(){window.YardReply?.clear();leg=0;x=2;draw()}
+ function reset(){window.LearnAnalytics?.reset();window.YardReply?.clear();leg=0;x=2;draw()}
  reset();
  let closed=false;
  import('./sea.js').then(({voyage})=>{

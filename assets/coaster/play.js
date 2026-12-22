@@ -57,7 +57,7 @@ function change(mode){
   if(gain)gain.gain.value=0;
   const pause=mode==='pause',time=(Math.round(r.elapsed*100)/100).toFixed(2),won=r.z>=r.end;
   const merit=result(r);
-  if(!pause&&won)window.YardLegends?.finish(route.id,merit,[r.steps,moves],'routes');
+  if(!pause)window.LearnAnalytics?.finish();if(!pause&&won)window.YardLegends?.finish(route.id,merit,[r.steps,moves],'routes');
   const bestKey='lj-coaster-v2-'+route.id;
   let best=0;try{best=+localStorage.getItem(bestKey)||0;
    if(!pause&&won&&(!best||(racing?+time<best:merit>best))){best=racing?+time:merit;localStorage.setItem(bestKey,best)}
@@ -69,7 +69,7 @@ function change(mode){
  }
 }
 function begin(){
- if(state!=='pause'){r=start(beep);remainder=0;moves=[];window.YardLegends?.begin()}
+ if(state!=='pause'){r=start(beep);remainder=0;moves=[];window.YardLegends?.begin();window.LearnAnalytics?.start()}
  last=performance.now();change('drive');beep('ding')
 }
 $('again').onclick=$('go').onclick=begin;$('pause').onclick=()=>contest?room.requestLeave():change('pause');

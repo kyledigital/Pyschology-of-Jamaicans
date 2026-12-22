@@ -38,7 +38,7 @@
  function step(left,stamp=performance.now()){
   if(paused()||s.finished||passing()||s.passed)return;
   if(!s.started){
-   s.started=true;s.left=!left;s.pace=4.9;s.delay=0;
+   s.started=true;window.LearnAnalytics?.start(auto?'auto':'manual');s.left=!left;s.pace=4.9;s.delay=0;
    $('pause').disabled=false;$('auto').disabled=true;feedback('And they’re off!');tone(530);
   }else{
    const interval=beatAge(stamp);

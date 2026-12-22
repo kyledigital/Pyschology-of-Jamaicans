@@ -80,7 +80,7 @@ function panel(mode){
 }
 $('start').onclick=()=>{
  if(state!=='pause'){
-  window.YardLegends?.begin();d=x=loot=lane=jump=slide=hit=trail=final=tail=0;gap=10;hp=3;
+  window.YardLegends?.begin();window.LearnAnalytics?.start();d=x=loot=lane=jump=slide=hit=trail=final=tail=0;gap=10;hp=3;
   lunge=0;rows.clear();build(0,25,7);place(0,3,10)
  }
  last=performance.now();panel('play');tone(150,.43,.09,43)

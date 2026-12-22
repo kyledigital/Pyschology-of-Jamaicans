@@ -177,11 +177,11 @@
   const share=button('Share card',async()=>{
    if(!file)return;
    const material={files:[file],title:game,text:caption};
-   try{await navigator.share(navigator.canShare(material)?material:{files:[file]});status.textContent='Score card shared.';}
+   try{window.LearnAnalytics?.share('native');await navigator.share(navigator.canShare(material)?material:{files:[file]});status.textContent='Score card shared.';}
    catch(e){if(e.name!=='AbortError')status.textContent='Sharing didn’t open. Download the PNG to share it manually.';}
   });
   const copyCaption=button('Copy caption',async()=>{
-   try{await navigator.clipboard.writeText(caption);status.textContent='Caption copied.';}
+   try{window.LearnAnalytics?.share('copy');await navigator.clipboard.writeText(caption);status.textContent='Caption copied.';}
    catch{copyField.hidden=false;copyField.focus();copyField.select();status.textContent='Caption selected. Copy it from the text box.';}
   },true);
 

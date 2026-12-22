@@ -41,7 +41,7 @@ function spawn(){
 function setMode(m){S.mode=m;main.dataset.mode=m;dirty=true}
 let flights=[];
 function start(free){
- flights=[];window.YardLegends?.begin();
+ flights=[];window.YardLegends?.begin();window.LearnAnalytics?.start(free?'practice':'timed');
  practice=free;score=combo=sent=late=missed=serial=0;until=0;selected=-2;arrival=Infinity;
  S.t=0;S.gates=[null,null];S.jobs=[null,null,null];setMode('play');spawn();
  $('start').hidden=$('help').hidden=true;
@@ -149,7 +149,7 @@ function pause(){
  setMode('paused');show('On a break','Signal the Plane','Your apron is on hold.','Resume',practice?'Finish practice':'End shift',true)
 }
 function finish(){
- view(-1);setMode('done');
+ view(-1);setMode('done');window.LearnAnalytics?.finish(S.t>=60?'timeout':'manual');
   if(!practice&&S.t>=60)window.YardLegends?.finish('',score,flights,'summary');
   if(!practice)window.YardFinale?.("signal-the-plane",!sent?0:late||missed?1:2);if(!practice&&score>best){best=score;try{localStorage.setItem(key,best)}catch{}}
  refresh();show(score+' points',practice?'Practice complete':'Shift complete',sent+' sent · '+(sent-late)+' on time · '+late+' late · '+missed+' missed'+(practice?'':' · Best '+best),'Play again',practice?'Start shift':'Practice',false);audio(490,.53)

@@ -111,7 +111,7 @@
  function play(item){
   if(mode==='ready'){
    if(item!==0){say('Start with your ID · key 1',false);beep(135);return}
-   window.YardLegends?.begin();windowChange();start();
+   window.YardLegends?.begin();window.LearnAnalytics?.start();windowChange();start();
   }
   if(mode!=='running')return;
   update(performance.now());if(!time)return;

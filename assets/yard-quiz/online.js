@@ -70,7 +70,7 @@
     const icon=E('span','●');icon.setAttribute('aria-hidden','true');
     tag.append(icon,E('strong','In the online queue'));return tag;
   }
-  function lobby(){
+  function lobby(){window.LearnAnalytics?.reset();
     reset();token='';match='';
     const h=head('Live Online');
     const saved=read();
@@ -139,9 +139,9 @@
         if(phase==='playing'&&current?.index===b.index&&current?.match===match&&current?.deadline===b.deadline){
           updateProgress(b);break;
         }
-        playing(packet);break;
+        window.LearnAnalytics?.start('online');playing(packet);break;
       case 'finished': save(); if(phase==='finished')updateProgress(b); else awaiting(b); break;
-      case 'done': clear();reset();result(b);break;
+      case 'done':window.LearnAnalytics?.finish(); clear();reset();result(b);break;
       case 'abandoned': clear();reset();notice('This match ended early','The other player may have left or disconnected. No winner is recorded.');break;
       case 'expired': clear();reset();notice('Live session expired','Join the lobby again to find another opponent.');break;
       case 'idle': clear();reset();notice('You’re out of the queue','You can join again whenever you’re ready.');break;

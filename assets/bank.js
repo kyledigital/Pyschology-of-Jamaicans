@@ -211,7 +211,7 @@ function setup(first=false){
 function choose(i){
  if(phase==='paused'||phase==='end'||i===choice)return;
  if(phase==='ready'){
-   phase='run';$('#pause').disabled=false;last=performance.now();frame=requestAnimationFrame(tick);
+   window.LearnAnalytics?.start();phase='run';$('#pause').disabled=false;last=performance.now();frame=requestAnimationFrame(tick);
  }
  const switching=choice!==-1;
  if(switching){

@@ -24,7 +24,7 @@ function mode(m){
  $('retry').textContent=m==='paused'?'Restart':'Race again';
  dirty=true;onlinePush=false;onlineKeyNudge=0;held.clear();buttons()
 }
-function start(){window.YardLegends?.begin();s.sectors=[];
+function start(){window.YardLegends?.begin();window.LearnAnalytics?.start();s.sectors=[];
  runTarget=challenge?.();
  $('ice-solo-share').replaceChildren();
  if(runTarget?.fixed){
@@ -66,7 +66,7 @@ function finish(){
  mountResult($('ice-solo-share'),{ms});
  $('retry').focus({preventScroll:true})
 }
-function finishFixed(){
+function finishFixed(){window.LearnAnalytics?.finish();
  const run=fixedRun;
  fixedRun=null;mode('done');
  $('label').textContent='Fixed-rule challenge';
@@ -171,12 +171,12 @@ function updateFixed(run,pushing){
 }
 const rivalView=makeRivalView(()=>{dirty=true;});
 const online=connectOnline({
- enter(initial){$('ice-race-leave').textContent='Leave';enterFixed(initial);rivalView.begin();},
+ enter(initial){window.LearnAnalytics?.reset();window.LearnAnalytics?.start('duo');$('ice-race-leave').textContent='Leave';enterFixed(initial);rivalView.begin();},
  rival:sample=>rivalView.update(sample),
  rivalEnd:()=>rivalView.end(),
  mask:inputMask,
  update:updateFixed,
- complete(){rivalView.end();mode('online-results');},
+ complete(){window.LearnAnalytics?.finish();rivalView.end();mode('online-results');},
  exit(){rivalView.end();fixedRun=null;reset();mode('ready');$('pause').hidden=false;$('ice-race-leave').hidden=true;}
 });
 reset();mode('ready');

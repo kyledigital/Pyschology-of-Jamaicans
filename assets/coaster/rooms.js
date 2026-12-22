@@ -84,12 +84,12 @@ export function rooms({route,road,beep,kit,screen}){
  }
  function stage(name,current,ready,n,looks){
   race=current;round=n;
-  if(name==='active'){
+  if(name==='active'){window.LearnAnalytics?.start(size===2?'duo':size===3?'trio':'four');
    phase='active';leaving=0;text('pause','Leave');
    screen('drive',race);text('countdown','3');show('countdown',true);return
   }
   const voted=ready.includes(seat);
-  if(name==='results'){
+  if(name==='results'){window.LearnAnalytics?.finish();
    const top=race.standings()[0],tie=top.time&&race.standings()[1].rank===1;
    pit(name,!top.time?'Time’s up':tie?'Photo tie!':top.seat===seat?'You win!':race.drivers[top.seat].tag+' wins!',
     ready.length?ready.length+' of '+size+' ready to race again':'Race again? Same colours, new starting lanes.');
@@ -111,7 +111,7 @@ export function rooms({route,road,beep,kit,screen}){
   const label=waiting?'Syncing…':t<0?String(Math.ceil(-t/90)):t<52?'Go!':'';
   text('countdown',label);show('countdown',!!label)
  }
- function connect(id){
+ function connect(id){window.LearnAnalytics?.reset();
   const info=roomInfo(id);
   if(info&&info.course!==route.id){location.assign(invite(id));return}
   if(info)choose(info.size);
@@ -143,11 +143,11 @@ export function rooms({route,road,beep,kit,screen}){
   if(!id){text('status','Enter the full 12-character handcart code.');$('code').focus();return}
   connect(id)
  };
- $('copy').onclick=async()=>{
+ $('copy').onclick=async()=>{window.LearnAnalytics?.share('copy');
   try{await navigator.clipboard.writeText(invite(code));text('copy','Link copied')}
   catch{text('status','Copy the room code above and send it to your friends.')}
  };
- $('share').onclick=()=>navigator.share({title:'Handcart Derby',url:invite(code)}).catch(()=>{});
+ $('share').onclick=()=>{window.LearnAnalytics?.share('native');return navigator.share({title:'Handcart Derby',url:invite(code)}).catch(()=>{});};
  $('ready').onclick=()=>phase==='error'?enter():match?.ready();
  $('back').onclick=leave;
  $('friends').onclick=()=>enter();

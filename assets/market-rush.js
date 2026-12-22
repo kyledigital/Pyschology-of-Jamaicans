@@ -74,7 +74,7 @@
  }
  function add(i){
   if(items[i].disabled)return;
-  playing=true;$('mode').disabled=true;$('pause').disabled=false;
+  window.LearnAnalytics?.start(timed?'timed':'practice');playing=true;$('mode').disabled=true;$('pause').disabled=false;
   cart.push(i);tone(300+i*65);sync();
   if($('feedback').dataset.type)window.YardReply?.show($('feedback'),!$('serve').disabled,'market',{brief:true});
   if(items[i].disabled)($('serve').disabled?$('undo'):$('serve')).focus({preventScroll:true})
@@ -89,7 +89,7 @@
   if(current===6){finish();return}
   newOrder();items[required].focus({preventScroll:true})
  };
- function finish(){
+ function finish(){window.LearnAnalytics?.finish();
   window.YardReply?.clear();
   playing=false;$('value1').textContent=points;$('pause').disabled=true;
 

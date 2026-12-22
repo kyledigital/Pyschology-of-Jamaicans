@@ -52,7 +52,7 @@ function platformLinks(caption, challenge){
   const link=node('a',label);
   link.href=dest.href;link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label','Share challenge link on '+label+' (opens in a new tab)');
-  group.append(link);
+  link.onclick=()=>window.LearnAnalytics?.share('social',null,challenge.includes('?challenge='));group.append(link);
  }
  return group;
 }
@@ -138,7 +138,7 @@ export function mountResult(container,{ms,online=false,fixed=online}){
   }catch{status.textContent='Could not make the PNG. The link still works.';}
  }
  details.addEventListener('toggle',()=>{if(details.open)void prepare();});
- copy.onclick=async()=>{
+ copy.onclick=async()=>{window.LearnAnalytics?.share('copy',null,targetable);
   try{await navigator.clipboard.writeText(url);status.textContent=targetable?'Challenge link copied.':'Game link copied.';}
   catch{fallback.hidden=false;fallback.select();fallback.focus();status.textContent='Copy this link to share it.';}
  };
@@ -148,7 +148,7 @@ export function mountResult(container,{ms,online=false,fixed=online}){
   const a=node('a');a.href=object;a.download=file.name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),1200);
  };
- share.onclick=async()=>{
+ share.onclick=async()=>{window.LearnAnalytics?.share('native',null,targetable);
   try{
    const data={title:'Jamaica Bobsled',text:caption,url};
    // Prefer the downloadable card when the operating system can share a file and link together.

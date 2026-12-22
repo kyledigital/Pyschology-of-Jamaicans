@@ -91,7 +91,7 @@ function toggle(){
  const previous=state;
  state='playing';
  if(previous==='over'){plates=[];errors=0;window.YardLegends?.begin();score=streak=served=0;remaining=60;next()}
- else ticket();
+ else ticket();window.LearnAnalytics?.start();
  guide.textContent='Pick all the dishes. A wrong pick costs 2 seconds.';
  action.textContent='Pause';
  notice.textContent='Match the ticket!';

@@ -212,7 +212,7 @@
    setButtons('Wash now','Skip');
   }
  }
- function start(){
+ function start(){window.LearnAnalytics?.start(practice?'practice':'solo');
   phase='wash';stage.className='stage busy';$('pause').disabled=false;
   $('practice').disabled=true;glass.tabIndex=0;glass.removeAttribute('aria-disabled');
   x=96;y=38;position(x,y,0);
@@ -244,7 +244,7 @@
  function advance(){
   if(stageIndex<2){stageIndex++;offer(stageIndex===1);return}
 
-  if(!practice)window.YardLegends?.finish('',total,earnings.map(v=>v.cash?v.pct:0),'copy');
+  window.LearnAnalytics?.finish();if(!practice)window.YardLegends?.finish('',total,earnings.map(v=>v.cash?v.pct:0),'copy');
   if(!practice)window.YardFinale?.("shine",total===600?2:total?1:0);sheet(practice?'Practice · Three stops':'Three stops · Shift complete','J$'+total+' in tips',earnings.map(r=>'<div class="row"><b>'+r.place+'</b><span>'+r.pct+'%</span><span>J$'+r.cash+'</span></div>').join('')+'<p>'+(total===600?'Three spotless windscreens!':total?'Aim for three spotless windscreens for J$600.':'Try Practice to clean with no clock.')+'</p>',true);
  }
  function reset(){window.YardLegends?.begin();stageIndex=0;total=0;earnings=[];offer(false)}

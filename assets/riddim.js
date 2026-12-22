@@ -111,7 +111,7 @@
    document.querySelector('.console').scrollIntoView({block:'nearest'});
   enableAudio();
   if(['idle','lost','won'].includes(phase)){
-   window.YardLegends?.begin();sets=[];notes=[];lives=3;score=0;bonus=true;addNote();addNote();addNote()
+   window.YardLegends?.begin();window.LearnAnalytics?.start();sets=[];notes=[];lives=3;score=0;bonus=true;addNote();addNote();addNote()
   }else if(phase==='clear'){
    bonus=true;addNote()
   }else if(!['retry','paused'].includes(phase))return;

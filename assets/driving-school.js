@@ -113,7 +113,7 @@ function run(now){
  if(s.mode==='driving')frame=requestAnimationFrame(run);
 }
 function drive(){
- s.mode='driving';$('report').hidden=true;$('pause').disabled=false;set('pause','Pause');
+ window.LearnAnalytics?.start();s.mode='driving';$('report').hidden=true;$('pause').disabled=false;set('pause','Pause');
  $('weather').disabled=$('assist').disabled=true;
  last=performance.now();frame=requestAnimationFrame(run);
 }

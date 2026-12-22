@@ -14,7 +14,7 @@ function ticket(){
 function clear(){
  run++;slot?.remove();slot=null;active?.close();pending=null;
 }
-function begin(){
+function begin(){window.LearnAnalytics?.reset();
  // The initial tap often starts the round in the same event.
  const first=pending&&performance.now()-requestedAt<1000?pending:null;
  clear();pending=first;if(interacted)ticket();
@@ -28,7 +28,7 @@ for(const key of ['pointerdown','keydown'])document.addEventListener(key,e=>{
  interacted=true;
  if(!slot||!slot.isConnected)ticket();
 },{capture:true,passive:true});
-function finish(mode,value,proof,target,inside=false){
+function finish(mode,value,proof,target,inside=false){window.LearnAnalytics?.finish();
  const b=boards[id+(mode?'.'+mode:'')];
  if(!b||!Number.isSafeInteger(value)||value<0)return;
  const current=++run;
@@ -125,7 +125,7 @@ function show(entry,caption){
   q('#hall').href=hall(b,period);
   q('#tools').hidden=!own;
   if(own){
-   q('#challenge').href=challenge(b,own);
+   q('#challenge').href=challenge(b,own);q('#challenge').onclick=()=>window.LearnAnalytics?.share('whatsapp',b.id);
    q('#card').onclick=()=>card(b,own).catch(()=>out.textContent='Couldn’t save this card.');
   }
   q('#remove').hidden=!(data.weekly.own||data.all.own);

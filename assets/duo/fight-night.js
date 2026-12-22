@@ -24,7 +24,7 @@ game({keys,rules,options,setup(ui){
  }
  function bell(){tone(870,850,.63,.14);tone(1752,1720,.51,.047,'sine',.038)}
  function bout(){
-  window.YardLegends?.begin();a=fresh(ui.choice,-.62);b=fresh(opponents[level],.62);round=1;remaining=45;
+  window.YardLegends?.begin();window.LearnAnalytics?.start();a=fresh(ui.choice,-.62);b=fresh(opponents[level],.62);round=1;remaining=45;
   burst=0;menu=false;challenger.base.visible=true;
   t=count=revive=breakTime=block=jolt=flash=impact=slow=bufferTime=0;
   down=warning=buffer=null;think=1.25;bell();say('Bout '+(level+1)+' · Box!',.84);
@@ -39,7 +39,7 @@ game({keys,rules,options,setup(ui){
  }
  function finish(winner,how){
   const win=winner===a,draw=winner===null;
-  window.YardFinale?.("fight-night",win?2:draw?1:0);
+  window.LearnAnalytics?.finish();window.YardFinale?.("fight-night",win?2:draw?1:0);
   if(win)wins++;
   const crown=win&&level===2;
   if(crown)window.YardLegends?.finish('',a.points,a.strikes,'rules');

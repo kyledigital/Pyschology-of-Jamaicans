@@ -16,7 +16,7 @@ function state(name){
  if(status!=='race')sound.roll(0,false);
 }
 let steps=[];
-function begin(){if(!view)return;sound.unlock();window.YardLegends?.begin();steps=[];run=newRun();splits=[];carry=0;lastNoise=0;prev=0;state('race');sound.play('start');set('announce','Race started. Eight bends to the market.')}
+function begin(){if(!view)return;sound.unlock();window.YardLegends?.begin();window.LearnAnalytics?.start();steps=[];run=newRun();splits=[];carry=0;lastNoise=0;prev=0;state('race');sound.play('start');set('announce','Race started. Eight bends to the market.')}
 function pause(){
  if(status!=='race')return;
  state('pause');set('outcome','Citrus Ridge');set('run-time','Paused');set('stats',clock(run.time)+' · '+Math.floor(run.d)+' m');set('go','Resume');$('splits').replaceChildren();$('go').focus({preventScroll:true})

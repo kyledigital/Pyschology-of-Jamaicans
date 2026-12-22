@@ -197,7 +197,7 @@ function start(opts) {
   const duo=opts.mode==='duo';
   const cards=deal(opts.seed,opts.per,duo);
   if(cards.length!==opts.per*(duo?2:1)) { home(); message('Not enough cards for this round. Choose a shorter round.'); return; }
-  window.YardLegends?.begin();state={opts,cards,results:[],index:0,duo,scores:duo?[0,0]:[0]};
+  window.YardLegends?.begin();window.LearnAnalytics?.start(duo?'local':'solo');state={opts,cards,results:[],index:0,duo,scores:duo?[0,0]:[0]};
   document.body.classList.add('yq-playing');
   if(duo) handoff(); else ask();
 }
@@ -300,7 +300,7 @@ function reveal(pick) {
   }));
   card.append(panel,row); message(''); heading.focus();
 }
-function finish() {
+function finish() {window.LearnAnalytics?.finish();
   if(state.opts.mode==='solo'&&state.opts.seconds)window.YardLegends?.finish(state.opts.per+'x'+state.opts.seconds,state.scores[0],[state.scores[0],state.opts.per-state.scores[0]],'board',true);
   phase='results';stopClock();
   const h=title(state.duo?(state.scores[0]===state.scores[1]?'It’s a tie!':'Player '+(state.scores[0]>state.scores[1]?1:2)+' wins!'):'Round complete');

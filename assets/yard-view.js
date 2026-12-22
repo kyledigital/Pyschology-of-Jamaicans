@@ -74,7 +74,7 @@ function question(){
  voice(hint)+'<div class="yv-choices">'+answers.map(([cl,label,a,b],i)=>'<button data-pick="'+i+'"><span aria-hidden="true" class="yv-sample '+cl+'"><span>'+a+'<br>'+b+'</span></span><b>'+label+'</b></button>').join('')+'</div>'+
  '<div class="yv-row"><button data-back>'+(index?'Previous pick':'Display settings')+'</button><small>Pick what you like</small></div>','quiz');
 }
-function outcome(){
+function outcome(){if(location.pathname==='/alive/arcade.html')window.LearnAnalytics?.finish();
  const winner=match(round);
  const picks=round.map((choice,i)=>prompts[i][2][choice]).filter(a=>Number(a[4][0])===styles.indexOf(winner));
  const why=picks.length?'<small class="yv-why">Your picks · '+picks.map(p=>p[1]).join(' · ')+'</small>':'';
@@ -227,7 +227,7 @@ function boot(){
    else if('set'in d)setStyle(find(d.set));
    else if('play'in d){round=[];question()}
    else if('back'in d){if(!round.length)menu();else{round.pop();question()}}
-   else if('pick'in d){round.push(Number(d.pick));if(round.length===prompts.length)outcome();else question()}
+   else if('pick'in d){if(location.pathname==='/alive/arcade.html'&&!round.length)window.LearnAnalytics?.start();round.push(Number(d.pick));if(round.length===prompts.length)outcome();else question()}
  });
  dialog.addEventListener('close',()=>{
   round=[];

@@ -312,7 +312,7 @@ function play(resuming=false){
   listen();change('playing');
   lastTime=performance.now();lag=0;counter=0;sampleTime=0;
   canvas.focus({preventScroll:true});
-  if(!resuming){ticks=0;plays=[];if(!round.duel)window.YardLegends?.begin();round.start();cue('start')}else cue('resume');
+  if(!resuming){ticks=0;plays=[];if(!round.duel){window.YardLegends?.begin();window.LearnAnalytics?.start(round.throwing?'throw':'dodge');}round.start();cue('start')}else cue('resume');
 }
 function pause(){
   if(state!=='playing')return;

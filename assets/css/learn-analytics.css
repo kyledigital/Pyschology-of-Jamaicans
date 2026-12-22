@@ -78,3 +78,8 @@
  .lj-analytics.lj-inflow section{padding:14px 12px 8px}
  .lj-analytics .lj-choices button{font-size:.92rem;line-height:1.2;padding:.5rem .25rem}
 }
+
+/* No shared masthead on the full-screen games. Keep the control off the play buttons. */
+.lj-analytics.lj-game-choice{top:calc(env(safe-area-inset-top,0px) + 4.3rem);left:10px;right:auto;bottom:auto;max-width:min(26rem,calc(100vw - 20px))}
+.lj-analytics.lj-game-choice>button{display:grid;place-items:center;padding:0;background:#0a302e;color:#fff6d4;border:1px solid #fff6d4;border-radius:50%;width:42px;height:42px}
+.lj-analytics.lj-game-choice section{max-height:calc(100dvh - 8.5rem)}

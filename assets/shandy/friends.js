@@ -105,7 +105,7 @@ export class Friends{
     $('#join-form label').textContent=id?'Your friend’s room code':'Have a room code?';
     if(code&&!id)this.note('That code looks incomplete. Ask for another invite.');
   }
-  async invite(share){
+  async invite(share){window.LearnAnalytics?.share(share?'native':'copy');
     if(this.view!=='invite')return;
     const url=invitation(this.id),link=this.link;
     try{
@@ -204,7 +204,7 @@ export class Friends{
     const resume=this.view==='pause';
     this.view='play';
     if(!resume){
-      if(!(this.leg%2)){this.history=[];this.mine=this.theirs=0;window.YardLegends?.begin()}
+      if(!(this.leg%2)){this.history=[];this.mine=this.theirs=0;window.YardLegends?.begin();window.LearnAnalytics?.start('duo');}
       this.round=new Duel(this.ui.event,this.throwing,p=>this.send(p),()=>{
         this.leg++;this.pauseNo=0;
         this.ui.finish(this.mine>=this.theirs);

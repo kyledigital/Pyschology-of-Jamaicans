@@ -93,7 +93,7 @@ export async function begin(ui,aborted){
   if(step===7&&!quiet()&&(phase<.32||phase>.76)){
    notice('Watch the bead. Lift in the gold band.',1.8);ping(165);return
   }
-  if(step<3)land.sprouts[step].scale.setScalar(quiet()?1:.31);
+  window.LearnAnalytics?.start();if(step<3)land.sprouts[step].scale.setScalar(quiet()?1:.31);
   const [x,z]=route[step][0];turn=Math.atan2(x-pos.x,z-pos.z);actedAt=performance.now();hold=.54;
   if(step<3){
    land.sprouts[step].visible=true;
@@ -104,7 +104,7 @@ export async function begin(ui,aborted){
   if(step===5){carry='';land.endPot.visible=true;notice('There’s cassava ready for the griddle.')}
   if(step===6){land.bread.visible=true;notice('Prepared cassava is on the griddle.',1.8)}
   if(step===7){carry='bread';land.bread.visible=false;notice('Bread ready. Take it to the hammock.')}
-  if(step===8){carry='';stamp();notice('Day complete. You can keep exploring.')}
+  if(step===8){window.LearnAnalytics?.finish();carry='';stamp();notice('Day complete. You can keep exploring.')}
   ping(step===4?490:step===8?720:362,.21);step++;display();
   if(!active())pause(true);
  }

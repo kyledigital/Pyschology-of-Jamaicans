@@ -107,7 +107,7 @@
   }
   function earn(i,answer) {
     if(i!==state.active||state.picks[i]!==null)return;
-    if(state.picks.every(v=>v===null))window.YardLegends?.begin();state.picks[i]=answer;render('stamp');
+    if(state.picks.every(v=>v===null)){window.YardLegends?.begin();window.LearnAnalytics?.start();}state.picks[i]=answer;render('stamp');
   }
   function setScene(item,i){
     const [caption,url,alt]=item;

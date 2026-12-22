@@ -107,7 +107,7 @@ function report(win){
  $('summary').innerHTML=s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.passed+' ignored stops · '+s.perfect+' perfect<br>'+(win?'J$'+s.cash+' left + J$'+Math.floor(s.secs)*12+' time bonus':s.cash<0?'Your fines cost more than the trip.':'Try a little more gas between tolls.');
  sound(win?[392,494,587,784]:[300,210,130]);mode('end')
   if(win)window.YardLegends?.finish(selected,total,[s.perfect,s.tickets,s.passed,s.gateFines,Math.floor(s.secs)],'summary');
-  window.YardFinale?.("toll",win?2:0);
+  window.LearnAnalytics?.finish();window.YardFinale?.("toll",win?2:0);
 }
 function step(dt){
  const held=[...presses.values()],item=s.items[s.index];
@@ -177,7 +177,7 @@ function mode(state){
 }
 function start(){
  audioStart();
- if(s.state!=='pause'){reset();feedback('Ready. Set. Go!',.88)}
+ if(s.state!=='pause'){reset();window.LearnAnalytics?.start();feedback('Ready. Set. Go!',.88)}
  last=performance.now();mode('play');sound([330,495])
 }
 function pause(){if(s.state==='play')mode('pause')}

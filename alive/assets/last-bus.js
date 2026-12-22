@@ -125,7 +125,7 @@
   const hand=hands[current], c=hand[index];
   if(!c||(!fits(c)&&!(tickets[current]&&transfer)))return;
   const yourTurn=current===0;
-  if(yourTurn)window.YardReply?.clear();
+  if(yourTurn)window.LearnAnalytics?.start();if(yourTurn)window.YardReply?.clear();
   const start=(current?from(current).lastElementChild:from(0).children[index]).getBoundingClientRect();
   const ticket=transfer&&!fits(c), refill=!tickets[current]&&same(c);
   if(ticket)tickets[current]=false;
@@ -219,7 +219,7 @@
   } else {
    $('heading').textContent=result;
   if(!finaleShown){if(!hands[0].length)window.YardLegends?.finish('',moves,[moves,0],'copy');
-  finaleShown=true;window.YardFinale?.('last-bus',!hands[0].length?2:hands[0].length===1?1:0)}
+  finaleShown=true;window.LearnAnalytics?.finish();window.YardFinale?.('last-bus',!hands[0].length?2:hands[0].length===1?1:0)}
    copy.innerHTML=`<div class="win">${art.face(top())}</div>Final stop · ${place(top())}<br>${moves} turns · ${hands[0].length} cards left in your hand.`;
   }
   panel.showModal();
