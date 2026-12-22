@@ -92,6 +92,16 @@ function switchCamera(){
  set('announce',cockpit?'Rider view':'Chase view')
 }
 $('camera').onclick=$('view').onclick=switchCamera;
+// After a quick steering flick a browser may consume the next tap as a
+// fling stop. Handle HUD taps on release and suppress the compatibility click.
+for(const button of [$('camera'),$('pause'),$('sound')]){
+ button.addEventListener('touchend',e=>{
+  if(status!=='race'||!e.cancelable||e.changedTouches.length!==1)return;
+  const {clientX,clientY}=e.changedTouches[0];
+  e.preventDefault();
+  if(button.contains(document.elementFromPoint(clientX,clientY)))button.click()
+ },{passive:false})
+}
 function display(){
  const b=bends[run.bend],d=run.d;
  const show=b&&b[0]-d<53,turn=show?Math.sign(b[2]):0,until=show?Math.max(0,b[0]-d):finish-d;
