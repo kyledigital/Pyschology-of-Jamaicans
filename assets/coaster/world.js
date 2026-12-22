@@ -176,7 +176,10 @@ export function world(canvas,r,quiet){
   const grid=r.online?ramp(r.elapsed,3.65,1.42):0;
   transition=home?0:quiet||r.online?1:ramp(r.elapsed,0,1.38);
   camX=mix(camX,r.x,1-Math.exp(-dt*(racing?8:5.6)));const lateral=camX*3.38*(racing?1:1-intro);
-  const follow=racing?(view?4.1:5.12)+grid*(phone?4.25:1.35):(view?8.7:10.83);
+  // Fit both outside drivers and their labels before moving into chase view.
+  const chase=view?4.1:5.12;
+  const lineUp=phone?Math.max(chase+4.25,Math.min(19,6.9/ar-1.9)):chase+1.35;
+  const follow=racing?mix(chase,lineUp,grid):(view?8.7:10.83);
   const height=racing?(view?1.78:2.32)+grid*.89+r.air*.52:(view?3.06:4.24);
   const shift=phone?0:-.42;
   const f=phone?67:ar>2.12?51:54;
