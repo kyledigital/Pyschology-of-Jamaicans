@@ -54,6 +54,7 @@ add('pushcart','Citrus Ridge','cs');
 add('coaster','Coaster Run','pts','kingston','Complete the route · Pickups and smooth driving');
 add('coaster','Country Dash','cs','hills');
 add('coaster','Beach Dash','cs','coast');
+for(const mode of ['hills','coast'])Object.assign(boards['coaster.'+mode],{name:'Handcart Derby',art:'/assets/shelf/screen-handcart.jpg'});
 for(const count of [10,5,15,50])for(const t of [15,25])add('yard-quiz-show',count+' cards · '+t+' sec','right',count+'x'+t);
 add('proverb-showdown','Solo · 5 cards','right');
 add('rolling-calf','Night run','m','','Furthest run · sparks break ties');

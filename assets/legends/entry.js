@@ -1,5 +1,5 @@
-// One optional prompt at the result. No name, result or proof goes to
-// the server before the player explicitly posts. No game waits for a request.
+// Private sync for signed-in players only. Public posting always requires
+// an explicit tap. No game waits for a request.
 (()=>{
 'use strict';
 const id=document.currentScript.dataset.game;
@@ -9,7 +9,7 @@ let pending=null,requestedAt=0,run=0,slot,active,interacted=false;
 function ticket(){
  if(pending)return;
  requestedAt=performance.now();
- pending=call('start',id).then(r=>r.ticket,()=>null);
+ pending=call('start',id).catch(()=>null);
 }
 function clear(){
  run++;slot?.remove();slot=null;active?.close();pending=null;
@@ -33,6 +33,7 @@ function finish(mode,value,proof,target,inside=false){
  if(!b||!Number.isSafeInteger(value)||value<0)return;
  const current=++run;
  const started=pending;
+ const saved=value>0&&started?.then(t=>t?.sync?call('save',b.key,{ticket:t.ticket,proof}).then(()=>true,()=>false):null);
  pending=null;
  slot?.remove();
  // Some games construct their entire result sheet in the finish handler.
@@ -50,6 +51,13 @@ function finish(mode,value,proof,target,inside=false){
   caption(value>0&&started?'Post my score':'See high scores');
   btn.onclick=e=>{e.stopPropagation();show(entry,caption)};
   root.append(style,btn);
+  if(saved)saved.then(ok=>{
+   if(ok==null)return;
+   const link=make('a','',ok?'Saved privately · My Arcade Pass':'Sync failed · Check my pass');
+   link.href='/alive/player.html';
+   link.style.cssText='display:block;padding:6px;text-align:center;font:bold 13px ANInk,system-ui;color:#fff3cd;background:#251832;border-radius:5px';
+   root.append(link);
+  });
   if(id==='lunch')host.parentElement.after(slot);
   else if(inside)host.append(slot);
   else host.after(slot);
@@ -87,14 +95,14 @@ function show(entry,caption){
  <form novalidate hidden>
  <label for="tag">Public name</label>
  <div class="enter"><input id="tag" name="tag" minlength="3" maxlength="32" required placeholder="Nickname or full name" autocomplete="off" spellcheck="false" aria-describedby="help"><button>Post score</button></div>
- <p id="help">Use 3–32 characters with at least 3 letters. A nickname works. Your name and best score can appear in the public Top 100. Remove them here on this browser.</p>
+ <p id="help">Use 3–32 characters with at least 3 letters. A nickname works. Your name and best score can appear in the public Top 100. Remove public scores here.</p>
  </form>
  <div id="out" role="status"></div>
  <div class="cheer" hidden><img src="/assets/finds/anancy.svg" width="56" height="55" alt="Nansi"><b></b><button aria-label="Play victory chime">♪</button></div>
  <div id="tools" hidden><a id="challenge" target="_blank" rel="noopener noreferrer">WhatsApp challenge</a><button id="card">Save card</button></div>
  <nav aria-label="Time period"><button data-period="weekly">This week</button><button data-period="all">All time</button></nav>
  <div id="list"></div>
- <div class="actions"><a id="hall">Hall of Fame</a><button id="remove" hidden>Remove my scores</button><button id="retry" hidden>Try again</button></div>
+ <div class="actions"><a href="/alive/player.html#crown">♛ Defend Yuh Crown</a><a id="hall">Hall of Fame</a><button id="remove" hidden>Remove my scores</button><button id="retry" hidden>Try again</button></div>
  <p class="fine"></p></div>
  </dialog>`;
  const q=selector=>root.querySelector(selector),dialog=q('dialog'),form=q('form'),name=q('input'),out=q('#out');
@@ -122,7 +130,7 @@ function show(entry,caption){
   }
   q('#remove').hidden=!(data.weekly.own||data.all.own);
   q('#intro').textContent=value?b.rule:'Score above zero to post a result.';
-  q('.fine').textContent=(data.preview?'Private test board · ':'')+'One best per browser. Monday reset in Jamaica. Earlier ties stay ahead.';
+  q('.fine').textContent=(data.preview?'Private test board · ':'')+(data.nickname?'One best per pass. ':'One best per browser. ')+'Monday reset in Jamaica. Earlier ties stay ahead.';
   rows(q('#list'),b,table);
   form.hidden=entry.posted||!token||!value;
  }
@@ -136,7 +144,7 @@ function show(entry,caption){
    const result=await call(action,b.key,fields);
    if(!dialog.open)return;
    const earlier=data?.week===result.week?data.weekly.own?.rank:null;
-   data=result;out.textContent='';
+   data=result;if(result.nickname&&!name.value)name.value=result.nickname;out.textContent='';
    if(action==='post'){
     entry.posted=true;period='weekly';
     const place=data.weekly.own.rank;
@@ -149,7 +157,7 @@ function show(entry,caption){
     q('.cheer').hidden=false;if(record)fanfare(root);
     q('[data-period="weekly"]').focus({preventScroll:true});
    }else if(action==='remove'){
-    out.textContent='Your scores for this mode were removed.';caption('See high scores');
+    out.textContent='Your public scores for this mode were removed.';caption('See high scores');
     q('.cheer').hidden=true;q('.close').focus();
    }else if(!token&&value&&!entry.posted)out.textContent='This round was offline. Play again to post.';
    draw();
@@ -174,7 +182,7 @@ function show(entry,caption){
   send('post',{name:tag,ticket:token,proof});
  };
  dialog.showModal();
- Promise.resolve(started).then(t=>{token=t;send('board')});
+ Promise.resolve(started).then(t=>{token=t?.ticket;send('board')});
 }
 window.YardLegends={begin,finish,clear};
 })();

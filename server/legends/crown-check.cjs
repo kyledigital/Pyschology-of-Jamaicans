@@ -1,0 +1,48 @@
+'use strict';
+const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {boards}=require('../../assets/legends/boards'),push=require('./push');
+(async()=>{
+ const db=new PGlite();
+ const schema=fs.readFileSync(__dirname+'/schema.sql','utf8');
+ await db.exec("create role anon;create role authenticated;create role service_role;create schema proverb_private;create table proverb_private.gateway(only_key boolean,secret_sha256 bytea);insert into proverb_private.gateway values(true,sha256(convert_to(repeat('a',64),'UTF8')));"+schema);
+ await db.exec(schema);
+ await db.exec("set role anon; select set_config('request.headers',jsonb_build_object('x-proverb-key',repeat('a',64))::text,false)");
+ await assert.rejects(db.query('select * from yard_legends.crowns'));
+ const rpc=async({payload})=>(await db.query('select public.yard_pass_v1($1) as result',[payload])).rows[0].result;
+ const pass=(action,fields={})=>rpc({payload:{session:'a',action,...fields}});
+ let i=0;
+ const guest=async(board,merit,player='guest')=> (await db.query('select public.yard_legends_v1($1,$2,$3,$4,$5,$6,$7) as result',['post',board,player,'Racer',merit,'n'+(++i),'r'+i])).rows[0].result;
+ const sub={endpoint:'https://fcm.googleapis.com/fcm/send/qa',keys:{p256dh:'B'+'a'.repeat(86),auth:'b'.repeat(22)}};
+ assert(push.valid(sub));assert(!push.valid({...sub,endpoint:'https://example.org/'}));
+ await pass('create',{hash:'hash',name:'Test',nonce:'join',bucket:'test'});
+ assert.equal((await pass('profile')).alerts,false);
+ assert((await pass('subscribe',{subscription:sub})).error);
+ await pass('alerts',{enabled:true});
+ await pass('subscribe',{subscription:sub});
+ for(const {key,low} of Object.values(boards)){
+  let merit=low?-100:100;
+  const post=async()=>pass('post',{board:key,tag:'Example',merit,nonce:'mine'+(++i),bucket:'a'+i});
+  await post();merit++;await post();await guest(key,merit);
+  assert(!(await pass('profile')).inbox.some(a=>a.key===key));
+  await guest(key,merit+1);
+  const event=(await pass('profile')).inbox.find(a=>a.key===key);
+  assert.equal(event.held,Math.abs(merit));assert.equal(event.beaten,Math.abs(merit+1));
+  await guest(key,merit+2);
+  assert.equal((await pass('profile')).inbox.find(a=>a.key===key).id,event.id);
+ }
+ assert.equal((await pass('count')).count,Object.keys(boards).length);
+ let sent=0;
+ const send=async(s,raw)=>{if(boards[JSON.parse(raw).board]&&s.endpoint===sub.endpoint)sent++};
+ for(let j=0;j<8;j++)await push.drain(rpc,send);
+ assert.equal(sent,Object.keys(boards).length);
+ await guest('coaster.hills',-40,'another');
+ await push.drain(rpc,send);assert.equal(sent,Object.keys(boards).length);
+ await pass('post',{board:'coaster.hills',merit:-35,tag:'Runner',nonce:'reclaim',bucket:'t'});
+ assert(!(await pass('profile')).inbox.some(a=>a.key==='coaster.hills'));
+ await guest('coaster.hills',-32,'faster');
+ await push.drain(rpc,async()=>{throw {statusCode:410}});
+ assert.equal((await pass('profile')).subscribed,false);
+ await pass('alerts',{enabled:false});
+ assert.equal((await pass('count')).count,0);
+ await db.close(); console.log('PASS',sent,'modes, ties, self, crossings, stale endpoints, cooldown and opt-out');
+})().catch(e=>{console.error(e.message);process.exitCode=1});

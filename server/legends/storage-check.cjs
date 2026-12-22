@@ -34,5 +34,21 @@ const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),assert=requ
  const hundred=await rpc('board','runner100',null,null,'crowd');assert(hundred.all.entries[99].you);assert.equal(hundred.all.own.rank,100);
  assert.equal(hundred.weekly.total,0);assert.equal(hundred.weekly.own,null);
  const last=await Promise.all(Array.from({length:8},(_,i)=>rpc('post','more',3,'more'+i)));assert.equal(last.at(-1).error,'slow');
+ // A posted score and a private sync may arrive in either order.
+ for(const t of ['bests','players','sessions'])await assert.rejects(db.query('select * from yard_legends.'+t));
+ const pass=async(action,fields={})=>(await db.query('select public.yard_pass_v1($1) as result',[{action,session:'first',...fields}])).rows[0].result;
+ await pass('create',{hash:'demo',name:'Example',nonce:'demo:join',bucket:'auth'});
+ const sample={board:'example',merit:10,tag:'Example',bucket:'demo',nonce:'first-result'};
+ await pass('post',sample);await pass('save',{...sample,nonce:'save:first-result'});
+ let stats=(await pass('profile')).records[0];assert.equal(stats.rounds,1);
+ await pass('save',{...sample,merit:17,nonce:'save:another'});
+ await pass('post',{...sample,merit:17,nonce:'another'});
+ stats=(await pass('profile')).records[0];assert(stats.rounds===2&&stats.improved&&stats.ranks.all.value===17);
+ await pass('login',{session:'second',hash:'demo',nonce:'another-device',bucket:'auth'});
+ assert.equal((await pass('profile',{session:'second'})).records[0].best,17);
+ await pass('rotate',{hash:'new'});
+ assert.equal((await pass('profile',{session:'second'})).error,'expired');
+ await pass('delete');assert.equal((await pass('profile')).error,'expired');
+ console.log('PASS blocked direct account reads, sync ordering, second session, code rotation and deletion.');
  console.log('PASS anon blocked, shared writes, ties, 100th cutoff, own rank outside 100, nearest score, replay, best, lower time wins, Monday reset, scoped removal and throttling.');await db.close();
 })().catch(e=>{console.error(e.message,e.where);process.exitCode=1});

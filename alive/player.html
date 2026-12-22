@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-JM">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/alive/pass.webmanifest"><link rel="apple-touch-icon" href="/assets/lj180.png">
+<title>My Arcade Pass | Learn Jamaica</title>
+<link rel="icon" href="/assets/lj.svg">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/legends/pass.css">
+<script defer src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script defer src="/assets/legends/boards.js"></script>
+<script defer src="/assets/legends/common.js"></script>
+<script defer src="/assets/legends/pass.js"></script>
+<body>
+<div id="arcade-nav"></div>
+<main>
+<header><small>Island Arcade &nbsp; / &nbsp; Learn Jamaica</small><h1>Arcade <em>Pass</em></h1>
+<p id="intro">Take your best scores, ranks and badges with you.</p></header>
+<p id="notice" role="status">Checking your pass…</p>
+<section id="guest" hidden>
+<h2>♛ Defend Yuh Crown</h2><p>Sign in to get alerts when someone beats a score you post. You can also play as a guest.</p><div class="split">
+<form id="create" method="post"><h2>New player</h2>
+<label for="nick">Nickname</label>
+<input id="nick" minlength="3" maxlength="32" placeholder="At least 3 letters" required autocomplete="off">
+<button>Create my pass</button>
+<p>You’ll get a private sign-in code. Save it somewhere safe. No email needed.</p></form>
+<form id="login" method="post"><h2>Returning player</h2>
+<label for="key">Private sign-in code</label>
+<input type="password" id="key" required maxlength="48" autocomplete="off" placeholder="Paste your code">
+<button>Sign in</button>
+<p>Use the same code on each device. Sign out on shared devices.</p></form>
+</div>
+<p>Signed in? Eligible rounds sync privately for score checks. Your name and score only appear on the board if you post them.</p>
+</section>
+<section id="issued" hidden>
+<h2>Save your code now</h2>
+<p>Anyone with this code can use your pass. If you lose it and sign out everywhere, we can’t get it back.</p>
+<code id="secret"></code><button id="copy">Copy code</button> <button id="done">I saved it</button>
+</section>
+<section id="member" hidden>
+<section id="crown">
+<img src="/assets/finds/anancy.svg" alt="" width="80" height="80">
+<small>Island Arcade · All-time records</small>
+<h2>Defend Yuh Crown</h2>
+<p>Get an alert when someone passes your posted best in any ranked game. Each mode has its own crown.</p>
+<button id="alerts">Turn on alerts</button> <button id="phone" hidden>Enable phone alerts</button> <button id="testPush" hidden>Send test alert</button>
+<p id="delivery"></p><p id="message" role="status"></p>
+<div id="inbox"></div><button id="read" hidden>Mark all as read</button>
+</section>
+<h2>My scores</h2><div id="scores"></div>
+<h2 id="heading">Achievements</h2><div id="badges"></div>
+<details><summary>Manage pass</summary>
+<p>Sessions last 30 days. Only enable phone alerts on your own device. Your push provider handles delivery. Sign out to remove this device or turn off all alerts to remove all subscriptions and clear the inbox. Changing the code signs out other devices. Deleting your pass removes your synced scores, badges and leaderboard posts.</p>
+<div id="transfer" hidden><p>Only move guest scores you posted yourself. This keeps the better score for each board and connects it to your pass. Local-only scores stay on this device.</p><button id="import">Move my guest posts</button></div>
+<button id="rotate">Change code</button> <button id="delete">Delete pass</button>
+</details>
+<button id="logout">Sign out</button></section>
+<footer><a href="/alive/arcade.html" id="play">Play as guest</a><a href="/alive/yard-legends.html">View Top 100</a></footer>
+</main></body></html>

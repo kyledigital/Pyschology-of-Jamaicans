@@ -11,15 +11,16 @@ function player(key,create=false){
  try{localStorage.setItem(slot,value)}catch{}
  mem.set(key,value);return value;
 }
+let signed=false;
 async function call(action,key,fields={}){
- const data=action==='start'?{action,game:key}:{action,key,player:player(key,action==='post'),...fields};
+ const data=action==='start'?{action,game:key}:action==='save'?{action,key,...fields}:{action,key,player:signed?null:player(key,action==='post'),...fields};
  const control=new AbortController(),timer=setTimeout(()=>control.abort(),9500);
  try{
-  const res=await fetch('/api/yard-legends',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:control.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+  const res=await fetch('/api/yard-legends',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:control.signal,credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer'});
   const json=await res.json();
   if(!res.ok){const err=new Error(json.error);err.publicMessage=json.error;err.status=res.status;throw err}
-  if(action==='start'?!json.ticket:!json.weekly||!json.all)throw Error('unavailable');
-  return json;
+  if(action==='start'?!json.ticket:action==='save'?!json.saved:!json.weekly||!json.all)throw Error('unavailable');
+  signed=!!(json.nickname||json.sync||json.saved);return json;
  }finally{clearTimeout(timer)}
 }
 function hall(b,period='weekly'){

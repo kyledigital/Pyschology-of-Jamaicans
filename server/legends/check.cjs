@@ -72,8 +72,8 @@ test('every mode has a working scoring rule and rejects a bare total',async()=>{
  };
  for(const b of Object.values(boards)){
   await assert.rejects(judge(b,[999999999],100));
-  if(['dandy-shandy.dodge','dandy-shandy.throw','pushcart'].includes(b.key))continue;
   if(b.id==='coaster')continue;
+  if(['dandy-shandy.dodge','dandy-shandy.throw','pushcart'].includes(b.key))continue;
   const size=b.id==='yardie'?(b.key==='yardie.yardie'?10:6):b.id==='yard-quiz-show'?parseInt(b.key.split('.')[1]):5;
   const [proof,expected]=examples[b.key]||examples[b.id]||(b.unit==='right'&&[[size,0],size]);
   assert.equal(await judge(b,proof,1000),expected,b.key);
@@ -109,4 +109,44 @@ test('Coaster and both handcart courses replay, including two pickups and breakf
   await assert.rejects(judge(b,[r.steps-1,events],90));
   await assert.rejects(judge(b,[r.steps,events],1));
  }
+});
+test('passes bind round tickets to a session and filter private fields',async()=>{
+ const fake=async({payload:p})=>p.action==='save'?{saved:true}:{ok:true};
+ const api=service(fake,'s'.repeat(48));
+ async function call(body,cookie=''){
+  let set='';
+  const res={setHeader(k,v){if(k==='Set-Cookie')set=v},end(x){return {status:this.statusCode,...JSON.parse(x),set}}};
+  return api({headers:{'content-type':'application/json',cookie},method:'POST',body},res)
+ }
+ const {set,code}=await call({action:'create',name:'Tester'});
+ assert.ok(set.includes('HttpOnly')&&set.includes('Secure')&&set.includes('SameSite=Strict'));
+ assert.ok(code.length===39&&!set.includes(code));
+ const cookie=set.split(';')[0];
+ const {ticket,sync}=await call({action:'start',game:'punchline'},cookie);
+ assert.ok(sync);
+ const body={action:'save',ticket,key:'punchline',proof:[5,0]};
+ assert((await call(body,cookie)).saved);
+ assert.equal((await call(body)).status,400);
+ assert.equal((await call({...body,score:1},cookie)).status,400);
+ const other=(await call({action:'create',name:'Second'})).set.split(';')[0];
+ assert.equal((await call(body,other)).status,403);
+ assert.equal((await call({action:'create',name:'ASS'})).status,422);
+ assert.equal((await call({action:'profile',email:'none'},cookie)).status,400);
+});
+
+test('Nanny’s Guard, mango counterplay, coconut cooldown, pepper speed and one-hit shields',async()=>{
+ const {setup,step}=await import('../../assets/coaster/course.mjs');
+ const r=setup({route:{id:'coast'}},()=>{});
+ const tick=n=>{for(let i=0;i<n;i++)r.tick(step)};
+ const use=item=>{r.throwable=item;r.key('fruit',true)};
+ const attack=()=>{r.alert={source:r.others[0],left:.005,lane:r.lane};tick(1)};
+ use('Guard');attack();assert(r.guard>5&&r.defences===1&&!r.impact);
+ r.holes.unshift({lane:0,z:0});tick(1);assert.equal(r.smooth,100);
+ tick(540);assert.equal(r.guard,0);
+ use('Dasheen');attack();assert.equal(r.shield,0);assert.equal(r.impact,0);
+ attack();assert(r.impact>0);
+ r.key('fire',true);tick(65);const count=r.shots;assert.equal(count,1);
+ r.key('fire',true);assert(!r.shot);
+ use('Coconut');tick(65);assert.equal(r.shots,3);
+ use('Pepper');r.holes=[];tick(135);assert(r.speed>30);
 });
