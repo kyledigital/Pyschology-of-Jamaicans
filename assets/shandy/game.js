@@ -1,0 +1,355 @@
+import {Round,cues,throws,lane} from './round.js';
+import {ThrowRound} from './throw.js';
+import {buildCourt} from './court.js';
+import {soundscape} from './sound.js';
+
+const $=s=>document.querySelector(s);
+const canvas=$('#game'),main=$('main'),call=$('#call'),bar=$('#clock i');
+const dodgeKey='lj-dandy-best',throwKey='lj-dandy-throw-best',soundKey='lj-dandy-sound';
+let key=dodgeKey;
+function read(key){try{return localStorage.getItem(key)}catch{return null}}
+function write(key,value){try{localStorage.setItem(key,value)}catch{}}
+let state='loading',court,lastTime=0,lag=0,mode='',best=Math.max(0,Number(read(key))||0);
+let muted=read(soundKey)==='off',audio,fx,nextAmbience=0,drag=null,refresh=true;
+let round=new Round(event),holder=null,thumb=null;
+const throwButton=$('#throw'),mark=$('#aim-mark'),dodgeLabel=canvas.getAttribute('aria-label');
+const touchLayout=matchMedia('(any-pointer:coarse), (max-width:730px), (max-height:530px)');
+const pad=[...document.querySelectorAll('[data-act]')];
+const byAction=Object.fromEntries(pad.map(b=>[b.dataset.act,b]));
+const pauseButton=$('#pause'),soundButton=$('#sound');
+function cue(name,pan=0){
+  if(muted||!fx||audio.state!=='running')return;
+  fx.cue(name,pan);
+}
+function listen(){
+  if(muted)return;
+  try{
+    if(!audio){
+      audio=new AudioContext();fx=soundscape(audio);
+    }
+    if(audio.state!=='running')audio.resume().catch(()=>{});
+  }catch{
+    soundButton.disabled=true;soundButton.setAttribute('aria-label','Sound unavailable');
+    muted=true;
+  }
+}
+function syncSound(){soundButton.setAttribute('aria-pressed',String(!muted))}
+soundButton.onclick=()=>{
+  muted=!muted;syncSound();write(soundKey,muted?'off':'on');
+  if(muted)audio?.suspend().catch(()=>{});
+  else {listen();if(state!=='playing')fx?.cue('resume')}
+};
+function score(){
+  $('#points').textContent=round.points;
+  $('#count').textContent='Throw '+round.no+' / '+throws;
+  $('#chain').textContent=round.streak>1?round.streak+' streak':'';
+  if(round.throwing){
+    const text=round.tags+(round.tags===1?' tag':' tags');
+    $('#lives').setAttribute('aria-label',text);
+    $('#lives').textContent=text;
+    return;
+  }
+  $('#lives').setAttribute('aria-label',round.lives+(round.lives===1?' life':' lives'));
+  $('#lives').replaceChildren(...[0,1,2].map(j=>{
+    const icon=document.createElement('i');if(j>=round.lives)icon.className='lost';return icon;
+  }));
+}
+function callout(label,action,type=''){
+  $('#clue').textContent=label;$('#move').textContent=action;call.className=type;
+  $('#clock').hidden=!!type;
+}
+function lightButtons(...actions){
+  for(const b of pad)b.classList.toggle('prompt',actions.includes(b.dataset.act));
+}
+function event(k){
+  court.effect(k);
+  const g=round;
+  switch(k){
+    case 'aim':
+      callout('Tag the player in yellow','Drag to aim');
+      throwButton.style.removeProperty('--notch');
+      $('#controls').classList.remove('waiting');
+      throwButton.setAttribute('aria-disabled','false');
+      throwButton.classList.remove('pressed');
+      $('#hint').hidden=g.no>3;
+      score();break;
+    case 'load':
+      if(g.throwing){
+        callout('Hold for speed','Let go to throw');
+        throwButton.classList.add('pressed');
+      }
+      cue(k);break;
+    case 'toss':
+      $('#controls').classList.add('waiting');
+      throwButton.classList.remove('pressed');
+      throwButton.setAttribute('aria-disabled','true');
+      callout('Box away!',g.power>.9?'Quick throw!':'On its way','sent');
+      mark.hidden=true;break;
+    case 'tag':
+      callout('+'+g.gained+' points',g.precise?'Spot on!':'Tagged!','good');
+      cue('catch');cue(g.precise?'close':'clear');score();break;
+    case 'miss':
+      callout('Box miss!',Math.abs(g.x-g.target)<.65?'So close!':'Dodged!','hit');
+      cue('edge');score();break;
+    case 'wind':{
+      const [label,action]=cues[g.kind];
+      const edge=g.spot*g.side;
+      const move=g.kind==='body'&&edge?(edge<0?'Step right':'Step left'):action;
+      if(g.kind==='body'){
+        if(edge)lightButtons(edge<0?'right':'left');else lightButtons('left','right');
+      }else lightButtons(g.kind==='high'?'duck':'jump');
+      callout(label,move);score();$('#hint').hidden=g.no>3;
+      cue(k);break;
+    }
+    case 'edge':
+      lightButtons(g.spot*g.side===1?'left':'right');
+      callout('Edge of the yard',g.spot*g.side===1?'Step left':'Step right');cue(k);break;
+    case 'release':cue(k,g.throwing?-.45*g.target*g.side:-.47);break;
+    case 'clear':{
+      lightButtons();
+      const text=g.near?'Close call!':g.skill?(g.kind==='low'?'Big jump!':'Low down!'):
+        ['Clean dodge!','Box gone!','Nice footwork!','Too quick!'][g.no%4];
+      callout('+'+g.gained+' points',text,'good');score();
+      cue(g.near?'close':k,.44);break;
+    }
+    case 'hit':lightButtons();score();callout('Box catch yuh!',g.lives?'Lost a life':'Out!','hit');cue(k);break;
+    case 'finish':{
+      const win=!!g.lives,record=g.points>best;
+      if(record){best=g.points;write(key,String(best))}
+      $('#final').textContent=g.points;
+      if(g.throwing){
+        $('#report').textContent=g.tags+' of '+g.no+' tagged · Best streak '+g.longest;
+        cue(g.tags?'finish':'out');
+        panel('results',g.tags===throws?'Perfect round!':g.tags>=8?'Sharp aim!':g.tags?'Nice throwing!':'Try a little earlier',record?'New throwing best':'Throw · Round over','Play again','Main menu');
+        break;
+      }
+      $('#report').textContent=g.dodged+' of '+g.no+' dodged · Best streak '+g.longest+' · '+g.close+(g.close===1?' close call':' close calls');
+      cue(win?'finish':'out');panel('results',win?'Yard champion!':'Box catch yuh!',record?'New personal best':'Round over','Play again','Main menu');
+      break;
+    }
+    default:cue(k,g.x*.55);
+  }
+}
+function change(next){
+  drag=null;holder=null;thumb=null;round.cancel?.();mark.hidden=true;
+  state=next;main.dataset.state=next;refresh=true;
+  $('.intro').hidden=next!=='intro';
+  $('.options').hidden=!['playing','intro'].includes(next);
+  $('#overlay').hidden=next!=='panel';
+  pauseButton.hidden=$('#controls').hidden=$('#board').hidden=next!=='playing';
+  for(const p of document.querySelectorAll('.best'))p.textContent=best?(round.throwing?'Throw best':'Dodge best')+' on this device · '+best+' pts':'';
+}
+function selectRole(throwing){
+  audio?.suspend().catch(()=>{});
+  round=throwing?new ThrowRound(event):new Round(event);
+  key=throwing?throwKey:dodgeKey;best=Math.max(0,Number(read(key))||0);
+  court.setRound(round);
+  main.dataset.role=throwing?'throw':'dodge';
+  $('#throw-mode').setAttribute('aria-pressed',String(throwing));
+  $('#dodge-mode').setAttribute('aria-pressed',String(!throwing));
+  lightButtons();setInstructions();
+  $('#start').textContent=throwing?'Start throwing':'Play round';
+  $('#throw-help').hidden=throwButton.hidden=!throwing;
+  $('#evade').hidden=$('#dodge-help').hidden=throwing;
+  $('#controls').classList.remove('waiting');
+  $('#controls').setAttribute('aria-label',throwing?'Aim and throw':'Dodge controls');
+  $('#hint').textContent=throwing?'Arrow keys to aim · Space to throw':'Swipe or use arrow keys';
+  for(const side of ['left','right'])byAction[side].setAttribute('aria-label',(throwing?'Aim ':'Step ')+side);
+  canvas.setAttribute('aria-label',throwing?'Tag the player in yellow. Drag to aim, release to throw. Or use Left and Right and hold Space for speed. Press P to pause.':dodgeLabel);
+  $('#swap').textContent=throwing?'Switch to Dodge':'Switch to Throw';
+  change('intro');
+}
+function setInstructions(){
+  if(touchLayout.matches){
+    $('.tag').textContent=round.throwing?'Slide on Throw to aim. Hold for speed, then lift.':'Swipe the yard or tap a gold button to dodge.';
+  }else{
+    $('.tag').innerHTML=round.throwing?'Aim at the player in yellow. <br>Hold for speed, then let go.':'Two throwers. One juice box. <br>You’re in the middle.';
+  }
+}
+function pick(throwing){
+  history.replaceState(history.state,'',location.pathname+location.search+(throwing?'#throw':''));
+  selectRole(throwing);
+}
+$('#dodge-mode').onclick=()=>pick(false);
+$('#throw-mode').onclick=()=>pick(true);
+$('#swap').onclick=()=>{pick(!round.throwing);$('#start').focus({preventScroll:true})};
+window.addEventListener('hashchange',()=>{
+  if(court&&state!=='loading')selectRole(location.hash==='#throw');
+});
+function panel(name,title,tag,primary,secondary){
+  mode=name;
+  $('#swap').hidden=name==='help';
+  $('#rubric').textContent=tag;$('#headline').textContent=title;
+  $('#results').hidden=name!=='results';$('#instructions').hidden=name!=='help';
+  $('#primary').textContent=primary;$('#secondary').textContent=secondary;
+  change('panel');$('#overlay').scrollTop=0;$('#primary').focus({preventScroll:true});
+}
+function play(resuming=false){
+  listen();change('playing');
+  lastTime=performance.now();lag=0;counter=0;sampleTime=0;
+  canvas.focus({preventScroll:true});
+  if(!resuming){round.start();cue('start')}else cue('resume');
+}
+function pause(){
+  if(state!=='playing')return;
+  audio?.suspend().catch(()=>{});
+  panel('pause','Time out','Throw '+round.no+' of '+throws,'Resume','Restart');
+}
+function home(){
+  round.reset();change('intro');audio?.suspend().catch(()=>{});$('#start').focus({preventScroll:true});
+}
+$('#start').onclick=()=>play();
+pauseButton.onclick=pause;
+// After a two-finger gesture some browsers send a tap without a synthetic
+// click. Accept a touch ending inside Pause too. pause() is idempotent.
+pauseButton.onpointerup=e=>{
+  if(e.pointerType==='touch'&&pauseButton.contains(document.elementFromPoint(e.clientX,e.clientY)))pause();
+};
+$('#how').onclick=()=>round.throwing?
+  panel('help','Throw the box','Arcade rules · 12 throws','Start throwing','Back'):
+  panel('help','Dodge the box','Arcade rules · 3 lives · 12 throws','Play round','Back');
+$('#primary').onclick=()=>play(mode==='pause');
+$('#secondary').onclick=()=>mode==='pause'?play():home();
+function act(action){
+  if(state!=='playing'||(round.throwing&&round.stage!=='aim'))return;
+  const btn=byAction[action];
+  btn.classList.add('pressed');clearTimeout(btn.lit);btn.lit=setTimeout(()=>btn.classList.remove('pressed'),110);
+  round.input(action);
+  if(!round.throwing&&btn.classList.contains('prompt'))lightButtons();
+  if(thumb){
+    thumb.start=thumb.x;thumb.aim=round.target;
+  }
+}
+// A single input owns each windup. Losing focus or pointer capture cancels
+// the charge, so a finger lifting on Resume cannot accidentally throw.
+function beginThrow(source){
+  if(state!=='playing'||!round.throwing||holder!==null||!round.hold())return false;
+  holder=source;return true;
+}
+function endThrow(source,cancel=false){
+  if(holder!==source)return;
+  holder=null;thumb=null;
+  if(cancel)round.cancel();else round.toss();
+}
+throwButton.onpointerdown=e=>{
+  if(e.button!==0||!beginThrow(e.pointerId))return;
+  thumb={start:e.clientX,x:e.clientX,aim:round.target,travel:Math.max(42,Math.min(70,throwButton.offsetWidth*.34))};
+  e.preventDefault();throwButton.setPointerCapture(e.pointerId);
+};
+// Relative travel lets a thumb start anywhere on Throw. Filter tap jitter and
+// give the three chalk circles a small snap zone, never track the runner.
+function slideThumb(e){
+  if(!thumb||holder!==e.pointerId)return;
+  thumb.x=e.clientX;
+  const dx=thumb.x-thumb.start;
+  const travel=Math.sign(dx)*Math.max(0,Math.abs(dx)-5)/thumb.travel;
+  const x=thumb.aim/lane-round.side*travel;
+  const snap=Math.round(x);
+  round.aim(lane*Math.max(-1,Math.min(1,Math.abs(x-snap)<.095?snap:x)));
+}
+throwButton.onpointermove=slideThumb;
+throwButton.onpointerup=e=>{slideThumb(e);endThrow(e.pointerId)};
+throwButton.onpointercancel=throwButton.onlostpointercapture=e=>endThrow(e.pointerId,true);
+throwButton.oncontextmenu=e=>e.preventDefault();
+throwButton.onclick=e=>{if(!e.detail&&beginThrow('activate'))endThrow('activate')};
+for(const b of pad){
+  b.onpointerdown=e=>{if(e.button===0){e.preventDefault();act(b.dataset.act)}};
+  b.onclick=e=>{if(!e.detail)act(b.dataset.act)};
+}
+canvas.onpointerdown=e=>{
+  if(e.button!==0||state!=='playing'||drag)return;
+  if(round.throwing){
+    if(!beginThrow(e.pointerId))return;
+    round.aim(court.aimAt(e.clientX));
+  }
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId);
+};
+function swipe(e){
+  if(drag?.id!==e.pointerId)return;
+  if(round.throwing){round.aim(court.aimAt(e.clientX));return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  const threshold=e.pointerType==='touch'?Math.min(20,Math.min(innerWidth,innerHeight)*.047):Math.min(28,innerWidth*.052);
+  if(Math.max(Math.abs(dx),Math.abs(dy))<threshold)return;
+  drag=null;act(Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'jump':'duck'));
+}
+canvas.onpointermove=swipe;
+canvas.onpointerup=e=>{
+  swipe(e);
+  if(e.pointerId===drag?.id){drag=null;endThrow(e.pointerId)}
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(e.pointerId===drag?.id){drag=null;endThrow(e.pointerId,true)}
+};
+canvas.oncontextmenu=e=>e.preventDefault();
+const keys={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'duck',ArrowUp:'jump',KeyA:'left',KeyD:'right',KeyS:'duck',KeyW:'jump',Space:'jump'};
+window.addEventListener('keydown',e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey)return;
+  if(e.code==='Escape'||e.code==='KeyP'){
+    if(e.repeat)return;
+    if(state==='playing')pause();
+    else if(state==='panel'&&mode==='pause')play(true);
+    else if(e.code==='Escape'&&state==='panel')home();
+  }else if(state==='playing'&&round.throwing&&e.code==='Space'&&(!e.target.closest('button,a')||e.target===throwButton)){
+    e.preventDefault();if(!e.repeat)beginThrow('space');
+  }else if(state==='playing'&&keys[e.code]&&!(e.code==='Space'&&e.target.closest('button,a'))){
+    e.preventDefault();if(!e.repeat)act(keys[e.code]);
+  }else if(state==='intro'&&['Space','Enter'].includes(e.code)&&!e.repeat&&!e.target.closest('button,a')){
+    e.preventDefault();play();
+  }
+});
+window.addEventListener('keyup',e=>{if(e.code==='Space')endThrow('space')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();audio?.suspend().catch(()=>{})}});
+window.addEventListener('blur',pause);
+window.addEventListener('pageshow',()=>refresh=true);
+window.addEventListener('resize',()=>refresh=true);
+touchLayout.addEventListener('change',setInstructions);
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{
+  if(touchLayout.matches||navigator.maxTouchPoints>0)pause();
+});
+window.addEventListener('arcademotion',()=>refresh=true);
+let sampleTime=0,counter=0;
+function frame(time){
+  requestAnimationFrame(frame);
+  const elapsed=Math.max(0,(time-lastTime)*.001);
+  if(state!=='playing'&&!refresh&&(state!=='intro'||document.documentElement.classList.contains('quiet')||elapsed<.031))return;
+  const step=1/120,dt=Math.min(.084,elapsed);
+  lastTime=time;refresh=false;
+  if(state==='playing'){
+    lag+=dt;
+    while(lag>=step&&state==='playing'){round.update(step);lag-=step}
+    bar.style.transform='scaleX('+(round.throwing?round.power:Math.max(0,1-round.clock/round.impact))+')';
+    if(fx&&!muted&&audio.currentTime>=nextAmbience){
+      fx.ambience(audio.currentTime);nextAmbience=audio.currentTime+2.43;
+    }
+    if(++counter>60){
+      if(sampleTime>2.04)court.reduceQuality();
+      counter=0;sampleTime=0;
+    }
+    sampleTime+=elapsed;
+  }
+  court.render(dt,state==='intro'||(state==='panel'&&mode==='help'));
+  if(state==='playing'&&round.stage==='aim'){
+    const point=court.aimMark();
+    mark.hidden=false;
+    mark.style.left=(50+50*point.x)+'%';mark.style.top=(50-50*point.y)+'%';
+    const offset=Math.max(-1,Math.min(1,-round.side*round.target/lane));
+    throwButton.style.setProperty('--notch',(50+50*offset)+'%');
+    mark.classList.toggle('charged',round.power===1);
+    if(round.power===1&&$('#clue').textContent!=='Full speed')$('#clue').textContent='Full speed';
+  }
+}
+function fail(){
+  change('loading');$('#loader').hidden=false;$('#loader strong').textContent='The yard couldn’t open.';
+  $('#error').textContent='Reload with WebGL 2 enabled, or go back to Arcade.';
+}
+async function boot(){
+  try{
+    await Promise.all([document.fonts.load('900 20px ANHead'),document.fonts.load('800 20px ANInk')]);
+    court=await buildCourt(canvas,round);
+    canvas.addEventListener('webglcontextlost',()=>{pause();fail()});
+    $('#loader').hidden=true;syncSound();
+    document.querySelector('#arcade-nav .an-home').href='/alive/arcade.html#dandy-shandy';
+    selectRole(location.hash==='#throw');court.render(0,true);requestAnimationFrame(frame);
+  }catch(e){console.error(e);fail()}
+}
+boot();

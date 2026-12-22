@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dandy Shandy | Learn Jamaica Arcade</title>
+<meta name="description" content="Dodge the juice box or take turns throwing from both ends in this 3D Jamaican schoolyard game.">
+<meta name="theme-color" content="#102f31">
+<link rel="icon" href="/assets/lj.svg">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/shandy/game.css">
+<script src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script type="module" src="/assets/shandy/game.js"></script>
+</head>
+<body>
+<nav id="arcade-nav" aria-label="Game navigation"></nav>
+<main aria-label="Dandy Shandy" data-state="loading">
+ <canvas id="game" tabindex="0" aria-label="Dodge the carton. Swipe or use left and right to step, up to jump and down to duck. Press P to pause."></canvas>
+ <div id="frame" aria-hidden="true"></div>
+ <section id="loader" role="status"><strong>Drawing the chalk lines…</strong><span id="error"></span></section>
+ <div class="options" hidden>
+   <button id="sound" type="button" class="disc" aria-label="Game sound" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor" stroke="none"/><path class="loud" d="M16 8q4 4 0 8m2-12q8 8 0 16"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg>
+   </button>
+   <button id="pause" type="button" class="disc" aria-label="Pause game" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M8 5v14m8-14v14"/></svg></button>
+ </div>
+ <section class="intro" hidden>
+   <p class="strap"><span></span>Mango Hill Primary</p>
+   <h1>Dandy<br><em>Shandy</em></h1>
+   <div class="roles" role="group" aria-label="Choose your role">
+    <button id="dodge-mode" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="4" r="2"/><path d="m4 10 5-3 5 1 3 5h4M14 8l-4 7 5 2-1 5M10 15l-4 5H2"/></svg>Dodge</button>
+    <button id="throw-mode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5M1 14h5M3 19h3M14 2l8 3-5 15-8-3zM13 5l8 3M10 14l8 3"/></svg>Throw</button>
+   </div>
+   <p class="tag">Two throwers. One juice box. <br>You’re in the middle.</p>
+   <div class="actions"><button class="play" id="start">Play round</button><button class="rules" id="how">How to play</button></div>
+   <p class="best"></p>
+ </section>
+ <section id="board" aria-label="Your round" hidden>
+   <div id="aim-mark" hidden aria-hidden="true"><i></i></div>
+   <div class="stats"><div class="score"><strong id="points">0</strong><small>PTS</small><span id="lives" aria-label="3 lives"></span></div>
+   <div class="progress"><span id="count">Throw 1/12</span><span id="chain"></span></div></div>
+   <div id="call" role="status"><span id="clue"></span><strong id="move"></strong><div id="clock"><i></i></div></div>
+ </section>
+ <section id="controls" aria-label="Dodge controls" hidden>
+   <div class="pair" id="moves">
+    <button data-act="left" aria-label="Step left"><svg viewBox="0 0 28 28"><path d="M23 14H5m8-8-8 8 8 8"/></svg><span>Left</span></button>
+    <button data-act="right" aria-label="Step right"><svg viewBox="0 0 28 28"><path d="M5 14h18m-8-8 8 8-8 8"/></svg><span>Right</span></button>
+   </div>
+   <p id="hint">Swipe or use arrow keys</p>
+   <button id="throw" aria-label="Throw. Slide left or right to aim, hold for speed and lift to throw." hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5M1 14h5M3 19h3M14 2l8 3-5 15-8-3zM13 5l8 3M10 14l8 3"/></svg>
+    <span>Throw</span><i class="aim-track" aria-hidden="true"></i>
+   </button>
+   <div class="pair" id="evade">
+    <button data-act="duck"><svg viewBox="0 0 28 28"><path d="M14 4v18m-8-8 8 8 8-8"/></svg><span>Duck</span></button>
+    <button data-act="jump"><svg viewBox="0 0 28 28"><path d="M14 24V6m-8 8 8-8 8 8"/></svg><span>Jump</span></button>
+   </div>
+ </section>
+ <section class="panel" id="overlay" hidden aria-labelledby="headline">
+  <div class="paper">
+    <p id="rubric" class="strap"></p><h2 id="headline"></h2>
+    <div id="results" hidden><strong id="final"></strong><span> points</span><p id="report"></p><p class="best"></p></div>
+    <div id="instructions" hidden>
+     <div id="dodge-help">
+     <p>Watch the thrower. Swipe across the yard, tap a gold button or use the arrow keys.</p>
+     <dl><dt>Left / right</dt><dd>Step out of the way</dd><dt>Up</dt><dd>Jump over a low box</dd><dt>Down</dt><dd>Duck under a high one</dd></dl>
+     <p>Move before the gold bar runs out. A jump or duck on cue earns extra points. A last-second dodge earns a close call.</p>
+     </div>
+     <div id="throw-help" hidden>
+      <p>Tag the player in yellow. After each catch, you throw from the other end.</p>
+      <dl><dt>Slide on Throw</dt><dd>Aim left or right</dd><dt>Hold</dt><dd>Build speed</dd><dt>Lift your thumb</dt><dd>Throw the juice box</dd></dl>
+      <p>Aim one step ahead. You can also drag on the yard or use Left and Right, then Throw or Space.</p>
+      <p>100 points per tag, 25 extra for a centre hit and up to 50 extra for a streak.</p>
+     </div>
+     <details><summary>From the schoolyard</summary><p>Two throwers stand at opposite ends. Players in the middle dodge a juice carton stuffed with paper. A hit can put you out. Rules vary from yard to yard.</p>
+     <p>Both Arcade roles last up to twelve throws. In Dodge, you have three lives. Earn 100 per dodge, 50 for the right jump or duck, 25 for a close call and up to 50 for a streak.</p>
+     <a href="https://www.jamaicaobserver.com/2016/06/28/10-games-jamaican-pickney-play/" target="_blank" rel="noopener noreferrer">Jamaica Observer · Schoolyard games</a></details>
+    </div>
+    <div class="actions"><button class="play" id="primary"></button><button class="rules" id="secondary"></button></div>
+    <button id="swap" hidden>Switch to Throw</button>
+    <a id="leave" href="/alive/arcade.html#dandy-shandy">Back to Arcade</a>
+  </div>
+ </section>
+ <noscript>Enable JavaScript to play Dandy Shandy. <a href="/alive/arcade.html">Back to Arcade</a></noscript>
+</main>
+</body></html>
