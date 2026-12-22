@@ -2,13 +2,12 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-21T15:21:32-05:00",
+   "at": "2026-12-21T21:46:30-05:00",
    "sources": [
-    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 10
+   "added": 2
   },
   {
    "at": "2026-12-20T19:58:31-05:00",
@@ -93,7 +92,7 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-21T15:21:32-05:00",
+   "checked": "2026-12-21T21:46:30-05:00",
    "items": [
     {
      "title": "Students encouraged to embrace emerging technologies",
@@ -128,42 +127,42 @@
    ]
   },
   "observer": {
-   "checked": "2026-12-21T15:21:32-05:00",
+   "checked": "2026-12-21T21:46:30-05:00",
    "items": [
     {
-     "title": "Jamaican businessman among nine slapped with US visa restrictions",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/jamaican-businessman-among-nine-slapped-us-visa-restrictions/",
-     "published": "2026-12-21T14:42:20-05:00"
+     "title": "23 children among 363 killed in road crashes this year, says ITA",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/23-children-among-363-killed-road-crashes-year-says-ita/",
+     "published": "2026-12-21T19:27:29-05:00"
     },
     {
-     "title": "Foreign Affairs Ministry says media report on hurricane relief donations ‘misleading’",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/foreign-affairs-ministry-says-media-report-hurricane-relief-donations-misleading/",
-     "published": "2026-12-21T12:49:34-05:00"
+     "title": "Forex: $159.11 to one US dollar",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/forex-159-11-one-us-dollar-20261222-0013-421108/",
+     "published": "2026-12-21T19:13:42-05:00"
     },
     {
-     "title": "JCF disrupts 11 gangs, 33 charged",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/jcf-disrupts-11-gangs-33-charged/",
-     "published": "2026-12-21T11:15:30-05:00"
+     "title": "Scott-Mottley says foreign affairs ministry’s response on relief donations inadequate",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/scott-mottley-says-foreign-affairs-ministrys-response-relief-donations-inadequate/",
+     "published": "2026-12-21T18:50:43-05:00"
     },
     {
-     "title": "Campus Elite, Red Bull Jamaica bring Silent Run to UWI Mona",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/campus-elite-red-bull-jamaica-bring-silent-run-uwi-mona/",
-     "published": "2026-12-21T11:10:36-05:00"
+     "title": "Gov’t to take action to protect depleting fish stock",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/govt-take-action-protect-depleting-fish-stock/",
+     "published": "2026-12-21T17:08:35-05:00"
     },
     {
-     "title": "22-y-o man dies during Manchester bar brawl",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/22-y-o-man-dies-manchester-bar-brawl/",
-     "published": "2026-12-21T10:48:46-05:00"
+     "title": "Gov’t senator urges Opposition to call press conference and declare support for ‘Staying Alive’ initiative",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/govt-senator-urges-opposition-call-press-conference-declare-support-staying-alive-initiative/",
+     "published": "2026-12-21T16:53:32-05:00"
     },
     {
-     "title": "JN Foundation extends relief support to Mustard Seed Communities",
-     "url": "https://www.jamaicaobserver.com/2026/12/21/jn-foundation-extends-relief-support-mustard-seed-communities/",
-     "published": "2026-12-21T10:46:17-05:00"
+     "title": "Racist shooter who livestreamed mass killing at US supermarket convicted",
+     "url": "https://www.jamaicaobserver.com/2026/12/21/racist-shooter-who-livestreamed-mass-killing-at-us-supermarket-convicted/",
+     "published": "2026-12-21T16:45:47-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-21T15:21:32-05:00",
+   "checked": "2026-12-21T21:46:30-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -198,7 +197,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-21T15:21:32-05:00",
+   "checked": "2026-12-21T21:46:30-05:00",
    "items": [
     {
      "title": "Jamaicans take on the Christmas lyrics challenge",
@@ -483,6 +482,24 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/jamaicans-encouraged-to-share-cultural-heritage-via-social-media/",
+   "date": "2026-12-21",
+   "topics": [
+    "Arts & culture"
+   ],
+   "published": "2026-12-21T17:17:58-05:00",
+   "headline": "Jamaicans Encouraged to Share Cultural Heritage Via Social Media"
+  },
+  {
+   "source": "https://jis.gov.jm/only-beverages-on-updated-list-are-permitted-for-sale-on-school-premises/",
+   "date": "2026-12-21",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-21T17:12:44-05:00",
+   "headline": "Only Beverages On Updated List ARE Permitted for Sale On School Premises"
+  },
   {
    "source": "https://jis.gov.jm/government-to-take-action-to-protect-depleting-fish-stock/",
    "date": "2026-12-21",
