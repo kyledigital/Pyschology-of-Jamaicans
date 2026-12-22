@@ -60,10 +60,10 @@ function panel(done){
  $('panel').hidden=false;$('pause').hidden=$('hud').hidden=$('pad').hidden=true;$('toast').textContent='';
  $('title').textContent=done?score+' found':'Paused';
  $('intro').textContent=done?'Out of '+round+' rounds · Best '+save('lj-comb',score)+' of 6':'Your place is held.';
- $('start').textContent=done?'Play again':'Resume';$('start').focus();if(done)window.YardFinale?.('river-mumma',score>=5?2:score>=2?1:0)
+ $('start').textContent=done?'Play again':'Resume';$('start').focus();if(done)window.YardLegends?.finish('',score,[score,3-hp],'finish-note');if(done)window.YardFinale?.('river-mumma',score>=5?2:score>=2?1:0)
 }
 $('start').onclick=()=>{paused=false;$('panel').hidden=true;$('pause').hidden=$('hud').hidden=$('pad').hidden=false;say(msg);
- if(['intro','end'].includes(stage)){round=1;score=0;hp=3;document.querySelectorAll('#health i').forEach(e=>e.classList.remove('lost'));newRound()}};
+ if(['intro','end'].includes(stage)){window.YardLegends?.begin();round=1;score=0;hp=3;document.querySelectorAll('#health i').forEach(e=>e.classList.remove('lost'));newRound()}};
 $('pause').onclick=()=>panel(false);onkeydown=e=>{if(e.key==='Escape'&&!$('pause').hidden)panel(false);if(/^[123]$/.test(e.key))pick(+e.key-1)};
 document.onvisibilitychange=()=>{if(document.hidden&&!$('pause').hidden)panel(false)};
 function frame(now){

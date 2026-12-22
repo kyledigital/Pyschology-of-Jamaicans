@@ -18,12 +18,23 @@
 <meta name="twitter:title" content="Island Arcade | Jamaican Browser Games | Learn Jamaica">
 <meta name="twitter:description" content="Play Jamaican browser games inspired by everyday life, from serving cold jelly at a roadside stall to dodging potholes.">
 <script defer src="/assets/finds/trail.js" data-page="arcade"></script>
+<script defer src="/assets/legends/boards.js"></script>
 <script defer src="/assets/shelf/shelf.js"></script>
+<style>
+#legends-link{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:6px 14px;background:#241732;color:#fff3cd;text-decoration:none;border-block:3px solid #140e21;font-weight:800}
+#legends-link strong{font:900 24px/1 ANHead,sans-serif;text-transform:uppercase;color:#ffcf4c}
+#legends-link b{color:#7bf0c6;font:bold 14px monospace;letter-spacing:.03em}
+#game-board{display:inline-flex;align-items:center;min-height:44px;padding:2px 9px;color:#8af2ce;font:bold 15px monospace}
+#game-board[hidden]{display:none}
+@media(max-width:600px){#legends-link{gap:8px}#legends-link strong{font-size:20px}#legends-link b{font-size:12px}}
+@media(max-width:370px){#legends-link span{display:none}#legends-link{text-decoration:underline;text-underline-offset:4px}}
+</style>
 <link rel="stylesheet" href="/assets/parish.css"><script defer src="/assets/parish.js"></script><link rel="icon" type="image/svg+xml" href="/assets/lj.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/lj32.png"><link rel="apple-touch-icon" href="/assets/lj180.png"><meta property="og:site_name" content="Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Learn Jamaica — The book, the games, the island"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://learnjamaica.com/assets/learn-jamaica-share-v1.jpg"><link rel="stylesheet" href="/assets/yard-view.css"><script src="/assets/yard-view.js"></script></head>
 <body>
 <div id="arcade-nav"></div>
 <main id="main">
 <header class="banner"><h1>Island <em>Arcade</em></h1><p>Free play <span>·</span> <a href="/heroes.html" id="hero-shelf">7 National Heroes</a></p></header>
+<a id="legends-link" href="/alive/yard-legends.html"><strong>★ Yard Legends</strong><b>Global Top 10</b><span>View scores</span></a>
 <section class="shelf" aria-label="Game shelf">
 <div id="browse" hidden>
 <div class="game-search" role="search" aria-label="Island Arcade">
@@ -284,7 +295,7 @@
 <dialog id="cabinet" aria-labelledby="game-title" aria-describedby="game-intro">
 <div class="bezel"><div class="dial"><span id="code"></span><button class="close" type="button" autofocus aria-label="Close preview">×</button></div>
 <figure><img id="screen" alt="" width="780" height="488"><figcaption hidden>Screen preview unavailable. You can still play.</figcaption></figure>
-<div class="details"><h2 id="game-title"></h2><p id="game-intro"></p><p class="how"><b>Controls</b> <span></span></p><a id="story-mode" hidden>Story mode · Play without walking</a></div>
+<div class="details"><h2 id="game-title"></h2><p id="game-intro"></p><p class="how"><b>Controls</b> <span></span></p><a id="game-board" hidden>★ Top 10</a><a id="story-mode" hidden>Story mode · Play without walking</a></div>
 <div class="switches"><button type="button" id="prev" aria-label="Previous game">Prev</button><button type="button" id="next" aria-label="Next game">Next</button><a class="play" id="launch">Play</a></div>
 </div></dialog>
 <footer><div><a href="/jamaican.html">Culture cards</a><a href="/alive/?view=street">Town life</a><a href="/play.html">Island Passport</a><a href="/people.html#people">Population</a></div><small id="network" role="status">Some games and friend matches need internet.</small></footer>

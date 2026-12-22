@@ -1,6 +1,6 @@
 // The game clock is separate from rendering. Each windup fixes a target before
 // any player input. The other thrower moves to intercept the straight pass.
-import {clamp,mix,smooth} from './model.js';
+import {clamp,mix,smooth} from './math.mjs';
 
 export const throws=12, lane=.98;
 export const cues={

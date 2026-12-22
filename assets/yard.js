@@ -112,7 +112,7 @@
       state.picks=hand.map((q,i)=>[0,3,8].includes(i)?(q.answer+1)%q.choices.length:q.answer);
     }else states.set(mode,state);
   }
-  function select(move=false){
+  function select(move=false){window.YardLegends?.clear();
     mode=location.hash.slice(1);
     const sample=mode==='sample';
     if(!Object.hasOwn(modes,mode))mode='yardie';
@@ -227,7 +227,7 @@
     const title=make('h2',q.question);
     const choices=answers(q,state.order[index],n=>{
       if(index!==state.index||state.picks.length!==index||state.hand[index]!==q)return;
-      state.picks.push(n);collect(q);render();
+      if(!state.picks.length)window.YardLegends?.begin();state.picks.push(n);collect(q);render();
       if(state.picks.length===size)window.LearnAnalytics?.record('quiz_complete',{pack:mode});
       if(motionAllowed()){
         stage.querySelector('.face').animate([
@@ -457,6 +457,7 @@ function yardRecap(badge,counts,hits,story){
   }
   function finish(move){
     const hits=score(),pct=Math.round(hits*100/size);
+  if(!state.sample&&move&&!state.legendDone){state.legendDone=true;window.YardLegends?.finish(mode,hits,[hits,size-hits],'raw')}
   if(!state.sample&&move)window.YardFinale?.("yardie",pct===100?2:pct>=50?1:0);
 
     const counts=topics.map(topic=>state.hand.reduce((sum,q,i)=>sum+Number(q.category===topic&&q.answer===state.picks[i]),0));

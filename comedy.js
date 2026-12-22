@@ -593,7 +593,7 @@
     }
   }
   function start(focus){
-    hand=shuffle(jokes).slice(0,5);
+    window.YardLegends?.begin();hand=shuffle(jokes).slice(0,5);
     n=score=0;
     round(focus);
   }
@@ -601,7 +601,7 @@
     if(n===5) return start(true);
     if(++n<5) return round(true);
     window.YardReply?.clear();
-    scoreline.textContent='Round complete';
+    window.YardLegends?.finish('',score,[score,5-score],'verdict');scoreline.textContent='Round complete';
     setup.textContent=score+' / 5 · '+(score===5?'Mi hiring yuh!':score>2?'Yuh get the joke!':'Yuh have yuh own style!');
     answers.replaceChildren();
     status.textContent='Try these on somebody at home. See if dem catch it.';

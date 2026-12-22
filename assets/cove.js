@@ -109,7 +109,7 @@ function sheet(tag,title,html,buttons,canClose=false){
 modal.oncancel=e=>{if(!allowClose)e.preventDefault()};
 function select(mode){
  clearHold();
- g={mode,phase:'menu',day:1,casts:mode===2?5:3,zone:mode===2?2:0,bank:0,bill:500,sale:0,count:0,best:0,access:'',reef:82,storm:false,spray:[],power:.5,strain:0,hook:null,travel:0};
+ window.YardLegends?.begin();g={days:[],mode,phase:'menu',day:1,casts:mode===2?5:3,zone:mode===2?2:0,bank:0,bill:500,sale:0,count:0,best:0,access:'',reef:82,storm:false,spray:[],power:.5,strain:0,hook:null,travel:0};
  crew.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));$('story').innerHTML=stories[mode];$('nameplate').textContent=names[mode];
  $('start').textContent=['Start shift','Grab rod','Set sail'][mode];
  $('tip').hidden=true;restLine();populate();update();CoveArt.render(g,clock)
@@ -134,6 +134,7 @@ crew.forEach((b,i)=>{
 $('start').onclick=begin;
 const endButtons=[['Play again',begin],['Change crew',menu]];
 function wrap(){
+  if(g.mode||g.days.length===3)window.YardLegends?.finish(['work','release','marlin'][g.mode],g.mode?g.best:g.bank,g.mode?[g.best,g.count]:[...g.days,Number(g.access==='detour')],'body');
   window.YardFinale?.("fishing",g.mode?(g.count>=2?2:g.count?1:0):g.bank>=6500?2:0);
  if(g.mode){sheet(names[g.mode],g.mode===1?'Back for lunch':g.count>=2?'Club champions':'Back at the dock',
  line(g.mode===1?'Fish released':'Marlin tagged',g.count)+line('Longest fish',g.best+' cm')+'<p>Every fish went back in the water.</p>',endButtons);return}
@@ -159,7 +160,7 @@ function dock(){
  if(g.mode){wrap();return}
  const net=g.sale-g.bill;
  sheet('Day '+g.day+' · Fish market',money(net)+' for home',line('Fish sold',money(g.sale))+line('Fuel & ice','−'+money(g.bill-(g.access==='detour'?900:0)))+(g.access==='detour'?line('Haul around fence','−J$900'):'')+line('Household so far',money(g.bank+net))+'<p>Three-day target · J$6,500</p>',
- [[['Village vote','Day 3','See outcome'][g.day-1],()=>{g.bank+=net;if(g.day===1)vote();else if(g.day===2)tomorrow();else wrap()}]])
+ [[['Village vote','Day 3','See outcome'][g.day-1],()=>{g.days.push(net);g.bank+=net;if(g.day===1)vote();else if(g.day===2)tomorrow();else wrap()}]])
 }
 land.onclick=()=>{if(g.mode===1)wrap();else sheet('Return to shore','Finish early?',`<p>You have ${g.casts} unused ${g.casts===1?'cast':'casts'}. Docking gives them up.</p>`,[['Keep fishing'],['Dock now',dock]],true)};
 function next(note){

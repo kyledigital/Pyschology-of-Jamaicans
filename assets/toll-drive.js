@@ -75,7 +75,7 @@ function select(id){
 }
 function reset(){
  const items=route.events.map(([z,limit,gate],i)=>({z,limit,gate:!!gate,town:route.stops[i+1]}));
- s={course:selected,route,items,finish:items.at(-1).z,index:0,dist:0,secs:route.time,speed:91,cash:1600,tickets:0,passed:0,perfect:0,flash:0,hit:0,glow:0,brake:false,gas:false,stop:0,pull:0,accel:0,state:'ready'};
+ window.YardLegends?.begin();s={gateFines:0,course:selected,route,items,finish:items.at(-1).z,index:0,dist:0,secs:route.time,speed:91,cash:1600,tickets:0,passed:0,perfect:0,flash:0,hit:0,glow:0,brake:false,gas:false,stop:0,pull:0,accel:0,state:'ready'};
  $('order').hidden=true;text('feedback','');$('title').innerHTML=title;text('series','Island Arcade / Jamaica');$('summary').innerHTML=intro;
 }
 function feedback(msg,time=1.45){text('feedback',msg);s.flash=time}
@@ -106,6 +106,7 @@ function report(win){
  $('title').innerHTML=win?'Toll <em>paid!</em>':s.cash<0?'Flat <em>broke!</em>':'Time <em>up!</em>';
  $('summary').innerHTML=s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.passed+' ignored stops · '+s.perfect+' perfect<br>'+(win?'J$'+s.cash+' left + J$'+Math.floor(s.secs)*12+' time bonus':s.cash<0?'Your fines cost more than the trip.':'Try a little more gas between tolls.');
  sound(win?[392,494,587,784]:[300,210,130]);mode('end')
+  if(win)window.YardLegends?.finish(selected,total,[s.perfect,s.tickets,s.passed,s.gateFines,Math.floor(s.secs)],'summary');
   window.YardFinale?.("toll",win?2:0);
 }
 function step(dt){
@@ -143,7 +144,7 @@ function step(dt){
  if(left<=0){
   if(item.gate){
    s.cash-=100;
-   if(v>item.limit){s.cash-=200;s.tickets++;s.hit=.4;feedback('Toll + fine −J$300',1.9);sound([260,180])}
+   if(v>item.limit){s.gateFines++;s.cash-=200;s.tickets++;s.hit=.4;feedback('Toll + fine −J$300',1.9);sound([260,180])}
    else if(v>=item.limit-12){s.cash+=150;s.perfect++;s.glow=.42;feedback('Perfect · net +J$50',1.8);sound([490,740,990])}
    else{feedback('Toll −J$100');sound([350])}
   }else if(item.flag){

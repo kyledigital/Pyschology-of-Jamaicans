@@ -15,7 +15,8 @@ function state(name){
  document.activeElement?.blur();lastDraw=-Infinity;
  if(status!=='race')sound.roll(0,false);
 }
-function begin(){if(!view)return;sound.unlock();run=newRun();splits=[];carry=0;lastNoise=0;prev=0;state('race');sound.play('start');set('announce','Race started. Eight bends to the market.')}
+let steps=[];
+function begin(){if(!view)return;sound.unlock();window.YardLegends?.begin();steps=[];run=newRun();splits=[];carry=0;lastNoise=0;prev=0;state('race');sound.play('start');set('announce','Race started. Eight bends to the market.')}
 function pause(){
  if(status!=='race')return;
  state('pause');set('outcome','Citrus Ridge');set('run-time','Paused');set('stats',clock(run.time)+' · '+Math.floor(run.d)+' m');set('go','Resume');$('splits').replaceChildren();$('go').focus({preventScroll:true})
@@ -36,6 +37,7 @@ function done(){
   const item=document.createElement('b');item.textContent=['Ridge','Grove','Market'][j]+'\n'+clock(t-(splits[j-1]||0));$('splits').append(item)
  }
  sound.play('win');$('go').focus({preventScroll:true});
+ window.YardLegends?.finish('',Math.round(run.time*100),steps,'go');
  window.YardFinale?.('pushcart',run.clean>=5?2:1);
 }
 for(const id of ['left','right','brake']){
@@ -89,7 +91,11 @@ function tick(t){
   const steering=Number(down.has('right'))-Number(down.has('left'));
   const bumps=run.bumps,clean=run.clean;
   carry+=dt;
-  while(carry>=1/120){step(run,steering,down.has('brake'),1/120);carry-=1/120}
+  while(carry>=1/120){if(run.d<finish){
+    const keys=steering+1+3*Number(down.has('brake'));
+    if(steps.at(-1)%6===keys)steps[steps.length-1]+=6;else steps.push(keys+6);
+    step(run,steering,down.has('brake'),1/120);
+   }carry-=1/120}
   if(run.bumps!==bumps)sound.play('scrape');
   if(run.clean!==clean)sound.play('point');
   if(run.d-lastNoise>3.1){lastNoise=run.d;sound.play('clack')}

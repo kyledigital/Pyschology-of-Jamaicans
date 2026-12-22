@@ -39,8 +39,8 @@ function save(t){try{t?sessionStorage.setItem(slot,t):sessionStorage.removeItem(
 function load(){try{return sessionStorage.getItem(slot)||''}catch{return ''}}
 function home(){clearTimeout(timer);mode='home';shown='';busy=false;panel('home');text('span','Choose how to play','ps-tag');text('h2','Wha’ dat mean?');text('p','Play at your own pace, or take on another player. Both of you get the same five cards.');
  actions(button('Find an online opponent',join),button('Play solo',startSolo,'secondary'));text('p','Online scores are revealed after both players finish. Speed doesn’t break ties.','ps-note')}
-function startSolo(){mode='solo';let i=0,n=0;const soloDeck=[...deck];for(let k=soloDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[soloDeck[k],soloDeck[j]]=[soloDeck[j],soloDeck[k]]}
- function go(){if(i===5){panel('solo-end','','ps-results');text('span','Solo round complete','ps-tag');text('h2','You got '+n+' out of 5');actions(button('Play again',startSolo),button('Back to the lobby',home,'secondary'));shareScore(n,'Solo');return}
+function startSolo(){window.YardLegends?.begin();mode='solo';let i=0,n=0;const soloDeck=[...deck];for(let k=soloDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[soloDeck[k],soloDeck[j]]=[soloDeck[j],soloDeck[k]]}
+ function go(){if(i===5){panel('solo-end','','ps-results');text('span','Solo round complete','ps-tag');text('h2','You got '+n+' out of 5');actions(button('Play again',startSolo),button('Back to the lobby',home,'secondary'));shareScore(n,'Solo');window.YardLegends?.finish('',n,[n,5-n],'board',true);return}
  const [s,topic,p,o,a,note,url]=soloDeck[i];showCard('solo'+i,{s,topic,p,o},i,v=>{n+=+(v===a);panel('reveal'+i,topic,'ps-reveal');identifyCard({s,p});text('span',v===a?'Correct ✦':'Here’s the meaning','ps-tag');text('h2',s.includes('___')?s.replace('___',o[a]):s);text('p',note);source(url);actions(button(i===4?'See my score':'Next card',()=>{i++;go()}),button('Back to the lobby',home,'secondary'));board.focus()})}go()}
 async function call(action, extras={}){
  const abort=new AbortController(), kill=setTimeout(()=>abort.abort(),7000);

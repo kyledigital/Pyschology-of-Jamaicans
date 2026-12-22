@@ -70,6 +70,7 @@ export class Friends{
   }
   show(view,title,description,action){
     this.view=view;
+    if(view==='entry')window.YardLegends?.clear();
     this.ui.menu();
     const heading=$('#room-title');
     heading.textContent=title;
@@ -180,6 +181,7 @@ export class Friends{
     else if(this.leg%2)this.show('swap','Swap roles!',(this.throwing?'Your turn to throw. ':'Your turn to dodge. ')+tip,'Ready for round 2');
     else{
       const title=this.mine===this.theirs?'Draw game!':this.mine>this.theirs?'You win!':'Friend wins!';
+      window.YardLegends?.finish('duo',this.mine,[Number(!this.throwing),this.history],'room-note');
       this.show('result',title,'Six throws each. '+first+' in the rematch.','Rematch');
     }
     this.note(this.leg===0?'Friend connected · 6 throws each':'');
@@ -202,7 +204,7 @@ export class Friends{
     const resume=this.view==='pause';
     this.view='play';
     if(!resume){
-      if(!(this.leg%2))this.mine=this.theirs=0;
+      if(!(this.leg%2)){this.history=[];this.mine=this.theirs=0;window.YardLegends?.begin()}
       this.round=new Duel(this.ui.event,this.throwing,p=>this.send(p),()=>{
         this.leg++;this.pauseNo=0;
         this.ui.finish(this.mine>=this.theirs);
@@ -219,7 +221,7 @@ export class Friends{
     if(!remote)this.send({op:'pause',pause:this.pauseNo});
     this.show('pause','Time out',remote?'Your friend paused the match. Both tap Resume to keep playing.':'Both players are paused. Tap Resume when you’re ready.','Resume');
   }
-  point(won){if(won)this.mine++;else this.theirs++}
+  point(won){this.history.push(this.round.playEvidence);if(won)this.mine++;else this.theirs++}
   send(data){this.link?.send({...data,leg:this.leg})}
   receive(packet){
     if(packet.leg!==this.leg)return;

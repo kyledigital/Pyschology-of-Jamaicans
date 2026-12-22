@@ -74,12 +74,13 @@ function panel(mode){
  if(!pause){
   lunge=win?0:1;
   if(win)[392,494,587,784].forEach((f,i)=>tone(f,.45,.14,f,'sine',.125*i));else growl();
+  window.YardLegends?.finish('',Math.floor(d)*1000+loot,[Math.floor(d),loot],'finish-note');
   window.YardFinale?.('rolling-calf',win?2:d>240?1:0)
  }
 }
 $('start').onclick=()=>{
  if(state!=='pause'){
-  d=x=loot=lane=jump=slide=hit=trail=final=tail=0;gap=10;hp=3;
+  window.YardLegends?.begin();d=x=loot=lane=jump=slide=hit=trail=final=tail=0;gap=10;hp=3;
   lunge=0;rows.clear();build(0,25,7);place(0,3,10)
  }
  last=performance.now();panel('play');tone(150,.43,.09,43)

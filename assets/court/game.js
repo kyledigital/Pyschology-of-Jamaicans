@@ -53,7 +53,7 @@ function ready(){
  servingAt=now+1280;button.disabled=paused||stopped||!human(target);score();
 }
 function reset(){
- cancelGesture();server=0;scores=[0,0];stopped=false;best=0;turn=0;verdict='';tipUntil=0;kit.checked=false;aim.value=0;
+ window.YardLegends?.begin();cancelGesture();server=0;scores=[0,0];stopped=false;best=0;turn=0;verdict='';tipUntil=0;kit.checked=false;aim.value=0;
  $('finish').hidden=true;pause(false);ready();swingLock=0;
  say('Serve into the gold box. The first shot on each side must bounce.');
  text('mode-tip',mode.value==='local'?'Same device only. Take turns on the same screen, both flicking up. The gold label shows who hits next.':coach()?'In Coach, your feet follow the ball unless you move them. Aim for the gold ring and wait for Swing now.':'The computer covers the open court. Mix a short drop with a deep drive to pull it off balance.');
@@ -67,6 +67,7 @@ function point(i,why){
  sound.play(stopped?'win':scored?'point':'fault');say(verdict);ready();swingLock=now+510;
  if(stopped){
   $('finish').hidden=false;text('champ',won);text('record',scores.join(' – ')+'  ·  Longest rally '+best);$('again').focus({preventScroll:true});
+  if(i===0&&mode.value==='cpu')window.YardLegends?.finish('',best,[...scores,best],'record');
   window.YardFinale?.('pickleball',i===0||mode.value==='local'?2:0);
  }
 }

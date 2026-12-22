@@ -99,6 +99,9 @@ export class Duel extends ThrowRound{
     if(this.throwing&&!this.crossing){this.clock=this.impact;return}
     if(!this.throwing)this.post('cross',{x:this.x,duck:this.duck,jump:this.jump});
     const player=this.throwing?this.crossing:this;
+    // The same five in-game measurements reach all players. The leaderboard
+    // recomputes tags from them without room codes or player identities.
+    this.playEvidence=[this.kind,this.target,player.x,player.duck,player.jump];
     const step=Math.abs(player.x-this.target)>.42;
     const under=this.kind==='high'&&player.duck>.73,over=this.kind==='low'&&player.jump>.377;
     const tagged=!step&&!under&&!over;

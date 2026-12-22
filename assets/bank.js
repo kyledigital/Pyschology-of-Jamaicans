@@ -281,7 +281,8 @@ function end(win){
  phase='end';cancelAnimationFrame(frame);$('#pause').disabled=true;
  draw();
  const score=stage*100+(win?Math.ceil(seconds*10):0);
- const record=score>best;
+ window.YardLegends?.finish('',score,[stage,score-stage*100,swaps],'summary');
+  const record=score>best;
  if(record){
    best=score;$('#best').textContent=best;
    try{localStorage.setItem(bestKey,String(best))}catch{}
@@ -305,7 +306,7 @@ function back(){
    welcome(choice<0?'Pick a line for your next errand.':'Line '+(choice+1)+' · '+ahead(choice)+' ahead.');
    phase='run';last=performance.now();frame=requestAnimationFrame(tick);
  }else{
-   phase='ready';stage=swaps=0;seconds=36;setup();draw();welcome('Pick a line to start. Watch the wait at each window.');
+   window.YardLegends?.begin();phase='ready';stage=swaps=0;seconds=36;setup();draw();welcome('Pick a line to start. Watch the wait at each window.');
    lines.children[0].focus({preventScroll:true});
  }
 }

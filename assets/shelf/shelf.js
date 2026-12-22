@@ -76,6 +76,11 @@
   const title=item.querySelector('.name').textContent;
   $('#code').textContent='Island Arcade  /  '+String(visible.indexOf(item)+1).padStart(2,'0')+' of '+visible.length;
   $('#game-title').textContent=title;
+  const ranking=$('#game-board'),board=window.LegendsDirectory?.games[item.id]?.modes[0];
+  if(ranking){
+   ranking.hidden=!board;
+   if(board)ranking.href='/alive/yard-legends.html?game='+encodeURIComponent(board);
+  }
   $('#game-intro').textContent=item.dataset.story;
   $('.how span').textContent=item.dataset.how;
   launch.href=item.querySelector('a').href;

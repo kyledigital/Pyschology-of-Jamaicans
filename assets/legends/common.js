@@ -1,0 +1,87 @@
+(()=>{
+'use strict';
+const {format,href}=LegendsDirectory,mem=new Map();
+function player(key,create=false){
+ const slot='lj-arcade-owner-v1/'+key;
+ let value=mem.get(key);
+ if(!value)try{value=localStorage.getItem(slot)}catch{}
+ if(value&&/^[a-f0-9]{48}$/.test(value))return value;
+ if(!create)return null;
+ value=Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('');
+ try{localStorage.setItem(slot,value)}catch{}
+ mem.set(key,value);return value;
+}
+async function call(action,key,fields={}){
+ const data=action==='start'?{action,game:key}:{action,key,player:player(key,action==='post'),...fields};
+ const control=new AbortController(),timer=setTimeout(()=>control.abort(),9500);
+ try{
+  const res=await fetch('/api/yard-legends',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:control.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+  const json=await res.json();
+  if(!res.ok){const err=new Error(json.error);err.publicMessage=json.error;err.status=res.status;throw err}
+  if(action==='start'?!json.ticket:!json.weekly||!json.all)throw Error('unavailable');
+  return json;
+ }finally{clearTimeout(timer)}
+}
+function hall(b,period='weekly'){
+ return '/alive/yard-legends.html?game='+encodeURIComponent(b.key)+(period==='all'?'&period=all':'');
+}
+function make(tag,cls,text){
+ const el=document.createElement(tag);el.className=cls;
+ if(text!=null)el.textContent=text;
+ return el;
+}
+function rows(host,b,table){
+ const ol=make('ol','yl-list');
+ for(const [idx,r] of table.entries.entries()){
+  const li=make('li',r.you?'mine':'');
+  const who=make('strong','',r.name);
+  if(r.you)who.append(make('small','','YOU'));
+  li.append(make('span','position',String(idx+1).padStart(2,'0')),who,make('b','',format(b,r.value)));ol.append(li);
+ }
+ host.replaceChildren(ol);
+ if(table.entries.length&&table.own?.rank!==1){
+  const cutoff=table.entries.length===10&&(!table.own||table.own.rank>10);
+  const label=cutoff?'Top 10 cutoff':b.unit==='cs'?'Time to beat':b.low?'Fewest '+b.unit:'Score to beat';
+  host.append(make('p','yl-target',label+' · '+format(b,table.entries[cutoff?9:0].value)));
+ }
+ if(!ol.childElementCount){
+  const empty=make('div','yl-empty');
+  empty.append(make('b','','The first spot is open.'),make('span','','Play a round and leave your name.'));
+  ol.replaceWith(empty);
+ }
+ if(table.own&&table.own.rank>10)host.append(make('p','yl-rank','#'+table.own.rank+' · '+table.own.name+' · '+format(b,table.own.value)));
+}
+function challenge(b,record){
+ const url=new URL(href(b),location.origin).href;
+ const text=(record?record.name+' put up '+format(b,record.value)+' in ':'Come play ')+b.name+' ('+b.label+'). Can you beat it?';
+ return 'https://wa.me/?text='+encodeURIComponent(text+' '+url);
+}
+async function card(b,record){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const g=c.getContext('2d');
+ const text=(t,y,font,ink='#fff1cd',max=940)=>{
+  g.fillStyle=ink;g.font=font;g.textAlign='center';g.fillText(t,540,y,max);
+ };
+ g.fillStyle='#221633';g.fillRect(0,0,c.width,c.height);
+ const cover=new Image();cover.src=b.art;
+ try{
+  await cover.decode();
+  const scale=Math.max(1080/cover.naturalWidth,660/cover.naturalHeight);
+  const w=cover.naturalWidth*scale,h=cover.naturalHeight*scale;
+  g.drawImage(cover,(1080-w)/2,(660-h)/2,w,h);
+ }catch{}
+ g.fillStyle='#221633';g.fillRect(0,660,1080,700);
+ g.fillStyle='#ffcc44';g.fillRect(0,0,1080,110);g.fillRect(0,644,1080,16);
+ text('★  YARD LEGENDS   /   LEARN JAMAICA  ★',71,'bold 43px monospace','#221633');
+ text(b.name.toUpperCase(),780,'900 101px ANHead, sans-serif');
+ text(b.label,847,'bold 42px ANInk, sans-serif','#77ead3');
+ text(record.name,964,'bold 75px ANInk, sans-serif');
+ text(format(b,record.value),1102,'900 145px ANHead, sans-serif','#ffcc44');
+ text('Think yuh can top that?',1214,'bold 54px ANInk,sans-serif');
+ text('LEARNJAMAICA.COM  /  ISLAND ARCADE',1302,'bold 38px monospace','#77ead3');
+ const blob=await new Promise((resolve,reject)=>c.toBlob(v=>v?resolve(v):reject(Error())));
+ const link=make('a','');link.download='yard-legends-'+b.id+'.png';link.href=URL.createObjectURL(blob);
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+}
+window.LegendsUI={call,hall,make,rows,challenge,card,player};
+})();

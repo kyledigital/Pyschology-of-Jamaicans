@@ -53,7 +53,7 @@ function stop(){
 }
 function reset(){
  stop();
- s={mode:'idle',stops,finish,wet,time:0,effects:0,d:0,v:0,x:0,steer:0,idx:0,wait:0,score:0,clean:0,patient:0,speedOK:true,laneOK:true,clearUntil:0};
+ window.YardLegends?.begin();s={mode:'idle',stops,finish,wet,time:0,effects:0,d:0,v:0,x:0,steer:0,idx:0,wait:0,score:0,clean:0,patient:0,speedOK:true,laneOK:true,clearUntil:0};
  $('report').hidden=true; $('pause').disabled=true; set('pause','Pause');
  $('weather').disabled=$('assist').disabled=false;
  update();
@@ -63,6 +63,7 @@ function report(done){
  $('pause').disabled=done;set('pause',done?'Pause':'Resume');
  $('continue').hidden=done;
 
+  if(done)window.YardLegends?.finish('',s.score,[s.score-5*(s.patient+Number(s.laneOK)+Number(s.speedOK)),s.patient,Number(s.laneOK),Number(s.speedOK)],'review');
   if(done)window.YardFinale?.("driving",s.score===100?2:s.score>=60?1:0);set('result-label',done?'Coast road · Practice complete':'Driving school');
  set('result',done?`${s.score} / 100 points`:'Paused');
  const tips=[];

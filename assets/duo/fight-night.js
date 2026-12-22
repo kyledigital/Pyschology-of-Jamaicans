@@ -24,7 +24,7 @@ game({keys,rules,options,setup(ui){
  }
  function bell(){tone(870,850,.63,.14);tone(1752,1720,.51,.047,'sine',.038)}
  function bout(){
-  a=fresh(ui.choice,-.62);b=fresh(opponents[level],.62);round=1;remaining=45;
+  window.YardLegends?.begin();a=fresh(ui.choice,-.62);b=fresh(opponents[level],.62);round=1;remaining=45;
   burst=0;menu=false;challenger.base.visible=true;
   t=count=revive=breakTime=block=jolt=flash=impact=slow=bufferTime=0;
   down=warning=buffer=null;think=1.25;bell();say('Bout '+(level+1)+' · Box!',.84);
@@ -42,6 +42,7 @@ game({keys,rules,options,setup(ui){
   window.YardFinale?.("fight-night",win?2:draw?1:0);
   if(win)wins++;
   const crown=win&&level===2;
+  if(crown)window.YardLegends?.finish('',a.points,a.strikes,'rules');
   if(crown)best('champ',best('champ')+1);
   const title=crown?'New champion!':win?'Bout won':draw?'Draw':'Bout lost';
   const text='<p><strong>'+how+'</strong> · '+(draw?'Even on points':roster[winner.id].name)+'</p><p>Points '+a.points+' to '+b.points+' · '+wins+' of 3 bouts won</p>'+
@@ -79,7 +80,7 @@ game({keys,rules,options,setup(ui){
   p.chain=t-p.lastTime<1.21&&kind!==p.lastKind?p.chain+1:1;p.lastTime=t;p.lastKind=kind;
   const damage=Math.round((special?34:move.hp)*roster[p.id].punch*(counter?1.45:1)*(1+.09*Math.min(3,p.chain-1)));
   q.hp=Math.max(0,q.hp-damage);q.hurt=1;
-  p.points+=damage;p.power=clamp(p.power+(special?0:12)+3*p.chain,0,100);
+  (p.strikes??=[]).push(damage);p.points+=damage;p.power=clamp(p.power+(special?0:12)+3*p.chain,0,100);
   q.x=clamp(q.x+(q===a?-1:1)*(kind==='jab'?.047:.125),-2.21,2.21);
   q.stun=kind==='jab'?.05:.124;
   if(q.attack&&!q.attack.landed&&kind!=='jab')q.attack=null;

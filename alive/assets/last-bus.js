@@ -95,7 +95,7 @@
   // Leave at least one simple opening play for the learner.
   const start=stock.findIndex(c=>hands[0].some(a=>a.i===c.i||c.n===a.n));
   pile=stock.splice(start<0?0:start,1);
-  current=0;tickets=[true,true,true];moves=0;ended=transfer=false;
+  window.YardLegends?.begin();current=0;tickets=[true,true,true];moves=0;ended=transfer=false;
   history=['First stop · '+place(top())+' · '+describe(top())];
   last='Play a raised card. Empty your hand first.';
   render();
@@ -218,7 +218,8 @@
    copy.textContent='The current trip ends here.'
   } else {
    $('heading').textContent=result;
-  if(!finaleShown){finaleShown=true;window.YardFinale?.('last-bus',!hands[0].length?2:hands[0].length===1?1:0)}
+  if(!finaleShown){if(!hands[0].length)window.YardLegends?.finish('',moves,[moves,0],'copy');
+  finaleShown=true;window.YardFinale?.('last-bus',!hands[0].length?2:hands[0].length===1?1:0)}
    copy.innerHTML=`<div class="win">${art.face(top())}</div>Final stop · ${place(top())}<br>${moves} turns · ${hands[0].length} cards left in your hand.`;
   }
   panel.showModal();

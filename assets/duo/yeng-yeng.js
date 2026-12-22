@@ -53,7 +53,7 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
  const {scene,cam,held,pressed,tone,say}=ui,city=streets(ui),bike=motorcycle(scene);
  let s,last,menu=true;
  let rival,other=null;
- function preview(){
+ function preview(){window.YardLegends?.begin();
   menu=true;
   other=null;if(rival)rival.root.visible=false;
   s=spawn(ui.choice);
@@ -62,9 +62,10 @@ game({keys,rules,options:meals.map(v=>v[0]+' · '+v[1]),setup(ui){
  function checkpoint(){
   tone(530,800);tone(880,1320,.28,.11,'sine',.13);
   if(!s.picked){s.picked=true;s.age=0;say('Bag secured · Find '+names[s.idx]);return}
-  const fee=earn(s);
+  const fee=earn(s);(s.receipts??=[]).push(fee);
   if(s.done===3){
 
+  if(!other)window.YardLegends?.finish('',s.total,s.receipts,'rules');
   window.YardFinale?.("yeng-yeng",s.total>960?2:1);ui.finish('Shift complete','<p>Three orders delivered. You earned <strong>J$'+s.total+'</strong>.</p><p>Best shift · J$'+best('shift',s.total)+'</p>','Ride again',()=>{preview();menu=false});return
   }
   s.idx=(s.idx+1)%meals.length;s.bonus=s.damage=s.chain=0;

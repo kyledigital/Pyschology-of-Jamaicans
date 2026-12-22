@@ -73,7 +73,7 @@ function makeRows(){
  return r
 }
 function reset(){
- s={road,shifts:0,changed:-99,lastLane:0,dist:0,clock:0,limit:70,secs:56,cash:500,speed:road?60:55,combo:0,tyres:3,points:0,perfect:0,tickets:0,hit:0,x:0,lane:0,steer:0,brake:false,index:0,flash:0,glow:0,items:road?makeRows():checkpoints,finish:lesson?186:road?52+25*31:775};
+ window.YardLegends?.begin();s={log:[],road,shifts:0,changed:-99,lastLane:0,dist:0,clock:0,limit:70,secs:56,cash:500,speed:road?60:55,combo:0,tyres:3,points:0,perfect:0,tickets:0,hit:0,x:0,lane:0,steer:0,brake:false,index:0,flash:0,glow:0,items:road?makeRows():checkpoints,finish:lesson?186:road?52+25*31:775};
 }
 function feedback(msg,time=1.4){text('feedback',msg);s.flash=time}
 function progress(){
@@ -107,6 +107,7 @@ function report(win){
  $('summary').innerHTML=road?s.index+' of 26 stretches · '+s.tyres+' tyres left<br>'+(win?'Your mechanic just cancelled lunch.':'The road has claimed another rim.'):
   s.tickets+' ticket'+(s.tickets===1?'':'s')+' · '+s.perfect+' perfect checks'+(win?' · J$'+Math.floor(s.secs)*10+' time bonus':'')+'<br>'+(win?(s.tickets?'That was an expensive shortcut.':'Clean licence. Keep the change.'):(s.cash<0?'The fines ate your lunch money.':'You could have taken the old road.'));
  if(lesson){askRoad();return}
+  if(road&&!lesson)window.YardLegends?.finish('',s.points,s.log,'summary');
   window.YardFinale?.("potholes",win?2:0);sound(win?[392,494,587,784]:[300,210,130]);mode('end');
 }
 function step(dt){
@@ -136,7 +137,7 @@ function step(dt){
     if(moving){s.glow=calm?.32:0;s.hit=clear?0:.25}
     sound(calm?[420,630]:clear?[360]:[108]);
    }else if(item.bad.some(x=>Math.abs(s.x-x)<.55)){
-    s.tyres--; s.combo=0;s.hit=.4;feedback('Brap! Tyre gone',.85);sound([96,60],'sawtooth')
+    s.log.push(0);s.tyres--; s.combo=0;s.hit=.4;feedback('Brap! Tyre gone',.85);sound([96,60],'sawtooth')
    }else{
     s.combo++;
     let add=50+Math.min(10,s.combo)*10;
@@ -145,7 +146,7 @@ function step(dt){
      if(s.tyres===3){add+=150;message='Spanner'}else{s.tyres++;message='Tyre fixed'}
      sound([540,800]);s.glow=.35
     }else sound([300+Math.min(s.combo,10)*28]);
-    s.points+=add;feedback(message+' +'+add,.8)
+    s.log.push(message?2:1);s.points+=add;feedback(message+' +'+add,.8)
    }
    if(!s.tyres)return report(false);
   }else{

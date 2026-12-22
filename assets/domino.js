@@ -50,6 +50,7 @@ function draw(focus=false){
  if(focus)($('action').hidden?(pending!==null?ends[0]:$('tiles').querySelector('button:enabled')):$('action'))?.focus({preventScroll:true});
 }
 function deal(start=false){
+ if(match||!round)window.YardLegends?.begin();
  if(match){wins=[0,0];round=0}
  let pack=[];
  for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)if(a+b!==12)pack.push([a,b]);
@@ -68,6 +69,7 @@ function end(blocked,focus){
  const winner=blocked?(a===b?null:a<b?0:1):turn;
  done=true;pass=false;if(winner!==null)wins[winner]++;
  match=wins.includes(2);
+  if(match&&winner===0)window.YardLegends?.finish('',round,[...wins,round],'note');
   if(match)window.YardFinale?.("domino",winner===0?2:0);
  headline=winner===null?'Tie hand':(winner?'Miss Val wins':'You win')+(match?' the match!':' the hand!');
  note=blocked?'Blocked! You have '+a+' dots, Miss Val has '+b+'.':winner?'Miss Val played her last tile.':'You cleared your hand!';

@@ -76,7 +76,9 @@ function nextOrder(initial=false){
  focus('intro',.3);if(initial)lastCam='intro';
  choose('van','Go to van',t.jelly?'“Water and the jelly in a bag, please.”':'“Just the coconut water, please.”')
 }
+let orders=[];
 function start(practiceMode){
+  orders=[];window.YardLegends?.begin();
  window.LearnAnalytics?.record("game_start", {mode:practiceMode?"practice":"timed"});
  mode='play';free=practiceMode;anim=null;tipEnd=0;sequence=served=missed=score=streak=0;remaining=60;
  practice.hidden=true;pause.disabled=false;$('overlay').hidden=true;txt('pause','Pause');
@@ -120,7 +122,7 @@ function act(){
    transition(1.06,x=>t.serve=ramp(x,.17,.88),()=>{
     served++;streak++;sequence++;
     const points=100+25*bonus+(streak%3===0?50:0);
-    score+=points;toast('+'+points+(streak%3===0?' · Streak!':' · Served'),1.21);
+    orders.push(bonus?2:1);score+=points;toast('+'+points+(streak%3===0?' · Streak!':' · Served'),1.21);
     feedback(t.jelly?'“Respect. Got both!”':'“Nice and cold. Thanks!”');
     transition(1.0,()=>{},()=>nextOrder());
     if(quiet)anim.seconds=.96
@@ -134,7 +136,8 @@ function finish(){
  if(!free&&score>best){best=score;try{localStorage.setItem(store,String(best))}catch{}}
  txt('kicker',free?'Practice · Unranked':served>=5?'Crown earned!':'Shift complete');
  txt('result',score+' points');txt('summary',served+' served · '+missed+' missed · Best '+best);
- if(!free&&remaining===0)window.YardFinale?.('jelly-king',served>=5?2:served?1:0);
+ if(!free&&remaining===0)window.YardLegends?.finish('',score,orders,'summary');
+  if(!free&&remaining===0)window.YardFinale?.('jelly-king',served>=5?2:served?1:0);
  $('overlay').hidden=false;pause.disabled=true;practice.hidden=false;txt('pause','Pause');
  choose('end','Play again',free?'Practice scores stay out of your best.':'Ready for another shift?');
  action.focus({preventScroll:true})
@@ -175,7 +178,7 @@ function loop(ms){
   }else if(!free){
    patience-=dt;
    if(patience<=0){
-    missed++;sequence++;score=Math.max(0,score-25);streak=0;toast('Order missed · −25');nextOrder()
+    orders.push(0);missed++;sequence++;score=Math.max(0,score-25);streak=0;toast('Order missed · −25');nextOrder()
    }
   }
   gauge()

@@ -113,6 +113,7 @@ function drop(){
  fall.push({x:px,y:-36,speed,kind,tilt:rand()*TAU});
  next=max(.63,1.19-.075*roundNo)
 }
+let catches=[];
 function caught(k,yes){
  if(!yes&&k!=='patty')return;
  if(!yes||k==='pepper'){
@@ -128,7 +129,7 @@ function caught(k,yes){
   if(juice>0){juice=0;pts+=35;msg='Lunch combo'}
   }
  if(gold>0&&k!=='gold')pts*=2;
- score+=pts;pop((msg?msg+'  ':'')+'+'+pts,k==='gold'?'#fff466':cream);
+ catches.push(pts);score+=pts;pop((msg?msg+'  ':'')+'+'+pts,k==='gold'?'#fff466':cream);
  hud()
 }
 function status(){
@@ -180,6 +181,7 @@ function panel(title,small,btn,tip){
 }
 function finish(){
  phase='over';gold=juice=streak=0;shield=false;const fresh=score>best;
+  window.YardLegends?.finish('',score,catches,'tip');
   window.YardFinale?.("patty",fresh?2:score?1:0);best=max(best,score);
  try{localStorage.setItem('patty-dash-best',String(best))}catch{}
  panel(fresh?'New best!':'Lunch break!',score+' points · Round '+roundNo,'Play again','You scored '+score+'. '+(fresh?'That’s your best run yet.':'Your best on this device is '+best+'.'))
@@ -190,7 +192,7 @@ function pause(){
 function play(){
  if(phase==='playing')return;
  if(phase!=='paused'){
-  x=W/2;streak=gold=juice=score=elapsed=serial=0;next=.24;roundNo=1;lives=3;shield=false;fall=[];sparks=[];seed=Date.now()|0;
+  catches=[];window.YardLegends?.begin();x=W/2;streak=gold=juice=score=elapsed=serial=0;next=.24;roundNo=1;lives=3;shield=false;fall=[];sparks=[];seed=Date.now()|0;
  }
  release();phase='playing';hud();status();$('banner').hidden=true;$('pause').disabled=false;last=performance.now();game.focus({preventScroll:true});run()
 }

@@ -27,6 +27,7 @@ repeat(5,j=>`<g transform="translate(${17+j*17} ${45+(j%2?6:0)})rotate(-36)"><el
 ].map((v,i)=>dish(i,v));
 let best=0;
 try{best=Number(localStorage.getItem('lunchBest'))||0}catch{}
+let plates=[],errors=0;
 let state='ready',score=0,streak=0,served=0,remaining=60,deadline,raf,wrong=false;
 let wants=[0,2],picked=new Set();
 const menu=$('menu'),action=$('action'),notice=$('notice'),guide=$('guide');
@@ -63,6 +64,7 @@ function next(){
 function stop(end){
  cancelAnimationFrame(raf);
  state=end?'over':'paused';
+  if(end)window.YardLegends?.finish('',score,[plates,errors],'guide');
   if(end)window.YardFinale?.("lunch",score>best?2:served?1:0);
  if(end){
   best=Math.max(score,best);
@@ -88,7 +90,7 @@ function toggle(){
   $('shop').scrollIntoView({block:'nearest'});
  const previous=state;
  state='playing';
- if(previous==='over'){score=streak=served=0;remaining=60;next()}
+ if(previous==='over'){plates=[];errors=0;window.YardLegends?.begin();score=streak=served=0;remaining=60;next()}
  else ticket();
  guide.textContent='Pick all the dishes. A wrong pick costs 2 seconds.';
  action.textContent='Pause';
@@ -99,7 +101,7 @@ function toggle(){
 function pick(i){
  if(state!=='playing'||!time()||picked.has(i))return;
  if(!wants.includes(i)){
-  deadline-=2000;wrong=true;streak=0;
+  deadline-=2000;errors++;wrong=true;streak=0;
   notice.textContent='Wrong dish! 2 seconds lost.';
   choices[i].classList.add('bad');setTimeout(()=>choices[i].classList.remove('bad'),275);
   if(time())hud();return
@@ -110,7 +112,7 @@ function pick(i){
  }
  const multiplier=Math.min(4,1+Math.floor(streak/3));
  const points=10*wants.length*multiplier;
- served++;score+=points;if(!wrong)streak++;
+ plates.push(Number(!wrong));served++;score+=points;if(!wrong)streak++;
  notice.textContent='Served! +'+points+' points'+(multiplier>1?' · '+multiplier+'×':'');
  next();hud()
 }

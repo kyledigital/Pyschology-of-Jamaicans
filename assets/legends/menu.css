@@ -1,0 +1,76 @@
+/* Shared gold trophy. Each link stays in the game's existing document flow. */
+a.yl-launch.yl-launch,#arcade-nav a.yl-launch.yl-nav{
+ --ink:#201832;--cream:#fff4ce;--gold:#ffce49;
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ min-height:44px;gap:7px;padding:0 14px;border:2px solid var(--gold);border-radius:8px;
+ background:var(--ink);color:var(--cream);font:850 15px/1.1 ANInk,"DM Sans",system-ui,sans-serif;
+ text-shadow:none;letter-spacing:0;white-space:nowrap;text-transform:none;text-decoration:none;
+ pointer-events:auto;touch-action:manipulation;cursor:pointer;vertical-align:middle;
+}
+a.yl-launch.yl-launch[hidden]{display:none!important}
+a.yl-launch.yl-launch svg{width:21px;height:21px;flex:none;color:var(--gold);margin:0;display:block}
+a.yl-launch.yl-launch:focus-visible,#arcade-nav a.yl-launch.yl-nav:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #075dbb}
+a.yl-launch.yl-launch:active{background:#413159}
+@media(hover:hover){a.yl-launch.yl-launch:hover,#arcade-nav a.yl-launch.yl-nav:hover{color:var(--gold);background:#35264d}}
+/* A full touch target without adding a second navigation row. */
+#arcade-nav a.yl-launch.yl-nav{flex:0 0 auto;padding:0 10px;color:var(--gold);border:0;border-radius:6px;
+ background:linear-gradient(#ffce4918,#ffce4918) center/100% 78% no-repeat;font-size:14px}
+#arcade-nav a.yl-launch.yl-nav svg{width:18px;height:18px}
+@media(max-width:560px){
+ #arcade-nav:has(.yl-nav){padding-inline:6px;gap:4px}
+ #arcade-nav a.yl-launch.yl-nav{padding-inline:5px;gap:4px;font-size:12px}
+ #arcade-nav a.yl-launch.yl-nav svg{width:16px;height:16px}
+ #arcade-nav:has(.yl-nav) .an-motion{min-width:46px;font-size:11px}
+}
+@media(max-width:375px){
+ #arcade-nav:has(.yl-nav){gap:3px;padding-inline:4px}
+ #arcade-nav:has(.yl-nav) button.an-motion{font-size:0!important;min-width:44px!important;gap:0}
+ #arcade-nav:has(.yl-nav) .an-motion:before{display:none}
+ #arcade-nav:has(.yl-nav) .an-motion:after{content:"Motion";font-size:10px}
+ #arcade-nav:has(.yl-nav) .an-motion[aria-pressed=true]:after{color:#8bf6ce}
+ #arcade-nav a.yl-launch.yl-nav{padding-inline:4px;gap:3px;font-size:11.5px}
+}
+.intro a.yl-court.yl-launch,#yard-room a.yl-room.yl-launch{
+ width:100%;max-width:390px;margin-top:12px;background:#052f30;color:#fff5d6;
+ font-size:clamp(16px,1.25vw,19px);border-radius:9px;box-shadow:0 3px #001b1c;
+}
+.intro a.yl-court span{color:#0a3231;background:var(--gold);font:950 11px/1 ANInk,system-ui;letter-spacing:.07em;text-transform:uppercase;padding:5px 8px;border-radius:4px}
+#yard-room a.yl-room.yl-launch{max-width:none;border-color:#052f30;font-size:15px}
+@media(max-height:680px){
+ .intro a.yl-court.yl-launch{margin-top:9px;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .intro a.yl-court.yl-launch{position:absolute;top:auto;left:calc(100% + 16px);width:max-content;bottom:0;margin:0;padding-inline:12px}
+ .intro a.yl-court span{display:none}
+}
+@media(orientation:landscape) and (min-height:531px) and (max-height:655px){
+ main .intro:has(.yl-court) .tag{display:none}
+ main .intro:has(.yl-court) h1{font-size:min(11vh,10vw);margin-bottom:12px}
+}
+#punchline .kicker:has(.yl-jokes)>span:first-of-type,.yq-banner:has(.yl-quiz)>span:first-of-type{display:none}
+.yq-banner a.yl-quiz.yl-launch,#punchline a.yl-jokes.yl-launch{font-size:14px;padding:0 9px}
+.yq-banner:has(.yl-quiz){padding-block:6px}
+a.yl-launch.yl-paper{margin:8px 0}
+.yard-intro + a.yl-launch.yl-paper,.game-head + a.yl-launch.yl-paper{display:flex;width:fit-content;margin:0 0 10px}
+a.yl-launch:is(.yl-cab,.yl-raft,.yl-night,.yl-duo,.yl-patty){display:flex;width:min(100%,345px);margin:10px auto 0}
+#launch a.yl-raft.yl-launch{margin:0 auto 10px;width:fit-content;background:#09302cf5}
+#intro a.yl-cab.yl-launch{width:100%;margin:0;background:#141d29}
+main a.yl-duo.yl-launch{margin-inline:0}
+a.yl-launch.yl-night{width:100%;margin-top:7px}
+#card a.yl-patty.yl-launch{width:fit-content;margin:8px auto 0}
+#welcome a.yl-catch.yl-launch{margin:0;min-height:46px}
+@media(max-width:760px),(orientation:landscape) and (max-height:600px){
+ #welcome .startline #start,#welcome a.yl-catch.yl-launch{flex:1 1 0;min-width:0;min-height:46px;padding:6px}
+ #welcome a.yl-catch.yl-launch{font-size:14px;gap:4px}
+}
+@media(max-width:350px){
+ #welcome .startline #start{font-size:20px}
+ .intro:has(.yl-court) #play-friend{font-size:15px;padding-inline:6px;gap:6px}
+ .intro:has(.yl-court) #play-friend span{font-size:10px;letter-spacing:0;white-space:nowrap}
+}
+#main .yard-intro + a.yl-launch.yl-paper{color:#fff4ce!important}
+#arcade-nav:has(.yl-nav){min-height:44px}
+@media(max-height:540px) and (orientation:landscape){
+ main a.yl-duo.yl-launch,#intro a.yl-cab.yl-launch{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 56px));right:max(12px,env(safe-area-inset-right));width:auto;margin:0;font-size:13px}
+ #launch a.yl-raft.yl-launch{margin-bottom:6px}
+}

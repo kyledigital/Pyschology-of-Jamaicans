@@ -24,7 +24,7 @@ function mode(m){
  $('retry').textContent=m==='paused'?'Restart':'Race again';
  dirty=true;onlinePush=false;onlineKeyNudge=0;held.clear();buttons()
 }
-function start(){
+function start(){window.YardLegends?.begin();s.sectors=[];
  runTarget=challenge?.();
  $('ice-solo-share').replaceChildren();
  if(runTarget?.fixed){
@@ -55,6 +55,8 @@ function finish(){
  old=best;best=best?Math.min(best,s.time):s.time;
  try{localStorage.setItem(key,String(best))}catch{}
 
+  const cs=Math.round(s.time*100),[one,two]=s.sectors;
+  window.YardLegends?.finish('',cs,[one,two-one,cs-two],'report');
   window.YardFinale?.("bobsled",old&&s.time<old?2:s.hits?0:1);mode('done');$('label').textContent=old&&s.time<old?'New personal best':'Finish  /  Jamaica';
  $('result').textContent=s.time.toFixed(2)+' s';
  $('report').textContent='Best '+best.toFixed(2)+' s · Peak '+Math.round(s.peak*3.6)+' km/h · '+(s.hits?s.hits+' wall hit'+(s.hits===1?'':'s'):'Clean run');
@@ -97,7 +99,7 @@ function tick(dt){
   }
  }
  s.peak=Math.max(s.peak,s.speed);s.dist+=dt*s.speed;
- if(s.dist>=[380,766][s.split])note('Split '+(++s.split)+'  /  '+s.time.toFixed(2)+' s',1.6);
+ if(s.dist>=[380,766][s.split]){s.sectors.push(Math.round(s.time*100));note('Split '+(++s.split)+'  /  '+s.time.toFixed(2)+' s',1.6);}
  if(flash<s.time)$('note').textContent='';
  if(s.dist>=length){s.dist=length;finish()}
 }

@@ -14,6 +14,12 @@ function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function write(key,value){try{localStorage.setItem(key,value)}catch{}}
 let state='loading',court,lastTime=0,lag=0,mode='',best=Math.max(0,Number(read(key))||0);
 let muted=read(soundKey)==='off',audio,fx,nextAmbience=0,drag=null,refresh=true;
+// Record only game actions, never screen coordinates, keys or room identifiers.
+let ticks=0,plays=[];
+function logMove(code,aim){
+ if(round.duel||plays.length>1500)return;
+ plays.push(aim===undefined?[ticks,code]:[ticks,code,aim]);
+}
 let round=new Round(event),holder=null,thumb=null;
 const throwButton=$('#throw'),mark=$('#aim-mark'),dodgeLabel=canvas.getAttribute('aria-label');
 const touchLayout=matchMedia('(any-pointer:coarse), (max-width:730px), (max-height:530px)');
@@ -219,6 +225,8 @@ function event(k){
     case 'hit':lightButtons();score();callout('Box catch yuh!',g.lives?'Lost a life':'Out!','hit');cue(k);break;
     case 'finish':{
       const win=!!g.lives,record=g.points>best;
+      window.YardLegends?.finish(g.throwing?'throw':'dodge',g.points,
+        [ticks,g.throwing?null:g.pattern.map(k=>k[0]).join(''),plays],'results');
       if(record){best=g.points;write(key,String(best))}
       $('#final').textContent=g.points;
       if(g.throwing){
@@ -278,6 +286,7 @@ function setInstructions(){
   }
 }
 function pick(throwing){
+  window.YardLegends?.clear();
   history.replaceState(history.state,'',location.pathname+location.search+(throwing?'#throw':''));
   selectRole(throwing);
 }
@@ -303,7 +312,7 @@ function play(resuming=false){
   listen();change('playing');
   lastTime=performance.now();lag=0;counter=0;sampleTime=0;
   canvas.focus({preventScroll:true});
-  if(!resuming){round.start();cue('start')}else cue('resume');
+  if(!resuming){ticks=0;plays=[];if(!round.duel)window.YardLegends?.begin();round.start();cue('start')}else cue('resume');
 }
 function pause(){
   if(state!=='playing')return;
@@ -330,7 +339,7 @@ function act(action){
   if(state!=='playing'||round.catching||(round.throwing&&round.stage!=='aim'))return;
   const btn=byAction[action];
   btn.classList.add('pressed');clearTimeout(btn.lit);btn.lit=setTimeout(()=>btn.classList.remove('pressed'),110);
-  round.input(action);
+  if(!round.throwing)logMove(['left','right','jump','duck'].indexOf(action));round.input(action);
   if(!round.throwing&&btn.classList.contains('prompt'))lightButtons();
   if(thumb){
     thumb.start=thumb.x;thumb.aim=round.target;
@@ -340,12 +349,13 @@ function act(action){
 // the charge, so a finger lifting on Resume cannot accidentally throw.
 function beginThrow(source){
   if(state!=='playing'||!round.throwing||holder!==null||!round.hold())return false;
+  logMove(4);
   holder=source;return true;
 }
 function endThrow(source,cancel=false){
   if(holder!==source)return;
   holder=null;thumb=null;
-  if(cancel)round.cancel();else round.toss();
+  if(cancel){logMove(5);round.cancel()}else{logMove(6,round.target);round.toss()}
 }
 throwButton.onpointerdown=e=>{
   if(e.button!==0||!beginThrow(e.pointerId))return;
@@ -445,7 +455,7 @@ function frame(time){
   lastTime=time;refresh=false;
   if(state==='playing'){
     lag+=dt;
-    while(lag>=step&&state==='playing'){round.update(step);lag-=step}
+    while(lag>=step&&state==='playing'){ticks++;round.update(step);lag-=step}
     bar.style.transform='scaleX('+(round.throwing?round.power:Math.max(0,1-round.clock/round.impact))+')';
     if(fx&&!muted&&audio.currentTime>=nextAmbience){
       fx.ambience(audio.currentTime);nextAmbience=audio.currentTime+2.43;

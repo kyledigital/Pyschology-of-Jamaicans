@@ -107,7 +107,7 @@
   }
   function earn(i,answer) {
     if(i!==state.active||state.picks[i]!==null)return;
-    state.picks[i]=answer;render('stamp');
+    if(state.picks.every(v=>v===null))window.YardLegends?.begin();state.picks[i]=answer;render('stamp');
   }
   function setScene(item,i){
     const [caption,url,alt]=item;
@@ -155,6 +155,7 @@
     if(done){
       setScene(['Jamaica · Five stops','assets/play-finish.svg','An island, sea and a trail of stars.'],days);
       heading.textContent='All five stamps!';
+  if(how==='move'&&!state.submitted){state.submitted=true;const right=picks.filter((v,j)=>v===deck[j][5]).length;window.YardLegends?.finish(String(trip),right,[right,days-right],'activity',true)}
   if(how==='move')window.YardFinale?.("passport",picks.every((c,j)=>c===deck[j][5])?2:1);
       const album=create('div',null,'album');
       deck.forEach(([caption,,,,,,url],j)=>album.append(link(stops[j][1]+'  ·  '+caption,url)));

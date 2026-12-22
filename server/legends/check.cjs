@@ -1,0 +1,79 @@
+// Run with node --test server/legends/check.cjs. No live service or saved scores.
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {games,boards,displayName}=require('../../assets/legends/boards');
+const judge=require('./judge'),{service}=require('../../api/yard-legends');
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'../..');
+test('public names are filtered without blocking ordinary names',()=>{
+ for(const t of ['ASS','A S S','A-s-s','áss','fUk','BumboClaat','BOMBOCLAAT','A','Al','Æx','ßa','A1Z','ab\u200cc','<script>','www.me','a'.repeat(33),null])assert.equal(displayName(t),null,t);
+ for(const t of ['Cassie','Ann-Marie','O’Neil','Déjà Vu','Lee','Mia Thomas','K Doe',"Shanice O'Connor",'Léa','A'.repeat(32)])assert.ok(displayName(t),t);
+});
+test('all cabinets, local artwork and result scripts are connected',()=>{
+ for(const [id,g] of Object.entries(games)){
+  assert.ok(g.modes.length>0);
+  assert.ok(fs.existsSync(path.join(root,g.art)));
+  const page=fs.readFileSync(path.join(root,g.path.split(/[?#]/)[0]),'utf8');
+  assert.ok(page.includes('entry.js" data-game="'+id+'"'));
+  assert.ok(page.includes('/assets/legends/common.js'));
+  assert.equal(page.split('/assets/legends/menu.js" data-board="'+id+'"').length,2,id);
+  assert.ok(page.includes('/assets/legends/menu.css'));
+ }
+});
+test('fixed-step scoring must replay to the exact finish',async()=>{
+ const {Round}=await import('../../assets/shandy/round.js'),{ThrowRound}=await import('../../assets/shandy/throw.js');
+ for(const C of [Round,ThrowRound]){
+  let ticks=0,moves=[];
+  const g=new C(()=>{});g.start();
+  for(;ticks<7000&&g.stage!=='finished';ticks++){
+   if(g.stage==='wind'&&!g.throwing&&g.clock===0){const k=g.kind==='low'?2:g.kind==='high'?3:g.spot===0?0:g.spot*g.side===-1?1:0;
+    moves.push([ticks,k]);g.input(['left','right','jump','duck'][k])}
+   if(g.stage==='aim'){moves.push([ticks,4],[ticks,6,g.x]);g.hold();g.aim(g.x);g.toss()}
+   g.update(1/120);
+  }
+  const b=boards['dandy-shandy.'+(g.throwing?'throw':'dodge')],pattern=g.throwing?null:g.pattern.map(k=>k[0]).join('');
+  assert.equal(g.stage,'finished');assert.ok(g.points>0);
+  assert.equal(await judge(b,[ticks,pattern,moves],80),g.points);
+  await assert.rejects(judge(b,[ticks-1,pattern,moves],80));
+  await assert.rejects(judge(b,[ticks,pattern,moves],1));
+ }
+ const {newRun,finish,step}=await import('../../assets/derby/course.js');
+ const r=newRun();let ticks=0;
+ while(r.d<finish&&ticks<60000){step(r,0,false,1/120);ticks++}
+ assert.equal(await judge(boards.pushcart,[ticks*6+1],600),Math.round(r.time*100));
+ await assert.rejects(judge(boards.pushcart,[(ticks-1)*6+1],600));
+});
+test('every mode has a working scoring rule and rejects a bare total',async()=>{
+ const examples={
+  'dandy-shandy.duo':[[1,Array(12).fill(['body',0,0,0,0])],6],
+  'dandy-shandy.trio':[[2,0,Array(18).fill(['low',0,0,0,.55])],6],
+  'island-pickleball':[[11,6,12],12],'rolling-calf':[[433,2],433002],
+  'river-mumma':[[4,2],4],'jelly-king':[[1,2,1,0],350],
+  'signal-the-plane':[[4,4,5,1],365],taxi:[[0,0,500,0,200,210,0],490],
+  'last-bus':[[16,0],16],'yeng-yeng':[[411,346,420],1177],
+  'river-boss':[[4,5,3,3],15],bobsled:[[1800,1200,1400],4400],
+  'fight-night':[[30,30,40],100],sheriff:[[[170,220],0],390],
+  'baton-dash':[[3211,[1,2,2]],3211],patty:[[10,25,30,15],80],
+  'fishing.work':[[500,1000,300,1],2700],'fishing.marlin':[[242,2],242],
+  'fishing.release':[[37,2],37],riddim:[[1,1,0],220],
+  toll:[[2,0,0,0,5],1760],'toll.t2':[[2,0,0,0,5],1860],
+  marbles:[[2,2,2,1,1],8],domino:[[2,1,3],3],shine:[[100,100,100],600],
+  lunch:[[[1,1,1,1],0],120],driving:[[75,3,1,1],100],'market-rush':[[1,0,1,0],450],
+  potholes:[[1,1,2,0,0,0],360],tax:[[6,0,12],680],bank:[[3,22,1],322]
+ };
+ for(const b of Object.values(boards)){
+  await assert.rejects(judge(b,[999999999],100));
+  if(['dandy-shandy.dodge','dandy-shandy.throw','pushcart'].includes(b.key))continue;
+  const size=b.id==='yardie'?(b.key==='yardie.yardie'?10:6):b.id==='yard-quiz-show'?parseInt(b.key.split('.')[1]):5;
+  const [proof,expected]=examples[b.key]||examples[b.id]||(b.unit==='right'&&[[size,0],size]);
+  assert.equal(await judge(b,proof,1000),expected,b.key);
+ }
+});
+test('API fails closed on invalid names, extra fields, game swaps and stale tickets',async()=>{
+ const api=service(async args=>{assert.equal(args.p_merit,5);return {all:{},weekly:{}}},'s'.repeat(48));
+ async function call(body){let res={setHeader(){},end(x){return {status:this.statusCode,...JSON.parse(x)}}};return api({headers:{'content-type':'application/json'},method:'POST',body},res)}
+ const {ticket}=await call({action:'start',game:'punchline'});
+ const data={ticket,key:'punchline',action:'post',name:'Tester',player:'b'.repeat(48),proof:[5,0]};
+ assert.equal((await call(data)).status,200);
+ for(const change of [{name:'ASS'},{score:42},{key:'bank'},{proof:[99,0]},{proof:[4,2]},{ticket:'0'+ticket.slice(1)}])assert.notEqual((await call({...data,...change})).status,200);
+});

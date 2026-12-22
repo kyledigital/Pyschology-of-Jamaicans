@@ -1,5 +1,5 @@
 import {Round,lane,throws} from './round.js';
-import {clamp,mix,smooth} from './model.js';
+import {clamp,mix,smooth} from './math.mjs';
 
 // In Throw the player takes over at each catch. The runner has an independent
 // footwork clock. It never reads the aim or changes its mind after a release.

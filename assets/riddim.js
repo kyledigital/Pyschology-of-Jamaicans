@@ -104,13 +104,14 @@
   if(k===notes.at(-1)&&k===notes.at(-2))k=(k+1)%4;
   notes.push(k)
  }
+ let sets=[];
  function begin(){
   window.YardReply?.clear();
   if(matchMedia('(max-width:760px), (max-height:565px) and (orientation:landscape)').matches)
    document.querySelector('.console').scrollIntoView({block:'nearest'});
   enableAudio();
   if(['idle','lost','won'].includes(phase)){
-   notes=[];lives=3;score=0;bonus=true;addNote();addNote();addNote()
+   window.YardLegends?.begin();sets=[];notes=[];lives=3;score=0;bonus=true;addNote();addNote();addNote()
   }else if(phase==='clear'){
    bonus=true;addNote()
   }else if(!['retry','paused'].includes(phase))return;
@@ -126,6 +127,7 @@
    const right=notes[progress];
    lives--;stats();bonus=false;draw(progress+1);
    controls(lives?'retry':'lost',lives?'Try this round':'Play again');
+  if(!lives)window.YardLegends?.finish('',score,sets,'hint');
   if(!lives)window.YardFinale?.("riddim",0);
    window.YardReply?.show($('hint'),false,'riddim',{brief:true,finale:!lives&&!!window.YardFinale});
    say(lives?'Pull up!':'Set finished','You played '+labels[k]+'. Next was '+(right+1)+' · '+labels[right]+'.');
@@ -134,7 +136,8 @@
   progress++;draw(progress);
   if(progress===notes.length){
    const points=notes.length*10+(bonus?50:0),win=notes.length===10;
-   score+=points;stats();controls(win?'won':'clear',win?'Play again':'Next round');
+   sets.push(Number(bonus));score+=points;stats();controls(win?'won':'clear',win?'Play again':'Next round');
+  if(win)window.YardLegends?.finish('',score,sets,'hint');
   if(win)window.YardFinale?.("riddim",2);
    window.YardReply?.show($('hint'),true,'riddim',{brief:true,finale:win&&!!window.YardFinale});
    say(win?'You ran the sound!':'Big tune!','+'+points+' points'+(bonus?' including the 50 bonus.':'.'));

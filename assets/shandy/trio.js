@@ -53,7 +53,7 @@ export class Trio{
   score(tagged){
     const {active,middle}=this.roles;
     const winner=tagged?active:middle;
-    this.totals[winner]++;
+    this.history.push(this.round.playEvidence);this.totals[winner]++;
     return winner;
   }
   intermission(){
@@ -71,6 +71,7 @@ export class Trio{
     const winners=colours.filter((_,i)=>this.totals[i]===this.best);
     const mine=this.totals[this.seat]===this.best;
     const headline=winners.length===3?'Three-way tie!':winners.length>1?(mine?'Joint first!':'Tie for first!'):mine?'You win!':winners[0]+' wins!';
+    window.YardLegends?.finish('trio',this.totals[this.seat],[this.seat,(r.leg/3-1)%3,this.history],'room-note');
     r.show('result',headline,'18 throws, three turns in the middle. '+colours[roles.first]+' throws first in the rematch.','Rematch');
   }
   ready(){
@@ -152,7 +153,7 @@ export class Trio{
       const resume=r.view==='pause';
       r.view='play';
       if(!resume){
-        if(r.leg%3===0)this.totals.fill(0);
+        if(r.leg%3===0){this.history=[];this.totals.fill(0);window.YardLegends?.begin()}
         r.round=new ThreeWayRound(r.ui.event,this.seat,r.leg,p=>this.request(p),()=>{
           r.leg++;r.pauseNo=0;
           r.ui.finish(this.totals[this.seat]===this.best);

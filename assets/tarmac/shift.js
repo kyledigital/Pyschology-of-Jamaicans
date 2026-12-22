@@ -39,7 +39,9 @@ function spawn(){
  if(n)audio(553);
 }
 function setMode(m){S.mode=m;main.dataset.mode=m;dirty=true}
+let flights=[];
 function start(free){
+ flights=[];window.YardLegends?.begin();
  practice=free;score=combo=sent=late=missed=serial=0;until=0;selected=-2;arrival=Infinity;
  S.t=0;S.gates=[null,null];S.jobs=[null,null,null];setMode('play');spawn();
  $('start').hidden=$('help').hidden=true;
@@ -67,11 +69,11 @@ function assign(k){
 function release(i=selected,lost=false){
  const f=S.gates[i];if(!running()||!open(f)||(!lost&&!complete(f)))return;
  if(S.close===i)view(-1);
- if(lost){missed++;combo=0;reward('Flight missed',153)}
+ if(lost){flights.push(0);missed++;combo=0;reward('Flight missed',153)}
  else{
   sent++;const quick=S.t<=f.due;if(!quick)late++;
   combo=quick?combo+1:0;
-  const pts=(quick?100:45)+(combo&&combo%3===0?50:0)+(f.need.length===3?25:0);
+  flights.push((quick?4:2)+Number(f.need.length===3));const pts=(quick?100:45)+(combo&&combo%3===0?50:0)+(f.need.length===3?25:0);
   reward('+'+pts+(quick?(combo%3===0?'  Streak!':'  On time'):'  Late'),quick?880:332);score+=pts
  }
  f.exit=S.t;S.jobs.forEach((job,k)=>{if(job?.gate===i)S.jobs[k]=null});
@@ -99,10 +101,10 @@ function tick(dt){
 function inspect(f,i){
  const overdue=S.t-f.due;
  if(overdue>=0&&f.loss<1+Math.floor(overdue/3)&&overdue<9){
-  f.loss++;combo=0;const cost=Math.min(10,score);score-=cost;reward(cost?'Delay  −'+cost:'Delay',184)
+  flights.push(1);f.loss++;combo=0;const cost=Math.min(10,score);score-=cost;reward(cost?'Delay  −'+cost:'Delay',184)
  }
  if(overdue>=9){
-  if(i<0){missed++;combo=0;S.wait=null;arrival=S.t+1;if(selected===-1)selected=-2;reward('Arrival missed',170)}
+  if(i<0){flights.push(0);missed++;combo=0;S.wait=null;arrival=S.t+1;if(selected===-1)selected=-2;reward('Arrival missed',170)}
   else release(i,true)
  }
 }
@@ -148,6 +150,7 @@ function pause(){
 }
 function finish(){
  view(-1);setMode('done');
+  if(!practice&&S.t>=60)window.YardLegends?.finish('',score,flights,'summary');
   if(!practice)window.YardFinale?.("signal-the-plane",!sent?0:late||missed?1:2);if(!practice&&score>best){best=score;try{localStorage.setItem(key,best)}catch{}}
  refresh();show(score+' points',practice?'Practice complete':'Shift complete',sent+' sent · '+(sent-late)+' on time · '+late+' late · '+missed+' missed'+(practice?'':' · Best '+best),'Play again',practice?'Start shift':'Practice',false);audio(490,.53)
 }

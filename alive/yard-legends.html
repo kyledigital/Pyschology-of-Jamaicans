@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yard Legends · Island Arcade High Scores | Learn Jamaica</title>
+<meta name="description" content="See the weekly and all-time Top 10 in Learn Jamaica’s Island Arcade. Play a round, post a name and challenge a friend.">
+<link rel="icon" href="/assets/lj.svg">
+<link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/legends/hall.css">
+<script defer src="/assets/motion.js"></script>
+<script defer src="/assets/arcade-nav.js"></script>
+<script src="/assets/legends/boards.js" defer></script>
+<script src="/assets/legends/common.js" defer></script>
+<script src="/assets/legends/hall.js" defer></script>
+</head>
+<body>
+<div id="arcade-nav"></div>
+<main>
+<header class="marquee">
+ <div><p>Island Arcade &nbsp; / &nbsp; Hall of Fame</p><h1>Yard <em>Legends</em></h1></div>
+ <a href="#games" id="browse">All games</a>
+</header>
+<section id="scores" aria-label="High scores">
+ <div class="machine">
+  <div class="game-picker">
+   <label for="game">Game</label><select id="game"></select>
+   <div id="mode-wrap"><label for="mode">Mode</label><select id="mode"></select></div>
+  </div>
+  <article class="game-card">
+   <img id="cover" width="800" height="500" alt="">
+   <div class="card-content"><small id="label"></small><h2 id="title"></h2><a id="play" href="arcade.html">Play now</a></div>
+  </article>
+  <p id="rule"></p>
+ </div>
+ <section class="screen" aria-labelledby="chart">
+  <header><h2 id="chart">Global Top 10</h2><button type="button" id="refresh">Refresh</button></header>
+  <div class="switch"><button data-period="weekly" aria-pressed="true">This week</button><button data-period="all" aria-pressed="false">All time</button></div>
+  <p id="date"></p>
+  <div class="columns"><span>No.</span><span>Player</span><span id="unit">Score</span></div>
+  <div id="list" aria-live="polite">Checking scores…</div>
+  <p id="status" role="status"></p>
+  <div id="personal" hidden><a id="share" target="_blank" rel="noopener noreferrer">WhatsApp challenge</a><button id="save">Save card</button><button id="delete">Remove my scores</button></div>
+  <p class="guide">Finish a round and choose <strong>Post my score</strong>. Use a nickname or your full name.</p>
+ </section>
+</section>
+<details><summary>How the board works</summary>
+<p>One best per game mode on this browser. Choose a name of up to 32 characters with at least three letters. Names and scores are public. Ties go to the earlier entry. Weekly scores reset on Monday in Jamaica. All-time bests stay.</p>
+<p>You can remove both scores for a mode from this browser. Clearing site data loses that access. The game sends a round record for checking only when you post. Solo Dandy Shandy and Pushcart Derby are replayed on the server. Other community scores use checks on what happened in the round. There are no prizes or identity checks.</p>
+<p>Practice rounds, story choices and personality results stay off the board. <a href="yard-quiz-show.html">Yard Quiz Show</a> and <a href="bobsled.html">Bobsled</a> also have their own ranked competitions.</p>
+</details>
+<section id="games" aria-labelledby="all-title">
+ <div class="section-title"><h2 id="all-title">Choose a game</h2><input type="search" aria-label="Find a leaderboard" placeholder="Find a game" id="search" maxlength="60" autocomplete="off"></div>
+ <div id="catalog"></div>
+</section>
+<noscript>Turn on JavaScript to load scores. <a href="arcade.html">Back to the Arcade</a></noscript>
+</main>
+<footer><a href="/alive/arcade.html">Island Arcade</a><a href="/">Learn Jamaica</a></footer>
+</body></html>

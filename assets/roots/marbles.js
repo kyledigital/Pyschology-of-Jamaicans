@@ -4,7 +4,7 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
  proof(['marble','ring'],'Marbles feature in Jamaican memories of break time. This circle and scoring are our own variation. You get five flicks, one point per colour sent outside. The shooter always comes back. In pairs, alternate with a friend on the same screen, five flicks each. A cleared ring refills.','roots.html#voices','Ask about old-time games');
  control.innerHTML=`<div class="duo"><button id="solo" aria-pressed="true">Solo</button><button id="duet" aria-pressed="false">Two players</button></div><div><label for="aim">Aim <output id="degrees"></output></label><input type="range" id="aim" min="-43" max="43" value="0"></div><div><label for="power">Power <output id="strength"></output></label><input type="range" min="20" max="100" value="85" id="power"></div><div class="duo"><button id="reset">New round</button><button class="solid" id="shoot">Flick</button></div>`;
  const colors=['#f64222','#029679','#ffbd1f','#3079ea','#972255','#27b3bc','#e75322'];
- let balls,points,turn,players=1,active=false,finished=false,frame=0,pointer=null,shotPts=0;
+ let flicks=[],balls,points,turn,players=1,active=false,finished=false,frame=0,pointer=null,shotPts=0;
  const M=Math,sun=M.PI*2,center=186,radius=158;
  const aim=$('aim'),power=$('power'),shoot=$('shoot');
  const circle=(c,x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,sun);c.fillStyle=f;c.fill()};
@@ -40,7 +40,7 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
   hud(finished?'Round over':(players===2?'P'+(turn%2+1)+' · ':'')+'Flick '+(M.floor(turn/players)+1)+' / 5',players===1?points[0]+' out':'P1 '+points[0]+' · P2 '+points[1]);paint()
  };
  function clean(p){
-  cancelAnimationFrame(frame);players=p;pointer=null;pulled=false;turn=0;points=[0,0];balls=rack();active=finished=false;
+  cancelAnimationFrame(frame);window.YardLegends?.begin();flicks=[];players=p;pointer=null;pulled=false;turn=0;points=[0,0];balls=rack();active=finished=false;
   shoot.disabled=aim.disabled=power.disabled=false;
   $('solo').setAttribute('aria-pressed',p===1);$('duet').setAttribute('aria-pressed',p===2);shoot.textContent='Flick';power.value=85;aim.value=0;
   say(p===1?'Five flicks. One point per marble.':'Pass the phone after each flick. Five turns each.');sync()
@@ -68,7 +68,7 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
   })
  }
  function settle(){
-  turn++;active=false;finished=turn>=players*5;
+  flicks.push(shotPts);turn++;active=false;finished=turn>=players*5;
   aim.disabled=power.disabled=finished;
   shoot.disabled=false;shoot.textContent=finished?'Play again':'Flick';
   balls[0]=cue();
@@ -76,6 +76,7 @@ window.schoolMarbles=({$,scene,control,say,head,hud,proof,canvas,quiet,stamp})=>
   const feedback=shotPts?'Knocked out '+shotPts+'! ':'No score. ';
   say(feedback+(finished?(players===1?'Round complete. '+points[0]+' points.':points[0]===points[1]?'Tie game!':'Player '+(points[0]>points[1]?1:2)+' wins!'):players>1?'Player '+(turn%2+1)+' takes the next flick.':shotPts?'Try another angle.':'Line up the dotted path.'));
   if(finished)stamp();
+  if(finished&&players===1)window.YardLegends?.finish('',points[0],flicks,'prompt');
   if(finished)window.YardFinale?.("marbles",players===2?1:points[0]?2:0);sync()
  }
  function fire(){

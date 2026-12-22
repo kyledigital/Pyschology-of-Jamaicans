@@ -61,7 +61,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   write('signpost','');ui.say('');world.fx.kick=world.fx.burst=0
  }
  function start(){
-  clear();duo=$('mode').value==='two';document.body.classList.toggle('versus',duo);
+  window.YardLegends?.begin();clear();duo=$('mode').value==='two';document.body.classList.toggle('versus',duo);
   players=duo?[person(),person()]:[person()];life=4;stage=idx=t=beat=focus=trial=0;last=-1;
   isOnline=net.on;leg=0;readyLocal=false;remoteReady=-1;netWait=false;
   rival={...person(),leg:0};roll=rng(isOnline?net.seed:seed());caseFile=lineup(isOnline?(net.seed^0x7afae222):seed());speed=[.71,1,1.37][ui.choice];
@@ -135,6 +135,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   else{if(ui.choice>0)life--;ui.say(why,.52)}
   if(why==='Time up')signal('bad');else fx.miss();
   if(life<=0){phase='over';
+  if(!duel())window.YardLegends?.finish(String(ui.choice),p.total,[p.tags||[],0],'rules');
   window.YardFinale?.("sheriff",0);ui.finish('Out of chances','<p>You scored <strong>'+fmt(p)+'</strong> points. Try Easy for unlimited chances, or play again at this pace.</p>','Try again',start)}
  }
  function shoot(i,x,y,keyboard=false,side=0){
@@ -158,7 +159,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   const ms=Math.round(elapsed*1000);
   if(stage>=2)p.fastest=Math.min(ms,p.fastest);
   const amount=100+Math.round(100*clamp(1-elapsed/limit))+(centre?65:0)+Math.min(p.chain,3)*20;
-  p.total+=amount;p.chain=centre?p.chain+1:0;
+  (p.tags??=[]).push(amount);p.total+=amount;p.chain=centre?p.chain+1:0;
   Object.assign(world.fx,{burst:.44,x:o.x,y:o.y});fx.hit(centre);
   const bonus=p.chain===3;
   if(bonus){if(!duel())focus=2.7;else p.total+=75;p.chain=0}
@@ -244,6 +245,7 @@ game({rules,keys:{},options:['Easy','Arcade','Outlaw'],setup(ui){
   window.YardFinale?.("sheriff",duo?1:['You win!','Case closed!'].includes(title)?2:0);
   phase='over';signal('win');
   const [p,q]=players;
+  if(!duel())window.YardLegends?.finish(String(ui.choice),p.total,[p.tags||[],Number(p.choice===caseFile.who)],'rules');
   const score=isOnline?'You '+fmt(p)+' · Rival '+fmt(rival):duo?'Left '+fmt(p)+' · Right '+fmt(q):fmt(p)+' points · Best '+best('sheriff'+ui.choice,p.total).toLocaleString();
   const hit=players.map((v,i)=>(duo?(i?'Right':'Left')+' · ':'')+v.count+' hits from '+v.attempts+' shots'+(isFinite(v.fastest)?' · '+v.fastest+' ms best draw':'')).join('<br>');
   const tales=['Breezy aimed for a prize and clipped the hat with a cork.','Big Roy wanted the prize patty. His cork went high.','Miss Pearl tried to win a doll. The sheriff leaned into the booth.','Mr Tempo went for the bell on the offbeat and caught the brim.'];

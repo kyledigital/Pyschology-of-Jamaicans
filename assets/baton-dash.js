@@ -6,7 +6,7 @@
  const legs=4,length=60,total=length*legs;
  const clamp=(v,a,b)=>Math.min(Math.max(a,v),b);
  function set(id,str){if($(id).textContent!==str)$(id).textContent=str}
- function reset(){
+ function reset(){window.YardLegends?.begin();
   s={started:false,finished:false,time:0,leg:1,pos:0,rem:length,rivals:[0,0],left:true,pace:0,delay:0,streak:0,best:0,passes:[],boost:0,note:'',until:0,passed:false,tail:0,drag:0};
   $('auto').disabled=false;$('auto').setAttribute('aria-pressed',auto);
   $('auto').textContent=auto?'Auto on':'Auto off';$('pause').disabled=true;
@@ -15,6 +15,7 @@
  function finish(){
   s.finished=true;$('pause').disabled=true;
   const clean=s.passes.filter(p=>p>0).length;
+  window.YardLegends?.finish(auto?'auto':'manual',Math.round(s.time*100),[Math.round(s.time*100),s.passes],'copy');
   window.YardFinale?.("baton-dash",3-rank());
   const headline=['Gold for the yard!','Silver today','Bronze today'][rank()-1];
   tone(rank()===1?850:425,.32);

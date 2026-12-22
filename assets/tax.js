@@ -85,6 +85,7 @@
   $('request').textContent=won?'Paid up. Finally!':'Come back at two.';
   const bonus=won?Math.ceil(time)*10:0;
   score+=bonus;
+  window.YardLegends?.finish('',score,[level,won?0:index,bonus/10],'hint');
   $('hint').textContent=won?'Two hours in line. '+Math.max(1,Math.ceil(limit-time-errors*3))+' seconds at the desk. Speed bonus +'+bonus+'.':'You cleared '+level+' of 6 windows. Take another number.';
   const record=score>best;
   if(record){best=score;$('best').textContent=best;try{localStorage.setItem(key,String(best))}catch{}}
@@ -110,7 +111,7 @@
  function play(item){
   if(mode==='ready'){
    if(item!==0){say('Start with your ID · key 1',false);beep(135);return}
-   windowChange();start();
+   window.YardLegends?.begin();windowChange();start();
   }
   if(mode!=='running')return;
   update(performance.now());if(!time)return;
