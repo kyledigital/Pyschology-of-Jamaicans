@@ -72,17 +72,17 @@ function torso(p,i){
     line(p,edge,[[s*.162,.05,0],[s*.159,.22,.01],[s*.193,.336,.008]],.01);
     for(let j=-1;j<=1;j+=2)line(p,edge,[[s*.079,.437,.027*j],[s*.151,.411,.026*j],[s*.211,.373,.026*j]],.009,6);
   }
-  if(i===0){
-    const back=texture(256,300,c=>{
-      c.fillStyle='#053f36';c.textAlign='center';c.font='1000 43px ANInk, sans-serif';c.fillText('YARD',128,53);
-      c.font='900 247px ANHead, Impact, sans-serif';c.fillText('07',128,265);
-    });
-    const patch=sign(p,back,.24,.275,0,.246,-.13,true);
-    patch.rotation.y=pi;patch.rotation.x=-.046;
-  }else{
-    const bib=texture(150,150,c=>{c.fillStyle='#fff8df';c.textAlign='center';c.font='900 132px ANHead, sans-serif';c.fillText(i===1?'12':'23',75,121)});
-    sign(p,bib,.18,.18,0,.266,.133,true);
-  }
+  // Either end can now run in the middle. Keep the same kit number
+  // readable from behind the runner and from both ends of the court.
+  const number=['07','12','23'][i],ink=i?'#fff8df':'#053f36';
+  const back=texture(256,300,c=>{
+    c.fillStyle=ink;c.textAlign='center';c.font='1000 43px ANInk, sans-serif';c.fillText('YARD',128,53);
+    c.font='900 247px ANHead, Impact, sans-serif';c.fillText(number,128,265);
+  });
+  const patch=sign(p,back,.24,.275,0,.246,-.13,true);
+  patch.rotation.y=pi;patch.rotation.x=-.046;
+  const bib=texture(150,150,c=>{c.fillStyle=ink;c.textAlign='center';c.font='900 132px ANHead, sans-serif';c.fillText(number,75,121)});
+  sign(p,bib,.18,.18,0,.266,.133,true);
   bake(p,true);
 }
 
@@ -154,7 +154,7 @@ export function makePlayer(scene,i){
   }
   const occlusion=shadow(root,0,0,1.55,.92,.46);
   const hand=group(arms[1].end,0,.119,.035);
-  function pose({time:t,run=0,step=0,stepT=1,stepD=0,bob=0,duck=0,jump=0,charge=0,release=0,follow=0,catching=0,hit=0,celebrate=0}){
+  function pose({time:t,endPlayer=i!==0,run=0,step=0,stepT=1,stepD=0,bob=0,duck=0,jump=0,charge=0,release=0,follow=0,catching=0,hit=0,celebrate=0}){
     const pitch=Math.sin(t*4+i)*.009+bob*.015;
     const high=jump/.68, spring=Math.min(1,high*2);
     const lean=clamp(Math.abs(run)),lead=charge-release;
@@ -169,8 +169,8 @@ export function makePlayer(scene,i){
       const s=j?1:-1,arm=arms[j],leg=legs[j],stride=run*s;
       // The lead shoe moves first. Each foot stays planted until it pushes off.
       const phase=clamp((stepT-(stepD*s>0?0:.31))/.69);
-      const lift=i ? lean*Math.max(0,Math.sin(step+s*pi/2)) : Math.sin(pi*phase);
-      const shift=i ? .145*Math.cos(step)*lean*s : (smooth(phase)-smooth(stepT))*stepD;
+      const lift=endPlayer ? lean*Math.max(0,Math.sin(step+s*pi/2)) : Math.sin(pi*phase);
+      const shift=endPlayer ? .145*Math.cos(step)*lean*s : (smooth(phase)-smooth(stepT))*stepD;
       const footY=.089+.128*lift+jump+.084*spring*(j?1:.32);
       const ankle=V(.212*s+.094*duck*s+.068*charge*s+shift,footY,-.095*s-.12*s*charge+.046*run-.173*spring);
       reach(leg,V(s*.092,height,-.052-.132*duck),ankle,V(s*(.21+.32*duck),.04,1),true);
@@ -178,7 +178,7 @@ export function makePlayer(scene,i){
       feet[j].position.x=ankle.x;feet[j].position.z=ankle.z+.048;feet[j].material.opacity=.75*(1-spring)*(1-.73*lift);
       const shoulder=V(s*.186,.359,0).applyMatrix4(chest.matrix);
       const target=V(s*(.358+.06*duck)+run*.062,height+.039+.095*lean+.34*spring+.093*duck+.27*hit,.296+.062*stride+.051*duck);
-      if(i){
+      if(endPlayer){
         // Draw back, drive the shoulder through the pitch, then follow across the body.
         target.set(s*.17,height+.19+.014*Math.sin(t*3),.371);
         target.lerp(j?V(.531,height+.60,-.292):V(-.21,height+.31,.61),charge);

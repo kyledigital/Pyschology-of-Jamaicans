@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dandy Shandy | Learn Jamaica Arcade</title>
-<meta name="description" content="Throw or dodge the juice box in a Jamaican schoolyard. Play solo or invite a friend online and swap roles after six throws.">
+<meta name="description" content="Throw or dodge the juice box in a Jamaican schoolyard. Play solo or invite one or two friends online. Take turns in the middle.">
 <meta name="theme-color" content="#102f31">
 <link rel="icon" href="/assets/lj.svg">
 <link rel="stylesheet" href="/assets/arcade-nav.css">
@@ -35,13 +35,18 @@
    </div>
    <p class="tag">Two throwers. One juice box. <br>You’re in the middle.</p>
    <div class="actions"><button class="play" id="start">Play round</button><button class="rules" id="how">How to play</button></div>
-   <button type="button" id="play-friend"><svg viewBox="0 0 26 23" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21c0-10 16-10 16 0m0-18a4 4 0 0 1 0 8m2 3q5 1 5 7"/></svg>Play a friend <span>Online</span></button>
+   <button type="button" id="play-friend"><svg viewBox="0 0 26 23" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21c0-10 16-10 16 0m0-18a4 4 0 0 1 0 8m2 3q5 1 5 7"/></svg>Play with friends <span>2–3 online</span></button>
    <p class="best"></p>
  </section>
  <section class="panel" id="yard-room" aria-labelledby="room-title" hidden>
    <div class="paper">
      <div class="strap"><span></span>Dandy Shandy · Online</div>
-     <h2 id="room-title" tabindex="-1">Play a friend</h2>
+     <h2 id="room-title" tabindex="-1">Play with friends</h2>
+     <div id="room-size" role="group" aria-label="Players including you" hidden>
+       <button type="button" data-size="2" aria-pressed="true">2 players</button>
+       <button type="button" data-size="3" aria-pressed="false">3 players</button>
+     </div>
+     <div id="trio-score" aria-label="Players in the yard" role="group" hidden></div>
      <div id="duel-score" hidden>
        <div>You<strong id="my-total">0</strong></div>
        <b>VS</b><div>Friend<strong id="their-total">0</strong></div>
@@ -62,7 +67,7 @@
          <button type="button" class="rules" id="share-room" hidden>Share invite</button>
        </div>
        <input id="invite-link" readonly hidden aria-label="Invitation link">
-       <small id="local-room-note" hidden>Private preview · Open this link in a second browser window on this computer.</small>
+       <small id="local-room-note" hidden>Private preview · Open this link in separate browser windows on this computer.</small>
      </div>
      <button class="play" type="button" id="room-ready" hidden>Ready</button>
      <p id="room-status" role="status"></p>
@@ -71,7 +76,7 @@
  </section>
  <section id="board" aria-label="Your round" hidden>
    <div id="aim-mark" hidden aria-hidden="true"><i></i></div>
-   <div class="stats"><div class="score"><strong id="points">0</strong><small>PTS</small><span id="lives" aria-label="3 lives"></span></div>
+   <div class="stats"><div id="trio-hud" hidden></div><div class="score"><strong id="points">0</strong><small>PTS</small><span id="lives" aria-label="3 lives"></span></div>
    <div class="progress"><span id="count">Throw 1/12</span><span id="chain"></span></div></div>
    <div id="call" role="status"><span id="clue"></span><strong id="move"></strong><div id="clock"><i></i></div></div>
  </section>

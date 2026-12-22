@@ -4,6 +4,9 @@ import {clamp,mix,smooth} from './model.js';
 
 export const perHalf=6;
 export const heights=['low','body','high'];
+const inRange=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
+export const validShot=m=>heights.includes(m.kind)&&inRange(m.target,-1.12,1.12)&&inRange(m.power,0,1);
+export const validCross=m=>inRange(m.x,-lane,lane)&&inRange(m.jump,0,1)&&inRange(m.duck,0,1);
 // Friendly play. The thrower commits a trajectory. The receiver starts their
 // own reaction window, then echoes the launch, moves and crossing in order.
 // A slow connection can delay the replay, never shorten the dodge window.
@@ -15,7 +18,7 @@ export class Duel extends ThrowRound{
   }
   start(){this.next()}
   next(){
-    this.peerDone=false;this.crossing=null;this.locked=false;
+    this.peerDone=false;this.crossing=null;this.locked=!!this.catching;
     this.lift=null;this.crouch=false;this.jump=this.duck=0;this.lastMove=-10;
     this.kind='body';this.charging=false;
     super.next();
@@ -25,7 +28,7 @@ export class Duel extends ThrowRound{
     this.post('charge',{on:true});return true;
   }
   cancel(){
-    if(!this.throwing||!this.charging)return;
+    if(!this.throwing||this.catching||!this.charging)return;
     super.cancel();this.post('charge',{on:false});
   }
   aim(x){if(this.throwing&&!this.locked)super.aim(x)}
@@ -64,19 +67,18 @@ export class Duel extends ThrowRound{
   }
   packet(m){
     if(m.n!==this.no||this.stage==='finished')return;
-    const ready=this.stage==='aim',inRange=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
+    const ready=this.stage==='aim';
     if(!this.throwing&&ready){
       if(m.op==='charge'&&typeof m.on==='boolean'){
         this.charging=m.on;this.power=0;this.emit('notice');
-      }else if(m.op==='shot'&&heights.includes(m.kind)&&inRange(m.target,-1.12,1.12)&&inRange(m.power,0,1)){
+      }else if(m.op==='shot'&&validShot(m)){
         this.target=m.target;this.power=m.power;this.kind=m.kind;
         this.launch();this.post('go');
       }
     }else if(this.throwing){
       if(m.op==='go'&&ready&&this.locked)this.launch();
       if(m.op==='move'&&!this.crossing)this.move(m.action,false);
-      if(m.op==='cross'&&!this.crossing&&['wind','flight'].includes(this.stage)&&
-        inRange(m.x,-lane,lane)&&inRange(m.jump,0,1)&&inRange(m.duck,0,1))this.crossing=m;
+      if(m.op==='cross'&&!this.crossing&&['wind','flight'].includes(this.stage)&&validCross(m))this.crossing=m;
     }
     if(m.op==='caught'&&['wind','flight','past','settle','waiting'].includes(this.stage)){
       this.peerDone=true;this.continueTurn();

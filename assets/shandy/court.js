@@ -79,7 +79,8 @@ export async function buildCourt(canvas,game){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1,.09,100);
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   renderer.setClearColor(0x9bddda);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-  const world=await yard(scene),hero=makePlayer(scene,0),ai=[makePlayer(scene,1),makePlayer(scene,2)];
+  const world=await yard(scene),roster=[2,0,1].map(i=>makePlayer(scene,i));
+  let hero=roster[1],ai=[roster[2],roster[0]];
   const juice=carton(scene),smoke=dust(scene),start=V(),end=V(),pos=V(),prev=V();
   const target=group(scene),sight=V(),guide=group(scene);
   const beads=new T.InstancedMesh(new T.SphereGeometry(.032,8,6),
@@ -115,7 +116,7 @@ export async function buildCourt(canvas,game){
     p.pace+=Math.abs(game.throwers[k]-p.x)*6.28;p.x=game.throwers[k];
     actor.root.position.x=p.x;
     const low=game.kind==='low',mid=game.kind==='body';
-    actor.pose({time:t,run,step:p.pace,charge:wind,release:fire,follow,
+    actor.pose({time:t,endPlayer:true,run,step:p.pace,charge:wind,release:fire,follow,
       duck:(low?.92:mid?.38:0)*(fire+follow*.55),catching});
   };
   function effect(kind){
@@ -129,7 +130,7 @@ export async function buildCourt(canvas,game){
         ai[k].hand.getWorldPosition(start);
         end.set(2*game.target-start.x,1.18,-start.z);
         // Centre the receiving palm at the projected end of the throw.
-        const other=ai[1-k];other.pose({time:t,catching:1});
+        const other=ai[1-k];other.pose({time:t,endPlayer:true,catching:1});
         other.hand.getWorldPosition(pos);
         game.receiveTo=end.x-(pos.x-other.root.position.x);
         end.y=pos.y;end.z=pos.z;
@@ -197,8 +198,10 @@ export async function buildCourt(canvas,game){
     const run=Math.min(1,Math.max(-1,-side*(g.velocity*.158+(g.lean||0)*.61)));
     hero.root.position.x=g.x;
     hero.root.rotation.y=side>0?pi:0;
-    hero.pose({time:t,stepT:g.stepT,stepD:-side*(g.spot*lane-g.stepFrom),run,jump:g.jump,duck:g.duck,hit:g.hit,celebrate:g.stage==='finished'&&(g.throwing?g.tags<6:g.lives)?1:0});
-    world.update(t,g.reaction,still,aspect,g.throwing?-side:side);smoke.update(dt,still);
+    hero.pose({time:t,endPlayer:false,stepT:g.stepT,stepD:-side*(g.spot*lane-g.stepFrom),run,jump:g.jump,duck:g.duck,hit:g.hit,celebrate:g.stage==='finished'&&(g.throwing?g.tags<6:g.lives)?1:0});
+    // In a trio each end stays behind its own player, including on a catch.
+    const back=g.throwing&&!g.catching?-side:side;
+    world.update(t,g.reaction,still,aspect,back);smoke.update(dt,still);
     // A cut on the catch keeps the new throwing end visible without a spinning horizon.
     // Lateral tracking follows the player only part of the way so a sidestep reads.
     const viewX=g.x*side,dist=3.37+portrait*.37;
@@ -211,7 +214,6 @@ export async function buildCourt(canvas,game){
       // Only push in once the box leaves the hand. While aiming a finger maps
       // to the same spot on the chalk line regardless of charge or motion.
       const push=still||!flying?0:.28*Math.sin(pi*u)**2;
-      const back=-side;
       camera.position.set(back*(-shoulder+shiver),eyeHeight+shiver,back*(7.42-push));
       const sightHeight=intro?.64-.33*portrait*clamp((700-canvas.clientHeight)/180):.89;
       camera.lookAt(intro?-back*.91*aspect*(1-portrait):0,sightHeight,0);
@@ -237,6 +239,14 @@ export async function buildCourt(canvas,game){
   function aimMark(){return sight.set(game.target,aimHeight(),0).project(camera)}
   function setRound(round){
     game=round;shake=zoom=0;
+    // Rotate the three actual schoolmates. Kit and camera belong to the
+    // player, while the pose and position belong to their current role.
+    const first=round.first??0;
+    hero=roster[(first+1)%3];hero.root.position.z=0;
+    ai=[roster[(first+2)%3],roster[first]];
+    ai.forEach((actor,i)=>{
+      actor.root.rotation.y=i?pi:0;actor.root.position.z=(i?1:-1)*5.36;
+    });
     players.forEach((p,i)=>p.x=round.throwers[i]);
     resize();
   }

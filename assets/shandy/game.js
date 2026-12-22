@@ -4,6 +4,7 @@ import {buildCourt} from './court.js';
 import {soundscape} from './sound.js';
 import {Friends} from './friends.js';
 import {perHalf,heights} from './duel.js';
+import {colours} from './trio.js';
 
 const $=s=>document.querySelector(s);
 const canvas=$('#game'),main=$('main'),call=$('#call'),bar=$('#clock i');
@@ -66,6 +67,18 @@ soundButton.onclick=()=>{
   else {listen();if(state!=='playing')fx?.cue('resume')}
 };
 function score(){
+  if(round.trio){
+    const {totals,seat}=friends.trio;
+    $('#trio-hud').replaceChildren(...colours.map((name,i)=>{
+      const field=document.createElement('span');
+      field.dataset.kit=i;field.textContent=(i===seat?'You':name)+' '+totals[i];
+      field.setAttribute('aria-label',name+(i===seat?', you':'')+', '+totals[i]+' points');
+      return field;
+    }));
+    $('#count').textContent='Box '+round.no+' / '+perHalf;
+    $('#chain').textContent='Round '+(friends.leg%3+1)+'/3';
+    return;
+  }
   if(round.duel){
     $('#points').textContent=friends.mine;
     $('.score small').textContent='YOU';
@@ -100,12 +113,26 @@ function lightButtons(...actions){
 function event(k){
   court.effect(k);
   const g=round;
+  if(g.trio&&!friends.trio)return;
   if(g.duel){
     if(k==='height'){showHeight();cue('step');return}
     if(k==='aim'){
       lightButtons();score();showHeight();
-      heightPad.hidden=!g.throwing;
+      heightPad.hidden=!g.throwing||!!g.catching;
+      $('#controls').hidden=!!g.catching;
       $('#controls').classList.remove('waiting');
+      if(g.trio){
+        drag=null;
+        main.dataset.turn=g.catching?'catch':g.throwing?'throw':'dodge';
+        if(g.throwing)canvas.setAttribute('aria-label',g.catching?'You catch automatically. Watch the throw from the other end.':
+          'Your throw. Slide on Throw and lift, or aim with Left and Right and hold Space. Press P to pause.');
+      }
+    }
+    if(g.catching&&['aim','notice','incoming'].includes(k)){
+      const label=colours[g.roles.active]+(k==='incoming'?' throws':g.charging?' winding up':' aiming');
+      callout(label,g.no===perHalf?'Last catch':'You’re next','sent');
+      if(g.charging||k==='incoming')cue('wind');
+      return;
     }
     // A prepared jump also emits "load" on the other screen. Leave the
     // thrower's controls inactive until the carton reaches the far end.
@@ -113,7 +140,8 @@ function event(k){
     if((k==='load'&&g.throwing)||k==='toss')heightPad.hidden=true;
     if(!g.throwing&&(k==='aim'||k==='notice'||(k==='edge'&&g.stage==='aim'))){
       const charging=g.charging;
-      callout(charging?'Friend winding up':'Friend aiming',charging?'Get ready!':'Keep moving','sent');
+      const name=g.trio?colours[g.roles.active]:'Friend';
+      callout(name+(charging?' winding up':' aiming'),charging?'Get ready!':'Keep moving','sent');
       if(charging)cue('wind');
       return;
     }
@@ -124,7 +152,16 @@ function event(k){
       }
     }
     if(k==='tagged'||k==='escaped'){
-      const hit=k==='tagged',won=hit===g.throwing;
+      const hit=k==='tagged';
+      if(g.trio){
+        const winner=friends.trio.score(hit),won=winner===g.seat;
+        score();lightButtons();
+        const message=g.catching?(g.no===perHalf?'Round over':'Catch & throw!'):
+          hit?(won?'Got them!':'Tagged!'):(won?'Missed me!':'Dodged it!');
+        callout(won?'Your point':colours[winner]+' scores',message,won?'good':g.catching?'sent':'hit');
+        cue(won?'clear':g.catching?'catch':'hit');return;
+      }
+      const won=hit===g.throwing;
       friends.point(won);score();lightButtons();
       const message=hit?(won?'Got them!':'Tagged!'):(won?(g.skill?'Nice move!':'Missed me!'):'Dodged it!');
       callout(won?'Your point':'Friend’s point',message,won?'good':'hit');
@@ -133,7 +170,7 @@ function event(k){
   }
   switch(k){
     case 'aim':
-      callout('Tag the player in yellow','Drag to aim');
+      callout(g.trio?'Your throw · Tag '+colours[g.roles.middle]:'Tag the player in yellow','Drag to aim');
       throwButton.style.removeProperty('--notch');
       $('#controls').classList.remove('waiting');
       throwButton.setAttribute('aria-disabled','false');
@@ -205,13 +242,17 @@ function change(next){
   $('.intro').hidden=next!=='intro';
   $('.options').hidden=!['playing','intro'].includes(next);
   $('#overlay').hidden=next!=='panel';
-  pauseButton.hidden=$('#controls').hidden=$('#board').hidden=next!=='playing';
+  pauseButton.hidden=$('#board').hidden=next!=='playing';
+  $('#controls').hidden=next!=='playing'||!!round.catching;
   for(const p of document.querySelectorAll('.best'))p.textContent=best?(round.throwing?'Throw best':'Dodge best')+' on this device · '+best+' pts':'';
 }
 function selectRole(throwing,duel=null){
   if(!duel)audio?.suspend().catch(()=>{});
   round=duel||(throwing?new ThrowRound(event):new Round(event));
   main.classList.toggle('duel',!!duel);
+  main.classList.toggle('trio',!!round.trio);
+  $('#trio-hud').hidden=!round.trio;$('.score').hidden=!!round.trio;
+  delete main.dataset.turn;
   key=throwing?throwKey:dodgeKey;best=Math.max(0,Number(read(key))||0);
   court.setRound(round);
   main.dataset.role=throwing?'throw':'dodge';
@@ -246,7 +287,8 @@ $('#swap').onclick=()=>{pick(!round.throwing);$('#start').focus({preventScroll:t
 function loadRoute(){
   friends.drop();friends.view='';
   selectRole(location.hash==='#throw');
-  if(location.hash==='#friends'||location.hash.startsWith('#friend='))friends.enter(location.hash.slice(8));
+  if(location.hash==='#trio')friends.enter('',3);
+  else if(location.hash==='#friends'||location.hash.startsWith('#friend='))friends.enter(location.hash.slice(8));
 }
 window.addEventListener('hashchange',()=>{if(court&&state!=='loading')loadRoute()});
 function panel(name,title,tag,primary,secondary){
@@ -285,7 +327,7 @@ $('#how').onclick=()=>round.throwing?
 $('#primary').onclick=()=>play(mode==='pause');
 $('#secondary').onclick=()=>mode==='pause'?play():home();
 function act(action){
-  if(state!=='playing'||(round.throwing&&round.stage!=='aim'))return;
+  if(state!=='playing'||round.catching||(round.throwing&&round.stage!=='aim'))return;
   const btn=byAction[action];
   btn.classList.add('pressed');clearTimeout(btn.lit);btn.lit=setTimeout(()=>btn.classList.remove('pressed'),110);
   round.input(action);
@@ -383,7 +425,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();au
 window.addEventListener('blur',()=>{
   if(!round.duel){pause();return}
   // A side-by-side window can lose keyboard focus without leaving the match.
-  // Cancel held input on blur. Hiding the page still pauses both players.
+  // Cancel held input on blur. Hiding the page still pauses the whole yard.
   if(holder!==null)endThrow(holder,true);
   drag=null;
 });

@@ -1,9 +1,11 @@
 import {yardLink,roomCode} from './yard-link.js';
-import {Duel,perHalf} from './duel.js';
+import {Duel} from './duel.js';
+import {Trio,colours,numbers,positions} from './trio.js';
 
 const $=s=>document.querySelector(s);
-const display=id=>id.slice(0,5)+' '+id.slice(5);
+const display=id=>id.length===12?id.match(/.{4}/g).join(' '):id.slice(0,5)+' '+id.slice(5);
 const explain='Six throws each. Tag your friend or dodge the box to earn a point. Swap roles at halftime.';
+const three='Two throwers take turns. One dodges in the middle. Rotate every six throws. A tag or a dodge earns one point.';
 const invitation=code=>location.origin+location.pathname+'#friend='+code;
 
 // The lobby and scorecard share one view. No nickname, account, public
@@ -11,12 +13,19 @@ const invitation=code=>location.origin+location.pathname+'#friend='+code;
 export class Friends{
   constructor(ui){
     this.ui=ui;
+    this.size=2;
+    for(const button of document.querySelectorAll('#room-size button')){
+      button.onclick=()=>{
+        this.choose(Number(button.dataset.size));
+        history.replaceState(history.state,'',location.pathname+location.search+(this.size===3?'#trio':'#friends'));
+      };
+    }
     $('#create-room').onclick=()=>this.connect('');
     $('#join-form').onsubmit=e=>{
       e.preventDefault();
       const input=$('#join-code'),id=roomCode(input.value);
       if(!id){
-        this.note('Enter all 10 letters and numbers from the invite.');
+        this.note('Enter the 10 or 12 characters from your invite.');
         input.setAttribute('aria-invalid','true');input.focus();return;
       }
       this.connect(id);
@@ -28,17 +37,51 @@ export class Friends{
     $('#share-room').onclick=()=>this.invite(true);
     window.addEventListener('pagehide',()=>{if(this.link)this.leave()});
   }
+  choose(size){
+    this.size=size;
+    for(const button of document.querySelectorAll('#room-size button')){
+      button.setAttribute('aria-pressed',String(Number(button.dataset.size)===size));
+    }
+    $('#room-note').textContent=size===3?three:explain;
+    $('#join-code').placeholder=size===3?'XXXX XXXX XXXX':'XXXXX XXXXX';
+    $('#create-room').textContent=size===3?'Create 3-player room':'Create room';
+  }
   note(text){$('#room-status').textContent=text}
+  lockReady(){$('#room-ready').disabled=true}
+  kits(seat,joined){
+    const score=$('#trio-score'),match=this.trio,result=this.view==='result';
+    const roles=this.view==='pause'?match.roles:positions(this.leg);
+    score.hidden=false;
+    score.replaceChildren(...colours.map((name,i)=>{
+      const tile=document.createElement('div');
+      tile.dataset.kit=i;tile.classList.toggle('mine',seat===i);
+      const here=!joined||joined.includes(i);
+      tile.classList.toggle('vacant',!here);
+      const shirt=document.createElement('i'),label=document.createElement('span'),value=document.createElement('strong'),role=document.createElement('small');
+      shirt.textContent=numbers[i];label.textContent=name+(seat===i?' · You':'');
+      if(joined)role.textContent=here?'Joined':'Waiting';
+      else{
+        value.textContent=match.totals[i];
+        role.textContent=result?(match.totals[i]===match.best?'Top score':'Points'):
+          i===roles.middle?'Dodge':i===roles.active?'Throw':'Catch';
+      }
+      tile.append(shirt,label,value,role);return tile;
+    }));
+  }
   show(view,title,description,action){
     this.view=view;
     this.ui.menu();
     const heading=$('#room-title');
     heading.textContent=title;
     $('#room-note').textContent=description;
+    $('#room-size').hidden=view!=='entry';
     $('#room-entry').hidden=view!=='entry';
     $('#room-invite').hidden=view!=='invite';
     $('#invite-link').hidden=true;
-    $('#duel-score').hidden=!['ready','pause','result','swap'].includes(view);
+    const scoreView=['ready','pause','result','swap'].includes(view);
+    $('#duel-score').hidden=!!this.trio||!scoreView;
+    $('#trio-score').hidden=true;
+    if(this.trio&&scoreView)this.kits(this.trio.seat);
     $('#my-total').textContent=this.mine||0;$('#their-total').textContent=this.theirs||0;
     $('#room-ready').hidden=!action;$('#room-ready').disabled=false;
     $('#room-ready').textContent=action||'';
@@ -47,13 +90,16 @@ export class Friends{
     $('#yard-room').scrollTop=0;
     heading.focus({preventScroll:true});
   }
-  enter(code=''){
+  enter(code='',size=2){
     this.drop();
     this.mine=this.theirs=0;
     $('#join-code').removeAttribute('aria-invalid');
     const id=roomCode(code);
     $('#join-code').value=id?display(id):'';
-    this.show('entry',id?'You’re invited!':'Play a friend',id?'Tap Join room to play. '+explain:explain);
+    this.choose(id?(id.length===12?3:2):size);
+    const rules=this.size===3?three:explain;
+    this.show('entry',id?'You’re invited!':'Play with friends',id?(this.size===3?'3 players. ':'2 players. ')+rules:rules);
+    $('#room-size').hidden=!!id;
     $('#create-room').hidden=!!id;
     $('#join-form label').textContent=id?'Your friend’s room code':'Have a room code?';
     if(code&&!id)this.note('That code looks incomplete. Ask for another invite.');
@@ -64,7 +110,9 @@ export class Friends{
     try{
       if(share)await navigator.share({title:'Dandy Shandy',text:'Think you can dodge my throw? Join my yard!',url});
       else await navigator.clipboard.writeText(url);
-      if(link===this.link&&this.view==='invite')this.note(share?'Waiting for your friend…':'Link copied. Send it to your friend.');
+      if(link===this.link&&this.view==='invite')this.note(this.size===3?
+        (share?'Invite shared.':'Link copied.')+' Both friends use the same link.':
+        share?'Waiting for your friend…':'Link copied. Send it to your friend.');
     }catch(e){
       if(e.name==='AbortError'||link!==this.link||this.view!=='invite')return;
       const input=$('#invite-link');input.hidden=false;input.value=url;
@@ -74,25 +122,40 @@ export class Friends{
   connect(id){
     if(this.view!=='entry')return;
     this.host=!id;this.leg=0;this.pauseNo=0;this.mine=this.theirs=0;this.round=null;
+    if(id)this.size=id.length===12?3:2;
+    const group=this.size===3;
     this.link=yardLink(id,{
-      waiting:code=>{
+      waiting:(code,count,seat,seats)=>{
         this.id=code;
-        this.show('invite','Invite a friend','Send the link or share this room code. Keep the yard open while they join.');
+        if(group){
+          if(this.view!=='invite'&&this.view!=='waiting'){
+            this.show(this.host?'invite':'waiting',this.host?'Invite two friends':'You’re in!',
+              this.host?'Send the same link to both friends. Keep the yard open.':'Stay here while the last player joins.');
+          }
+          this.kits(seat,seats||[0,seat]);
+          this.note(count+' of 3 joined · '+(this.host?'Code lasts 5 minutes':'Waiting for one more'));
+          if(!this.host)return;
+        }else{
+          this.show('invite','Invite a friend','Send the link or share this room code. Keep the yard open while they join.');
+          this.note('Waiting for a friend · Code lasts 5 minutes');
+        }
         $('#room-code').textContent=display(code);
         $('#share-room').hidden=typeof navigator.share!=='function';
-        this.note('Waiting for a friend · Code lasts 5 minutes');
         $('#local-room-note').hidden=!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
       },
       pairing:()=>this.show('connecting','Friend found','Connecting both screens…'),
-      open:()=>this.intermission(),
-      receive:packet=>this.receive(packet),
+      open:seat=>{
+        if(group){this.trio=new Trio(this,seat);this.trio.intermission()}
+        else this.intermission();
+      },
+      receive:(packet,seat)=>group?this.trio?.receive(packet,seat):this.receive(packet),
       error:message=>this.failed(message)
-    });
-    this.show('connecting',id?'Joining the yard':'Opening the yard',id?'Looking for your friend…':'Making a room for two…');
+    },this.size);
+    this.show('connecting',id?'Joining the yard':'Opening the yard',id?'Looking for your room…':group?'Making a room for three…':'Making a room for two…');
   }
   drop(){
     this.link?.send({op:'leave'});this.link?.close();this.link=null;
-    this.id='';this.round=null;
+    this.id='';this.round=null;this.trio=null;
   }
   leave(){
     this.drop();this.view='';this.ui.home();
@@ -101,7 +164,7 @@ export class Friends{
     const finished=this.view==='result';
     this.drop();
     if(finished){
-      this.note('Your friend left the yard.');$('#room-ready').hidden=true;
+      this.note(this.size===3?'A player left the yard.':'Your friend left the yard.');$('#room-ready').hidden=true;
       $('#room-exit').textContent='Back to solo';
     }else this.show('error','Match offline',message,'Try again');
   }
@@ -122,7 +185,11 @@ export class Friends{
     this.note(this.leg===0?'Friend connected · 6 throws each':'');
   }
   ready(){
-    if(this.view==='error'){this.enter();return}
+    if(this.view==='error'){
+      history.replaceState(history.state,'',location.pathname+location.search+(this.size===3?'#trio':'#friends'));
+      this.enter('',this.size);return;
+    }
+    if(this.trio)return this.trio.ready();
     if(this.localReady||!this.link||!['ready','swap','result','pause'].includes(this.view))return;
     this.ui.listen();
     this.localReady=true;$('#room-ready').disabled=true;
@@ -146,6 +213,7 @@ export class Friends{
     if(document.hidden)this.pause();
   }
   pause(remote=false){
+    if(this.trio)return this.trio.pause();
     if(this.view!=='play')return;
     this.pauseNo++;this.localReady=this.peerReady=false;
     if(!remote)this.send({op:'pause',pause:this.pauseNo});
