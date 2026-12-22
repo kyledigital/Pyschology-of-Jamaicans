@@ -36,8 +36,9 @@ declare
  wk text := to_char(date_trunc('week',now() at time zone 'America/Jamaica'),'YYYY-MM-DD');
  scope text;
  result jsonb := jsonb_build_object('week',wk);
- top_ten jsonb;
+ leaders jsonb;
  own jsonb;
+ player_count bigint;
  changed int;
 begin
  if length(presented)<>64 or not exists(
@@ -73,11 +74,17 @@ begin
  end if;
  foreach scope in array array[wk,'all'] loop
   select coalesce(jsonb_agg(jsonb_build_object('name',tag,'value',abs(merit),'you',coalesce(player=p_player,false)) order by merit desc,id),'[]'::jsonb)
-  into top_ten from (select * from scores where board=p_board and period=scope order by merit desc,id limit 10) t;
-  select jsonb_build_object('name',s.tag,'value',abs(s.merit),'rank',1+(select count(*) from scores t
-    where t.board=p_board and t.period=scope and (t.merit>s.merit or (t.merit=s.merit and t.id<s.id))))
+  into leaders from (select * from scores where board=p_board and period=scope order by merit desc,id limit 100) t;
+  select count(*) into player_count from scores where board=p_board and period=scope;
+  -- Also rank people below the public cutoff. Only return the nearest score, never a private player ID.
+  select jsonb_build_object('name',s.tag,'value',abs(s.merit),
+    'rank',1+(select count(*) from scores t where t.board=p_board and t.period=scope
+      and (t.merit>s.merit or (t.merit=s.merit and t.id<s.id))),
+    'ahead',(select abs(t.merit) from scores t where t.board=p_board and t.period=scope
+      and (t.merit>s.merit or (t.merit=s.merit and t.id<s.id)) order by t.merit,t.id desc limit 1))
   into own from scores s where s.board=p_board and s.period=scope and s.player=p_player;
-  result:=result||jsonb_build_object(case when scope='all' then 'all' else 'weekly' end,jsonb_build_object('entries',top_ten,'own',own));
+  result:=result||jsonb_build_object(case when scope='all' then 'all' else 'weekly' end,
+    jsonb_build_object('entries',leaders,'total',player_count,'own',own));
  end loop;
  return result;
 end $$;

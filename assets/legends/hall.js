@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const {games,boards,format,href}=LegendsDirectory,{call,make,rows,hall,challenge,card}=LegendsUI;
+const {games,boards,href}=LegendsDirectory,{call,make,rows,hall,challenge,card}=LegendsUI;
 const $=id=>document.getElementById(id),tabs=document.querySelectorAll('[data-period]');
 let b,period,revision=0,data,removing=false;
 const titles=Object.entries(games).sort((a,c)=>a[1].name.localeCompare(c[1].name));
@@ -29,15 +29,18 @@ function url(){history.replaceState(null,'',hall(b,period))}
 function selectPeriod(){
  for(const tab of tabs)tab.setAttribute('aria-pressed',String(period===tab.dataset.period));
  $('personal').hidden=true;$('status').textContent='';
+ $('play').textContent='Play now';document.querySelector('.guide').hidden=false;
  $('delete').textContent='Remove my scores';removing=false;
  if(!data)return;
  const table=data[period];
  const start=new Date(data.week+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
  $('date').textContent=(data.preview?'Private preview · ':'')+(period==='weekly'?'Week of '+start+' · Jamaica':'Best posted results');
- rows($('list'),b,table);
+ if(table.total)$('date').textContent+=' · '+table.total.toLocaleString('en-US')+(table.total===1?' entry':' entries');
+ rows($('list'),b,table,true);
+ document.querySelector('.guide').hidden=!!table.own;
  if(table.own){
   $('personal').hidden=false;
-  $('status').textContent='Your best · #'+table.own.rank+' · '+format(b,table.own.value);
+  $('play').textContent='Play again';
   $('share').href=challenge(b,table.own);$('save').onclick=()=>card(b,table.own).catch(()=>$('status').textContent='Couldn’t save the card.');
  }
 }
@@ -67,7 +70,7 @@ function choose(key,navigate=false){
  $('mode-wrap').hidden=games[b.id].modes.length===1;
  $('title').textContent=b.name;$('label').textContent=b.label;
  $('rule').textContent=b.rule;
- $('unit').textContent=b.low?'Best':'Score';
+
  $('cover').hidden=false;$('cover').onerror=()=>$('cover').hidden=true;$('cover').src=b.art;
  $('play').href=href(b);
  $('play').setAttribute('aria-label','Play '+b.name);

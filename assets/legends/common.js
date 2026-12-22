@@ -30,26 +30,84 @@ function make(tag,cls,text){
  if(text!=null)el.textContent=text;
  return el;
 }
-function rows(host,b,table){
- const ol=make('ol','yl-list');
- for(const [idx,r] of table.entries.entries()){
-  const li=make('li',r.you?'mine':'');
-  const who=make('strong','',r.name);
-  if(r.you)who.append(make('small','','YOU'));
-  li.append(make('span','position',String(idx+1).padStart(2,'0')),who,make('b','',format(b,r.value)));ol.append(li);
- }
- host.replaceChildren(ol);
- if(table.entries.length&&table.own?.rank!==1){
-  const cutoff=table.entries.length===10&&(!table.own||table.own.rank>10);
-  const label=cutoff?'Top 10 cutoff':b.unit==='cs'?'Time to beat':b.low?'Fewest '+b.unit:'Score to beat';
-  host.append(make('p','yl-target',label+' · '+format(b,table.entries[cutoff?9:0].value)));
- }
- if(!ol.childElementCount){
+function rows(host,b,table,full=false){
+ const {own,entries}=table,total=table.total??entries.length;
+ host.replaceChildren();
+ if(!entries.length){
   const empty=make('div','yl-empty');
   empty.append(make('b','','The first spot is open.'),make('span','','Play a round and leave your name.'));
-  ol.replaceWith(empty);
+  host.append(empty);return;
  }
- if(table.own&&table.own.rank>10)host.append(make('p','yl-rank','#'+table.own.rank+' · '+table.own.name+' · '+format(b,table.own.value)));
+ const number=n=>n.toLocaleString('en-US'),size=10;
+ const ol=make('ol','yl-list'),pages=Math.ceil(entries.length/size);
+ const mine=own&&own.rank<=entries.length?Math.floor((own.rank-1)/size):-1;
+ let jump,prev,next,select;
+ if(own){
+  const panel=make('div','yl-place');
+  const stamp=make('div','yl-stamp');
+  stamp.append(make('span','','Your rank'),make('b','','#'+number(own.rank)),make('span','','of '+number(total)));
+  const detail=make('div','yl-detail');
+  detail.append(make('strong','',own.name),make('b','',format(b,own.value)));
+  panel.append(stamp,detail);
+  const target=own.ahead??entries[own.rank-2]?.value;
+  let message=own.rank===1?'Top of the yard!':own.rank>100?'Outside the Top 100':'';
+  if(own.rank>1&&target!=null){
+   const position='#'+number(own.rank-1);
+   message=target===own.value?'Tied with '+position+' · Earlier entry leads':
+    (b.low?'Go below ':'Beat ')+format(b,target)+' to pass '+position;
+  }
+  if(message)detail.append(make('span','',message));
+  if(mine>0){
+   jump=make('button','yl-jump');jump.type='button';
+   jump.onclick=()=>show(page===mine?0:mine);panel.append(jump);
+  }
+  host.append(panel);
+ }else{
+  const fullBoard=entries.length===100;
+  const mark=entries[fullBoard?99:0];
+  const label=fullBoard?'Top 100 cutoff':b.unit==='cs'?'Time to beat':b.low?'Fewest '+b.unit:'Score to beat';
+  host.append(make('p','yl-target',label+' · '+format(b,mark.value)));
+ }
+ let page=0;
+ if(pages>1){
+  const pager=make('div','yl-pages');
+  prev=make('button','', 'Prev');next=make('button','', 'Next');
+  prev.type=next.type='button';prev.setAttribute('aria-label','Previous 10 places');next.setAttribute('aria-label','Next 10 places');
+  select=make('select','');select.setAttribute('aria-label','Show leaderboard positions');
+  for(let i=0;i<pages;i++){
+   select.add(new Option((i*size+1)+'–'+Math.min(entries.length,(i+1)*size)+' of '+entries.length,i));
+  }
+  prev.onclick=()=>show(page-1);next.onclick=()=>show(page+1);
+  select.onchange=()=>show(+select.value);
+  pager.append(prev,select,next);host.append(pager);
+ }
+ if(full){
+  const labels=make('div','columns');
+  labels.append(make('span','','No.'),make('span','','Player'),make('span','',b.low?'Best':'Score'));
+  host.append(labels);
+ }
+ host.append(ol);
+ function show(n){
+  page=Math.min(pages-1,Math.max(0,n));
+  if(select){
+   select.value=String(page);prev.disabled=page===0;next.disabled=page===pages-1;
+   if((prev.disabled&&prev.matches(':focus'))||(next.disabled&&next.matches(':focus')))select.focus({preventScroll:true});
+  }
+  if(jump)jump.textContent=page===mine?'Top 10':'My row';
+  const first=page*size;
+  ol.start=first+1;
+  ol.setAttribute('aria-label','Places '+(first+1)+' to '+Math.min(first+size,entries.length));
+  ol.replaceChildren();
+  entries.slice(first,first+size).forEach((r,i)=>{
+   const rank=first+i+1;
+   const li=make('li',r.you?'mine':'');
+   li.dataset.rank=rank;
+   const who=make('strong','',r.name);
+   if(r.you)who.append(make('small','','YOU'));
+   li.append(make('span','position',String(rank).padStart(2,'0')),who,make('b','',format(b,r.value)));ol.append(li);
+  });
+ }
+ show(0);
 }
 function challenge(b,record){
  const url=new URL(href(b),location.origin).href;

@@ -45,7 +45,7 @@ function finish(mode,value,proof,target,inside=false){
   style.textContent=`button{cursor:pointer;display:flex;gap:.6em;align-items:center;justify-content:center;width:100%;min-height:44px;margin:6px auto;border:2px solid #211629;border-radius:7px;box-shadow:0 2px 0 #0b091a;background:#64e7c0;color:#211629;padding:7px 6px;font:900 14px/1.15 ANInk,system-ui;text-align:center;touch-action:manipulation}button:hover{background:#ffcd43}button:focus-visible{outline:3px solid #267cff;outline-offset:2px}span{color:#ffcd43;background:#251832;padding:4px 6px;border-radius:3px;letter-spacing:.03em;font:bold 12px monospace;white-space:nowrap}`;
   const btn=make('button','');btn.type='button';
   const entry={b,proof,value,started,posted:false};
-  function caption(text){btn.replaceChildren(make('span','','★ TOP 10'),document.createTextNode(text))}
+  function caption(text){btn.replaceChildren(make('span','','★ TOP 100'),document.createTextNode(text))}
   caption(value>0&&started?'Post my score':'See high scores');
   btn.onclick=e=>{e.stopPropagation();show(entry,caption)};
   root.append(style,btn);
@@ -77,7 +77,7 @@ function show(entry,caption){
  if(active)return;
  const {b,proof,value,started}=entry,wrap=make('div','lj-legend-dialog');
  const root=wrap.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/assets/legends/entry.css">
+ root.innerHTML=`<link rel="stylesheet" href="/assets/legends/entry.css"><link rel="stylesheet" href="/assets/legends/rank.css">
  <dialog aria-labelledby="yl-title">
  <div class="confetti" aria-hidden="true"></div>
  <div class="cap"><b>★ YARD LEGENDS</b><button class="close" aria-label="Close high scores" autofocus>×</button></div>
@@ -86,7 +86,7 @@ function show(entry,caption){
  <form novalidate hidden>
  <label for="tag">Public name</label>
  <div class="enter"><input id="tag" name="tag" minlength="3" maxlength="32" required placeholder="Nickname or full name" autocomplete="off" spellcheck="false" aria-describedby="help"><button>Post score</button></div>
- <p id="help">Use 3–32 characters with at least 3 letters. A nickname works. Your name and best score are public. Remove them here on this browser.</p>
+ <p id="help">Use 3–32 characters with at least 3 letters. A nickname works. Your name and best score can appear in the public Top 100. Remove them here on this browser.</p>
  </form>
  <div id="out" role="status"></div>
  <div class="cheer" hidden><img src="/assets/finds/anancy.svg" width="56" height="55" alt="Nansi"><b></b><button aria-label="Play victory chime">♪</button></div>
@@ -120,7 +120,7 @@ function show(entry,caption){
    q('#card').onclick=()=>card(b,own).catch(()=>out.textContent='Couldn’t save this card.');
   }
   q('#remove').hidden=!(data.weekly.own||data.all.own);
-  q('#intro').textContent=b.rule+(own?' · Your best is #'+own.rank+' at '+format(b,own.value):'');
+  q('#intro').textContent=value?b.rule:'Score above zero to post a result.';
   q('.fine').textContent=(data.preview?'Private test board · ':'')+'One best per browser. Monday reset in Jamaica. Earlier ties stay ahead.';
   rows(q('#list'),b,table);
   form.hidden=entry.posted||!token||!value;
@@ -134,14 +134,16 @@ function show(entry,caption){
   try{
    const result=await call(action,b.key,fields);
    if(!dialog.open)return;
+   const earlier=data?.week===result.week?data.weekly.own?.rank:null;
    data=result;out.textContent='';
    if(action==='post'){
     entry.posted=true;period='weekly';
     const place=data.weekly.own.rank;
-    caption('Your best · #'+place);
+    caption('Your rank · #'+place);
     const record=data.newWeek||data.newAll;
-    out.textContent=record?'On the board! #'+place+' this week.':'Your earlier best stays on the board.';
-    const lines=place===1?['Big up! Top of di yard.','First place! Mi keeping watch.']:place<=10?['Top ten! Mi haffi tell di whole lane.','Yuh name in lights!']:['Every champion start somewhere.','One more round? Mi keeping score.'];
+    const gain=earlier-place;
+    out.textContent=record?(gain>0?'Up '+gain+(gain===1?' place':' places')+' to #'+place+' this week!':'On the board! #'+place+' this week.'):'Your earlier best stays on the board.';
+    const lines=place===1?['Big up! Top of di yard.','First place! Mi keeping watch.']:place<=10?['Top ten! Mi haffi tell di whole lane.','Yuh name in lights!']:place<=100?['Top hundred! Mi see yuh.','Yuh name reach di board!']:['Every champion start somewhere.','One more round? Mi keeping score.'];
     q('.cheer b').textContent=lines[Math.floor(Math.random()*lines.length)];
     q('.cheer').hidden=false;if(record)fanfare(root);
     q('[data-period="weekly"]').focus({preventScroll:true});

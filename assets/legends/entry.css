@@ -24,10 +24,10 @@ nav button[aria-pressed=true]{color:#80f1cf;border-color:currentColor}
 .yl-list{list-style:none;padding:0;margin:0}
 .yl-list li{display:grid;grid-template-columns:26px 1fr auto;gap:6px;align-items:center;border-bottom:1px solid #fff2;padding:10px 4px;font-size:14px;overflow-wrap:anywhere}
 .yl-list b,.position{color:#88ecd1;font:bold 14px monospace}.yl-list small{font:bold 11px monospace;margin-left:7px}
-.yl-list li:first-child strong{color:#ffce46}.yl-list .mine{background:#63eec61c}
+.yl-list .mine{background:#63eec61c}
 .yl-empty{padding:18px 0;display:grid;gap:4px;text-align:center}.yl-empty b{color:#7de7c7}
 .actions,#tools{flex-wrap:wrap;justify-content:space-between}.actions button,#tools button{text-decoration:underline;text-underline-offset:4px}
-.yl-target{color:#88ecd1;font-size:14px;margin:12px 0 4px}.yl-rank{overflow-wrap:anywhere}
+.yl-target{color:#88ecd1;font-size:14px;margin:12px 0 4px}
 .fine{margin:6px 0 0}
 .confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:2}.confetti i{position:absolute;top:0;width:7px;height:12px}
 @media(max-width:400px){.enter{flex-wrap:wrap}.enter>*{flex:1 0 100%}.content{padding:12px}.actions,#tools{gap:0}.actions>*,#tools>*{padding:3px;font-size:13px}}

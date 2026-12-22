@@ -46,13 +46,13 @@ function mount([sel,where,variant]){
  const link=variant==='court'?$('.intro .yl-court'):document.createElement('a');
  link.className='yl-launch yl-'+variant;
  link.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v5c0 4-3 7-6 7s-6-3-6-7zM6 5H2v1a6 6 0 0 0 6 6m10-7h4v1a6 6 0 0 1-6 6M12 15v4m-5 2h10"/><path fill="currentColor" stroke="none" d="m12 5 .94 1.96 2.16.3-1.56 1.51.37 2.15L12 9.9l-1.91 1.02.37-2.15L8.9 7.26l2.16-.3z"/></svg>Leaderboard';
- if(variant==='court')link.insertAdjacentHTML('beforeend','<span aria-hidden="true">Top 10</span>');
+ if(variant==='court')link.insertAdjacentHTML('beforeend','<span aria-hidden="true">Top 100</span>');
  function update(){
   const route=variant==='room'?(pressed('#room-size [data-size]')?.dataset.size==='3'?'trio':'duo'):mode();
   const b=boards[id+'.'+route]||boards[game.modes[0]];
   const path=LegendsUI.hall(b);
   if(link.getAttribute('href')!==path){
-   link.href=path;link.title=game.name+' · '+b.label+' · Weekly and all-time Top 10';
+   link.href=path;link.title=game.name+' · '+b.label+' · Weekly and all-time Top 100';
   }
   if(id==='marbles')link.hidden=$('#game')?.value!=='marbles';
  }
