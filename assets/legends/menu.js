@@ -9,6 +9,7 @@ const $=s=>document.querySelector(s);
 const pressed=sel=>$(sel+'[aria-pressed="true"]');
 function mode(){
  switch(id){
+  case 'coaster':return new URLSearchParams(location.search).get('race')||'kingston';
   case 'dandy-shandy':return $('main').dataset.role||'dodge';
   case 'yardie':return pressed('#packs [data-mode]')?.dataset.mode;
   case 'sheriff':return $('#choose')?.value;
@@ -24,6 +25,7 @@ function mode(){
  }
 }
 const placements={
+ 'coaster':['header a','afterend','route'],
  'dandy-shandy':['#play-friend','afterend','court'],
  'punchline':['#punchline .kicker','afterbegin','jokes'],
  'yard-quiz-show':['.yq-banner','afterbegin','quiz'],

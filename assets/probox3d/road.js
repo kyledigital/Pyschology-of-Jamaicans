@@ -67,14 +67,16 @@ const terrain={
  white:new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),
  earth:new T.MeshLambertMaterial({color:'#8d7155',side:T.DoubleSide,flatShading:true})
 };
-export function track(scene,divided=false){
+export function track(scene,divided=false,projection=null){
  const root=group(scene),hazards=group(root),chunks=group(root);
  let curve,route;
  function point(s,l=0,extra=0){
+  if(projection)return projection.point(s,l,extra);
   const a=curve(s),cos=1/sqrt(1+a.dx*a.dx);
   return [a.x+l*cos,a.y+extra,-s+cos*l*a.dx]
  }
  function place(o,s,l=0,extra=0){
+  if(projection)return projection.place(o,s,l,extra);
   const a=curve(s),cos=1/sqrt(1+a.dx*a.dx);
   o.position.set(a.x+l*cos,a.y+extra,-s+cos*l*a.dx);
   o.rotation.set(Math.atan(a.dy*cos),-Math.atan(a.dx),0,'YXZ');return o

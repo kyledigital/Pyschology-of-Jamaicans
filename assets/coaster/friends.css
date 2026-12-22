@@ -1,0 +1,85 @@
+body[data-race] #starters{display:flex;max-width:424px;gap:9px}
+body[data-race] #starters button{min-width:0;min-height:53px;width:auto;padding:8px 12px;font-size:17px;white-space:nowrap}
+body[data-race] #starters #go{flex:1}
+#friends{background:#81edc9;color:#102d2d;gap:8px;border:0;flex:2;font-weight:900}
+#friends span{font:900 12px ANInk,sans-serif;padding:4px;background:#0c3f3b;color:#aff8db;border-radius:4px}
+body[data-state=room] main:before{background:#061e2459}
+#pit{position:absolute;z-index:5;inset:0;margin:auto;width:min(94vw,424px);height:fit-content;max-height:94dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:clamp(14px,3vw,24px);text-align:center;border-radius:15px;color:#fff5d6;border:2px solid #ffcf54;background:linear-gradient(145deg,#114a47,#071f22 78%);box-shadow:0 8px 0 #03181e,0 0 0 100vmax #06191b6e}
+#pit h2{font-size:clamp(36px,10vw,54px);margin:14px auto 20px;line-height:.98;outline:none}
+#pit p{margin:12px auto;line-height:1.32;font-size:15px}
+#pit small{display:block;color:#bce3d7;font-size:13px;font-weight:550;margin:12px auto 0}
+#pit .main-action{display:flex;width:100%;background:#ffcb42;color:#07282b;font-weight:950;gap:12px;font-size:18px;border:0;min-height:50px;margin-top:10px}
+#pit .team-size,#join div,.copy{display:flex;gap:8px}
+#pit .team-size button,.copy button{flex:1}
+#pit [aria-pressed=true],#join button,#copy{background:#81edc9;color:#102c2c;border-color:#87eecc}
+#join{padding-top:14px;margin:18px 0 4px;border-top:1px solid #fff4c936;text-align:left}
+#join label{display:block;font-size:14px;margin-bottom:7px}
+#join input{display:block;flex:1;width:0;min-width:0;background:#fff7df;font:bold 16px monospace;text-transform:uppercase;padding:7px 10px;border-radius:6px;border:0;color:#123539}
+#pit button{font-weight:850}
+#pit button:disabled{opacity:.76;cursor:default}
+#room-code{display:block;width:100%;font:900 clamp(21px,6vw,30px) monospace;letter-spacing:.05em;color:#ffcb42;padding:12px;background:#062428;border-radius:7px;margin-bottom:10px;user-select:all}
+#back{border:0;background:none;text-decoration:underline;box-shadow:none;margin:6px auto 0;color:#d6eee9}
+#racers{margin-top:14px}
+#racers div{display:flex;align-items:center;gap:10px;padding:11px;background:#07262a;border-radius:6px;margin:5px 0;font-variant-numeric:tabular-nums}
+#racers b{margin-right:auto;text-align:left}
+#racers small{margin:0}
+#racers i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #fff4}
+#countdown{position:absolute;pointer-events:none;top:32%;width:100%;text-align:center;text-shadow:0 5px 0 #082d2f,0 0 14px #082d2f;font:italic 900 clamp(58px,11vh,98px)/1 ANHead,sans-serif;color:#ffdd5c;z-index:3}
+body[data-online] #track i.racer{outline:none;width:10px;height:10px}
+body[data-online] #track i.racer.mine{outline:2px solid white;z-index:1;width:12px;height:12px}
+body[data-state=room] header{visibility:hidden}
+@media(max-width:560px),(max-height:540px){
+ body[data-race] #starters button{font-size:15px;padding:7px;min-height:46px}
+ #friends span{font-size:11px}
+ #pit{padding:14px}#pit h2{margin:10px 0 14px}
+ #pit .kicker{font-size:12px}
+}
+@media(max-width:356px){body[data-race] #starters button{font-size:14px}}
+@media(min-aspect-ratio:1/1) and (max-width:720px){body[data-race] #launch{width:56vw}}
+
+/* Use the playable cart itself as the garage turntable. */
+.pick-kit{width:100%;max-width:424px;min-height:44px;display:flex;gap:6px;justify-content:space-between;margin:10px 0 0;font-size:15px;padding:6px 12px;background:#082d2fe8}
+.pick-kit b{color:#ffda67}.pick-kit span{font-size:13px}#room-kit{margin:0 auto 12px}
+body[data-state=garage] header{display:none}
+body[data-state=garage] main:before{background:linear-gradient(90deg,#031e24b8,transparent 75%)}
+body[data-state=garage] #drive{cursor:grab}
+body[data-state=garage] #drive:active{cursor:grabbing}
+#garage{position:absolute;z-index:4;left:max(3%,env(safe-area-inset-left));width:min(432px,42%);top:50%;transform:translateY(-50%);padding:20px 22px;background:linear-gradient(144deg,#124847,#062024 92%);border:1px solid #fff4cd85;border-radius:16px;box-shadow:0 6px #041d22cc,0 12px 36px #0003;max-height:95dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.garage-row,.numpad,.kit-options{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#garage .kicker{letter-spacing:.06em;font-size:13px}
+#garage h2{font:italic 900 clamp(30px,3.2vw,45px)/1 ANHead,Impact,sans-serif;margin:2px 0 4px;text-shadow:0 2px #031f26;outline:0}
+#cart-number{font:900 22px monospace;color:#ffce51}
+#garage button{font-size:14px;min-height:44px;padding:6px 10px;border-radius:8px}
+#garage #discard-kit{font-size:13px;color:#bbd9d3;border:none;box-shadow:none;background:none;text-decoration:underline}
+#clubbio,#paint-name{font-size:14px;font-weight:600;color:#bfe5d9}#paint-name{color:#ffdb77}
+.kit-options{margin:10px 0 18px}
+#garage .kit-options button{flex:1;min-width:0;display:flex;align-self:stretch;flex-direction:column;gap:6px;font-size:13px;background:#082427;padding:9px 2px;line-height:1.15}
+#garage .kit-options button[aria-pressed=true]{background:#fff5d6;color:#082427;border-color:#ffcd47;box-shadow:0 3px #ffcc55}
+#driver-choices i{display:block;width:28px;height:21px;background:linear-gradient(90deg,#fff3,transparent 55%),var(--base);border-radius:14px 14px 5px 4px;position:relative;box-shadow:inset -3px -4px #0003}
+#driver-choices i:before{content:"";position:absolute;inset:37% -3% 28% 27%;border-radius:75% 10% 0 55%;background:linear-gradient(130deg,#173047 24%,#8edeca 25% 38%,#0e2030 39%)}
+#paint-choices i{width:83%;height:23px;border-radius:4px;background:linear-gradient(127deg,var(--base) 31%,var(--stripe) 32% 54%,#07282b 55% 65%,var(--base) 66%);box-shadow:inset 0 -3px #0003,inset 0 0 0 1px #0002}
+#garage #paint-choices button{font-size:12px}
+.kit-foot{font-size:14px}.numpad{gap:4px}.numpad input{width:47px;height:44px;text-align:center;background:#fff5d6;color:#082427;font:bold 20px monospace;border:0;border-radius:6px}
+#garage .numpad button{width:44px;padding:0;font-size:22px}
+#garage #save-kit{width:100%;font-size:17px;font-weight:950;color:#082427;border:0;background:#ffce48;margin-top:16px;min-height:48px}
+@media(max-width:950px),(max-height:560px){#garage{width:min(380px,48%);padding:10px 14px}.kit-options{margin:6px 0 12px}#garage .kit-options button{font-size:12px;padding:6px 2px}#garage #save-kit{margin-top:12px}#clubbio{font-size:12px}}
+@media(max-aspect-ratio:1/1){
+ #garage{top:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:min(94%,496px);left:50%;transform:translateX(-50%);max-height:62dvh}
+ body[data-state=garage] main:before{background:linear-gradient(transparent 31%,#061e25bb 76%)}
+}
+@media(max-height:714px) and (orientation:portrait),(max-height:430px){
+ #garage{padding:7px 10px}#garage h2{font-size:25px}#garage #save-kit{min-height:44px;margin-top:7px}.kit-options{margin:3px 0 8px}
+ #garage #driver-choices button{flex-direction:row;gap:3px}#driver-choices i{width:16px;height:13px;flex-shrink:0}#clubbio{display:none}
+ #garage #paint-choices button{font-size:10px;gap:4px}#paint-choices i{height:14px}
+}
+@media(max-width:365px),(max-height:390px){.kit-foot,.pick-kit span{font-size:12px}#garage .numpad button{width:39px}#garage #spin-cart{padding:4px 7px;font-size:13px}#garage #driver-choices button{font-size:11px}}
+@media(max-height:630px) and (orientation:portrait){
+ body[data-race] #launch p{display:none}body[data-race] #route{display:inline-block;margin-bottom:7px}body[data-race] #launch nav{margin-bottom:0}
+}
+@media(max-height:530px) and (orientation:landscape){
+ body[data-race] #label,body[data-race] #launch small{display:none}
+ #launch .pick-kit{margin-top:6px}
+}
+@media(max-height:380px) and (orientation:landscape){
+ body[data-race] #launch p{display:none}body[data-race] #route{display:inline-block;margin-bottom:7px}
+}

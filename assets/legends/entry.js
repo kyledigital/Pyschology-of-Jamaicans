@@ -21,6 +21,7 @@ function begin(){
 }
 for(const key of ['pointerdown','keydown'])document.addEventListener(key,e=>{
  if(!e.isTrusted||active||e.target.closest?.('.yl-launch'))return;
+ if(id==='coaster'&&(document.body.dataset.online||document.body.dataset.state==='garage'||e.target.closest?.('#friends,#customise')))return;
  if(id==='marbles'&&new URLSearchParams(location.search).get('game')!=='marbles'&&!document.getElementById('aim'))return;
  if(id==='potholes'&&new URLSearchParams(location.search).has('lesson'))return;
  if(id==='punchline'&&!e.target.closest?.('#punchline'))return;

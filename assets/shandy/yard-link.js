@@ -6,9 +6,14 @@ export const roomCode=input=>{
   const code=input.trim().toUpperCase().replace(/[ -]/g,'');
   return [10,12].includes(code.length)&&Array.from(code).every(c=>alphabet.includes(c))?code:'';
 };
-export function yardLink(code,{waiting,pairing,open,receive,error},size=2){
-  const host=!code,trio=size===3,id=code||token(trio?12:10),room='lj-shandy-'+id;
-  const label=trio?'dandy-3':'dandy-1',me=host?room:'shandy-guest-'+token(18);
+// An optional protocol keeps other games on their own rendezvous IDs and channels.
+export function yardLink(code,{waiting,pairing,open,receive,error},size=2,protocol){
+  const host=!code,trio=size===3,id=code||protocol?.createId?.()||token(trio?12:10);
+  const namespace=protocol?.namespace||'shandy',room='lj-'+namespace+'-'+id;
+  const label=protocol?.label||(trio?'dandy-3':'dandy-1'),me=host?room:namespace+'-guest-'+token(18);
+  const guestID=protocol?.guestID||/^shandy-guest-[A-Z2-9]{18}$/;
+  const limit=protocol?.bytes||512,encoder=protocol?.bytes?new TextEncoder():null;
+  const tooLong=s=>s.length>limit||(encoder&&encoder.encode(s).length>limit);
   const peers=new Map();
   let socket,expiry,keep,watch,done=false,started=false,seat=host?0:null,queue=Promise.resolve();
   const unavailable='Room unavailable. Check the code or ask for a new invite.';
@@ -38,7 +43,11 @@ export function yardLink(code,{waiting,pairing,open,receive,error},size=2){
     const dc=peer.channel;
     if(done||!peer.ready)return;
     if(dc.readyState!=='open'||dc.bufferedAmount>65536)return lostPeer(peer);
-    try{dc.send(JSON.stringify(data))}catch{lostPeer(peer)}
+    try{
+      const wire=JSON.stringify(data);
+      if(encoder&&tooLong(wire))return;
+      dc.send(wire)
+    }catch{lostPeer(peer)}
   }
   function send(data,except){
     if(done||!started)return;
@@ -76,7 +85,7 @@ export function yardLink(code,{waiting,pairing,open,receive,error},size=2){
     };
     dc.onclose=dc.onerror=()=>lostPeer(peer);
     dc.onmessage=e=>{
-      if(done||peers.get(peer.remote)!==peer||typeof e.data!=='string'||e.data.length>512)return;
+      if(done||peers.get(peer.remote)!==peer||typeof e.data!=='string'||tooLong(e.data))return;
       let packet;try{packet=JSON.parse(e.data)}catch{return}
       if(!packet||typeof packet.op!=='string')return;
       peer.last=performance.now();
@@ -120,7 +129,7 @@ export function yardLink(code,{waiting,pairing,open,receive,error},size=2){
       return fail(unavailable);
     }
     if(type==='OFFER'&&host&&!peers.has(src)&&peers.size<size-1&&payload?.label===label&&
-       /^shandy-guest-[A-Z2-9]{18}$/.test(src)&&/^[A-Z2-9]{20}$/.test(payload.connectionId)){
+       guestID.test(src)&&/^[A-Z2-9]{20}$/.test(payload.connectionId)){
       const slot=[...peers.values()].some(p=>p.seat===1)?2:1;
       create(src,payload.connectionId,slot);
       if(!trio){pairing();timeout(24000,failed)}

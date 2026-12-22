@@ -1,0 +1,80 @@
+<!doctype html><html lang="en-JM"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Handcart Derby &amp; Coaster Run | Learn Jamaica</title><meta property="og:title" content="Handcart Derby &amp; Coaster Run | Learn Jamaica"><meta property="og:image" content="https://learnjamaica.com/assets/shelf/screen-handcart.jpg"><meta name="description" content="Race two Jamaican tracks, customise a handcart and fling coconuts at friends in a private room. Or drive the Coaster from Half-Way Tree.">
+<link rel="icon" href="/assets/lj.svg"><link rel="stylesheet" href="/assets/arcade-nav.css"><link rel="stylesheet" href="/assets/coaster/play.css">
+<script src="/assets/taxi-routes.js" defer></script><script src="/assets/taxi-engine.js" defer></script><script src="/assets/taxi-input.js" defer></script>
+<link rel="stylesheet" href="/assets/legends/menu.css">
+<script defer src="/assets/legends/boards.js"></script>
+<script defer src="/assets/legends/common.js"></script>
+<script defer src="/assets/legends/entry.js" data-game="coaster"></script>
+<script defer src="/assets/legends/menu.js" data-board="coaster"></script>
+<link rel="stylesheet" href="/assets/coaster/friends.css">
+<script type="module" src="/assets/coaster/play.js"></script></head>
+<body data-state="start">
+<main>
+<canvas id="drive" aria-label="Drive left or right with the arrow keys. Brake with down. Hold up to accelerate. Space to use your pickup in races."></canvas>
+<div id="wind"></div><canvas hidden id="course-map" width="360" height="240" aria-label="Route and racer positions"></canvas>
+<header><a href="arcade.html">Island Arcade</a><div><button id="audio" aria-pressed="false">Sound off</button><button id="camera" hidden>View</button><button id="pause" hidden>Pause</button></div></header>
+<section id="launch">
+ <div class="kicker" id="label">ONE AND READY! &nbsp; / &nbsp; V2</div><h1 id="name">Coaster <i>Run</i></h1>
+ <b id="route">Half-Way Tree to Red Hills Road</b>
+ <p id="blurb">Auto cruise. Steer left and tap Brake in the gold zone at both stops. Dodge potholes for a smooth ride.</p>
+ <div id="starters"><button id="go" disabled>Loading yard…</button><button hidden id="friends" disabled>Race friends <span>2–3 online</span></button></div>
+ <button id="customise" hidden class="pick-kit"><b>Customise</b><span></span></button>
+ <nav aria-label="Choose a course"><a href="coaster.html" data-id="kingston">Coaster</a><a href="?race=hills" data-id="hills">Country cart</a><a href="?race=coast" data-id="coast">Beach cart</a></nav>
+ <small>Fictional routes · Free play</small>
+</section>
+<section hidden id="garage" aria-label="Handcart garage">
+ <div class="garage-row"><span class="kicker">THE GARAGE</span><button id="discard-kit" aria-label="Cancel changes">Cancel</button></div>
+ <div class="garage-row"><h2 id="call-sign" aria-live="polite" tabindex="-1"></h2><b id="cart-number"></b></div>
+ <div id="clubbio"></div>
+ <div class="kit-options" role="group" aria-label="Choose your driver" id="driver-choices"></div>
+ <div class="garage-row"><strong>Cart paint</strong><span id="paint-name"></span></div>
+ <div class="kit-options" role="group" aria-label="Choose cart paint" id="paint-choices"></div>
+ <div class="garage-row kit-foot">
+  <label for="race-number">Race no.</label>
+  <div class="numpad"><button aria-label="Previous number" id="minus-number">−</button><input id="race-number" inputmode="numeric" maxlength="2" autocomplete="off"><button aria-label="Next number" id="plus-number">+</button></div>
+  <button id="spin-cart">Rotate</button>
+ </div>
+ <button id="save-kit">Save &amp; return</button>
+</section>
+<section hidden id="pit" aria-labelledby="pit-title">
+ <div class="kicker" id="pit-track"></div>
+ <h2 id="pit-title" tabindex="-1">Race friends</h2>
+ <div id="room-entry">
+  <button hidden id="room-kit" class="pick-kit"><b>Customise</b><span></span></button>
+  <div id="host-tools">
+   <div class="team-size" role="group" aria-label="Total racers">
+    <button data-seats="2" aria-pressed="true">2 racers</button>
+    <button data-seats="3" aria-pressed="false">3 racers</button>
+   </div>
+   <button id="create" class="main-action">Create room</button>
+  </div>
+  <form id="join" autocomplete="off">
+   <label for="code">Have a room code?</label>
+   <div><input id="code" required maxlength="20" spellcheck="false" autocapitalize="characters" placeholder="Enter code"><button>Join room</button></div>
+  </form>
+ </div>
+ <div id="invite" hidden>
+  <output id="room-code"></output>
+  <div class="copy"><button id="copy">Copy invite link</button><button id="share" hidden>Share</button></div>
+  <small id="local" hidden>Local preview. Use this link on this computer, or the code on another copy of the preview.</small>
+ </div>
+ <div id="racers" hidden></div>
+ <p role="status" id="status"></p>
+ <button hidden class="main-action" id="ready">Ready</button>
+ <button id="back">Back to solo</button>
+ <small id="privacy">Private race · No ranked scores. Direct connections can reveal IP addresses to racers. Invite friends you trust.</small>
+</section>
+<div id="countdown" hidden role="status"></div>
+<section id="hud" hidden>
+ <div class="stats"><span id="time"></span><b id="score"></b><span id="count"></span></div>
+ <div id="track"><span></span></div>
+ <div id="cue" role="status"></div><div id="next-turn" hidden></div>
+ <div id="speed"><b>0</b> km/h</div>
+ <div id="controls"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button><button hidden id="stick" aria-label="Steer"><i id="knob"></i></button></div>
+ <button id="fire" data-key="fire" aria-label="Fling coconut" hidden>Fling</button>
+ <button id="fruit" data-key="fruit" hidden>Fling</button><div><button data-key="brake">Brake</button><button data-key="boost">Gas</button></div></div>
+</section>
+<section id="result" hidden><div class="kicker" id="result-label"></div><h2></h2><p></p><button id="again">Run again</button><a href="coaster.html" id="routes">Change course</a></section>
+</main></body></html>

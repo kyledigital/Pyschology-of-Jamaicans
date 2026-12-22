@@ -73,6 +73,7 @@ test('every mode has a working scoring rule and rejects a bare total',async()=>{
  for(const b of Object.values(boards)){
   await assert.rejects(judge(b,[999999999],100));
   if(['dandy-shandy.dodge','dandy-shandy.throw','pushcart'].includes(b.key))continue;
+  if(b.id==='coaster')continue;
   const size=b.id==='yardie'?(b.key==='yardie.yardie'?10:6):b.id==='yard-quiz-show'?parseInt(b.key.split('.')[1]):5;
   const [proof,expected]=examples[b.key]||examples[b.id]||(b.unit==='right'&&[[size,0],size]);
   assert.equal(await judge(b,proof,1000),expected,b.key);
@@ -85,4 +86,27 @@ test('API fails closed on invalid names, extra fields, game swaps and stale tick
  const data={ticket,key:'punchline',action:'post',name:'Tester',player:'b'.repeat(48),proof:[5,0]};
  assert.equal((await call(data)).status,200);
  for(const change of [{name:'ASS'},{score:42},{key:'bank'},{proof:[99,0]},{proof:[4,2]},{ticket:'0'+ticket.slice(1)}])assert.notEqual((await call({...data,...change})).status,200);
+});
+
+test('Coaster and both handcart courses replay, including two pickups and breakfast',async()=>{
+ const {setup,step,result,commands}=await import('../../assets/coaster/course.mjs');
+ for(const id of ['kingston','hills','coast']){
+  const r=setup({route:{id}},()=>{}),b=boards['coaster.'+id],events=[];
+  function press(key,on=1){events.push([r.steps,commands.indexOf(key),on]);r.key(key,!!on)}
+  if(id!=='kingston')press('boost');
+  while(!r.done&&r.steps<=8100){
+   if(id==='kingston'){
+    if(!r.hold&&!r.auto&&r.cue().startsWith('Tap')){press('brake');press('brake',0)}
+   }else{
+    if(r.ackee&&r.z<80&&r.lane===0)press('left');
+    if(r.throwable)press('fruit');
+   }
+   r.tick(step)
+  }
+  if(id==='kingston')assert.equal(r.seats,4);else assert.ok(r.pairs>=1);
+  assert(r.z>=r.end);
+  assert.equal(await judge(b,[r.steps,events],90),result(r));
+  await assert.rejects(judge(b,[r.steps-1,events],90));
+  await assert.rejects(judge(b,[r.steps,events],1));
+ }
 });

@@ -75,6 +75,20 @@ module.exports=async function judge(b,x,age){
   }
   return solo(mode,x,age);
  case 'pushcart':return derby(x,age);
+ case 'coaster':{
+  const {commands,setup,step,result}=await import('../../assets/coaster/course.mjs');
+  list(x,2,2);clock(int(a,1,8100)*step,age);
+  const r=setup({route:{id:mode}},()=>{});
+  for(const event of list(c,0,1600)){
+   list(event,3,3);
+   const [tick,cmd,on]=event;
+   int(tick,r.steps,a-1);
+   while(r.steps<tick){check(!r.done);r.tick(step)}
+   r.key(commands[int(cmd,0,commands.length-1)],!!int(on,0,1));
+  }
+  while(r.steps<a){check(!r.done);r.tick(step)}
+  check(r.done&&r.z>=r.end);return result(r);
+ }
  case 'punchline':case 'proverb-showdown':case 'passport':case 'yardie':case 'yard-quiz-show':{
   const size=b.id==='yard-quiz-show'?parseInt(mode):b.id==='yardie'?(mode==='yardie'?10:6):5;
   list(x,2,2);check(int(a,0,size)+int(c,0,size)===size);clock(size*.25,age);

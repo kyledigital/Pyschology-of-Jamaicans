@@ -44,10 +44,16 @@
 </div>
 <label class="picker"><span>Shelf</span><select aria-label="Choose a shelf"><option value="all">All games</option><option value="heroes">Heroes</option><option value="new">Featured</option><option value="rush">Rush Hour</option><option value="square">Town Square</option><option value="coast">Coast Road</option><option value="playday">Play Day</option><option value="history">History</option></select></label>
 <div class="shelves" role="group" aria-label="Choose a shelf"><button type="button" data-filter="all" aria-pressed="true">All games</button><button type="button" data-filter="heroes" aria-pressed="false">Heroes</button><button type="button" data-filter="new" aria-pressed="false">Featured</button><button type="button" data-filter="rush" aria-pressed="false">Rush Hour</button><button type="button" data-filter="square" aria-pressed="false">Town Square</button><button type="button" data-filter="coast" aria-pressed="false">Coast Road</button><button type="button" data-filter="playday" aria-pressed="false">Play Day</button><button type="button" data-filter="history" aria-pressed="false">History</button></div>
-<div class="display"><output aria-live="polite">48 cards</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
+<div class="display"><output aria-live="polite">50 cards</output><button type="button" id="layout" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 3h3m3 0h14M1 9h3m3 0h14M1 15h3m3 0h14" stroke="currentColor" stroke-width="2.6"/></svg><span>List</span></button></div>
 </div>
 <div id="no-games" hidden><p>No match on this shelf. Try another name or see all games.</p><button type="button">Show all games</button></div>
 <ul id="shelf">
+<li class="cart" id="handcart" data-group="new coast rush" style="--label:#ffcb46" data-keywords="hand cart pushcart racing friends online multiplayer coconut country dash beach dash" data-story="Race the hills or coast solo or with up to two friends." data-how="Hold Gas and swipe to steer. Cut inside for boosts. Tap Fling to throw a coconut. Choose Race friends to send an invite.">
+ <div class="stamp"><span>JA / 49</span><i></i><span>1–3 players</span></div>
+ <label class="peek" for="preview-handcart"><span class="picture"><img decoding="async" width="960" height="578" alt="" src="/assets/shelf/screen-handcart.jpg" class="cover"></span><span class="name">Handcart Derby</span></label>
+ <div class="tray"><button type="button" id="preview-handcart" class="preview" aria-haspopup="dialog" aria-label="Preview Handcart Derby" hidden>Preview</button><a class="play" aria-label="Play Handcart Derby" href="/alive/coaster.html?race=hills">Play</a></div>
+</li>
+
 <li class="cart" id="dandy-shandy" data-screen="dandy-shandy" data-group="new playday" style="--label:#ffca40" data-keywords="schoolyard sports dandi shandi sightings childhood dodge throw aim juice box online multiplayer friends two three player trio 2 players 3 players" data-story="Two throwers, one dodger, one juice box. Play solo or bring one or two friends to Mango Hill Primary." data-how="Choose Play with friends and share one invite. Slide on Throw and lift to release. Swipe to dodge. Rotate after six throws.">
  <div class="stamp"><span>JA / 41</span><i></i><span>Solo + 2–3 online</span></div>
  <label class="peek" for="preview-dandy-shandy"><span class="picture"><img decoding="async" width="800" height="500" alt="" src="/assets/shelf/screen-dandy-shandy.jpg" class="cover"></span><span class="name">Dandy Shandy</span></label>
@@ -72,6 +78,11 @@
  <div class="stamp"><span>JA / 38</span><i></i><span>Sport</span></div>
  <label class="peek" for="preview-island-pickleball"><span class="picture"><img decoding="async" width="480" height="291" alt="" src="/assets/shelf/screen-island-pickleball.jpg" class="cover"></span><span class="name">Island Pickleball</span></label>
  <div class="tray"><button type="button" id="preview-island-pickleball" class="preview" aria-haspopup="dialog" aria-label="Preview Island Pickleball" hidden>Preview</button><a class="play" aria-label="Play Island Pickleball" href="/alive/pickleball.html">Play</a></div>
+</li>
+<li class="cart" id="coaster" data-group="new rush" style="--label:#ffcb46" data-keywords="one and ready v2 bus taxi red hills road" data-story="Take a Coaster from Half-Way Tree towards Red Hills Road." data-how="Pull left and brake at the two gold stops. Keep the ride smooth.">
+ <div class="stamp"><span>JA / 50</span><i></i><span>Solo</span></div>
+ <label class="peek" for="preview-coaster"><span class="picture"><img decoding="async" width="960" height="578" alt="" src="/assets/coaster/cover.jpg" class="cover"></span><span class="name">Coaster Run</span></label>
+ <div class="tray"><button type="button" id="preview-coaster" class="preview" aria-haspopup="dialog" aria-label="Preview Coaster Run" hidden>Preview</button><a class="play" aria-label="Play Coaster Run" href="/alive/coaster.html">Play</a></div>
 </li>
 <li class="cart" id="pushcart" data-screen="pushcart" data-group="new" style="--label:#ffb84c" data-story="A timber cart, a crate of oranges and a downhill time trial on fictional Citrus Ridge." data-how="Hold left or right to steer. Brake before tight corners. Beat your best time on this device.">
  <div class="stamp"><span>JA / 39</span><i></i><span>Sport</span></div>

@@ -31,7 +31,7 @@ function fruitSkin(){
  }),true);
  const m=finish('#ffedc3',t,28,'#60401b');m.bumpMap=t;m.bumpScale=.0008;return m;
 }
-export function buildCart(scene){
+export function buildCart(scene,createRider=racer){
  const base=group(scene),body=group(base),bed=group(body),crate=group(body,0,.367,-.67);
  const jade=wood('#21766a',285),gold=wood('#d6a025',182),pine=wood('#ac7547',83),dark=wood('#553c2d',40);
  const bolt=finish('#887e68',null,24,'#998573');
@@ -174,11 +174,11 @@ export function buildCart(scene){
   c.strokeStyle='#faf2d6';c.lineWidth=9;c.strokeRect(8,8,w-16,h-16);
   flag(c,29,56,143,72);c.fillStyle='#ffcc46';c.textAlign='center';c.font='900 125px Arial';c.fillText('JA 07',365,139,342);
  });
- plane(cargo,0,.15,.246,.376,.125,plate);
+ const tagBoard=plane(cargo,0,.15,.246,.376,.125,plate);
  batch(cargo);batch(crate);batch(bed);
- const poseDriver=racer(body);
- const driver=group(body);
  const denim=finish('#545052'),skin=finish('#92492a',null,13,'#3d2416'),palm=finish('#a65a38');
+ const poseDriver=createRider(body,skin,palm);
+ const driver=group(body);
  for(const side of sides){
   const leg=ell(driver,side*.167,.434,-.007,.116,.118,.254,denim,20);leg.rotation.x=-.35;
   const lever=group(body,side*.322,.318,-.285);
@@ -200,7 +200,7 @@ export function buildCart(scene){
    rod(hand,[side*.05,-.04,.14],[side*.051,-.041,.145],.056,'#ffca35',.056,16)}
   batch(hand,[fore]);batch(lever,[hand]);arms.push({lever,side,hand,fore});
  }
- return {base,pose(r,quiet,inside,cockpit,load){
+ return {base,paintParts:{jade,gold,bed,cargo,tagBoard,strap},pose(r,quiet,inside,cockpit,load){
   driver.visible=inside&&cockpit;
   const jiggle=quiet?0:(sin(r.d*4.3)+sin(r.d*1.47)*.6)*.003*r.v/14;
   body.rotation.z=quiet?0:.049*load+clamp(r.slide*.013,-.048,.048)+jiggle;

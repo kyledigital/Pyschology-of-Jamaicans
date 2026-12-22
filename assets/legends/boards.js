@@ -11,6 +11,7 @@ const games = {
  "rolling-calf":{"name":"Rolling Calf","path":"/alive/rolling-calf.html","art":"/assets/night/0-2.jpg"},
  "river-mumma":{"name":"Golden Comb","path":"/alive/river-mumma.html","art":"/assets/night/1-2.jpg"},
  "jelly-king":{"name":"Jelly King","path":"/alive/jelly-king.html","art":"/assets/jelly3d/stand.jpg"},
+ "coaster":{"name":"One and Ready! V2","path":"/alive/coaster.html","art":"/assets/coaster/cover.jpg"},
  "taxi":{"name":"One and Ready!","path":"/alive/taxi.html","art":"/assets/shelf/screen-26.jpg"},
  "signal-the-plane":{"name":"Signal the Plane","path":"/alive/signal-the-plane.html","art":"/assets/tarmac/tile.jpg"},
  "last-bus":{"name":"Last Bus","path":"/alive/last-bus.html","art":"/assets/shelf/last-bus.svg"},
@@ -50,6 +51,9 @@ add('dandy-shandy','3 players','pts','trio','Most points in 18 throws');
 add('punchline','5 jokes','right');
 add('island-pickleball','Against the computer','shots','','Longest rally in a win');
 add('pushcart','Citrus Ridge','cs');
+add('coaster','Coaster Run','pts','kingston','Complete the route · Pickups and smooth driving');
+add('coaster','Country Dash','cs','hills');
+add('coaster','Beach Dash','cs','coast');
 for(const count of [10,5,15,50])for(const t of [15,25])add('yard-quiz-show',count+' cards · '+t+' sec','right',count+'x'+t);
 add('proverb-showdown','Solo · 5 cards','right');
 add('rolling-calf','Night run','m','','Furthest run · sparks break ties');
@@ -95,6 +99,7 @@ function href(b){
  const mode=b.key.split('.')[1];
  if(b.id==='dandy-shandy')return b.path+({throw:'#throw',duo:'#friends',trio:'#trio'}[mode]||'');
  if(b.id==='yardie')return b.path+'#'+mode;
+ if(b.id==='coaster'&&mode!=='kingston')return b.path+'?race='+mode;
  if(b.id==='toll')return b.path+'?route='+mode;
  return b.path;
 }
