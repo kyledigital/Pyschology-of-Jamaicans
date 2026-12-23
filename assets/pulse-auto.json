@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-23T03:56:07-05:00",
+   "at": "2026-12-23T13:00:33-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 10
+   "added": 14
   },
   {
    "at": "2026-12-22T20:30:55-05:00",
@@ -109,77 +109,72 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-23T03:56:07-05:00",
+   "checked": "2026-12-23T13:00:33-05:00",
    "items": [
     {
-     "title": "China hits back at US over Caribbean visa sanctions",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/china-hits-back-us-over-caribbean-visa-sanctions",
-     "published": "2026-12-23T01:06:18-05:00"
+     "title": "Meadows apologises to attorney over claims about Cooper's Pen lawsuit",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/meadows-apologises-attorney-over-claims-about-coopers-pen-lawsuit",
+     "published": "2026-12-23T11:42:03-05:00"
     },
     {
-     "title": "Keeping Christmas Jamaican",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/keeping-christmas-jamaican",
-     "published": "2026-12-23T01:06:17-05:00"
+     "title": "Police: Suspect identified in 2019 food vendor murder",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/police-suspect-identified-2019-food-vendor-murder",
+     "published": "2026-12-23T11:24:04-05:00"
     },
     {
-     "title": "Christmas road repairs completed in St Mary",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/christmas-road-repairs-completed-st-mary",
-     "published": "2026-12-23T01:06:16-05:00"
+     "title": "Man’s $152,000 stolen from under pillow",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/mans-152000-stolen-under-pillow",
+     "published": "2026-12-23T11:12:01-05:00"
     },
     {
-     "title": "Sangster airport staff recognised for recovery efforts",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/sangster-airport-staff-recognised-recovery-efforts",
-     "published": "2026-12-23T01:06:15-05:00"
+     "title": "One man arrested following robbery in Rollington Town",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/one-man-arrested-following-robbery-rollington-town",
+     "published": "2026-12-23T08:48:02-05:00"
     },
     {
-     "title": "‘I should ah bought a Tesla flying car’",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/i-should-ah-bought-tesla-flying-car",
-     "published": "2026-12-23T01:06:14-05:00"
-    },
-    {
-     "title": "Tourism bounces back",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/tourism-bounces-back",
-     "published": "2026-12-23T01:06:13-05:00"
+     "title": "Health workers interdicted - Tufton cites misconduct, dishonesty and absenteeism; four challenge action in court",
+     "url": "https://jamaica-gleaner.com/article/news/20261223/health-workers-interdicted-tufton-cites-misconduct-dishonesty-and-absenteeism",
+     "published": "2026-12-23T01:06:07-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-23T03:56:07-05:00",
+   "checked": "2026-12-23T13:00:33-05:00",
    "items": [
     {
-     "title": "Hospital hassle",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/hospital-hassle/",
-     "published": "2026-12-23T00:20:00-05:00"
+     "title": "Kiwanis Club donates equipment to Bustamante Hospital for Children",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/kiwanis-club-donates-equipment-bustamante-hospital-children/",
+     "published": "2026-12-23T11:33:48-05:00"
     },
     {
-     "title": "Thermal screening units donated for major ports of entry",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/thermal-screening-units-donated-major-ports-entry/",
-     "published": "2026-12-23T00:18:00-05:00"
+     "title": "Jamaican entrepreneurs launch vision-planning event targeting women for 2027",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/jamaican-entrepreneurs-launch-vision-planning-event-targeting-women-2027/",
+     "published": "2026-12-23T11:09:25-05:00"
     },
     {
-     "title": "We deserve the win!",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/we-deserve-the-win/",
-     "published": "2026-12-23T00:07:00-05:00"
+     "title": "JPS encourages energy-saving practices this Christmas",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/jps-encourages-energy-saving-practices-christmas/",
+     "published": "2026-12-23T10:49:51-05:00"
     },
     {
-     "title": "Lucea mayor slams Government",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/lucea-mayor-slams-government/",
-     "published": "2026-12-23T00:06:00-05:00"
+     "title": "Stop glorifying guns and violence, says Holness",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/stop-glorifying-guns-violence-says-holness/",
+     "published": "2026-12-23T09:31:01-05:00"
     },
     {
-     "title": "‘Fantastic story to tell!’",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/fantastic-story-tell/",
-     "published": "2026-12-23T00:06:00-05:00"
+     "title": "Miller calls for increased police patrols after reported rape, robberies in Edgewater",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/miller-call-increased-police-patrols-reported-rape-robberies-edgewater/",
+     "published": "2026-12-23T09:07:01-05:00"
     },
     {
-     "title": "‘A potential multi-hazard regime’",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/potential-multi-hazard-regime/",
-     "published": "2026-12-23T00:05:00-05:00"
+     "title": "10 of the most unusual Christmas traditions around the world",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/10-unusual-christmas-traditions-around-world/",
+     "published": "2026-12-23T08:23:46-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-23T03:56:07-05:00",
+   "checked": "2026-12-23T13:00:33-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -209,7 +204,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-23T03:56:07-05:00",
+   "checked": "2026-12-23T13:00:33-05:00",
    "items": [
     {
      "title": "Prince Guava talks content creation and creative journey",
@@ -545,6 +540,136 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/patients-feted-at-bustamante-hospital-for-children/",
+   "date": "2026-12-23",
+   "topics": [
+    "Health care",
+    "Children & family"
+   ],
+   "published": "2026-12-23T10:42:18-05:00",
+   "headline": "Patients Feted at Bustamante Hospital for Children"
+  },
+  {
+   "source": "https://jis.gov.jm/jcf-strengthens-security-measures-for-christmas-entertainment-events/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice",
+    "Arts & culture"
+   ],
+   "published": "2026-12-23T10:30:45-05:00",
+   "headline": "JCF Strengthens Security Measures for Christmas Entertainment Events"
+  },
+  {
+   "source": "https://jis.gov.jm/jfb-encourages-householders-to-familiarise-visitors-with-emergency-plan/",
+   "date": "2026-12-23",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-23T10:21:45-05:00",
+   "headline": "JFB Encourages Householders to Familiarise Visitors With Emergency Plan"
+  },
+  {
+   "source": "https://jis.gov.jm/border-rest-stop-and-eatery-gets-streetlights-in-time-for-christmas/",
+   "date": "2026-12-23",
+   "topics": [
+    "Bills & prices"
+   ],
+   "published": "2026-12-23T09:49:05-05:00",
+   "headline": "Border Rest Stop and Eatery Gets Streetlights in Time for Christmas"
+  },
+  {
+   "source": "https://jis.gov.jm/st-ann-youth-ambassador-charter-to-boost-civic-engagement-among-young-people/",
+   "date": "2026-12-23",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-23T09:44:03-05:00",
+   "headline": "St. Ann Youth Ambassador Charter to Boost Civic Engagement Among Young People"
+  },
+  {
+   "source": "https://jis.gov.jm/jcf-steps-up-drink-driving-enforcement-for-christmas/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T09:35:34-05:00",
+   "headline": "JCF Steps Up Drink-Driving Enforcement for Christmas"
+  },
+  {
+   "source": "https://nationwideradiojm.com/tourism-ministry-expects-80-hotel-occupancy-for-winter-tourist-season/",
+   "date": "2026-12-23",
+   "topics": [
+    "Work & business",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-23T09:22:51-05:00",
+   "headline": "Tourism ministry expects 80% hotel occupancy for winter tourist season"
+  },
+  {
+   "source": "https://nationwideradiojm.com/udc-prioritising-housing-stock-boost-in-2027/",
+   "date": "2026-12-23",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-23T09:22:38-05:00",
+   "headline": "UDC prioritising housing stock boost in 2027"
+  },
+  {
+   "source": "https://nationwideradiojm.com/justice-minister-calls-new-mediation-act-a-crowning-achievement-for-2026/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T09:22:16-05:00",
+   "headline": "Justice minister calls new Mediation Act a crowning achievement for 2026"
+  },
+  {
+   "source": "https://nationwideradiojm.com/golding-hails-the-late-wilbert-williams-as-a-tremendous-jamaican/",
+   "date": "2026-12-23",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-23T09:22:02-05:00",
+   "headline": "Golding hails the late Wilbert Williams as a tremendous Jamaican"
+  },
+  {
+   "source": "https://nationwideradiojm.com/drunk-drivers-account-for-most-arrests-under-road-traffic-act/",
+   "date": "2026-12-23",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T09:21:42-05:00",
+   "headline": "Drunk drivers account for most arrests under Road Traffic Act"
+  },
+  {
+   "source": "https://nationwideradiojm.com/one-way-traffic-system-in-newmarket-st-elizabeth-for-christmas/",
+   "date": "2026-12-23",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-23T09:21:29-05:00",
+   "headline": "One-way traffic system in Newmarket, St Elizabeth for Christmas"
+  },
+  {
+   "source": "https://nationwideradiojm.com/man-charged-for-stealing-9-5m-worth-of-jewellery-from-st-james-home/",
+   "date": "2026-12-23",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-23T09:21:07-05:00",
+   "headline": "Man charged for stealing $9.5m worth of jewellery from St James home"
+  },
+  {
+   "source": "https://nationwideradiojm.com/quick-police-response-leads-to-arrest-of-robbery-suspect/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T09:20:50-05:00",
+   "headline": "Quick police response leads to arrest of robbery suspect"
+  },
   {
    "source": "https://nationwideradiojm.com/boj-forecasts-record-spend-this-christmas-cash-in-circulation-hits-record-hit/",
    "date": "2026-12-22",
