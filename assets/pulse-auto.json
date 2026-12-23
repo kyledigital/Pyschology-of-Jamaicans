@@ -2,13 +2,12 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-22T13:04:56-05:00",
+   "at": "2026-12-22T20:30:55-05:00",
    "sources": [
-    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 12
+   "added": 3
   },
   {
    "at": "2026-12-21T21:46:30-05:00",
@@ -101,8 +100,13 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-22T13:04:56-05:00",
+   "checked": "2026-12-22T20:30:55-05:00",
    "items": [
+    {
+     "title": "Security guard injured in attack after confronting men gambling at school",
+     "url": "https://jamaica-gleaner.com/article/news/20261223/security-guard-injured-attack-after-confronting-men-gambling-school",
+     "published": "2026-12-22T12:33:02-05:00"
+    },
     {
      "title": "Jamaican convicted in US for falsely claiming citizenship to vote",
      "url": "https://jamaica-gleaner.com/article/news/20261223/jamaican-convicted-us-falsely-claiming-citizenship-vote",
@@ -119,7 +123,7 @@
      "published": "2026-12-22T11:09:02-05:00"
     },
     {
-     "title": "Attorney seeks default judgment in lawsuit over Cooper’s Pen arrests",
+     "title": "Attorney seeks default judgment in lawsuit over Coopers Pen arrests",
      "url": "https://jamaica-gleaner.com/article/news/20261223/attorney-seeks-default-judgment-lawsuit-over-coopers-pen-arrests",
      "published": "2026-12-22T11:03:02-05:00"
     },
@@ -127,17 +131,27 @@
      "title": "United Nations faces uncertain future after succession crisis",
      "url": "https://jamaica-gleaner.com/article/news/20261223/united-nations-faces-uncertain-future-after-succession-crisis",
      "published": "2026-12-22T08:54:02-05:00"
-    },
-    {
-     "title": "US revokes MoBay developer’s visa over alleged Chinese Communist Party ties",
-     "url": "https://jamaica-gleaner.com/article/news/20261222/us-revokes-mobay-developers-visa-over-alleged-chinese-communist-party-ties",
-     "published": "2026-12-22T01:10:11-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-22T13:04:56-05:00",
+   "checked": "2026-12-22T20:30:55-05:00",
    "items": [
+    {
+     "title": "JFB urges public to give full details when reporting incidents",
+     "url": "https://www.jamaicaobserver.com/2026/12/22/jfb-urges-public-give-full-details-reporting-incidents/",
+     "published": "2026-12-22T17:45:14-05:00"
+    },
+    {
+     "title": "One-way traffic system for New Market town centre",
+     "url": "https://www.jamaicaobserver.com/2026/12/22/one-way-traffic-system-new-market-town-centre/",
+     "published": "2026-12-22T16:56:18-05:00"
+    },
+    {
+     "title": "MLSS, Barita to begin ROOFS grant payments by December 23",
+     "url": "https://www.jamaicaobserver.com/2026/12/22/mlss-barita-begin-roofs-grant-payments-december-23/",
+     "published": "2026-12-22T15:13:21-05:00"
+    },
     {
      "title": "Ammunition seized in Portland",
      "url": "https://www.jamaicaobserver.com/2026/12/22/ammunition-seized-portland/",
@@ -152,26 +166,11 @@
      "title": "Sharing more than a meal: CB Foods gives back this Christmas",
      "url": "https://www.jamaicaobserver.com/2026/12/22/sharing-meal-cb-foods-gives-back-christmas/",
      "published": "2026-12-22T10:19:41-05:00"
-    },
-    {
-     "title": "CTU, World Digital Governance sign agreement to advance Caribbean AI policy frameworks",
-     "url": "https://www.jamaicaobserver.com/2026/12/22/ctu-world-digital-governance-sign-agreement-advance-caribbean-ai-policy-frameworks/",
-     "published": "2026-12-22T10:01:58-05:00"
-    },
-    {
-     "title": "Portlanders encouraged to embrace the spirit of Christmas",
-     "url": "https://www.jamaicaobserver.com/2026/12/22/portlanders-encouraged-embrace-spirit-christmas/",
-     "published": "2026-12-22T08:51:10-05:00"
-    },
-    {
-     "title": "Danger for our athletes",
-     "url": "https://www.jamaicaobserver.com/2026/12/22/danger-for-our-athletes/",
-     "published": "2026-12-22T00:20:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-22T13:04:56-05:00",
+   "checked": "2026-12-22T20:30:55-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -197,17 +196,17 @@
      "title": "THE GLEANER MINUTE: 5 dead in Mammee Bay crash | Military aircraft emergency landing at NMIA",
      "url": "https://www.youtube.com/watch?v=Gn0d_YieIUA",
      "published": "2026-12-16T17:36:56-05:00"
-    },
-    {
-     "title": "THE GLEANER MINUTE: UHWI needs blood for crash victims | Cop to pay $200k for assault | No Cuba talk",
-     "url": "https://www.youtube.com/watch?v=SMyTPCtUQvw",
-     "published": "2026-12-15T16:38:00-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-22T13:04:56-05:00",
+   "checked": "2026-12-22T20:30:55-05:00",
    "items": [
+    {
+     "title": "Prince Guava talks content creation and creative journey",
+     "url": "https://www.youtube.com/watch?v=X_Rc8Xy4QyE",
+     "published": "2026-12-22T18:33:58-05:00"
+    },
     {
      "title": "Jamaicans take on the Christmas lyrics challenge",
      "url": "https://www.youtube.com/watch?v=xKgSfymPkRE",
@@ -232,11 +231,6 @@
      "title": "Family, food and fun: Jamaicans reveal their Christmas traditions",
      "url": "https://www.youtube.com/watch?v=30bBAOUM2ok",
      "published": "2026-12-18T20:00:26-05:00"
-    },
-    {
-     "title": "Market Bag S5 E26: It's all merry as food prices hold steady at 'Curry'",
-     "url": "https://www.youtube.com/watch?v=jUyh5FfLziA",
-     "published": "2026-12-18T18:00:13-05:00"
     }
    ]
   }
@@ -517,6 +511,33 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/jfb-cautions-against-leaving-children-and-elderly-persons-unsupervised/",
+   "date": "2026-12-22",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-22T16:47:21-05:00",
+   "headline": "JFB Cautions Against Leaving Children and Elderly Persons Unsupervised"
+  },
+  {
+   "source": "https://jis.gov.jm/nht-reminds-contributors-of-crtd-refund-restrictions/",
+   "date": "2026-12-22",
+   "topics": [
+    "Homes & land"
+   ],
+   "published": "2026-12-22T16:44:34-05:00",
+   "headline": "NHT Reminds Contributors of CRTD Refund Restrictions"
+  },
+  {
+   "source": "https://jis.gov.jm/healthcare-infrastructure-being-upgraded-to-improve-patient-care/",
+   "date": "2026-12-22",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-22T16:36:04-05:00",
+   "headline": "Healthcare Infrastructure Being Upgraded to Improve Patient Care"
+  },
   {
    "source": "https://nationwideradiojm.com/more-than-2600-msmes-benefit-from-govt-grant/",
    "date": "2026-12-22",
