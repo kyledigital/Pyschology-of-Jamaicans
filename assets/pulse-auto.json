@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-23T13:00:33-05:00",
+   "at": "2026-12-23T20:37:17-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 14
+   "added": 8
   },
   {
    "at": "2026-12-22T20:30:55-05:00",
@@ -109,8 +109,13 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-23T13:00:33-05:00",
+   "checked": "2026-12-23T20:37:17-05:00",
    "items": [
+    {
+     "title": "Judge orders police to charge or release five men held in St Ann gun seizure",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/judge-orders-police-charge-or-release-five-men-held-st-ann-gun-seizure",
+     "published": "2026-12-23T13:30:02-05:00"
+    },
     {
      "title": "Meadows apologises to attorney over claims about Cooper's Pen lawsuit",
      "url": "https://jamaica-gleaner.com/article/news/20261224/meadows-apologises-attorney-over-claims-about-coopers-pen-lawsuit",
@@ -132,49 +137,49 @@
      "published": "2026-12-23T08:48:02-05:00"
     },
     {
-     "title": "Health workers interdicted - Tufton cites misconduct, dishonesty and absenteeism; four challenge action in court",
-     "url": "https://jamaica-gleaner.com/article/news/20261223/health-workers-interdicted-tufton-cites-misconduct-dishonesty-and-absenteeism",
-     "published": "2026-12-23T01:06:07-05:00"
+     "title": "China hits back at US over Caribbean visa sanctions - Beijing rejects allegations against nine regional figures, including Jamaican businessman, as ‘groundless’",
+     "url": "https://jamaica-gleaner.com/article/news/20261223/china-hits-back-us-over-caribbean-visa-sanctions-beijing-rejects-allegations",
+     "published": "2026-12-23T01:06:18-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-23T13:00:33-05:00",
+   "checked": "2026-12-23T20:37:17-05:00",
    "items": [
     {
-     "title": "Kiwanis Club donates equipment to Bustamante Hospital for Children",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/kiwanis-club-donates-equipment-bustamante-hospital-children/",
-     "published": "2026-12-23T11:33:48-05:00"
+     "title": "One injured in Coral Springs crash involving tourists bus",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/one-injured-coral-springs-crash-involving-tourists-bus/",
+     "published": "2026-12-23T19:59:30-05:00"
     },
     {
-     "title": "Jamaican entrepreneurs launch vision-planning event targeting women for 2027",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/jamaican-entrepreneurs-launch-vision-planning-event-targeting-women-2027/",
-     "published": "2026-12-23T11:09:25-05:00"
+     "title": "St James police urge residents to prioritise safety during Christmas",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/st-james-police-urge-residents-prioritise-safety-christmas/",
+     "published": "2026-12-23T19:02:42-05:00"
     },
     {
-     "title": "JPS encourages energy-saving practices this Christmas",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/jps-encourages-energy-saving-practices-christmas/",
-     "published": "2026-12-23T10:49:51-05:00"
+     "title": "Labour ministry advises ROOFS beneficiaries to visit designated locations for onboarding assistance",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/labour-ministry-advises-roofs-beneficiaries-visit-designated-locations-onboarding-assistance/",
+     "published": "2026-12-23T18:36:13-05:00"
     },
     {
-     "title": "Stop glorifying guns and violence, says Holness",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/stop-glorifying-guns-violence-says-holness/",
-     "published": "2026-12-23T09:31:01-05:00"
+     "title": "People experiencing grief during festive season urged to seek support",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/people-experiencing-grief-festive-season-urged-seek-support/",
+     "published": "2026-12-23T17:26:06-05:00"
     },
     {
-     "title": "Miller calls for increased police patrols after reported rape, robberies in Edgewater",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/miller-call-increased-police-patrols-reported-rape-robberies-edgewater/",
-     "published": "2026-12-23T09:07:01-05:00"
+     "title": "Gas prices up $0.97, diesel up $0.40",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/gas-prices-0-97-diesel-0-40/",
+     "published": "2026-12-23T17:01:30-05:00"
     },
     {
-     "title": "10 of the most unusual Christmas traditions around the world",
-     "url": "https://www.jamaicaobserver.com/2026/12/23/10-unusual-christmas-traditions-around-world/",
-     "published": "2026-12-23T08:23:46-05:00"
+     "title": "NCDA promotes safe driving during the Christmas season",
+     "url": "https://www.jamaicaobserver.com/2026/12/23/ncda-promotes-safe-driving-christmas-season/",
+     "published": "2026-12-23T16:37:29-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-23T13:00:33-05:00",
+   "checked": "2026-12-23T20:37:17-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -195,46 +200,41 @@
      "title": "THE GLEANER MINUTE: $2.5-b bill for Rural School Bus Programme | \"Don’t stop for flashing lights\"",
      "url": "https://www.youtube.com/watch?v=yUcwBiIYtvY",
      "published": "2026-12-17T17:51:51-05:00"
-    },
-    {
-     "title": "THE GLEANER MINUTE: 5 dead in Mammee Bay crash | Military aircraft emergency landing at NMIA",
-     "url": "https://www.youtube.com/watch?v=Gn0d_YieIUA",
-     "published": "2026-12-16T17:36:56-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-23T13:00:33-05:00",
+   "checked": "2026-12-23T20:37:17-05:00",
    "items": [
     {
-     "title": "Prince Guava talks content creation and creative journey",
-     "url": "https://www.youtube.com/watch?v=X_Rc8Xy4QyE",
-     "published": "2026-12-22T18:33:58-05:00"
+     "title": "SAGICOR",
+     "url": "https://www.youtube.com/watch?v=kVjxtILpDEw",
+     "published": "2026-12-23T15:34:30-05:00"
     },
     {
-     "title": "Jamaicans take on the Christmas lyrics challenge",
-     "url": "https://www.youtube.com/watch?v=xKgSfymPkRE",
-     "published": "2026-12-20T16:43:48-05:00"
+     "title": "JAY WRAY corrected",
+     "url": "https://www.youtube.com/watch?v=RDPBlcaatXU",
+     "published": "2026-12-23T15:33:55-05:00"
     },
     {
-     "title": "Man fatally shot during police operation at St Andrew home",
-     "url": "https://www.youtube.com/watch?v=JrB_iGYMudY",
-     "published": "2026-12-20T11:59:37-05:00"
+     "title": "Nominee 2 Vignette GK Final",
+     "url": "https://www.youtube.com/watch?v=Lje2T_NoK_U",
+     "published": "2026-12-23T15:33:26-05:00"
     },
     {
-     "title": "71-y-o pedestrian dies in St Elizabeth crash",
-     "url": "https://www.youtube.com/watch?v=StygDNKySSg",
-     "published": "2026-12-19T11:12:16-05:00"
+     "title": "Nominee 5 Vignette JPS Final",
+     "url": "https://www.youtube.com/watch?v=oBhAl_Gfskc",
+     "published": "2026-12-23T15:32:49-05:00"
     },
     {
-     "title": "What would Jamaicans miss if Christmas is cancelled",
-     "url": "https://www.youtube.com/watch?v=_E5ZV5L_Nhk",
-     "published": "2026-12-19T09:05:42-05:00"
+     "title": "Nominee 4 Vignette NCB Final",
+     "url": "https://www.youtube.com/watch?v=BNJyNArWZO4",
+     "published": "2026-12-23T15:27:16-05:00"
     },
     {
-     "title": "Family, food and fun: Jamaicans reveal their Christmas traditions",
-     "url": "https://www.youtube.com/watch?v=30bBAOUM2ok",
-     "published": "2026-12-18T20:00:26-05:00"
+     "title": "DIGICEL",
+     "url": "https://www.youtube.com/watch?v=fSq_Y7Y2HJg",
+     "published": "2026-12-23T15:27:05-05:00"
     }
    ]
   }
@@ -540,6 +540,80 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/nwc-to-relax-some-water-supply-restrictions-for-holiday-season/",
+   "date": "2026-12-23",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-23T18:03:06-05:00",
+   "headline": "NWC to relax some water supply restrictions for holiday season"
+  },
+  {
+   "source": "https://nationwideradiojm.com/national-security-minister-confident-jcf-can-maintain-reductions-in-major-crimes/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T18:03:01-05:00",
+   "headline": "National security minister confident JCF can maintain reductions in major crimes"
+  },
+  {
+   "source": "https://nationwideradiojm.com/jackson-welcomes-reductions-in-murders-but-concerned-by-fatal-shootings/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T18:02:52-05:00",
+   "headline": "Jackson welcomes reductions in murders but concerned by fatal shootings"
+  },
+  {
+   "source": "https://nationwideradiojm.com/chinese-construction-worker-killed-in-suspected-hit-and-run-in-st-james/",
+   "date": "2026-12-23",
+   "topics": [
+    "Work & business",
+    "Transport & roads"
+   ],
+   "published": "2026-12-23T18:02:50-05:00",
+   "headline": "Chinese construction worker killed in suspected hit-and-run in St James"
+  },
+  {
+   "source": "https://nationwideradiojm.com/state-of-st-james-commerce-climbing-but-housing-concerns-remain-after-melissa-says-mayor/",
+   "date": "2026-12-23",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ],
+   "published": "2026-12-23T18:02:46-05:00",
+   "headline": "State of St James: Commerce climbing but housing concerns remain after Melissa, says mayor"
+  },
+  {
+   "source": "https://nationwideradiojm.com/national-goalkeeper-coach-hails-fifa-coaching-workshop/",
+   "date": "2026-12-23",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-23T18:02:40-05:00",
+   "headline": "National goalkeeper coach hails FIFA coaching workshop"
+  },
+  {
+   "source": "https://jis.gov.jm/event-promoters-reminded-to-obtain-fire-safety-permits/",
+   "date": "2026-12-23",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-23T17:23:41-05:00",
+   "headline": "Event Promoters Reminded to Obtain Fire-Safety Permits"
+  },
+  {
+   "source": "https://jis.gov.jm/ncda-promotes-safe-driving-during-christmas-season/",
+   "date": "2026-12-23",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-23T17:15:43-05:00",
+   "headline": "NCDA Promotes Safe Driving During Christmas Season"
+  },
   {
    "source": "https://jis.gov.jm/patients-feted-at-bustamante-hospital-for-children/",
    "date": "2026-12-23",
