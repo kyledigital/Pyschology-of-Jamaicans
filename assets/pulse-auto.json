@@ -2,13 +2,12 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-24T04:03:24-05:00",
+   "at": "2026-12-24T12:51:26-05:00",
    "sources": [
-    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 2
+   "added": 6
   },
   {
    "at": "2026-12-23T20:37:17-05:00",
@@ -118,77 +117,77 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-24T04:03:24-05:00",
+   "checked": "2026-12-24T12:51:26-05:00",
    "items": [
     {
-     "title": "Home for Christmas",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/home-christmas",
+     "title": "Man charged after allegedly presenting fictitious driver's licence",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/man-charged-after-allegedly-presenting-fictitious-drivers-licence",
+     "published": "2026-12-24T12:30:02-05:00"
+    },
+    {
+     "title": "PAHO warns health risks could increase across the Americas in 2027",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/paho-warns-health-risks-could-increase-across-americas-2027",
+     "published": "2026-12-24T12:21:03-05:00"
+    },
+    {
+     "title": "St Thomas woman loses over $500,000, phones in housebreaking",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/st-thomas-woman-loses-over-500000-phones-housebreaking",
+     "published": "2026-12-24T09:06:02-05:00"
+    },
+    {
+     "title": "Home for Christmas - Overseas Jamaicans stream into island for family reunions, food and festivities",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/home-christmas-overseas-jamaicans-stream-island-family-reunions-food-and",
      "published": "2026-12-24T01:11:02-05:00"
     },
     {
-     "title": "Festivities scaled down",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/festivities-scaled-down",
+     "title": "Festivities scaled down - Rising costs prompt households, businesses to rethink holiday spending",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/festivities-scaled-down-rising-costs-prompt-households-businesses-rethink",
      "published": "2026-12-24T01:11:00-05:00"
     },
     {
-     "title": "Christmas rush with mixed returns",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/christmas-rush-mixed-returns",
+     "title": "Christmas rush with mixed returns - May Pen vendors weigh holiday sales as shoppers stock up for Christmas",
+     "url": "https://jamaica-gleaner.com/article/news/20261224/christmas-rush-mixed-returns-may-pen-vendors-weigh-holiday-sales-shoppers",
      "published": "2026-12-24T01:06:18-05:00"
-    },
-    {
-     "title": "JAA warns motorists to brace for Christmas traffic congestion",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/jaa-warns-motorists-brace-christmas-traffic-congestion",
-     "published": "2026-12-24T01:06:17-05:00"
-    },
-    {
-     "title": "‘It is not a merry Christmas’",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/it-not-merry-christmas",
-     "published": "2026-12-24T01:06:15-05:00"
-    },
-    {
-     "title": "Over 20,000 happy children for Christmas",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/over-20000-happy-children-christmas",
-     "published": "2026-12-24T01:06:14-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-24T04:03:24-05:00",
+   "checked": "2026-12-24T12:51:26-05:00",
    "items": [
+    {
+     "title": "Suspect arrested after man gun butted in Mandeville",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/suspect-arrested-man-gun-butted-mandeville/",
+     "published": "2026-12-24T11:39:59-05:00"
+    },
+    {
+     "title": "‘Our elders are integral to us’: House of Light Foundation committed to Jamaica’s seniors",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/elders-integral-us-house-light-foundation-committed-jamaicas-seniors/",
+     "published": "2026-12-24T11:30:18-05:00"
+    },
+    {
+     "title": "Morgan rejects claims of neglect in Hanover, points to $4.1-b road investment",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/morgan-rejects-claims-neglect-hanover-points-4-1-b-road-investment/",
+     "published": "2026-12-24T10:59:03-05:00"
+    },
+    {
+     "title": "Foreign national dies in tour bus crash in Coral Spring",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/foreign-national-dies-tour-bus-crash-coral-spring/",
+     "published": "2026-12-24T10:41:56-05:00"
+    },
+    {
+     "title": "When should the Christmas decorations come down? Jamaicans weigh in",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/christmas-decorations-come-jamaicans-weigh/",
+     "published": "2026-12-24T09:08:18-05:00"
+    },
     {
      "title": "UWI schooled",
      "url": "https://www.jamaicaobserver.com/2026/12/24/uwi-schooled/",
      "published": "2026-12-24T00:20:00-05:00"
-    },
-    {
-     "title": "Santa cops",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/santa-cops/",
-     "published": "2026-12-24T00:18:00-05:00"
-    },
-    {
-     "title": "Soft sales in Port Maria",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/soft-sales-port-maria/",
-     "published": "2026-12-24T00:14:00-05:00"
-    },
-    {
-     "title": "Ben Dung blues",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/ben-dung-blues/",
-     "published": "2026-12-24T00:05:00-05:00"
-    },
-    {
-     "title": "Mobile skate park a hit in MoBay",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/mobile-skate-park-hit-mobay/",
-     "published": "2026-12-24T00:04:00-05:00"
-    },
-    {
-     "title": "Wendy’s marks first Christmas in West Cumberland with big celebration",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/wendys-marks-first-christmas-west-cumberland-big-celebration/",
-     "published": "2026-12-24T00:03:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-24T04:03:24-05:00",
+   "checked": "2026-12-24T12:51:26-05:00",
    "items": [
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
@@ -213,8 +212,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-24T04:03:24-05:00",
+   "checked": "2026-12-24T12:51:26-05:00",
    "items": [
+    {
+     "title": "When to take down Christmas decorations",
+     "url": "https://www.youtube.com/watch?v=aGC6_E3u9vE",
+     "published": "2026-12-24T09:04:26-05:00"
+    },
     {
      "title": "SAGICOR",
      "url": "https://www.youtube.com/watch?v=kVjxtILpDEw",
@@ -239,11 +243,6 @@
      "title": "Nominee 4 Vignette NCB Final",
      "url": "https://www.youtube.com/watch?v=BNJyNArWZO4",
      "published": "2026-12-23T15:27:16-05:00"
-    },
-    {
-     "title": "DIGICEL",
-     "url": "https://www.youtube.com/watch?v=fSq_Y7Y2HJg",
-     "published": "2026-12-23T15:27:05-05:00"
     }
    ]
   }
@@ -567,6 +566,62 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/st-catherine-south-division-of-jcf-adds-mentorship-to-shop-with-a-cop-initiative/",
+   "date": "2026-12-24",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-24T10:56:34-05:00",
+   "headline": "St. Catherine South Division of JCF Adds Mentorship to ‘Shop With A Cop’ Initiative"
+  },
+  {
+   "source": "https://jis.gov.jm/water-infrastructure-central-to-wider-community-development-minister-chang/",
+   "date": "2026-12-24",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "published": "2026-12-24T10:49:53-05:00",
+   "headline": "Water Infrastructure Central to Wider Community Development – Minister Chang"
+  },
+  {
+   "source": "https://jis.gov.jm/govt-commences-boat-distribution-for-hurricane-hit-fisherfolk/",
+   "date": "2026-12-24",
+   "topics": [
+    "Food & farming",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-24T10:46:24-05:00",
+   "headline": "Gov’t Commences Boat Distribution for Hurricane-Hit Fisherfolk"
+  },
+  {
+   "source": "https://jis.gov.jm/st-james-police-urge-residents-to-prioritise-safety-during-christmas/",
+   "date": "2026-12-24",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-24T10:38:39-05:00",
+   "headline": "St. James Police Urge Residents to Prioritise Safety During Christmas"
+  },
+  {
+   "source": "https://jis.gov.jm/several-new-businesses-open-doors-at-morant-bay-urban-centre/",
+   "date": "2026-12-24",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-24T09:32:04-05:00",
+   "headline": "Several New Businesses Open Doors at Morant Bay Urban Centre"
+  },
+  {
+   "source": "https://jis.gov.jm/jcf-urges-parents-to-exercise-greater-vigilance-over-children-during-the-holidays/",
+   "date": "2026-12-24",
+   "topics": [
+    "Children & family",
+    "Safety & justice"
+   ],
+   "published": "2026-12-24T09:23:38-05:00",
+   "headline": "JCF Urges Parents to Exercise Greater Vigilance Over Children During the Holidays"
+  },
   {
    "source": "https://nationwideradiojm.com/nwc-to-relax-some-water-supply-restrictions-for-holiday-season/",
    "date": "2026-12-23",
