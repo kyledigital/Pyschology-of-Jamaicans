@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-25T04:16:06-05:00",
+   "at": "2026-12-25T12:53:01-05:00",
    "sources": [
+    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 0
+   "added": 1
   },
   {
    "at": "2026-12-24T20:29:33-05:00",
@@ -126,8 +127,23 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-25T04:16:06-05:00",
+   "checked": "2026-12-25T12:53:01-05:00",
    "items": [
+    {
+     "title": "Man rescued from atop May Pen Bridge in Clarendon",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/man-rescued-atop-may-pen-bridge-clarendon",
+     "published": "2026-12-25T11:51:03-05:00"
+    },
+    {
+     "title": "Leaders call for unity and compassion for Christmas, urge Jamaicans to remember Melissa-affected families",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/leaders-call-unity-and-compassion-christmas-urge-jamaicans-remember-melissa",
+     "published": "2026-12-25T10:00:02-05:00"
+    },
+    {
+     "title": "JFB warns against leaving cooking unattended",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/jfb-warns-against-leaving-cooking-unattended",
+     "published": "2026-12-25T09:30:02-05:00"
+    },
     {
      "title": "Rider urges Jamaicans to get home safely this Christmas",
      "url": "https://jamaica-gleaner.com/article/news/20261225/rider-urges-jamaicans-get-home-safely-christmas",
@@ -142,27 +158,27 @@
      "title": "Man charged after allegedly presenting fictitious driver's licence",
      "url": "https://jamaica-gleaner.com/article/news/20261225/man-charged-after-allegedly-presenting-fictitious-drivers-licence",
      "published": "2026-12-24T12:30:02-05:00"
-    },
-    {
-     "title": "PAHO warns health risks could increase across the Americas in 2027",
-     "url": "https://jamaica-gleaner.com/article/news/20261225/paho-warns-health-risks-could-increase-across-americas-2027",
-     "published": "2026-12-24T12:21:03-05:00"
-    },
-    {
-     "title": "St Thomas woman loses over $500,000, phones in housebreaking",
-     "url": "https://jamaica-gleaner.com/article/news/20261225/st-thomas-woman-loses-over-500000-phones-housebreaking",
-     "published": "2026-12-24T09:06:02-05:00"
-    },
-    {
-     "title": "Home for Christmas - Overseas Jamaicans stream into island for family reunions, food and festivities",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/home-christmas-overseas-jamaicans-stream-island-family-reunions-food-and",
-     "published": "2026-12-24T01:11:02-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-25T04:16:06-05:00",
+   "checked": "2026-12-25T12:53:01-05:00",
    "items": [
+    {
+     "title": "A Christmas shift filled with love: Senior nurse finds joy in caring for others",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-shift-filled-love-senior-nurse-finds-joy-caring-others/",
+     "published": "2026-12-25T11:47:50-05:00"
+    },
+    {
+     "title": "High-powered weapon seized in Manchester",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/high-powered-weapon-seized-manchester/",
+     "published": "2026-12-25T11:03:49-05:00"
+    },
+    {
+     "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/holness-urges-jamaicans-embrace-kindness-christmas-spirit-amid-melissa-recovery/",
+     "published": "2026-12-25T09:56:24-05:00"
+    },
     {
      "title": "Vision beyond sight",
      "url": "https://www.jamaicaobserver.com/2026/12/25/vision-beyond-sight/",
@@ -174,29 +190,14 @@
      "published": "2026-12-25T00:18:00-05:00"
     },
     {
-     "title": "15 priceless minutes",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/15-priceless-minutes/",
-     "published": "2026-12-25T00:06:00-05:00"
-    },
-    {
-     "title": "Scotiabank spreads Christmas cheer with $3-m donation",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/scotiabank-spreads-christmas-cheer-3-m-donation/",
-     "published": "2026-12-25T00:04:00-05:00"
-    },
-    {
-     "title": "$7.95-m boost for health",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/7-95-m-boost-health/",
-     "published": "2026-12-25T00:03:00-05:00"
-    },
-    {
-     "title": "‘What a Merry Christmas’",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/what-a-merry-christmas/",
-     "published": "2026-12-25T00:02:00-05:00"
+     "title": "‘Drive to Thrive’",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/drive-to-thrive/",
+     "published": "2026-12-25T00:12:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-25T04:16:06-05:00",
+   "checked": "2026-12-25T12:53:01-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -212,17 +213,17 @@
      "title": "Threads Of Us; film showcase at Bob Marley Museum",
      "url": "https://www.youtube.com/watch?v=mM8oY7F4TIc",
      "published": "2026-12-18T19:36:19-05:00"
-    },
-    {
-     "title": "Glenmuir Dacosta Cup win celebrations",
-     "url": "https://www.youtube.com/watch?v=lqTYbVZ2pEU",
-     "published": "2026-12-18T10:18:59-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-25T04:16:06-05:00",
+   "checked": "2026-12-25T12:53:01-05:00",
    "items": [
+    {
+     "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
+     "url": "https://www.youtube.com/watch?v=tF7USdPFk98",
+     "published": "2026-12-25T09:54:56-05:00"
+    },
     {
      "title": "Holness pledges to protect Drewsland children from criminal gangs",
      "url": "https://www.youtube.com/watch?v=D4jr-V-htNY",
@@ -247,11 +248,6 @@
      "title": "JAY WRAY corrected",
      "url": "https://www.youtube.com/watch?v=RDPBlcaatXU",
      "published": "2026-12-23T15:33:55-05:00"
-    },
-    {
-     "title": "Nominee 2 Vignette GK Final",
-     "url": "https://www.youtube.com/watch?v=Lje2T_NoK_U",
-     "published": "2026-12-23T15:33:26-05:00"
     }
    ]
   }
@@ -575,6 +571,15 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/commissioning-of-newly-installed-electricity-line-in-dampy-rhules-pen-clarendon/",
+   "date": "2026-12-25",
+   "topics": [
+    "Bills & prices"
+   ],
+   "published": "2026-12-25T09:47:40-05:00",
+   "headline": "Commissioning of Newly Installed Electricity Line in Dampy/Rhules Pen, Clarendon"
+  },
   {
    "source": "https://nationwideradiojm.com/holness-administration-planning-another-tax-amnesty-despite-ifc-warnings/",
    "date": "2026-12-24",
