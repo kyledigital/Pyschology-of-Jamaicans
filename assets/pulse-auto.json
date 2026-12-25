@@ -2,6 +2,14 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-25T04:16:06-05:00",
+   "sources": [
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 0
+  },
+  {
    "at": "2026-12-24T20:29:33-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -118,7 +126,7 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-24T20:29:33-05:00",
+   "checked": "2026-12-25T04:16:06-05:00",
    "items": [
     {
      "title": "Rider urges Jamaicans to get home safely this Christmas",
@@ -153,42 +161,42 @@
    ]
   },
   "observer": {
-   "checked": "2026-12-24T20:29:33-05:00",
+   "checked": "2026-12-25T04:16:06-05:00",
    "items": [
     {
-     "title": "‘My helmet saved my life’",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/helmet-saved-life/",
-     "published": "2026-12-24T17:42:38-05:00"
+     "title": "Vision beyond sight",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/vision-beyond-sight/",
+     "published": "2026-12-25T00:20:00-05:00"
     },
     {
-     "title": "PNP makes Christmas appeal to US on Cuba restrictions",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/pnp-makes-christmas-appeal-us-cuba-restrictions/",
-     "published": "2026-12-24T17:34:26-05:00"
+     "title": "A Christmas gift that keeps giving",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-gift-keeps-giving/",
+     "published": "2026-12-25T00:18:00-05:00"
     },
     {
-     "title": "‘Please help me find my daughter before Christmas’",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/please-help-find-daughter-christmas/",
-     "published": "2026-12-24T16:17:54-05:00"
+     "title": "15 priceless minutes",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/15-priceless-minutes/",
+     "published": "2026-12-25T00:06:00-05:00"
     },
     {
-     "title": "WATCH: Chuck urges Jamaicans to embrace peace, tolerance during Christmas season",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/watch-chuck-urges-jamaicans-embrace-peace-tolerance-christmas-season/",
-     "published": "2026-12-24T15:24:50-05:00"
+     "title": "Scotiabank spreads Christmas cheer with $3-m donation",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/scotiabank-spreads-christmas-cheer-3-m-donation/",
+     "published": "2026-12-25T00:04:00-05:00"
     },
     {
-     "title": "Kingston bearer slapped with firearms charges",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/kingston-bearer-slapped-firearms-charges/",
-     "published": "2026-12-24T14:36:15-05:00"
+     "title": "$7.95-m boost for health",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/7-95-m-boost-health/",
+     "published": "2026-12-25T00:03:00-05:00"
     },
     {
-     "title": "Mixed reactions to holiday sales among MoBay’s small and micro-business operators",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/mixed-reactions-holiday-sales-among-mobays-small-micro-business-operators/",
-     "published": "2026-12-24T14:10:21-05:00"
+     "title": "‘What a Merry Christmas’",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/what-a-merry-christmas/",
+     "published": "2026-12-25T00:02:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-24T20:29:33-05:00",
+   "checked": "2026-12-25T04:16:06-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -213,8 +221,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-24T20:29:33-05:00",
+   "checked": "2026-12-25T04:16:06-05:00",
    "items": [
+    {
+     "title": "Holness pledges to protect Drewsland children from criminal gangs",
+     "url": "https://www.youtube.com/watch?v=D4jr-V-htNY",
+     "published": "2026-12-24T21:11:06-05:00"
+    },
     {
      "title": "Chuck urges Jamaicans to embrace peace, tolerance during Christmas season",
      "url": "https://www.youtube.com/watch?v=itUaOrIz_5k",
@@ -239,11 +252,6 @@
      "title": "Nominee 2 Vignette GK Final",
      "url": "https://www.youtube.com/watch?v=Lje2T_NoK_U",
      "published": "2026-12-23T15:33:26-05:00"
-    },
-    {
-     "title": "Nominee 5 Vignette JPS Final",
-     "url": "https://www.youtube.com/watch?v=oBhAl_Gfskc",
-     "published": "2026-12-23T15:32:49-05:00"
     }
    ]
   }
@@ -2538,49 +2546,49 @@
   }
  ],
  "comedy": {
-  "day": "2026-12-24",
-  "checked": "2026-12-24T04:03:24-05:00",
+  "day": "2026-12-25",
+  "checked": "2026-12-25T04:16:06-05:00",
   "channels": {
    "UCsZvLkqj3-l-iRwmsQNSQBA": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
       "id": "g55Qx3qoXAE",
       "published": "2026-12-21T18:55:42-05:00",
-      "views": 33180,
-      "ratings": 1173,
+      "views": 38776,
+      "ratings": 1284,
       "title": "AM I THE A$&HOLE? ft. Tanaania | QUITE PERRY"
      },
      {
       "id": "NG0yDB62UqI",
       "published": "2026-11-27T18:32:06-05:00",
-      "views": 120722,
-      "ratings": 4156,
+      "views": 121102,
+      "ratings": 4165,
       "title": "HOW DID YOU CHEAT & NOT GET CAUGHT? ft. Rebel, TC, Pretty & Tanaania | QUITE PERRY"
      }
     ]
    },
    "UC3xuyVf6tPuaszvHCcpEOXw": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
       "id": "Vre55cv9Qyg",
       "published": "2026-12-16T08:00:09-05:00",
-      "views": 23637,
-      "ratings": 646,
+      "views": 24249,
+      "ratings": 664,
       "title": "Vybz Kartel Responds To LGBT Controversy, Shenseea & Skillibeng FLOP? Shaneil Muir's New Body"
      },
      {
       "id": "69IzIgm5BnU",
       "published": "2026-12-07T23:00:48-05:00",
-      "views": 448,
+      "views": 450,
       "ratings": 14,
       "title": "Why Jamaica Love Will Live for Generations #shorts"
      },
      {
       "id": "Qe9by7pOJ2s",
       "published": "2026-12-07T20:57:49-05:00",
-      "views": 228,
+      "views": 234,
       "ratings": 15,
       "title": "The Happy Accident Behind “Watch Out for This” #shorts"
      },
@@ -2594,70 +2602,70 @@
      {
       "id": "Tihqo20YnpU",
       "published": "2026-12-07T09:00:11-05:00",
-      "views": 19215,
+      "views": 19263,
       "ratings": 557,
       "title": "Love Link Caribbean Episode 10 Finale: Did Alicia & Truvaurnie DESERVE to Win?"
      },
      {
       "id": "OEpERMFairg",
       "published": "2026-12-04T20:00:07-05:00",
-      "views": 21055,
+      "views": 21072,
       "ratings": 332,
       "title": "Busy Signal on the King of Dancehall Debate & the Unexpected Success of Watch Out Fi Dis"
      },
      {
       "id": "22T6k0oSwGE",
       "published": "2026-12-04T13:45:52-05:00",
-      "views": 1915,
+      "views": 1923,
       "ratings": 23,
       "title": "Spice Perpetual Album Launch"
      },
      {
       "id": "BvcAcHigdSo",
       "published": "2026-12-04T00:00:07-05:00",
-      "views": 1712,
+      "views": 1718,
       "ratings": 40,
       "title": "Spice On the Blue Carpet at Perpetual Album Launch"
      },
      {
       "id": "JvQCsZ-d79s",
       "published": "2026-12-01T08:15:07-05:00",
-      "views": 20430,
+      "views": 20445,
       "ratings": 716,
       "title": "Love Link Caribbean Episode 9 Review: Brad & Angel B vs Everybody?"
      },
      {
       "id": "bKx5P490wJ4",
       "published": "2026-12-01T03:55:20-05:00",
-      "views": 428,
+      "views": 430,
       "ratings": 7,
       "title": "Why Winston Duke Says Jamaica Is Perfect for Filming #shorts"
      },
      {
       "id": "GOK-VthOxiU",
       "published": "2026-11-30T23:59:23-05:00",
-      "views": 489,
+      "views": 490,
       "ratings": 8,
       "title": "Winston Duke Teases Avengers: Doomsday—“Bigger Than Endgame” #shorts"
      },
      {
       "id": "-NVVxxMS5-I",
       "published": "2026-11-30T20:02:30-05:00",
-      "views": 460,
+      "views": 461,
       "ratings": 12,
       "title": "Why Winston Duke Wants You to Watch Jabari’s People #shorts"
      },
      {
       "id": "p_zgrvxi40k",
       "published": "2026-11-30T15:59:31-05:00",
-      "views": 409,
+      "views": 410,
       "ratings": 16,
       "title": "Behind the Scenes of Winston Duke’s New Jamaican Film #shorts"
      },
      {
       "id": "zjT1Ui3BChw",
       "published": "2026-11-30T11:56:41-05:00",
-      "views": 461,
+      "views": 462,
       "ratings": 17,
       "title": "Winston Duke Completed a 40-Day Shoot in Just 18 Days #shorts"
      },
@@ -2671,319 +2679,319 @@
     ]
    },
    "UCjuGOuxnZypdD78ehvklu3w": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UCcEgdGHeC_lvt58udVDkLWA": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
       "id": "xroNuc563pQ",
       "published": "2026-12-20T17:30:06-05:00",
-      "views": 1674,
+      "views": 1703,
       "ratings": 93,
       "title": "A Lonely Birthday Week..."
      },
      {
       "id": "MQsPndjy_OU",
       "published": "2026-12-03T16:30:06-05:00",
-      "views": 1345,
+      "views": 1347,
       "ratings": 80,
       "title": "What Is The Hikki Curry???"
      },
      {
       "id": "_BM0uKdPxvI",
       "published": "2026-12-01T16:00:09-05:00",
-      "views": 4333,
+      "views": 4336,
       "ratings": 197,
       "title": "The Secret Fruit Growing In Jamaica!"
      }
     ]
    },
    "UCwwCs4V44QJGddme_sEdQSg": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UClt53a-H3fPPCnTst-BmPKw": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
+     {
+      "id": "LyhhfhxmRNs",
+      "published": "2026-12-24T19:00:12-05:00",
+      "views": 13354,
+      "ratings": 549,
+      "title": "Tami Chin-Mitchell vs Tessanne Chin: Who Will Rule?"
+     },
      {
       "id": "w2gDie0IB6U",
       "published": "2026-12-21T19:42:04-05:00",
-      "views": 715,
-      "ratings": 41,
+      "views": 754,
+      "ratings": 42,
       "title": "WHO ARE YOU WEARING MATCHING PJS WITH?"
      },
      {
       "id": "5ktZCFGspOw",
       "published": "2026-12-18T18:06:45-05:00",
-      "views": 2129,
-      "ratings": 104,
+      "views": 2160,
+      "ratings": 105,
       "title": "6 INFLUENCERS, 1 CHRISTMAS"
      },
      {
       "id": "ou185sdg4m4",
       "published": "2026-12-18T18:04:42-05:00",
-      "views": 627,
-      "ratings": 32,
+      "views": 657,
+      "ratings": 34,
       "title": "WORD LADDER GAME: From POOR to RICH"
      },
      {
       "id": "CDwLrAO48N0",
       "published": "2026-12-17T19:11:41-05:00",
-      "views": 26505,
-      "ratings": 840,
+      "views": 26728,
+      "ratings": 848,
       "title": "What’s a Jamaican Dish You Can Cook BETTER THAN YOUR MOM"
      },
      {
       "id": "p9Xz5f24c2w",
       "published": "2026-12-17T19:00:01-05:00",
-      "views": 43621,
-      "ratings": 1359,
+      "views": 45083,
+      "ratings": 1385,
       "title": "6 Influencers, 1 Crazy Christmas Games Night"
      },
      {
       "id": "kMwiBSsm_1g",
       "published": "2026-12-15T08:32:08-05:00",
-      "views": 3546,
-      "ratings": 169,
+      "views": 3636,
+      "ratings": 173,
       "title": "What Are Your Christmas Plans?"
      },
      {
       "id": "YZ_-l4uOYKI",
       "published": "2026-12-13T10:43:36-05:00",
-      "views": 3704,
-      "ratings": 125,
+      "views": 3735,
+      "ratings": 126,
       "title": "ABC FAST OR SLOW…somebody is CHEATING 😂👀"
      },
      {
       "id": "pbmd_72av70",
       "published": "2026-12-12T09:21:59-05:00",
-      "views": 55100,
+      "views": 55143,
       "ratings": 1206,
       "title": "Name a Food that Jamaicans LOVE But You SECRETLY HATE"
      },
      {
       "id": "LWSmDt0CySE",
       "published": "2026-12-10T19:00:34-05:00",
-      "views": 39851,
-      "ratings": 1084,
+      "views": 40290,
+      "ratings": 1094,
       "title": "Playing Holiday Games Against My Jamaican Mom! (CHAOTIC)"
      },
      {
       "id": "O7qBf4SRdpA",
       "published": "2026-12-10T09:15:14-05:00",
-      "views": 2345,
+      "views": 2353,
       "ratings": 89,
       "title": "LIFE ADVICE: WATER THE SEED THAT YOU CARRY 🌱"
      },
      {
       "id": "iiyhh8HfoKo",
       "published": "2026-12-07T08:56:38-05:00",
-      "views": 13561,
+      "views": 13762,
       "ratings": 462,
       "title": "I WAS AFRAID OF MARRIAGE 🫩🥴"
      },
      {
       "id": "TbZOXS0SeSg",
       "published": "2026-12-04T18:27:40-05:00",
-      "views": 5322,
+      "views": 5331,
       "ratings": 305,
       "title": "HOW TO SAY NO IN THE WORKPLACE"
      },
      {
       "id": "Ss5jQ6quC6U",
       "published": "2026-12-02T19:43:28-05:00",
-      "views": 2430,
+      "views": 2435,
       "ratings": 113,
       "title": "You’re NOT Getting Ahead Because You Don’t Know How To Speak Up!"
      },
      {
       "id": "t1quj4wXJxo",
       "published": "2026-12-02T19:00:22-05:00",
-      "views": 48491,
-      "ratings": 1453,
+      "views": 48660,
+      "ratings": 1454,
       "title": "How To Speak Up, Get Paid & Stop Being Overlooked w/ Krystal Tomlinson Carter"
-     },
-     {
-      "id": "cUDbA2czG8k",
-      "published": "2026-11-26T12:30:20-05:00",
-      "views": 2596,
-      "ratings": 126,
-      "title": "HOT TOPICS UNCENSORED"
      }
     ]
    },
    "UCOaUYGqKlgF0OapOYiMBbgQ": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
       "id": "CRAlbXRM-xs",
       "published": "2026-12-22T19:05:14-05:00",
-      "views": 1227,
+      "views": 1264,
       "ratings": 6,
       "title": "Its Beginning to Look alot like Crawsis"
      },
      {
       "id": "OAxSMo6kXUo",
       "published": "2026-12-22T18:08:48-05:00",
-      "views": 40,
+      "views": 70,
       "ratings": 3,
       "title": "Be Mine for Christmas | Dextazlab Comedy"
      },
      {
       "id": "-AVQskFXoO4",
       "published": "2026-12-03T17:34:28-05:00",
-      "views": 62,
+      "views": 63,
       "ratings": 6,
       "title": "Hello- wah really a gwan! Adele Remix"
      }
     ]
    },
    "UC7_99Wc7YeVbNrPmc-nXKTg": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
       "id": "6g3CQbMADPk",
       "published": "2026-11-29T18:24:07-05:00",
-      "views": 224,
+      "views": 225,
       "ratings": 18,
       "title": "Some of the many benefits of sea moss"
      }
     ]
    },
    "UCtcLyQSf5BaF-aoKbJAEghA": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UCFMnXt6LhVUtg3Puj3D1-1w": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UCSgZkoV1VqYpYYD7GflXDng": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UC-VxjDKBDlJiXS7h4in_Ufw": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UCWO8yN1XabJGuPDPjzwnhNw": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    },
    "UCMpCpDUol6UTMgJXaJUdN-w": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": [
      {
-      "id": "DXhcMzHAWE8",
-      "published": "2026-12-23T18:00:17-05:00",
-      "views": 2954,
+      "id": "9Ivjz9HAGTs",
+      "published": "2026-12-25T04:02:27-05:00",
+      "views": 2,
+      "ratings": 0,
+      "title": "Can You Really Live on Bread Alone? #shorts"
+     },
+     {
+      "id": "l4CJozw9C84",
+      "published": "2026-12-25T01:57:35-05:00",
+      "views": 798,
+      "ratings": 37,
+      "title": "When a White Guy Is More Rasta Than You #shorts"
+     },
+     {
+      "id": "3w_Prq-yAKk",
+      "published": "2026-12-25T00:03:27-05:00",
+      "views": 779,
+      "ratings": 43,
+      "title": "Soup Came Before Bread—Here’s Why #shorts"
+     },
+     {
+      "id": "BzJ9vaP31XY",
+      "published": "2026-12-24T21:57:24-05:00",
+      "views": 563,
+      "ratings": 8,
+      "title": "Tyson Fury’s Fight Was So Boring, He Missed It While Scrolling #shorts"
+     },
+     {
+      "id": "itKeglccnrA",
+      "published": "2026-12-24T20:04:08-05:00",
+      "views": 2879,
+      "ratings": 104,
+      "title": "He Made His Bathroom Emergency Disappear With One Phrase #shorts"
+     },
+     {
+      "id": "0HGQyn46dzI",
+      "published": "2026-12-24T19:56:29-05:00",
+      "views": 1385,
+      "ratings": 46,
+      "title": "Does Alcohol Reveal Who You Really Are? #shorts"
+     },
+     {
+      "id": "-l3wCLF8Q6E",
+      "published": "2026-12-24T18:04:17-05:00",
+      "views": 594,
+      "ratings": 15,
+      "title": "13 People, 2 Bedrooms: The Lessons My Grandparents Taught Me #shorts"
+     },
+     {
+      "id": "AvM_yLUsQ6U",
+      "published": "2026-12-24T18:01:21-05:00",
+      "views": 1354,
       "ratings": 35,
-      "title": "My Jamaican Father called me when I was in Jail | Dale Elliott Jr Stand up clip"
+      "title": "Is Reggae’s Cultural Music Disappearing? #shorts"
      },
      {
-      "id": "jMv6tX3hoBE",
-      "published": "2026-12-23T17:32:45-05:00",
-      "views": 2494,
-      "ratings": 41,
-      "title": "Jamaicans believe they can hear when bullets make impact | Dale Elliott Podcast Clip"
+      "id": "5tmtnrckOmw",
+      "published": "2026-12-24T18:00:12-05:00",
+      "views": 2131,
+      "ratings": 33,
+      "title": "My white friend Jeff taught me things about his culture vs mine | Dale Elliott Jr Stand up clip"
      },
      {
-      "id": "fvvvEf4t3dY",
-      "published": "2026-12-23T12:00:34-05:00",
-      "views": 26291,
-      "ratings": 232,
-      "title": "My Jamaican Grandma left me in Jail | Dale Elliott Jr Stand up clip"
+      "id": "HHG31Eqmm20",
+      "published": "2026-12-24T16:04:26-05:00",
+      "views": 3978,
+      "ratings": 103,
+      "title": "Homesick? This Cold Shower Will Make You Appreciate New York #shorts"
      },
      {
-      "id": "ZwhptIUzdLU",
-      "published": "2026-12-23T11:58:32-05:00",
-      "views": 7327,
-      "ratings": 230,
-      "title": "He Joined Track Practice—Then Desperately Tried to Make It Home #shorts"
+      "id": "G1TC4PnWaCI",
+      "published": "2026-12-24T16:01:35-05:00",
+      "views": 3260,
+      "ratings": 93,
+      "title": "Grandma Shut Off the Song—But Its Message Still Hits #shorts"
      },
      {
-      "id": "2Gv51JzkByc",
-      "published": "2026-12-23T00:04:36-05:00",
-      "views": 17143,
-      "ratings": 565,
-      "title": "My Friends Got Rescued—Then I Realized Nobody Was Coming for Me #shorts"
+      "id": "IJoUkVGKRzA",
+      "published": "2026-12-24T14:04:34-05:00",
+      "views": 246,
+      "ratings": 4,
+      "title": "His Wild Rule: If It Stays in His Pants, It Doesn't Count #shorts"
      },
      {
-      "id": "2CDLYd6Q6AY",
-      "published": "2026-12-22T16:40:14-05:00",
-      "views": 10114,
-      "ratings": 242,
-      "title": "Stories of Jabba: The Community Super Crackhead - Dale Elliott Podcast Clip"
+      "id": "CkuqgiNQVlE",
+      "published": "2026-12-24T14:00:34-05:00",
+      "views": 1224,
+      "ratings": 18,
+      "title": "Red Dead Redemption Is GTA, But Better—With Horses #shorts"
      },
      {
-      "id": "GoXlva5DeRU",
-      "published": "2026-12-22T16:01:25-05:00",
-      "views": 16765,
-      "ratings": 469,
-      "title": "Grandma Says the Police Are Here—And Checks His Underwear #shorts"
+      "id": "DYsnuAShyVw",
+      "published": "2026-12-24T13:59:35-05:00",
+      "views": 536,
+      "ratings": 8,
+      "title": "What Did Humans Invent First: Bread or Soup? | Dale Elliott Podcast Clip"
      },
      {
-      "id": "tzlSBfKJA5I",
-      "published": "2026-12-22T15:00:27-05:00",
-      "views": 6845,
-      "ratings": 66,
-      "title": "Life with the same name as your Dad | Dale Elliott Jr Stand up Clip"
-     },
-     {
-      "id": "_GRxisaEMOU",
-      "published": "2026-12-22T14:04:27-05:00",
-      "views": 12805,
-      "ratings": 297,
-      "title": "He Shot a Man—Then Got Caught by the Victim’s Finger #shorts"
-     },
-     {
-      "id": "wqRdXodm2Wg",
-      "published": "2026-12-22T10:00:04-05:00",
-      "views": 32842,
-      "ratings": 273,
-      "title": "Report Day with Jamaican Parents | Dale Elliott Jr Stand up Clip"
-     },
-     {
-      "id": "rQ1QCAfHYNE",
-      "published": "2026-12-21T20:04:07-05:00",
-      "views": 39882,
-      "ratings": 1253,
-      "title": "My father called me when I was in Jail #immigrantstories #comedy"
-     },
-     {
-      "id": "j2Odzq3waIU",
-      "published": "2026-12-21T19:35:13-05:00",
-      "views": 23302,
-      "ratings": 251,
-      "title": "The day my bowels betrayed | Dale Elliott Jr stand up clip"
-     },
-     {
-      "id": "kAb3k8YR5hY",
-      "published": "2026-12-21T15:06:26-05:00",
-      "views": 232779,
-      "ratings": 2198,
-      "title": "My Jamaican father wanted to check his prostate | Dale Elliott Jr Stand up clip"
-     },
-     {
-      "id": "D73IYgUyafk",
-      "published": "2026-12-21T09:46:40-05:00",
-      "views": 32243,
-      "ratings": 1000,
-      "title": "When you realize you’re in America too long #immigrantstories"
-     },
-     {
-      "id": "3CC0N-7E1Vk",
-      "published": "2026-12-20T19:56:25-05:00",
-      "views": 5885,
-      "ratings": 172,
-      "title": "Jamaican Pepper Lights: The Ackee Tree Story #shorts"
+      "id": "lMzszl-qHk0",
+      "published": "2026-12-24T11:54:33-05:00",
+      "views": 992,
+      "ratings": 32,
+      "title": "Walking Home With His Crush Gives Dale a Charley Horse #shorts"
      }
     ]
    },
    "UCFXCJSGjoTqU_Zr2Bu9DiOA": {
-    "at": "2026-12-24T04:03:24-05:00",
+    "at": "2026-12-25T04:16:06-05:00",
     "items": []
    }
   }
