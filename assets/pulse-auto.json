@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-24T12:51:26-05:00",
+   "at": "2026-12-24T20:29:33-05:00",
    "sources": [
+    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 6
+   "added": 10
   },
   {
    "at": "2026-12-23T20:37:17-05:00",
@@ -117,8 +118,18 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-24T12:51:26-05:00",
+   "checked": "2026-12-24T20:29:33-05:00",
    "items": [
+    {
+     "title": "Rider urges Jamaicans to get home safely this Christmas",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/rider-urges-jamaicans-get-home-safely-christmas",
+     "published": "2026-12-24T14:00:03-05:00"
+    },
+    {
+     "title": "Ford warns gas leak tied to two deaths on Bronco, Escape SUVs can also occur while moving",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/ford-warns-gas-leak-tied-two-deaths-bronco-escape-suvs-can-also-occur-while",
+     "published": "2026-12-24T12:48:02-05:00"
+    },
     {
      "title": "Man charged after allegedly presenting fictitious driver's licence",
      "url": "https://jamaica-gleaner.com/article/news/20261225/man-charged-after-allegedly-presenting-fictitious-drivers-licence",
@@ -138,57 +149,52 @@
      "title": "Home for Christmas - Overseas Jamaicans stream into island for family reunions, food and festivities",
      "url": "https://jamaica-gleaner.com/article/news/20261224/home-christmas-overseas-jamaicans-stream-island-family-reunions-food-and",
      "published": "2026-12-24T01:11:02-05:00"
-    },
-    {
-     "title": "Festivities scaled down - Rising costs prompt households, businesses to rethink holiday spending",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/festivities-scaled-down-rising-costs-prompt-households-businesses-rethink",
-     "published": "2026-12-24T01:11:00-05:00"
-    },
-    {
-     "title": "Christmas rush with mixed returns - May Pen vendors weigh holiday sales as shoppers stock up for Christmas",
-     "url": "https://jamaica-gleaner.com/article/news/20261224/christmas-rush-mixed-returns-may-pen-vendors-weigh-holiday-sales-shoppers",
-     "published": "2026-12-24T01:06:18-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-24T12:51:26-05:00",
+   "checked": "2026-12-24T20:29:33-05:00",
    "items": [
     {
-     "title": "Suspect arrested after man gun butted in Mandeville",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/suspect-arrested-man-gun-butted-mandeville/",
-     "published": "2026-12-24T11:39:59-05:00"
+     "title": "‘My helmet saved my life’",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/helmet-saved-life/",
+     "published": "2026-12-24T17:42:38-05:00"
     },
     {
-     "title": "‘Our elders are integral to us’: House of Light Foundation committed to Jamaica’s seniors",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/elders-integral-us-house-light-foundation-committed-jamaicas-seniors/",
-     "published": "2026-12-24T11:30:18-05:00"
+     "title": "PNP makes Christmas appeal to US on Cuba restrictions",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/pnp-makes-christmas-appeal-us-cuba-restrictions/",
+     "published": "2026-12-24T17:34:26-05:00"
     },
     {
-     "title": "Morgan rejects claims of neglect in Hanover, points to $4.1-b road investment",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/morgan-rejects-claims-neglect-hanover-points-4-1-b-road-investment/",
-     "published": "2026-12-24T10:59:03-05:00"
+     "title": "‘Please help me find my daughter before Christmas’",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/please-help-find-daughter-christmas/",
+     "published": "2026-12-24T16:17:54-05:00"
     },
     {
-     "title": "Foreign national dies in tour bus crash in Coral Spring",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/foreign-national-dies-tour-bus-crash-coral-spring/",
-     "published": "2026-12-24T10:41:56-05:00"
+     "title": "WATCH: Chuck urges Jamaicans to embrace peace, tolerance during Christmas season",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/watch-chuck-urges-jamaicans-embrace-peace-tolerance-christmas-season/",
+     "published": "2026-12-24T15:24:50-05:00"
     },
     {
-     "title": "When should the Christmas decorations come down? Jamaicans weigh in",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/christmas-decorations-come-jamaicans-weigh/",
-     "published": "2026-12-24T09:08:18-05:00"
+     "title": "Kingston bearer slapped with firearms charges",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/kingston-bearer-slapped-firearms-charges/",
+     "published": "2026-12-24T14:36:15-05:00"
     },
     {
-     "title": "UWI schooled",
-     "url": "https://www.jamaicaobserver.com/2026/12/24/uwi-schooled/",
-     "published": "2026-12-24T00:20:00-05:00"
+     "title": "Mixed reactions to holiday sales among MoBay’s small and micro-business operators",
+     "url": "https://www.jamaicaobserver.com/2026/12/24/mixed-reactions-holiday-sales-among-mobays-small-micro-business-operators/",
+     "published": "2026-12-24T14:10:21-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-24T12:51:26-05:00",
+   "checked": "2026-12-24T20:29:33-05:00",
    "items": [
+    {
+     "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
+     "url": "https://www.youtube.com/watch?v=7k7J9FrPQtk",
+     "published": "2026-12-24T16:24:26-05:00"
+    },
     {
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
      "url": "https://www.youtube.com/watch?v=xRaDabdNVsM",
@@ -203,17 +209,17 @@
      "title": "Glenmuir Dacosta Cup win celebrations",
      "url": "https://www.youtube.com/watch?v=lqTYbVZ2pEU",
      "published": "2026-12-18T10:18:59-05:00"
-    },
-    {
-     "title": "THE GLEANER MINUTE: $2.5-b bill for Rural School Bus Programme | \"Don’t stop for flashing lights\"",
-     "url": "https://www.youtube.com/watch?v=yUcwBiIYtvY",
-     "published": "2026-12-17T17:51:51-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-24T12:51:26-05:00",
+   "checked": "2026-12-24T20:29:33-05:00",
    "items": [
+    {
+     "title": "Chuck urges Jamaicans to embrace peace, tolerance during Christmas season",
+     "url": "https://www.youtube.com/watch?v=itUaOrIz_5k",
+     "published": "2026-12-24T15:19:34-05:00"
+    },
     {
      "title": "When to take down Christmas decorations",
      "url": "https://www.youtube.com/watch?v=aGC6_E3u9vE",
@@ -238,11 +244,6 @@
      "title": "Nominee 5 Vignette JPS Final",
      "url": "https://www.youtube.com/watch?v=oBhAl_Gfskc",
      "published": "2026-12-23T15:32:49-05:00"
-    },
-    {
-     "title": "Nominee 4 Vignette NCB Final",
-     "url": "https://www.youtube.com/watch?v=BNJyNArWZO4",
-     "published": "2026-12-23T15:27:16-05:00"
     }
    ]
   }
@@ -566,6 +567,100 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/holness-administration-planning-another-tax-amnesty-despite-ifc-warnings/",
+   "date": "2026-12-24",
+   "topics": [
+    "Public finances"
+   ],
+   "published": "2026-12-24T18:29:31-05:00",
+   "headline": "Holness-administration planning another tax amnesty despite IFC warnings"
+  },
+  {
+   "source": "https://nationwideradiojm.com/money-owed-to-banks-climbing-but-number-of-loans-falling-imf-report/",
+   "date": "2026-12-24",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-24T18:26:30-05:00",
+   "headline": "Money owed to banks climbing, but number of loans falling – IMF report"
+  },
+  {
+   "source": "https://nationwideradiojm.com/melissa-survivors-who-received-govt-housing-must-contribute-to-infrastructure-montague/",
+   "date": "2026-12-24",
+   "topics": [
+    "Weather & recovery",
+    "Homes & land"
+   ],
+   "published": "2026-12-24T18:24:18-05:00",
+   "headline": "Melissa survivors who received gov’t housing must contribute to infrastructure – Montague"
+  },
+  {
+   "source": "https://nationwideradiojm.com/holness-warns-many-low-lying-areas-will-disappear-in-50-years/",
+   "date": "2026-12-24",
+   "topics": [
+    "Nature & coast",
+    "Government"
+   ],
+   "published": "2026-12-24T18:23:52-05:00",
+   "headline": "Holness warns many low-lying areas will disappear in 50 years"
+  },
+  {
+   "source": "https://nationwideradiojm.com/six-people-charged-in-connection-with-theft-of-millions-from-80-y-o-retiree/",
+   "date": "2026-12-24",
+   "topics": [
+    "Schools & training",
+    "Safety & justice"
+   ],
+   "published": "2026-12-24T18:22:57-05:00",
+   "headline": "Six people charged in connection with theft of millions from 80-y-o retiree"
+  },
+  {
+   "source": "https://nationwideradiojm.com/works-minister-challenges-claims-govt-has-ignored-hanover-infrastructure/",
+   "date": "2026-12-24",
+   "topics": [
+    "Transport & roads",
+    "Government"
+   ],
+   "published": "2026-12-24T18:22:34-05:00",
+   "headline": "Works minister challenges claims gov’t has ignored Hanover infrastructure"
+  },
+  {
+   "source": "https://nationwideradiojm.com/st-thomas-residents-welcome-convenience-being-brought-by-morant-bay-urban-centre/",
+   "date": "2026-12-24",
+   "topics": [
+    "Work & business"
+   ],
+   "published": "2026-12-24T18:22:06-05:00",
+   "headline": "St Thomas residents welcome convenience being brought by Morant Bay Urban Centre"
+  },
+  {
+   "source": "https://nationwideradiojm.com/public-being-urged-to-look-after-their-mental-health-this-christmas/",
+   "date": "2026-12-24",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-24T18:19:48-05:00",
+   "headline": "Public being urged to look after their mental health this Christmas"
+  },
+  {
+   "source": "https://nationwideradiojm.com/us-hospitals-write-off-us60m-in-medical-expenses-for-some-jamaicans/",
+   "date": "2026-12-24",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2026-12-24T18:19:19-05:00",
+   "headline": "US hospitals write off US$60M in medical expenses for some Jamaicans"
+  },
+  {
+   "source": "https://jis.gov.jm/st-catherine-fire-victim-gets-help/",
+   "date": "2026-12-24",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-24T15:32:01-05:00",
+   "headline": "St. Catherine Fire Victim Gets Help"
+  },
   {
    "source": "https://jis.gov.jm/st-catherine-south-division-of-jcf-adds-mentorship-to-shop-with-a-cop-initiative/",
    "date": "2026-12-24",
