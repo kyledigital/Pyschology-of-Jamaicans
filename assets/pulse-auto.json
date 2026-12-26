@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-25T12:53:01-05:00",
+   "at": "2026-12-25T20:26:17-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 1
+   "added": 0
   },
   {
    "at": "2026-12-24T20:29:33-05:00",
@@ -127,8 +127,23 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-25T12:53:01-05:00",
+   "checked": "2026-12-25T20:26:17-05:00",
    "items": [
+    {
+     "title": "Spanish Town Infirmary residents receive Christmas cheer from police",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/spanish-town-infirmary-residents-receive-christmas-cheer-police",
+     "published": "2026-12-25T16:33:02-05:00"
+    },
+    {
+     "title": "Police recover four suspected stolen vehicles in Angels Grove, St Catherine",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/police-recover-four-suspected-stolen-vehicles-angels-grove-st-catherine",
+     "published": "2026-12-25T16:09:02-05:00"
+    },
+    {
+     "title": "Man fatally shot by police after alleged knife attack in Portmore",
+     "url": "https://jamaica-gleaner.com/article/news/20261225/man-fatally-shot-police-after-alleged-knife-attack-portmore",
+     "published": "2026-12-25T14:00:01-05:00"
+    },
     {
      "title": "Man rescued from atop May Pen Bridge in Clarendon",
      "url": "https://jamaica-gleaner.com/article/news/20261225/man-rescued-atop-may-pen-bridge-clarendon",
@@ -143,27 +158,17 @@
      "title": "JFB warns against leaving cooking unattended",
      "url": "https://jamaica-gleaner.com/article/news/20261225/jfb-warns-against-leaving-cooking-unattended",
      "published": "2026-12-25T09:30:02-05:00"
-    },
-    {
-     "title": "Rider urges Jamaicans to get home safely this Christmas",
-     "url": "https://jamaica-gleaner.com/article/news/20261225/rider-urges-jamaicans-get-home-safely-christmas",
-     "published": "2026-12-24T14:00:03-05:00"
-    },
-    {
-     "title": "Ford warns gas leak tied to two deaths on Bronco, Escape SUVs can also occur while moving",
-     "url": "https://jamaica-gleaner.com/article/news/20261225/ford-warns-gas-leak-tied-two-deaths-bronco-escape-suvs-can-also-occur-while",
-     "published": "2026-12-24T12:48:02-05:00"
-    },
-    {
-     "title": "Man charged after allegedly presenting fictitious driver's licence",
-     "url": "https://jamaica-gleaner.com/article/news/20261225/man-charged-after-allegedly-presenting-fictitious-drivers-licence",
-     "published": "2026-12-24T12:30:02-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-25T12:53:01-05:00",
+   "checked": "2026-12-25T20:26:17-05:00",
    "items": [
+    {
+     "title": "Optimum Jamaica brings Christmas cheer to Gregory Park children",
+     "url": "https://www.jamaicaobserver.com/2026/12/25/optimum-jamaica-brings-christmas-cheer-gregory-park-children/",
+     "published": "2026-12-25T16:58:20-05:00"
+    },
     {
      "title": "A Christmas shift filled with love: Senior nurse finds joy in caring for others",
      "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-shift-filled-love-senior-nurse-finds-joy-caring-others/",
@@ -188,16 +193,11 @@
      "title": "A Christmas gift that keeps giving",
      "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-gift-keeps-giving/",
      "published": "2026-12-25T00:18:00-05:00"
-    },
-    {
-     "title": "‘Drive to Thrive’",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/drive-to-thrive/",
-     "published": "2026-12-25T00:12:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-25T12:53:01-05:00",
+   "checked": "2026-12-25T20:26:17-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -208,16 +208,11 @@
      "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
      "url": "https://www.youtube.com/watch?v=xRaDabdNVsM",
      "published": "2026-12-19T16:41:04-05:00"
-    },
-    {
-     "title": "Threads Of Us; film showcase at Bob Marley Museum",
-     "url": "https://www.youtube.com/watch?v=mM8oY7F4TIc",
-     "published": "2026-12-18T19:36:19-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-25T12:53:01-05:00",
+   "checked": "2026-12-25T20:26:17-05:00",
    "items": [
     {
      "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
