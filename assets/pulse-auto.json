@@ -2,12 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-26T03:51:42-05:00",
+   "at": "2026-12-26T11:55:19-05:00",
    "sources": [
+    "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 4
+   "added": 0
   },
   {
    "at": "2026-12-25T20:26:17-05:00",
@@ -135,43 +136,48 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-26T03:51:42-05:00",
+   "checked": "2026-12-26T11:55:19-05:00",
    "items": [
     {
-     "title": "Cop trial hangs in the balance",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/cop-trial-hangs-balance",
+     "title": "St James custos calls on JPs to go beyond official duties",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/st-james-custos-calls-jps-go-beyond-official-duties",
+     "published": "2026-12-26T10:42:01-05:00"
+    },
+    {
+     "title": "‘Today, they simply get to be girls’ - NCB Foundation brings Christmas pampering to girls’ home",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/today-they-simply-get-be-girls-ncb-foundation-brings-christmas-pampering",
+     "published": "2026-12-26T01:10:00-05:00"
+    },
+    {
+     "title": "Cop trial hangs in the balance - Judge to rule on alleged juror contact with defence witness",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/cop-trial-hangs-balance-judge-rule-alleged-juror-contact-defence-witness",
      "published": "2026-12-26T01:09:46-05:00"
     },
     {
-     "title": "Carols return to Catherine Hall",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/carols-return-catherine-hall",
-     "published": "2026-12-26T01:09:35-05:00"
+     "title": "Obsession with technology eroding spirit of togetherness, says educator",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/obsession-technology-eroding-spirit-togetherness-says-educator",
+     "published": "2026-12-26T01:09:25-05:00"
     },
     {
-     "title": "Father wins back home",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/father-wins-back-home",
-     "published": "2026-12-26T01:09:19-05:00"
-    },
-    {
-     "title": "Corporate boost for MoBay youth",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/corporate-boost-mobay-youth",
-     "published": "2026-12-26T01:09:15-05:00"
+     "title": "Food For The Poor, NY delegation hand over new home",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/food-poor-ny-delegation-hand-over-new-home",
+     "published": "2026-12-26T01:07:14-05:00"
     },
     {
      "title": "VM Investments brings Christmas cheer to Clifton Boys’ Home",
      "url": "https://jamaica-gleaner.com/article/news/20261226/vm-investments-brings-christmas-cheer-clifton-boys-home",
      "published": "2026-12-26T01:07:09-05:00"
-    },
-    {
-     "title": "JAA urges motorists to adopt fuel-saving habits",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/jaa-urges-motorists-adopt-fuel-saving-habits",
-     "published": "2026-12-26T01:07:06-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-26T03:51:42-05:00",
+   "checked": "2026-12-26T11:55:19-05:00",
    "items": [
+    {
+     "title": "Christmas Day crash results in multiple injuries",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/christmas-day-crash-results-multiple-injuries/",
+     "published": "2026-12-26T09:24:11-05:00"
+    },
     {
      "title": "Optimum Jamaica brings Christmas cheer to Gregory Park children",
      "url": "https://www.jamaicaobserver.com/2026/12/25/optimum-jamaica-brings-christmas-cheer-gregory-park-children/",
@@ -196,16 +202,11 @@
      "title": "Vision beyond sight",
      "url": "https://www.jamaicaobserver.com/2026/12/25/vision-beyond-sight/",
      "published": "2026-12-25T00:20:00-05:00"
-    },
-    {
-     "title": "A Christmas gift that keeps giving",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-gift-keeps-giving/",
-     "published": "2026-12-25T00:18:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-26T03:51:42-05:00",
+   "checked": "2026-12-26T11:55:19-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -220,7 +221,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-26T03:51:42-05:00",
+   "checked": "2026-12-26T11:55:19-05:00",
    "items": [
     {
      "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
