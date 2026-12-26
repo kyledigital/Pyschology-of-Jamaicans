@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "attempted": "2026-12-25",
+  "attempted": "2026-12-26",
   "sources": {
     "Sutherland": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "jobs": [
         {
           "id": "su-744000167769698",
@@ -174,7 +174,7 @@
       "partial": false
     },
     "Canonical": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "jobs": [
         {
           "id": "ca-6448444",
@@ -235,5 +235,5 @@
       "partial": false
     }
   },
-  "completedAt": "2026-12-25T13:43:38-05:00"
+  "completedAt": "2026-12-26T12:40:51-05:00"
 }
