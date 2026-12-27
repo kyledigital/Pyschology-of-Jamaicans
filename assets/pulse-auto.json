@@ -2,7 +2,7 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-27T04:05:01-05:00",
+   "at": "2026-12-27T12:27:33-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
@@ -145,77 +145,77 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-27T04:05:01-05:00",
+   "checked": "2026-12-27T12:27:33-05:00",
    "items": [
     {
-     "title": "‘PROTECT OUR PEACE’",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/protect-our-peace",
+     "title": "5 men arrested in connection with illegal gun, ammo released on pre-charge bail",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/5-men-arrested-connection-illegal-gun-ammo-released-pre-charge-bail",
+     "published": "2026-12-27T11:00:02-05:00"
+    },
+    {
+     "title": "Two killed in Boxing Day crash",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/two-killed-boxing-day-crash",
+     "published": "2026-12-27T09:45:02-05:00"
+    },
+    {
+     "title": "‘PROTECT OUR PEACE’ - - Jamaica urged to reaffirm Caribbean as safe zone amid US-Cuba tensions",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/protect-our-peace-jamaica-urged-reaffirm-caribbean-safe-zone-amid-us-cuba",
      "published": "2026-12-27T01:09:59-05:00"
     },
     {
-     "title": "School violence highlighted as threat to nation",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/school-violence-highlighted-threat-nation",
+     "title": "School violence highlighted as threat to nation - Student voices should not be missing from national violence prevention strategies, says NSSC Chairman",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/school-violence-highlighted-threat-nation-student-voices-should-not-be",
      "published": "2026-12-27T01:09:57-05:00"
     },
     {
-     "title": "Career",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/career",
-     "published": "2026-12-27T01:09:35-05:00"
-    },
-    {
-     "title": "Still cut from quality cloth",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/still-cut-quality-cloth",
+     "title": "Still cut from quality cloth - After 44 years, May Pen textile merchant remains steadfast despite changing shopping habits",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/still-cut-quality-cloth-after-44-years-may-pen-textile-merchant-remains",
      "published": "2026-12-27T01:09:33-05:00"
     },
     {
-     "title": "Altered fortunes",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/altered-fortunes",
+     "title": "Altered fortunes - Online shopping and cheaper ready-made clothes changing opportunities for local tailors",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/altered-fortunes-online-shopping-and-cheaper-ready-made-clothes-changing",
      "published": "2026-12-27T01:09:30-05:00"
-    },
-    {
-     "title": "Healing legacy",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/healing-legacy",
-     "published": "2026-12-27T01:09:13-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-27T04:05:01-05:00",
+   "checked": "2026-12-27T12:27:33-05:00",
    "items": [
     {
-     "title": "Clint Eastwood: Compassionate conservative who ditched Trump",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/clint-eastwood-compassionate-conservative-ditched-trump/",
-     "published": "2026-12-27T00:02:00-05:00"
+     "title": "Falmouth Mayor appeals for patience amid pile-up of garbage in historic town",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/falmouth-mayor-appeals-patience-amid-pile-garbage-historic-town/",
+     "published": "2026-12-27T11:26:42-05:00"
     },
     {
-     "title": "Pat Francis formally presented with France’s second-highest honour",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/pat-francis-formally-presented-frances-second-highest-honour/",
-     "published": "2026-12-27T00:01:00-05:00"
+     "title": "Gov’t to facilitate voluntary evacuation of Jamaican students in Cuba",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/govt-facilitate-voluntary-evacuation-jamaican-students-cuba/",
+     "published": "2026-12-27T10:10:13-05:00"
     },
     {
-     "title": "Christmas baby boy",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/christmas-baby-boy/",
-     "published": "2026-12-27T00:00:00-05:00"
+     "title": "WATCH: Barking Lodge community revives annual Christmas treat",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/watch-barking-lodge-community-revives-annual-christmas-treat/",
+     "published": "2026-12-27T10:04:56-05:00"
     },
     {
-     "title": "Five years of smiles",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/five-years-smiles/",
-     "published": "2026-12-27T00:00:00-05:00"
+     "title": "Pump price divide",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/pump-price-divide/",
+     "published": "2026-12-27T00:20:00-05:00"
     },
     {
-     "title": "Golding urges prime minister to disclose contingency plan for Jamaicans in Cuba",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/golding-urges-prime-minister-disclose-contingency-plan-jamaicans-cuba/",
-     "published": "2026-12-26T16:49:19-05:00"
+     "title": "A Christmas wish answered beyond her dreams",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/christmas-wish-answered-beyond-dreams/",
+     "published": "2026-12-27T00:18:00-05:00"
     },
     {
-     "title": "Gov’t must stand against military action in the Caribbean Basin, says Scott Mottley",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/govt-must-stand-military-action-caribbean-basin-says-scott-mottley/",
-     "published": "2026-12-26T16:13:30-05:00"
+     "title": "Wave of US military aircraft positioning near Cuba",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/wave-us-military-aircraft-positioning-near-cuba-20261227-0927-240400/",
+     "published": "2026-12-27T00:14:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-27T04:05:01-05:00",
+   "checked": "2026-12-27T12:27:33-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -225,8 +225,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-27T04:05:01-05:00",
+   "checked": "2026-12-27T12:27:33-05:00",
    "items": [
+    {
+     "title": "Barking Lodge community revives annual Christmas treat",
+     "url": "https://www.youtube.com/watch?v=0WlgYCee9f4",
+     "published": "2026-12-27T10:03:59-05:00"
+    },
     {
      "title": "Brook Valley community comes alive with cleanup and beautification exercise",
      "url": "https://www.youtube.com/watch?v=z6_fwp_2W2A",
@@ -251,11 +256,6 @@
      "title": "When to take down Christmas decorations",
      "url": "https://www.youtube.com/watch?v=aGC6_E3u9vE",
      "published": "2026-12-24T09:04:26-05:00"
-    },
-    {
-     "title": "SAGICOR",
-     "url": "https://www.youtube.com/watch?v=kVjxtILpDEw",
-     "published": "2026-12-23T15:34:30-05:00"
     }
    ]
   }
