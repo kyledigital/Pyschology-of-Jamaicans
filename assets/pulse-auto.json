@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2026-12-27T04:05:01-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 0
+  },
+  {
    "at": "2026-12-26T19:57:55-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -136,43 +145,63 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-26T19:57:55-05:00",
+   "checked": "2026-12-27T04:05:01-05:00",
    "items": [
     {
-     "title": "Golding wants gov’t to indicate contingency plans for Jamaicans in Cuba",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/golding-wants-govt-indicate-contingency-plans-jamaicans-cuba",
-     "published": "2026-12-26T17:36:02-05:00"
+     "title": "‘PROTECT OUR PEACE’",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/protect-our-peace",
+     "published": "2026-12-27T01:09:59-05:00"
     },
     {
-     "title": "‘Today, they simply get to be girls’ - NCB Foundation brings Christmas pampering to girls’ home",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/today-they-simply-get-be-girls-ncb-foundation-brings-christmas-pampering",
-     "published": "2026-12-26T01:10:00-05:00"
+     "title": "School violence highlighted as threat to nation",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/school-violence-highlighted-threat-nation",
+     "published": "2026-12-27T01:09:57-05:00"
     },
     {
-     "title": "Cop trial hangs in the balance - Judge to rule on alleged juror contact with defence witness",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/cop-trial-hangs-balance-judge-rule-alleged-juror-contact-defence-witness",
-     "published": "2026-12-26T01:09:46-05:00"
+     "title": "Career",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/career",
+     "published": "2026-12-27T01:09:35-05:00"
     },
     {
-     "title": "Obsession with technology eroding spirit of togetherness, says educator",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/obsession-technology-eroding-spirit-togetherness-says-educator",
-     "published": "2026-12-26T01:09:25-05:00"
+     "title": "Still cut from quality cloth",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/still-cut-quality-cloth",
+     "published": "2026-12-27T01:09:33-05:00"
     },
     {
-     "title": "Father wins back home - Court orders deportee son to surrender house and account for rental income",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/father-wins-back-home-court-orders-deportee-son-surrender-house-and-account",
-     "published": "2026-12-26T01:09:19-05:00"
+     "title": "Altered fortunes",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/altered-fortunes",
+     "published": "2026-12-27T01:09:30-05:00"
     },
     {
-     "title": "Food For The Poor, NY delegation hand over new home",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/food-poor-ny-delegation-hand-over-new-home",
-     "published": "2026-12-26T01:07:14-05:00"
+     "title": "Healing legacy",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/healing-legacy",
+     "published": "2026-12-27T01:09:13-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-26T19:57:55-05:00",
+   "checked": "2026-12-27T04:05:01-05:00",
    "items": [
+    {
+     "title": "Clint Eastwood: Compassionate conservative who ditched Trump",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/clint-eastwood-compassionate-conservative-ditched-trump/",
+     "published": "2026-12-27T00:02:00-05:00"
+    },
+    {
+     "title": "Pat Francis formally presented with France’s second-highest honour",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/pat-francis-formally-presented-frances-second-highest-honour/",
+     "published": "2026-12-27T00:01:00-05:00"
+    },
+    {
+     "title": "Christmas baby boy",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/christmas-baby-boy/",
+     "published": "2026-12-27T00:00:00-05:00"
+    },
+    {
+     "title": "Five years of smiles",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/five-years-smiles/",
+     "published": "2026-12-27T00:00:00-05:00"
+    },
     {
      "title": "Golding urges prime minister to disclose contingency plan for Jamaicans in Cuba",
      "url": "https://www.jamaicaobserver.com/2026/12/26/golding-urges-prime-minister-disclose-contingency-plan-jamaicans-cuba/",
@@ -182,31 +211,11 @@
      "title": "Gov’t must stand against military action in the Caribbean Basin, says Scott Mottley",
      "url": "https://www.jamaicaobserver.com/2026/12/26/govt-must-stand-military-action-caribbean-basin-says-scott-mottley/",
      "published": "2026-12-26T16:13:30-05:00"
-    },
-    {
-     "title": "Politician shares that he was urged by residents to ‘buy’ votes",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/politician-shares-urged-residents-buy-votes/",
-     "published": "2026-12-26T15:44:48-05:00"
-    },
-    {
-     "title": "ITA reports 29 killed in road crashes in November",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/ita-reports-29-killed-road-crashes-november/",
-     "published": "2026-12-26T12:14:20-05:00"
-    },
-    {
-     "title": "WATCH: Brook Valley community comes alive with cleanup and beautification exercise",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/watch-brook-valley-community-comes-alive-cleanup-beautification-exercise/",
-     "published": "2026-12-26T12:10:05-05:00"
-    },
-    {
-     "title": "Christmas Day crash results in multiple injuries",
-     "url": "https://www.jamaicaobserver.com/2026/12/26/christmas-day-crash-results-multiple-injuries/",
-     "published": "2026-12-26T09:24:11-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-26T19:57:55-05:00",
+   "checked": "2026-12-27T04:05:01-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -216,7 +225,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-26T19:57:55-05:00",
+   "checked": "2026-12-27T04:05:01-05:00",
    "items": [
     {
      "title": "Brook Valley community comes alive with cleanup and beautification exercise",
@@ -2602,105 +2611,105 @@
   }
  ],
  "comedy": {
-  "day": "2026-12-26",
-  "checked": "2026-12-26T03:51:42-05:00",
+  "day": "2026-12-27",
+  "checked": "2026-12-27T04:05:01-05:00",
   "channels": {
    "UCsZvLkqj3-l-iRwmsQNSQBA": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "g55Qx3qoXAE",
       "published": "2026-12-21T18:55:42-05:00",
-      "views": 41520,
-      "ratings": 1339,
+      "views": 44634,
+      "ratings": 1404,
       "title": "AM I THE A$&HOLE? ft. Tanaania | QUITE PERRY"
      },
      {
       "id": "NG0yDB62UqI",
       "published": "2026-11-27T18:32:06-05:00",
-      "views": 121300,
-      "ratings": 4167,
+      "views": 121537,
+      "ratings": 4170,
       "title": "HOW DID YOU CHEAT & NOT GET CAUGHT? ft. Rebel, TC, Pretty & Tanaania | QUITE PERRY"
      }
     ]
    },
    "UC3xuyVf6tPuaszvHCcpEOXw": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "Vre55cv9Qyg",
       "published": "2026-12-16T08:00:09-05:00",
-      "views": 24746,
-      "ratings": 674,
+      "views": 25364,
+      "ratings": 681,
       "title": "Vybz Kartel Responds To LGBT Controversy, Shenseea & Skillibeng FLOP? Shaneil Muir's New Body"
      },
      {
       "id": "69IzIgm5BnU",
       "published": "2026-12-07T23:00:48-05:00",
-      "views": 455,
+      "views": 457,
       "ratings": 14,
       "title": "Why Jamaica Love Will Live for Generations #shorts"
      },
      {
       "id": "Qe9by7pOJ2s",
       "published": "2026-12-07T20:57:49-05:00",
-      "views": 235,
+      "views": 239,
       "ratings": 15,
       "title": "The Happy Accident Behind “Watch Out for This” #shorts"
      },
      {
       "id": "87Khli2vFp0",
       "published": "2026-12-07T18:56:52-05:00",
-      "views": 290,
+      "views": 297,
       "ratings": 17,
       "title": "Busy Signal Reveals How Artists Get Exploited—and Earn for Life #shorts"
      },
      {
       "id": "Tihqo20YnpU",
       "published": "2026-12-07T09:00:11-05:00",
-      "views": 19286,
+      "views": 19318,
       "ratings": 558,
       "title": "Love Link Caribbean Episode 10 Finale: Did Alicia & Truvaurnie DESERVE to Win?"
      },
      {
       "id": "OEpERMFairg",
       "published": "2026-12-04T20:00:07-05:00",
-      "views": 21089,
+      "views": 21101,
       "ratings": 332,
       "title": "Busy Signal on the King of Dancehall Debate & the Unexpected Success of Watch Out Fi Dis"
      },
      {
       "id": "22T6k0oSwGE",
       "published": "2026-12-04T13:45:52-05:00",
-      "views": 1924,
+      "views": 1926,
       "ratings": 23,
       "title": "Spice Perpetual Album Launch"
      },
      {
       "id": "BvcAcHigdSo",
       "published": "2026-12-04T00:00:07-05:00",
-      "views": 1720,
+      "views": 1721,
       "ratings": 40,
       "title": "Spice On the Blue Carpet at Perpetual Album Launch"
      },
      {
       "id": "JvQCsZ-d79s",
       "published": "2026-12-01T08:15:07-05:00",
-      "views": 20478,
+      "views": 20508,
       "ratings": 717,
       "title": "Love Link Caribbean Episode 9 Review: Brad & Angel B vs Everybody?"
      },
      {
       "id": "bKx5P490wJ4",
       "published": "2026-12-01T03:55:20-05:00",
-      "views": 430,
+      "views": 431,
       "ratings": 7,
       "title": "Why Winston Duke Says Jamaica Is Perfect for Filming #shorts"
      },
      {
       "id": "GOK-VthOxiU",
       "published": "2026-11-30T23:59:23-05:00",
-      "views": 490,
+      "views": 491,
       "ratings": 8,
       "title": "Winston Duke Teases Avengers: Doomsday—“Bigger Than Endgame” #shorts"
      },
@@ -2714,7 +2723,7 @@
      {
       "id": "p_zgrvxi40k",
       "published": "2026-11-30T15:59:31-05:00",
-      "views": 410,
+      "views": 411,
       "ratings": 16,
       "title": "Behind the Scenes of Winston Duke’s New Jamaican Film #shorts"
      },
@@ -2735,164 +2744,164 @@
     ]
    },
    "UCjuGOuxnZypdD78ehvklu3w": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UCcEgdGHeC_lvt58udVDkLWA": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "xroNuc563pQ",
       "published": "2026-12-20T17:30:06-05:00",
-      "views": 1729,
-      "ratings": 95,
+      "views": 1761,
+      "ratings": 99,
       "title": "A Lonely Birthday Week..."
      },
      {
       "id": "MQsPndjy_OU",
       "published": "2026-12-03T16:30:06-05:00",
-      "views": 1348,
+      "views": 1349,
       "ratings": 80,
       "title": "What Is The Hikki Curry???"
      },
      {
       "id": "_BM0uKdPxvI",
       "published": "2026-12-01T16:00:09-05:00",
-      "views": 4337,
-      "ratings": 197,
+      "views": 4340,
+      "ratings": 198,
       "title": "The Secret Fruit Growing In Jamaica!"
      }
     ]
    },
    "UCwwCs4V44QJGddme_sEdQSg": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UClt53a-H3fPPCnTst-BmPKw": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "LyhhfhxmRNs",
       "published": "2026-12-24T19:00:12-05:00",
-      "views": 43698,
-      "ratings": 1235,
+      "views": 64428,
+      "ratings": 1742,
       "title": "Tami Chin-Mitchell vs Tessanne Chin: Who Will Rule?"
      },
      {
       "id": "w2gDie0IB6U",
       "published": "2026-12-21T19:42:04-05:00",
-      "views": 791,
-      "ratings": 44,
+      "views": 839,
+      "ratings": 47,
       "title": "WHO ARE YOU WEARING MATCHING PJS WITH?"
      },
      {
       "id": "5ktZCFGspOw",
       "published": "2026-12-18T18:06:45-05:00",
-      "views": 2190,
+      "views": 2221,
       "ratings": 107,
       "title": "6 INFLUENCERS, 1 CHRISTMAS"
      },
      {
       "id": "ou185sdg4m4",
       "published": "2026-12-18T18:04:42-05:00",
-      "views": 676,
-      "ratings": 35,
+      "views": 699,
+      "ratings": 36,
       "title": "WORD LADDER GAME: From POOR to RICH"
      },
      {
       "id": "CDwLrAO48N0",
       "published": "2026-12-17T19:11:41-05:00",
-      "views": 26863,
-      "ratings": 848,
+      "views": 26998,
+      "ratings": 851,
       "title": "What’s a Jamaican Dish You Can Cook BETTER THAN YOUR MOM"
      },
      {
       "id": "p9Xz5f24c2w",
       "published": "2026-12-17T19:00:01-05:00",
-      "views": 45860,
-      "ratings": 1396,
+      "views": 46683,
+      "ratings": 1405,
       "title": "6 Influencers, 1 Crazy Christmas Games Night"
      },
      {
       "id": "kMwiBSsm_1g",
       "published": "2026-12-15T08:32:08-05:00",
-      "views": 3695,
-      "ratings": 174,
+      "views": 3768,
+      "ratings": 178,
       "title": "What Are Your Christmas Plans?"
      },
      {
       "id": "YZ_-l4uOYKI",
       "published": "2026-12-13T10:43:36-05:00",
-      "views": 3759,
+      "views": 3809,
       "ratings": 126,
       "title": "ABC FAST OR SLOW…somebody is CHEATING 😂👀"
      },
      {
       "id": "pbmd_72av70",
       "published": "2026-12-12T09:21:59-05:00",
-      "views": 55189,
-      "ratings": 1208,
+      "views": 55261,
+      "ratings": 1211,
       "title": "Name a Food that Jamaicans LOVE But You SECRETLY HATE"
      },
      {
       "id": "LWSmDt0CySE",
       "published": "2026-12-10T19:00:34-05:00",
-      "views": 40823,
-      "ratings": 1102,
+      "views": 41178,
+      "ratings": 1105,
       "title": "Playing Holiday Games Against My Jamaican Mom! (CHAOTIC)"
      },
      {
       "id": "O7qBf4SRdpA",
       "published": "2026-12-10T09:15:14-05:00",
-      "views": 2365,
-      "ratings": 90,
+      "views": 2383,
+      "ratings": 91,
       "title": "LIFE ADVICE: WATER THE SEED THAT YOU CARRY 🌱"
      },
      {
       "id": "iiyhh8HfoKo",
       "published": "2026-12-07T08:56:38-05:00",
-      "views": 13862,
-      "ratings": 464,
+      "views": 13932,
+      "ratings": 467,
       "title": "I WAS AFRAID OF MARRIAGE 🫩🥴"
      },
      {
       "id": "TbZOXS0SeSg",
       "published": "2026-12-04T18:27:40-05:00",
-      "views": 5348,
-      "ratings": 305,
+      "views": 5361,
+      "ratings": 306,
       "title": "HOW TO SAY NO IN THE WORKPLACE"
      },
      {
       "id": "Ss5jQ6quC6U",
       "published": "2026-12-02T19:43:28-05:00",
-      "views": 2439,
-      "ratings": 113,
+      "views": 2446,
+      "ratings": 114,
       "title": "You’re NOT Getting Ahead Because You Don’t Know How To Speak Up!"
      },
      {
       "id": "t1quj4wXJxo",
       "published": "2026-12-02T19:00:22-05:00",
-      "views": 48820,
-      "ratings": 1457,
+      "views": 48945,
+      "ratings": 1460,
       "title": "How To Speak Up, Get Paid & Stop Being Overlooked w/ Krystal Tomlinson Carter"
      }
     ]
    },
    "UCOaUYGqKlgF0OapOYiMBbgQ": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "CRAlbXRM-xs",
       "published": "2026-12-22T19:05:14-05:00",
-      "views": 1335,
+      "views": 1336,
       "ratings": 8,
       "title": "Its Beginning to Look alot like Crawsis"
      },
      {
       "id": "OAxSMo6kXUo",
       "published": "2026-12-22T18:08:48-05:00",
-      "views": 87,
-      "ratings": 4,
+      "views": 91,
+      "ratings": 5,
       "title": "Be Mine for Christmas | Dextazlab Comedy"
      },
      {
@@ -2905,149 +2914,149 @@
     ]
    },
    "UC7_99Wc7YeVbNrPmc-nXKTg": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
       "id": "6g3CQbMADPk",
       "published": "2026-11-29T18:24:07-05:00",
-      "views": 225,
+      "views": 227,
       "ratings": 18,
       "title": "Some of the many benefits of sea moss"
      }
     ]
    },
    "UCtcLyQSf5BaF-aoKbJAEghA": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UCFMnXt6LhVUtg3Puj3D1-1w": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UCSgZkoV1VqYpYYD7GflXDng": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UC-VxjDKBDlJiXS7h4in_Ufw": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UCWO8yN1XabJGuPDPjzwnhNw": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    },
    "UCMpCpDUol6UTMgJXaJUdN-w": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": [
      {
-      "id": "ZqILjVAeFO4",
-      "published": "2026-12-26T01:59:25-05:00",
-      "views": 382,
-      "ratings": 18,
-      "title": "Sizzla Made Every Woman Sound Like a QUEEN #shorts"
+      "id": "iCsRr5QjKCA",
+      "published": "2026-12-27T03:54:21-05:00",
+      "views": 0,
+      "ratings": 0,
+      "title": "Is Rastafari a Religion—or a Message to Spread? #shorts"
      },
      {
-      "id": "FdgoRrq7j90",
-      "published": "2026-12-25T23:54:34-05:00",
-      "views": 319,
-      "ratings": 23,
-      "title": "The Man Who Discovered Butter Deserves a Statue #shorts"
-     },
-     {
-      "id": "qcGVDrW_z1Y",
-      "published": "2026-12-25T21:57:26-05:00",
-      "views": 1315,
-      "ratings": 63,
-      "title": "Sizzla Made Men Believe Women Can Do No Wrong #shorts"
-     },
-     {
-      "id": "r031sHKockM",
-      "published": "2026-12-25T19:55:30-05:00",
-      "views": 1715,
-      "ratings": 80,
-      "title": "Adele Has Just 55 Songs—And They're All Hits #shorts"
-     },
-     {
-      "id": "0ZMAlu-7Sp8",
-      "published": "2026-12-25T17:54:26-05:00",
-      "views": 851,
-      "ratings": 25,
-      "title": "Chicken Soup for Christmas? These Guys Say You Need Two Meats #shorts"
-     },
-     {
-      "id": "Ui4C83pQ0M4",
-      "published": "2026-12-25T15:56:31-05:00",
-      "views": 320,
-      "ratings": 16,
-      "title": "He Thought Betty McLean Sang It—Then Learned the Truth #shorts"
-     },
-     {
-      "id": "7AH-LkhvzP4",
-      "published": "2026-12-25T14:03:18-05:00",
-      "views": 226,
+      "id": "447IxbRKu-w",
+      "published": "2026-12-27T01:55:24-05:00",
+      "views": 247,
       "ratings": 7,
-      "title": "I Thought Michael Bolton and Kenny G Were the Same Person #shorts"
+      "title": "Europe Made Me Walk More—and Lose Weight #shorts"
      },
      {
-      "id": "FibMsyysQhs",
-      "published": "2026-12-25T11:58:24-05:00",
-      "views": 1945,
-      "ratings": 81,
-      "title": "Buju’s Music Takes You to Rasta Heaven #shorts"
+      "id": "t8btwtMHCqI",
+      "published": "2026-12-26T23:59:41-05:00",
+      "views": 860,
+      "ratings": 62,
+      "title": "The Reggae Songs That Made People Discover Rastafari #shorts"
      },
      {
-      "id": "MFXRBHDqMWo",
-      "published": "2026-12-25T09:59:29-05:00",
-      "views": 2200,
-      "ratings": 48,
-      "title": "He Rode the Bus at 9 Listening to This Jamaican Song #shorts"
+      "id": "Z4Wf6Ktt3lE",
+      "published": "2026-12-26T22:02:54-05:00",
+      "views": 1378,
+      "ratings": 44,
+      "title": "Flat Earth or Round? His Hilarious Take Will Surprise You #shorts"
      },
      {
-      "id": "5cWjIq9FN34",
-      "published": "2026-12-25T08:02:37-05:00",
-      "views": 1360,
+      "id": "fmXZ9hxRWcw",
+      "published": "2026-12-26T19:55:41-05:00",
+      "views": 1297,
+      "ratings": 60,
+      "title": "Why Making a PERFECT Croissant Is No Joke #shorts"
+     },
+     {
+      "id": "nD5G3KBDX7Y",
+      "published": "2026-12-26T17:54:33-05:00",
+      "views": 290,
+      "ratings": 13,
+      "title": "Knowing These Songs Word-for-Word Made Us Feel OLD #shorts"
+     },
+     {
+      "id": "8s9OoVRUMYY",
+      "published": "2026-12-26T16:03:29-05:00",
+      "views": 499,
+      "ratings": 11,
+      "title": "I Finally Understand What 500 Horsepower Means #shorts"
+     },
+     {
+      "id": "VtF5mYKzYCc",
+      "published": "2026-12-26T13:57:29-05:00",
+      "views": 1274,
+      "ratings": 28,
+      "title": "The Most Uncooked Sheep-Belly Recipe Ever #shorts"
+     },
+     {
+      "id": "Q82fSeVKkGM",
+      "published": "2026-12-26T13:00:36-05:00",
+      "views": 2255,
+      "ratings": 23,
+      "title": "Crooks Disagrees With Dale: Is Weed Really a Problem? Dale Elliott Podcast Clip"
+     },
+     {
+      "id": "wdtOa-haGOg",
+      "published": "2026-12-26T12:02:40-05:00",
+      "views": 1543,
+      "ratings": 55,
+      "title": "When R. Kelly’s Booty Song Turns Into an Immigration Interview #shorts"
+     },
+     {
+      "id": "HEd-StqI0Ko",
+      "published": "2026-12-26T10:00:06-05:00",
+      "views": 758,
+      "ratings": 16,
+      "title": "What Happened to Jamaica's Culture Music? | Dale Elliott Podcast Cip"
+     },
+     {
+      "id": "EhcnS93oZFU",
+      "published": "2026-12-26T09:54:44-05:00",
+      "views": 1787,
+      "ratings": 73,
+      "title": "Pressure Cookers Are Basically BOMBS—Don’t Open One Too Soon #shorts"
+     },
+     {
+      "id": "H7Wni8hScdk",
+      "published": "2026-12-26T08:00:36-05:00",
+      "views": 1728,
+      "ratings": 62,
+      "title": "Adele Has Only 62 Songs—But Every One Is a Hit #shorts"
+     },
+     {
+      "id": "N-L18kRjimk",
+      "published": "2026-12-26T07:00:17-05:00",
+      "views": 2528,
+      "ratings": 49,
+      "title": "Is Reggae Music Failing Rastafari? Dale & Crooks Discuss the Future of Rasta"
+     },
+     {
+      "id": "BlBIIr6vwgU",
+      "published": "2026-12-26T06:04:30-05:00",
+      "views": 1613,
       "ratings": 42,
-      "title": "Can You Actually Burn Food in a Crockpot? #shorts"
-     },
-     {
-      "id": "WZv7k2In5YQ",
-      "published": "2026-12-25T06:01:29-05:00",
-      "views": 1973,
-      "ratings": 37,
-      "title": "Is Duck Just Beefed-Up Chicken? This Food Debate Gets Weird #shorts"
-     },
-     {
-      "id": "9Ivjz9HAGTs",
-      "published": "2026-12-25T04:02:27-05:00",
-      "views": 1880,
-      "ratings": 59,
-      "title": "Can You Really Live on Bread Alone? #shorts"
-     },
-     {
-      "id": "l4CJozw9C84",
-      "published": "2026-12-25T01:57:35-05:00",
-      "views": 3895,
-      "ratings": 132,
-      "title": "When a White Guy Is More Rasta Than You #shorts"
-     },
-     {
-      "id": "3w_Prq-yAKk",
-      "published": "2026-12-25T00:03:27-05:00",
-      "views": 1489,
-      "ratings": 65,
-      "title": "Soup Came Before Bread—Here’s Why #shorts"
-     },
-     {
-      "id": "BzJ9vaP31XY",
-      "published": "2026-12-24T21:57:24-05:00",
-      "views": 1186,
-      "ratings": 14,
-      "title": "Tyson Fury’s Fight Was So Boring, He Missed It While Scrolling #shorts"
+      "title": "The Jamaican Singer Who Tried to Be Bobby Brown #shorts"
      }
     ]
    },
    "UCFXCJSGjoTqU_Zr2Bu9DiOA": {
-    "at": "2026-12-26T03:51:42-05:00",
+    "at": "2026-12-27T04:05:01-05:00",
     "items": []
    }
   }
