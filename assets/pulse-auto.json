@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-26T11:55:19-05:00",
+   "at": "2026-12-26T19:57:55-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 0
+   "added": 2
   },
   {
    "at": "2026-12-25T20:26:17-05:00",
@@ -136,12 +136,12 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-26T11:55:19-05:00",
+   "checked": "2026-12-26T19:57:55-05:00",
    "items": [
     {
-     "title": "St James custos calls on JPs to go beyond official duties",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/st-james-custos-calls-jps-go-beyond-official-duties",
-     "published": "2026-12-26T10:42:01-05:00"
+     "title": "Golding wants gov’t to indicate contingency plans for Jamaicans in Cuba",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/golding-wants-govt-indicate-contingency-plans-jamaicans-cuba",
+     "published": "2026-12-26T17:36:02-05:00"
     },
     {
      "title": "‘Today, they simply get to be girls’ - NCB Foundation brings Christmas pampering to girls’ home",
@@ -159,70 +159,70 @@
      "published": "2026-12-26T01:09:25-05:00"
     },
     {
+     "title": "Father wins back home - Court orders deportee son to surrender house and account for rental income",
+     "url": "https://jamaica-gleaner.com/article/news/20261226/father-wins-back-home-court-orders-deportee-son-surrender-house-and-account",
+     "published": "2026-12-26T01:09:19-05:00"
+    },
+    {
      "title": "Food For The Poor, NY delegation hand over new home",
      "url": "https://jamaica-gleaner.com/article/news/20261226/food-poor-ny-delegation-hand-over-new-home",
      "published": "2026-12-26T01:07:14-05:00"
-    },
-    {
-     "title": "VM Investments brings Christmas cheer to Clifton Boys’ Home",
-     "url": "https://jamaica-gleaner.com/article/news/20261226/vm-investments-brings-christmas-cheer-clifton-boys-home",
-     "published": "2026-12-26T01:07:09-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-26T11:55:19-05:00",
+   "checked": "2026-12-26T19:57:55-05:00",
    "items": [
+    {
+     "title": "Golding urges prime minister to disclose contingency plan for Jamaicans in Cuba",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/golding-urges-prime-minister-disclose-contingency-plan-jamaicans-cuba/",
+     "published": "2026-12-26T16:49:19-05:00"
+    },
+    {
+     "title": "Gov’t must stand against military action in the Caribbean Basin, says Scott Mottley",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/govt-must-stand-military-action-caribbean-basin-says-scott-mottley/",
+     "published": "2026-12-26T16:13:30-05:00"
+    },
+    {
+     "title": "Politician shares that he was urged by residents to ‘buy’ votes",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/politician-shares-urged-residents-buy-votes/",
+     "published": "2026-12-26T15:44:48-05:00"
+    },
+    {
+     "title": "ITA reports 29 killed in road crashes in November",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/ita-reports-29-killed-road-crashes-november/",
+     "published": "2026-12-26T12:14:20-05:00"
+    },
+    {
+     "title": "WATCH: Brook Valley community comes alive with cleanup and beautification exercise",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/watch-brook-valley-community-comes-alive-cleanup-beautification-exercise/",
+     "published": "2026-12-26T12:10:05-05:00"
+    },
     {
      "title": "Christmas Day crash results in multiple injuries",
      "url": "https://www.jamaicaobserver.com/2026/12/26/christmas-day-crash-results-multiple-injuries/",
      "published": "2026-12-26T09:24:11-05:00"
-    },
-    {
-     "title": "Optimum Jamaica brings Christmas cheer to Gregory Park children",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/optimum-jamaica-brings-christmas-cheer-gregory-park-children/",
-     "published": "2026-12-25T16:58:20-05:00"
-    },
-    {
-     "title": "A Christmas shift filled with love: Senior nurse finds joy in caring for others",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/christmas-shift-filled-love-senior-nurse-finds-joy-caring-others/",
-     "published": "2026-12-25T11:47:50-05:00"
-    },
-    {
-     "title": "High-powered weapon seized in Manchester",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/high-powered-weapon-seized-manchester/",
-     "published": "2026-12-25T11:03:49-05:00"
-    },
-    {
-     "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/holness-urges-jamaicans-embrace-kindness-christmas-spirit-amid-melissa-recovery/",
-     "published": "2026-12-25T09:56:24-05:00"
-    },
-    {
-     "title": "Vision beyond sight",
-     "url": "https://www.jamaicaobserver.com/2026/12/25/vision-beyond-sight/",
-     "published": "2026-12-25T00:20:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-26T11:55:19-05:00",
+   "checked": "2026-12-26T19:57:55-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
      "url": "https://www.youtube.com/watch?v=7k7J9FrPQtk",
      "published": "2026-12-24T16:24:26-05:00"
-    },
-    {
-     "title": "JAMAICA NOW: PM outlines $106b Melissa recovery effort | Mamme Bay fatal crash",
-     "url": "https://www.youtube.com/watch?v=xRaDabdNVsM",
-     "published": "2026-12-19T16:41:04-05:00"
     }
    ]
   },
   "observer-video": {
-   "checked": "2026-12-26T11:55:19-05:00",
+   "checked": "2026-12-26T19:57:55-05:00",
    "items": [
+    {
+     "title": "Brook Valley community comes alive with cleanup and beautification exercise",
+     "url": "https://www.youtube.com/watch?v=z6_fwp_2W2A",
+     "published": "2026-12-26T12:09:48-05:00"
+    },
     {
      "title": "Holness urges Jamaicans to embrace kindness and Christmas spirit amid Melissa recovery",
      "url": "https://www.youtube.com/watch?v=tF7USdPFk98",
@@ -247,11 +247,6 @@
      "title": "SAGICOR",
      "url": "https://www.youtube.com/watch?v=kVjxtILpDEw",
      "published": "2026-12-23T15:34:30-05:00"
-    },
-    {
-     "title": "JAY WRAY corrected",
-     "url": "https://www.youtube.com/watch?v=RDPBlcaatXU",
-     "published": "2026-12-23T15:33:55-05:00"
     }
    ]
   }
@@ -608,6 +603,25 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/three-high-profile-entertainers-encourage-youths-to-stay-away-from-violent-crime/",
+   "date": "2026-12-26",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-26T15:46:58-05:00",
+   "headline": "Three high profile entertainers encourage youths to stay away from violent crime"
+  },
+  {
+   "source": "https://nationwideradiojm.com/two-motorcyclists-die-in-separate-incidents-over-christmas/",
+   "date": "2026-12-26",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-26T12:26:24-05:00",
+   "headline": "Two motorcyclists die in separate incidents over Christmas"
+  },
   {
    "source": "https://jis.gov.jm/commissioning-of-newly-installed-electricity-line-in-dampy-rhules-pen-clarendon/",
    "date": "2026-12-25",
