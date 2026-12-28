@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#082f30">
 <title>Bowl Fi Bat | Yard Cricket | Learn Jamaica Arcade</title>
-<meta name="description" content="Swipe to bat on Salt Lane. Play 12 balls, practise your timing or bowl to win your turn at the crease.">
+<meta name="description" content="Play yard cricket on Salt Lane. Bat and bowl against a friend online, chase a solo high score or practise your timing.">
 <link rel="canonical" href="https://learnjamaica.com/alive/bowl-fi-bat.html">
 <meta property="og:title" content="Bowl Fi Bat | Yard Cricket">
-<meta property="og:description" content="Three wickets. Twelve balls. How many runs can you score on Salt Lane?">
+<meta property="og:description" content="Take on a friend online for six balls each, or face twelve on your own.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learnjamaica.com/alive/bowl-fi-bat.html">
 <meta property="og:image" content="https://learnjamaica.com/assets/shelf/screen-bowl-fi-bat.jpg">
@@ -24,7 +24,7 @@
 <body>
 <nav id="arcade-nav" aria-label="Game navigation"></nav>
 <main data-state="menu">
-<canvas id="lane" tabindex="0" aria-label="Salt Lane. Swipe to bat. Left or right to aim, space to drive, up to loft, down to defend. P pauses."></canvas>
+<canvas id="lane" tabindex="0" aria-label="Salt Lane. Swipe to bat or bowl. 1 to 3 select a bowling style online. Left or right to aim, space to drive, up to loft, down to defend. P pauses."></canvas>
 <div id="shade"></div>
 <section id="menu">
  <div class="eyebrow"><i></i> Salt Lane &nbsp; / &nbsp; Yard cricket</div>
@@ -34,6 +34,7 @@
  </div>
  <p id="rule" aria-live="polite"></p>
  <div class="actions"><button id="start" disabled>Opening the lane…</button><button id="how">How to play</button></div>
+ <button id="friends" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2 20a7 7 0 0 1 14 0M15 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>Play a friend <small>2 online</small></button>
  <div id="best"></div>
 </section>
 <div id="options"><button id="sound" aria-label="Sound" aria-pressed="true"></button><button id="view" hidden aria-label="Switch camera" title="Switch camera (C)"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button></div>
@@ -43,6 +44,35 @@
  <div id="guide"><b id="cue"></b><div id="timing"><i></i><span></span></div><small id="advice"></small></div>
  <div id="stroke"></div>
 </section>
+<div id="delivery" hidden role="group" aria-label="Bowling style, two of each">
+ <button data-kind="0">Medium</button><button data-kind="1">Spin</button><button data-kind="2">Quick</button>
+</div>
+<dialog id="club" aria-labelledby="club-title" aria-describedby="club-info">
+ <div class="eyebrow"><i></i> Salt Lane &nbsp; / &nbsp; 2 online</div>
+ <h2 id="club-title" tabindex="-1"></h2>
+ <p id="club-info"></p>
+ <div id="pair" hidden>
+  <button id="create">Create room</button>
+  <form id="join">
+   <label for="code">Room code</label>
+   <div><input id="code" maxlength="16" placeholder="XXXXX XXXXX" spellcheck="false" autocomplete="off" autocapitalize="characters" required><button>Join</button></div>
+  </form>
+  <small>Invite someone you trust. PeerJS and Google STUN help connect you. A direct connection can reveal your network address to the other player. No camera or mic.</small>
+ </div>
+ <div id="invite" hidden>
+  <small>Room code</small>
+  <strong id="ticket"></strong>
+  <div class="actions"><button id="copy">Copy link</button><button id="share">Share invite</button></div>
+  <input hidden readonly id="invite-url" aria-label="Copy this invite link">
+ </div>
+ <div id="versus" hidden>
+  <div><span>You</span><strong id="mine"></strong><small id="my-role"></small></div>
+  <div><span>Friend</span><strong id="theirs"></strong><small id="their-role"></small></div>
+ </div>
+ <p id="club-status" role="status"></p>
+ <button id="continue" hidden></button>
+ <button id="back">Back to solo</button>
+</dialog>
 <button id="skip" hidden>Skip replay</button>
 <dialog id="card" aria-labelledby="heading">
  <div class="eyebrow"><i></i> Salt Lane</div><h2 id="heading"></h2>
@@ -50,6 +80,7 @@
  <p><b>Watch the bounce.</b> Swipe as the marker reaches green. Aim left, straight or right. A short stroke blocks, a firm swipe drives and a long, fast swipe lifts the ball.</p>
  <p><b>Our lane rules</b> · Pass the first chalk line for one run, the next for two. Reach yellow for four, or clear it on the full for six. A catch before the bounce or a hit on the sticks costs a wicket.</p>
  <p><b>Bowl Fi Bat</b> · Swipe towards the stumps to earn the bat. Lose your wicket and you bowl again. Each turn uses one of your 12 balls.</p>
+ <p><b>Play a friend</b> · The host bowls first. Use two medium balls, two spin balls and two quick ones. Pick a style with 1, 2 or 3, then aim and swipe up or press Space. Swap after six deliveries. If runs are level, the player who lost fewer wickets wins.</p>
  <p>Use ← or → to aim, Space to drive, ↑ to loft and ↓ to block. Press C for camera and P to pause.</p>
  <details><summary>From the yard</summary><p>Children have played with bats cut from board or coconut boughs. We chose a board, a tennis ball and three sticks. Each yard has its own rules.</p><a href="https://www.jamaicaobserver.com/2024/03/10/vision-primary-school-cricket/" target="_blank" rel="noopener">Schoolyard cricket</a> · <a href="https://www.jamaicaobserver.com/2025/07/15/true-servant-cricket/" target="_blank" rel="noopener">Homemade bats</a></details>
  </div>

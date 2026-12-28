@@ -4,16 +4,17 @@ export const hz=120,dt=1/hz,R=.034,rope=4.28,end=22;
 export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b));
 const mix=(a,b,t)=>a+(b-a)*t;
 export const marks=[[-2.46,-6.6],[2.25,-9.9],[-1.46,-16.8],[2.5,-19.4]];
-export function pitch(n,aim=null){
+export function pitch(n,aim=null,delivery=null){
  const i=n%12, speed=[11,12,10,12.8,11.6,13,10.7,14,12.6,13.3,11,14.6][i];
  const spin=[0,.68,-1.25,.4,-.8,.1,1.4,0,-.45,.8,-1,.15][i];
- const line=[0,.057,-.052,.073,-.084,.025,.095,-.04,-.11,.11,-.07,0][i];
- const length=aim===null?[2.15,2.7,1.76,2.38,1.65,2.23,2.98,2.5,1.83,2.1,2.97,2.23][i]:2.16;
- const vz=aim===null?speed:12, bend=aim===null?spin:0;
+ const line=delivery ? -delivery.aim*.00105 : [0,.057,-.052,.073,-.084,.025,.095,-.04,-.11,.11,-.07,0][i];
+ const length=delivery ? [2.14,2.67,1.83][delivery.kind] : aim===null?[2.15,2.7,1.76,2.38,1.65,2.23,2.98,2.5,1.83,2.1,2.97,2.23][i]:2.16;
+ const vz=delivery ? [11.6,10.25,14.25][delivery.kind] : aim===null?speed:12;
+ const bend=delivery ? (delivery.kind===1 ? (line>0?-1.32:1.32) : 0) : aim===null?spin:0;
  const bounce=(13.5-length)/vz, arrive=bounce+length/(vz*.835), x0=.24;
  const vx=((aim===null?line:aim)-x0-.5*bend*arrive*arrive-.05*bend*(arrive-bounce))/arrive;
  return {n,vz,bend,x0,vx,vy:(R-2.03)/bounce+4.905*bounce,arrive,bounce,length,
-  name:Math.abs(spin)>.75?'Spin':speed>=13?'Quick':'Medium'};
+  name:delivery?['Medium','Spin','Quick'][delivery.kind]:Math.abs(spin)>.75?'Spin':speed>=13?'Quick':'Medium'};
 }
 // Exact ballistic segments before and after pitching.
 export function incoming(d,t){
@@ -36,8 +37,8 @@ function face(p,b){
  const v=(b.y-p.y)/Math.max(.1,Math.cos(b.a)),x=p.x-b.x-v*Math.sin(b.a)*Math.sin(b.yaw);
  return {gap:p.z-b.z+v*Math.sin(b.a)*Math.cos(b.yaw)-x*Math.tan(b.yaw),x,v};
 }
-export function plan(n,shot=null,aim=null){
- const d=pitch(n,aim),frames=[],field=marks.map(([x,z])=>({x,z})),events=[];
+export function plan(n,shot=null,aim=null,delivery=null){
+ const d=pitch(n,aim,delivery),frames=[],field=marks.map(([x,z])=>({x,z})),events=[];
  let hit=null,why='',out=false,runs=0,ground=false,edge=false,by=-1,feedback='',finish=0;
  const save=(p,t)=>frames.push({...p,t,field:field.map(f=>({...f}))});
  const event=(k,t)=>events.push([k,t]);

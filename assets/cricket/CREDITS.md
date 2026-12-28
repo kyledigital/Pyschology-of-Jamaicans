@@ -9,3 +9,5 @@ The terraced homes, gates, plantings and trees were assembled for Salt Lane. Ori
 Audio uses the site's Dandy Shandy soundscape plus original Web Audio synthesis. Short spoken reactions require a local English speech voice and fall back to on-screen feedback. No hosted voices, music or sampled recordings.
 
 Only the 12-ball innings has a Yard Legends board. The judge replays the ordered shots (120 Hz tick, direction, power or a null for no shot) against the same deliveries as the browser. Run the checks from the site root with `node --test server/legends/cricket-check.cjs server/legends/check.cjs`.
+
+Play a friend uses the shared Yard Link signalling and direct WebRTC channel. Each side simulates the same six deliveries per over from the inputs. A new match swaps the opening roles. Friendly results are unranked and never submitted to Yard Legends. Test with `node --test server/legends/cricket-friends-check.cjs`.

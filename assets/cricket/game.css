@@ -72,3 +72,67 @@ dialog::backdrop{background:#031f2599}h2{margin:12px 0}dialog .actions{margin:18
 .lane-unavailable h1{font-size:clamp(50px,10vh,96px)}
 .lane-unavailable #best:empty{display:none}
 .lane-unavailable input{width:100%;margin-top:8px;padding:9px;font:normal 16px ANInk,sans-serif;user-select:text}
+
+#friends{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--mint);border-color:var(--mint);color:var(--deep);width:100%;margin-top:13px}
+#friends svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round}
+#friends small{background:var(--deep);color:var(--mint);padding:3px 7px;font-size:11px;text-transform:uppercase;border-radius:4px}
+#friends:disabled,#club button:disabled{opacity:.68;cursor:wait}
+.lane-unavailable #friends{display:none}
+#club{color:var(--paper);background:linear-gradient(155deg,#125652,#072728 74%);border:2px solid var(--mint);width:min(92vw,404px);padding:clamp(15px,5vw,24px);overscroll-behavior:contain}
+#club h2{font-size:clamp(32px,9vw,48px);line-height:.98;outline:0;color:var(--gold)}
+#club .eyebrow{display:block;font-size:12px}
+#club p{margin:10px 0 16px;font-size:15px}
+#club small{display:block;font-weight:550;font-size:13px;color:#c3e4dd}
+#club-status{color:var(--mint)}
+#club-status:empty{display:none}
+#club button{width:100%;box-shadow:none}
+#club #create,#club #continue,#club #copy,#join button{background:var(--gold);color:var(--deep);border:0}
+#club #back{margin-top:10px}
+#join{margin:14px 0}
+#join div{display:flex;gap:8px;margin-top:4px}
+#join button{max-width:88px}
+#club input{min-width:0;width:100%;padding:10px;border-radius:6px;font:800 17px monospace;border:0;color:var(--deep);background:var(--paper);user-select:text}
+#club input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#code{text-transform:uppercase}
+#ticket{display:block;user-select:all;letter-spacing:.04em;font:900 clamp(23px,6vw,32px) monospace;color:var(--mint);margin-top:3px}
+#invite .actions{margin:13px 0}
+#versus{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+#versus>div{display:grid;padding:12px 8px;text-align:center;background:#041e22a6;border-top:4px solid var(--gold);border-radius:6px}
+#versus>div+div{border-color:var(--mint)}
+#versus strong{font:900 48px/1.1 ANHead,Impact,sans-serif;color:var(--gold)}
+#versus>div+div strong{color:var(--mint)}
+#delivery{position:absolute;display:flex;bottom:max(14px,env(safe-area-inset-bottom));gap:6px;left:50%;transform:translateX(-50%);width:min(95%,350px)}
+#delivery button{flex:1;font-size:14px;padding:6px 3px;white-space:nowrap}
+#delivery [aria-pressed=true]{color:var(--deep);background:var(--gold);border-color:var(--gold)}
+#delivery button:disabled{opacity:.64;text-decoration:line-through}
+main:has(#delivery:not([hidden])) #guide{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px);left:50%;right:auto;transform:translateX(-50%)}
+body[data-friendly] #outs{color:var(--mint)}
+body[data-friendly] #score{font-size:11px;max-width:53vw}
+@media(max-height:630px) and (orientation:portrait){
+ #friends{margin-top:9px;min-height:44px}#best{margin-top:10px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #menu{width:min(57%,390px)}
+ #friends{margin-top:9px;min-height:44px}
+ main:has(#delivery:not([hidden])) #guide{bottom:69px}
+}
+@media(max-width:370px){body[data-friendly] #score{font-size:9px}#delivery button{font-size:13px}}
+@media(max-height:345px) and (orientation:landscape){
+ #menu{width:min(65%,390px);padding-block:3px}
+ #menu h1{margin:1vh 0 2vh}
+ #menu #best{margin-top:6px}
+ #menu #choices button,#menu .actions button{min-height:44px}
+ #menu #rule{margin:4px 0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #club{width:min(95vw,620px);max-height:95dvh;padding:12px 16px}
+ #club .eyebrow{display:none}
+ #club h2{font-size:30px;margin:2px 0 6px}
+ #club p{margin:6px 0;font-size:14px}
+ #club #pair{display:grid;grid-template-columns:36% 1fr;align-items:end;gap:8px 14px}
+ #join{margin:0}#club #pair small{grid-column:1/-1}
+ #club #back{margin-top:6px}
+ #club #versus{margin-bottom:8px}
+ #versus>div{display:flex;align-items:center;justify-content:space-around;padding:5px}
+ #versus strong{font-size:34px}
+}
