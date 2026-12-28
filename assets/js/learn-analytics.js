@@ -196,7 +196,7 @@
     }
     emit('page_view',{entry_kind,game_key:game});
   }
-  const modes=['solo','practice','timed','throw','dodge','local','online','duo','trio','four','auto','manual'];
+  const modes=['solo','practice','timed','throw','dodge','survival','local','online','duo','trio','four','auto','manual'];
   const online=m=>['online','duo','trio','four'].includes(m);
   const fields=mode=>({game_key:game,game_mode:mode});
   function reset(){shift=null;quizDone=false}

@@ -21,10 +21,12 @@ async function solo(mode,proof,age){
  const {Round}=await import('../../assets/shandy/round.mjs');
  const {ThrowRound}=await import('../../assets/shandy/throw.mjs');
  const throwing=mode==='throw';
- const g=new (throwing?ThrowRound:Round)(()=>{});
- g.start();
+ const endless=mode==='survival';
+ const Game=endless?(await import('../../assets/shandy/survival.mjs')).Survival:throwing?ThrowRound:Round;
+ const g=new Game(()=>{});
+ g.start(endless?int(pattern,0,4294967295):undefined);
  if(throwing)check(pattern===null);
- else{
+ else if(!endless){
   check(typeof pattern==='string'&&/^blh[blh]{9}$/.test(pattern));
   for(let i=3;i<12;i+=3)check(new Set(pattern.slice(i,i+3)).size===3&&pattern[i]!==pattern[i-1]);
   g.pattern=[...pattern].map(c=>({b:'body',l:'low',h:'high'})[c]);

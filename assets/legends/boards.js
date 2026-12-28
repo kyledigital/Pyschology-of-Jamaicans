@@ -45,6 +45,7 @@ function add(id,label,unit='pts',mode='',rule=''){
  (game.modes??=[]).push(key);
 }
 add('dandy-shandy','Solo · Dodge','pts','dodge');
+add('dandy-shandy','Solo · Survival','pts','survival','Highest score before losing three lives');
 add('dandy-shandy','Solo · Throw','pts','throw');
 add('dandy-shandy','2 players','pts','duo','Most points in 12 throws');
 add('dandy-shandy','3 players','pts','trio','Most points in 18 throws');
@@ -98,7 +99,7 @@ function format(b,v){
 }
 function href(b){
  const mode=b.key.split('.')[1];
- if(b.id==='dandy-shandy')return b.path+({throw:'#throw',duo:'#friends',trio:'#trio'}[mode]||'');
+ if(b.id==='dandy-shandy')return b.path+({survival:'#survival',throw:'#throw',duo:'#friends',trio:'#trio'}[mode]||'');
  if(b.id==='yardie')return b.path+'#'+mode;
  if(b.id==='coaster'&&mode!=='kingston')return b.path+'?race='+mode;
  if(b.id==='toll')return b.path+'?route='+mode;

@@ -82,6 +82,7 @@ export async function buildCourt(canvas,game){
   const world=await yard(scene),roster=[2,0,1].map(i=>makePlayer(scene,i));
   let hero=roster[1],ai=[roster[2],roster[0]];
   const juice=carton(scene),smoke=dust(scene),start=V(),end=V(),pos=V(),prev=V();
+  const reserve=juice.obj.clone();scene.add(reserve);reserve.visible=false;
   const target=group(scene),sight=V(),guide=group(scene);
   const beads=new T.InstancedMesh(new T.SphereGeometry(.032,8,6),
     new T.MeshBasicMaterial({color:0xffed80}),6);
@@ -91,6 +92,29 @@ export async function buildCourt(canvas,game){
   paint.rotation.x=-pi/2;paint.position.y=.018;
   const danger=mesh(target,new T.CircleGeometry(.4,48),new T.MeshBasicMaterial({color:0xff530b,transparent:true,opacity:.48,depthWrite:false,side:T.DoubleSide}));
   danger.rotation.x=-pi/2;danger.position.y=.013;
+  // Only build the extra schoolmates if Survival is selected.
+  let partners,starters;
+  const marker=group(scene);
+  const pointer=mesh(marker,new T.ConeGeometry(.146,.218,4),new T.MeshBasicMaterial({color:0xffdf39}));
+  pointer.rotation.z=pi;
+  const rim=mesh(marker,new T.RingGeometry(.36,.415,32),new T.MeshBasicMaterial({color:0xffed80,side:T.DoubleSide}));
+  rim.rotation.x=-pi/2;rim.position.y=.02;
+  function setWings(){
+    if(!partners)return;
+    const wing=game.wing;
+    for(let k=0;k<2;k++){
+      const sign=k?-1:1;
+      const a=starters[k],b=partners[k];
+      b.root.visible=!!wing;
+      if(wing){
+        a.root.position.x=-sign*1.25;
+        b.root.position.x=sign*1.25;
+        a.root.rotation.y=(k?pi:0)+.19;
+        b.root.rotation.y=(k?pi:0)-.19;
+      }else a.root.rotation.y=k?pi:0;
+      ai[k]=wing===1?b:a;
+    }
+  }
   const players=ai.map((a,k)=>{
     a.root.rotation.y=k?pi:0;a.root.position.z=(k?1:-1)*5.36;
     return {x:0,pace:0};
@@ -112,15 +136,16 @@ export async function buildCourt(canvas,game){
   new ResizeObserver(resize).observe(canvas);resize();
   const throwPose=(k,wind,fire,follow,catching,dt)=>{
     const actor=ai[k],p=players[k];
-    const run=dt?Math.max(-1,Math.min(1,(game.throwers[k]-p.x)/dt*.27))*(k?-1:1):0;
+    const run=dt&&!game.wing?Math.max(-1,Math.min(1,(game.throwers[k]-p.x)/dt*.27))*(k?-1:1):0;
     p.pace+=Math.abs(game.throwers[k]-p.x)*6.28;p.x=game.throwers[k];
-    actor.root.position.x=p.x;
+    if(!game.wing)actor.root.position.x=p.x;
     const low=game.kind==='low',mid=game.kind==='body';
     actor.pose({time:t,endPlayer:true,run,step:p.pace,charge:wind,release:fire,follow,
       duck:(low?.92:mid?.38:0)*(fire+follow*.55),catching});
   };
   function effect(kind){
     switch(kind){
+      case 'wind':if(game.survival)setWings();break;
       case 'step': case 'jump': case 'land':smoke.kick(game.x,0);break;
       case 'hit':shake=.095;break;
       case 'tag':shake=.042;smoke.kick(game.x,0);break;
@@ -144,7 +169,7 @@ export async function buildCourt(canvas,game){
     out.lerpVectors(start,end,u);
     // Use the same crossing point as the scoring test even when the receiving
     // player's palm is slightly closer to the middle chalk line.
-    if(game.throwing||game.duel)out.z=u<.5?start.z*(1-2*u):end.z*(2*u-1);
+    if(game.wing||game.throwing||game.duel)out.z=u<.5?start.z*(1-2*u):end.z*(2*u-1);
     const y=game.kind==='high'?1.45:game.kind==='low'?.225:.856;
     if(u<=.5){
       const f=u*2;
@@ -161,18 +186,24 @@ export async function buildCourt(canvas,game){
         }
       }
     }
+    // The receiver picks up the deflection after the box bounces behind the player.
+    if(game.wing&&u>.5){
+      const bounce=game.kind==='low'?.095:game.kind==='high'?.62:.452;
+      out.x=mix(out.x,ai[1-game.shooter].hand.getWorldPosition(sight).x,smooth((2*u-1-bounce)/(1-bounce)));
+    }
     return out;
   }
   function render(dt,intro){
     still=document.documentElement.classList.contains('quiet');
     const g=game;
+    if(g.survival&&g.stage==='idle'&&partners[0].root.visible)setWings();
     const moving=!still||!intro;
     if(moving)t+=dt;
     const h=g.clock,c=g.shooter,side=g.side;
     const flying=g.stage==='flight'||g.stage==='past';
     const u=flying?clamp((h-g.wind)/(2*g.flight)):0;
     const atRest=g.stage==='idle'||g.stage==='finished',caught=g.stage==='settle'||g.stage==='finished'||g.stage==='waiting';
-    const wind=g.stage==='wind'?h/g.wind:0;
+    const wind=g.stage==='wind'?(g.pumping?.92*Math.sin(h/g.wind*pi*.85):h/g.wind):0;
     const liningUp=(g.throwing||g.duel)&&(g.stage==='aim'||g.stage==='idle'||g.stage==='wind');
     const charge=liningUp?mix(.55+.45*g.power,1,smooth(wind*2)):smooth((wind-.12)/.6);
     const fire=g.throwing||g.duel?smooth((wind-.32)/.68):smooth((wind-.76)/.24);
@@ -182,6 +213,23 @@ export async function buildCourt(canvas,game){
     throwPose(1-c,0,0,0,take,dt);
     if(!flying)ai[caught?1-c:c].hand.getWorldPosition(pos);
     else {path(u,pos);path(clamp(u-.104),prev)}
+    marker.visible=!!g.wing&&g.stage==='wind';
+    if(marker.visible){
+      marker.position.copy(ai[c].root.position);
+      pointer.position.y=1.98+(still?0:.055*Math.sin(t*10));
+    }
+    if(g.wing){
+      for(let k=0;k<2;k++){
+        const mate=ai[k]===starters[k]?partners[k]:starters[k];
+        mate.pose({time:t+.5*k,endPlayer:true,duck:.2,charge:(g.part===1||g.trick)&&k===c?.36:0});
+      }
+    }
+    reserve.visible=(g.part===1||g.trick)&&!atRest;
+    if(reserve.visible){
+      const partner=ai[c]===starters[c]?partners[c]:starters[c];
+      partner.hand.getWorldPosition(reserve.position);
+      reserve.rotation.set(.18,-.15,-.32);
+    }
     juice.update(pos,flying?(h-g.wind):0,flying,prev,still);
     guide.visible=g.throwing&&g.stage==='aim'&&!g.locked;
     if(guide.visible){
@@ -220,11 +268,14 @@ export async function buildCourt(canvas,game){
       renderer.render(scene,camera);
       return;
     }
-    const cameraX=viewX*.78-lateral+pan+shiver;
-    camera.position.set(cameraX*side,1.985+portrait*.26+shiver,side*(dist-zoom));
+    const paired=!!g.wing;
+    // Hang the marker below the HUD and leave room for the runner's feet.
+    const compact=paired?clamp((685-canvas.clientHeight)/160):0;
+    const cameraX=(paired?viewX*1.28-.12:viewX*.78-lateral)+pan+shiver;
+    camera.position.set(cameraX*side,1.985+portrait*.26+shiver+(paired?.75:0)-compact*.17,side*(dist-zoom+(paired?.32:0)+compact*.55));
     const shift=intro?mix(-.78*aspect,.038,portrait):0;
     const forward=portrait>.5?.98:1.38;
-    camera.lookAt(side*(viewX*.62+shift),intro?mix(.82,.345,portrait):.85+portrait*.13,-side*forward);
+    camera.lookAt(side*(paired?cameraX*.46:viewX*.62+shift),intro?mix(.82,.345,portrait):.85+portrait*.13+compact*(.13+.16*portrait),-side*forward);
     renderer.render(scene,camera);
   }
   // Screen X on the waist-high line through the three chalk circles.
@@ -247,6 +298,15 @@ export async function buildCourt(canvas,game){
     ai.forEach((actor,i)=>{
       actor.root.rotation.y=i?pi:0;actor.root.position.z=(i?1:-1)*5.36;
     });
+    starters=ai.slice();
+    if(round.survival&&!partners){
+      partners=[3,4].map((id,k)=>{
+        const p=makePlayer(scene,id);
+        p.root.position.z=(k?1:-1)*5.36;p.root.visible=false;
+        return p;
+      });
+    }
+    setWings();
     players.forEach((p,i)=>p.x=round.throwers[i]);
     resize();
   }

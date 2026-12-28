@@ -202,3 +202,92 @@ body:has(#arcade-nav){padding-inline:0}
  #controls #throw{height:clamp(56px,16vh,68px);width:clamp(152px,27vw,200px);font-size:17px;border-radius:17px}
  .aim-track{bottom:12px}
 }
+
+/* Survival stays inside the existing score tile and thumb-safe control area. */
+#survival-mode{color:#94f9d6}
+#survival-mode[aria-pressed=true]{color:#082a2c;background:#91f5cc}
+#pace{display:flex;align-items:center;gap:4px;margin-top:6px;color:#95f5d6;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#pace b{margin-right:3px}
+#pace i{height:6px;flex:1;min-width:9px;transform:skewX(-20deg);background:#406467;border-radius:1px}
+#pace i.on{background:var(--gold)}
+#call.go strong{color:#8fffd9}
+#call.go #clock i{background:#8fffd9}
+#call.double{box-shadow:0 3px #f88649,0 7px #562322}
+[data-role=survival] #clue{padding-inline:9px}
+[data-role=survival] .stats{min-width:166px}
+@media(max-width:730px),(max-aspect-ratio:4/5){
+ .roles button{min-width:0;gap:3px;padding-inline:3px;font-size:clamp(13px,3.7vw,16px)}
+ .roles button svg{width:17px}
+ [data-role=survival] #call{top:calc(84px + var(--pad))}
+ [data-role=survival] .stats{min-width:143px}
+}
+@media(max-width:355px){.roles button svg{display:none}}
+@media(orientation:landscape) and (max-height:530px){
+ .roles{width:286px}
+ .roles button{flex:1;min-width:0;padding:0 3px;font-size:14px}
+ .roles button svg{display:none}
+ [data-role=survival] #call{top:8px;left:53%}
+ [data-role=survival] #clue{font-size:9px;letter-spacing:0}
+ [data-role=survival] .stats{min-width:130px}
+}
+
+/* Five clean dodges light the score. Keep the playfield clear. */
+#flame{display:none;position:relative;flex:0 0 18px;height:12px;margin-left:1px}
+.stats.hot{background:linear-gradient(115deg,#082e32 40%,#592012);border-color:#ffb02c;box-shadow:0 2px 0 #793808,0 0 13px #ff7f2377}
+.hot #chain{margin-left:auto;color:#ffda57}
+.hot #flame{display:block}
+#flame i{position:absolute;bottom:0;left:3px;width:12px;height:12px;background:#ff540f;border-radius:75% 15% 65% 60%;transform:rotate(-43deg);transform-origin:50% 70%}
+#flame i:nth-child(2){width:9px;height:10px;left:0;transform:rotate(-66deg);background:#ff9622;animation-delay:-.2s}
+#flame i:nth-child(3){left:9px;transform:rotate(-20deg);width:8px;height:10px;background:#ffae23;animation-delay:-.34s}
+#flame i:nth-child(4){left:5px;width:8px;height:8px;background:#ffeb60;animation-delay:-.15s}
+#flame i:last-child{left:7px;width:4px;height:5px;background:#fffbd1}
+#call.blaze{background:linear-gradient(0deg,#a52908,#5a180d);border:2px solid #ffb731;color:#fff6ba;box-shadow:0 3px 0 #4d190d,0 0 16px #ff921b8c}
+#call.blaze strong{color:#ffdf54;text-shadow:0 2px 0 #691100}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.quiet) .hot #flame i{animation:stoke .43s ease-in-out infinite alternate}
+  :root:not(.quiet) #call.blaze{animation:ignite .26s ease-out}
+}
+@keyframes stoke{from{scale:.97 .81}to{scale:1.07 1.35;translate:0 -1px}}
+@keyframes ignite{0%{scale:.89}65%{scale:1.045}100%{scale:1}}
+@media(orientation:landscape) and (max-height:530px){
+  [data-role=survival] #call strong{padding-inline:6px;font-size:22px}
+}
+
+#call.blaze{overflow:visible}
+#call.blaze strong{white-space:nowrap}
+[data-role=throw] #call.blaze strong{font-size:clamp(20px,4vw,30px)}
+#call.blaze::before,#call.blaze::after{
+  content:'';position:absolute;bottom:0;width:42px;height:54px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 85%,#fff3a3 0 14%,#ffca0c 16% 32%,#ff6406 34% 60%,#ff3c08 65%);
+  clip-path:polygon(52% 100%,20% 92%,4% 72%,8% 36%,22% 59%,33% 41%,29% 29%,48% 0,52% 26%,74% 44%,74% 60%,94% 39%,99% 73%,87% 90%);
+  transform-origin:bottom;
+}
+#call.blaze::before{right:calc(100% - 5px)}
+#call.blaze::after{left:calc(100% - 5px);transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.quiet) #call.blaze::before,:root:not(.quiet) #call.blaze::after{animation:flare .19s ease-in-out infinite alternate}
+  :root:not(.quiet) #call.blaze::after{animation-delay:-.15s}
+}
+@keyframes flare{from{scale:.96 .82;rotate:-5deg}to{scale:1 1.08;rotate:6deg}}
+@media(max-width:370px),(orientation:landscape) and (max-height:530px){
+  #call.blaze::before,#call.blaze::after{width:28px;height:40px}
+  #call.blaze strong{font-size:24px}
+}
+
+#survival-help p+p{margin-top:8px}
+@media(max-height:690px) and (orientation:portrait){
+  [data-role=survival] #call{top:calc(72px + var(--pad))}
+  [data-role=survival] #call strong{font-size:24px;padding-bottom:4px}
+  [data-role=survival] .stats{padding:3px 8px 5px}
+  [data-role=survival] .progress,#pace{margin-top:3px}
+  [data-role=survival] .score strong{font-size:24px}
+}
+@media(max-width:370px){
+  [data-role=survival] .score small{display:none}
+  [data-role=survival] #lives i{width:14px;height:14px}
+}
+@media(max-height:390px) and (orientation:landscape){
+  [data-role=survival] #call{top:5px}
+  [data-role=survival] #call strong{font-size:20px;padding-bottom:3px}
+  [data-role=survival] #clue{margin-top:3px}
+}

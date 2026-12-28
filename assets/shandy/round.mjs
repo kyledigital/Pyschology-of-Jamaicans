@@ -34,11 +34,12 @@ export class Round{
   next(){
     const idx=this.no++;
     this.kind=this.pattern[idx];this.shooter=idx%2;this.side=1-2*this.shooter;
+    this.wind=1.16-.047*idx+(idx===0?.34:0);this.flight=.63-.016*idx;
+    this.prepare?.();
     this.target=this.spot*lane;this.aimFrom=this.throwers[this.shooter];
     this.aimTo=this.target+(.24*Math.sin(this.no*4.92)-.15)*this.side;
-    this.receiveFrom=this.throwers[1-this.shooter];
-    this.wind=1.16-.047*idx+(idx===0?.34:0);
-    this.flight=.63-.016*idx;this.impact=this.wind+this.flight;
+    this.receiveFrom=this.receiveTo=this.throwers[1-this.shooter];
+    this.impact=this.wind+this.flight;
     this.stepStart=-1;this.stepFrom=this.x;this.clock=0;this.stage='wind';this.lastMove=-10;this.lift=null;this.crouch=false;
     this.emit('wind');
   }
@@ -79,8 +80,8 @@ export class Round{
     const down=this.crouch&&after<.17?1:this.lift!==null&&takeoff<0?.42:0;
     this.duck+= (down-this.duck)*(1-Math.exp(-dt*19));
     if(this.stage==='settle'){
-      if(after>1.10){
-        if(!this.lives||this.no===throws){this.stage='finished';this.emit('finish')}
+      if(after>(this.recovery??1.10)){
+        if(!this.lives||(!this.survival&&this.no===throws)){this.stage='finished';this.emit('finish')}
         else this.next();
       }
       return;
@@ -93,7 +94,7 @@ export class Round{
       this.throwers[1-this.shooter]=mix(this.receiveFrom,this.receiveTo,smooth((t-this.wind)/(this.flight*1.76)));
       if(after>=0&&this.stage==='flight')this.resolve();
       if(this.stage==='past'&&after>=this.flight){
-        this.stage='settle';this.side*=-1;this.emit('catch');
+        this.stage='settle';if(this.part!==1)this.side*=-1;this.emit('catch');
       }
     }
   }
@@ -112,6 +113,7 @@ export class Round{
       this.streak++;this.dodged++;if(this.near)this.close++;
       this.longest=Math.max(this.streak,this.longest);
       this.gained=100+(skill&&!step?50:0)+(this.near?25:0)+Math.min(5,this.streak-1)*10;
+      this.gained+=this.bonus?.()??0;
       this.points+=this.gained;
     }
     this.emit(success?'clear':'hit');

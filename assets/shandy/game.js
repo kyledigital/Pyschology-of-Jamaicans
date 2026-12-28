@@ -1,4 +1,5 @@
 import {Round,cues,throws,lane} from './round.js';
+import {Survival} from './survival.mjs';
 import {ThrowRound} from './throw.js';
 import {buildCourt} from './court.js';
 import {soundscape} from './sound.js';
@@ -31,7 +32,7 @@ const friends=new Friends({
   event,listen,
   menu(){change('room');audio?.suspend().catch(()=>{})},
   finish(win){cue(win?'finish':'out')},
-  home(){pick($('#throw-mode').getAttribute('aria-pressed')==='true');$('#play-friend').focus({preventScroll:true})},
+  home(){pick($('#throw-mode').getAttribute('aria-pressed')==='true',!!round.survival);$('#play-friend').focus({preventScroll:true})},
   play(next,resume){
     if(!resume)selectRole(next.throwing,next);
     play(resume);
@@ -98,6 +99,13 @@ function score(){
   $('#points').textContent=round.points;
   $('#count').textContent='Throw '+round.no+' / '+throws;
   $('#chain').textContent=round.streak>1?round.streak+' streak':'';
+  $('.stats').classList.toggle('hot',round.streak>=5);
+  if(round.survival){
+    $('#count').textContent='Round '+round.number;
+    $('#chain').textContent=round.streak>1?'×'+round.streak:'';
+    $('#pace b').textContent='Speed '+round.speed;
+    document.querySelectorAll('#pace i').forEach((el,i)=>el.classList.toggle('on',i<=(round.number-1)%3));
+  }
   if(round.throwing){
     const text=round.tags+(round.tags===1?' tag':' tags');
     $('#lives').setAttribute('aria-label',text);
@@ -112,6 +120,12 @@ function score(){
 function callout(label,action,type=''){
   $('#clue').textContent=label;$('#move').textContent=action;call.className=type;
   $('#clock').hidden=!!type;
+}
+function reward(g,text,faster=false){
+  const hot=g.streak>0&&g.streak%5===0;
+  const headline=hot?(g.streak===5?'You’re on fire!':g.streak%10===0?'Unstoppable!':'Still blazing!'):text;
+  const label='+'+g.gained+(faster?' · Speed up!':hot?' · '+g.streak+' streak':' points');
+  callout(label,headline,hot?'blaze':'good');
 }
 function lightButtons(...actions){
   for(const b of pad)b.classList.toggle('prompt',actions.includes(b.dataset.act));
@@ -196,11 +210,12 @@ function event(k){
       callout('Box away!',g.power>.9?'Quick throw!':'On its way','sent');
       mark.hidden=true;break;
     case 'tag':
-      callout('+'+g.gained+' points',g.precise?'Spot on!':'Tagged!','good');
+      reward(g,g.precise?'Spot on!':'Tagged!');
       cue('catch');cue(g.precise?'close':'clear');score();break;
     case 'miss':
       callout('Box miss!',Math.abs(g.x-g.target)<.65?'So close!':'Dodged!','hit');
       cue('edge');score();break;
+    case 'fake':cue('edge');break;
     case 'wind':{
       const [label,action]=cues[g.kind];
       const edge=g.spot*g.side;
@@ -208,27 +223,59 @@ function event(k){
       if(g.kind==='body'){
         if(edge)lightButtons(edge<0?'right':'left');else lightButtons('left','right');
       }else lightButtons(g.kind==='high'?'duck':'jump');
-      callout(label,move);score();$('#hint').hidden=g.no>3;
-      cue(k);break;
+      if(g.survival){
+        const extra=g.trick&&!g.pumping?'Fake! ':g.part===1?'Double 1/2 · ':g.part===2?'Double 2/2 · ':'';
+        g.prompt=move;
+        const angle=g.wing<0?'Left':'Right';
+        callout(g.wing?extra+angle+' · '+(g.kind==='body'?'Straight':g.kind):label,g.kind==='body'&&g.speed>1?'Wait…':move,g.part?'double':'');
+        $('#clock').hidden=false;
+        if(g.speed>1&&g.kind==='body')lightButtons();
+        if(g.number>1&&g.number%3===1&&g.part!==2&&(!g.trick||g.pumping))cue('resume');
+      }else callout(label,move);
+      score();$('#hint').hidden=g.survival?g.number>6:g.no>3;
+      cue(k,(g.wing||0)*.62);break;
     }
     case 'edge':
+      if(g.survival){cue(k);break}
       lightButtons(g.spot*g.side===1?'left':'right');
       callout('Edge of the yard',g.spot*g.side===1?'Step left':'Step right');cue(k);break;
-    case 'release':cue(k,g.throwing?-.45*g.target*g.side:-.47);break;
+    case 'release':
+      if(g.survival){
+        if(g.kind==='body'){
+          const edge=g.spot*g.side;
+          if(edge)lightButtons(edge<0?'right':'left');else lightButtons('left','right');
+          g.prompt=edge?(edge<0?'Step right':'Step left'):'Step aside';
+        }
+        callout(g.part?'Double · '+g.part+'/2':g.trick?'Real throw!':'Box away!',g.prompt,'go');
+        $('#clock').hidden=false;
+      }
+      cue(k,g.wing?g.wing*.62:g.throwing?-.45*g.target*g.side:-.47);break;
     case 'clear':{
       lightButtons();
       const text=g.near?'Close call!':g.skill?(g.kind==='low'?'Big jump!':'Low down!'):
         ['Clean dodge!','Box gone!','Nice footwork!','Too quick!'][g.no%4];
-      callout('+'+g.gained+' points',text,'good');score();
+      const highlight=g.part===2&&g.firstClean?'Double clear!':g.readFake?'Read the fake!':g.part===1?'One more!':text;
+      const faster=g.survival&&g.part!==1&&g.number%3===0;
+      reward(g,highlight,faster);score();
       cue(g.near?'close':k,.44);break;
     }
     case 'hit':lightButtons();score();callout('Box catch yuh!',g.lives?'Lost a life':'Out!','hit');cue(k);break;
     case 'finish':{
       const win=!!g.lives,record=g.points>best;
-      window.YardLegends?.finish(g.throwing?'throw':'dodge',g.points,
-        [ticks,g.throwing?null:g.pattern.map(k=>k[0]).join(''),plays],'results');
+      // Endless play can outlast the server's bounded replay. Keep that best locally.
+      const localOnly=g.survival&&(ticks>144000||plays.length>1500);
+      if(localOnly){window.YardLegends?.clear();window.LearnAnalytics?.finish()}
+      else window.YardLegends?.finish(g.survival?'survival':g.throwing?'throw':'dodge',g.points,
+        [ticks,g.survival?g.seed:g.throwing?null:g.pattern.map(k=>k[0]).join(''),plays],'results');
       if(record){best=g.points;write(key,String(best))}
       $('#final').textContent=g.points;
+      if(g.survival){
+        $('#report').textContent='Round '+g.number+' · '+g.dodged+' dodged · Best streak '+g.longest+' · '+g.reads+(g.reads===1?' fake read':' fakes read')+' · '+g.pairs+(g.pairs===1?' double cleared':' doubles cleared');
+        if(localOnly)$('#report').textContent+=' · Long run · device only.';
+        cue(record?'finish':'out');
+        panel('results',record?'New best!':'Box catch yuh!','Survival · Speed '+g.speed,'Play again','Main menu');
+        break;
+      }
       if(g.throwing){
         $('#report').textContent=g.tags+' of '+g.no+' tagged · Best streak '+g.longest;
         cue(g.tags?'finish':'out');
@@ -252,50 +299,59 @@ function change(next){
   $('#overlay').hidden=next!=='panel';
   pauseButton.hidden=$('#board').hidden=next!=='playing';
   $('#controls').hidden=next!=='playing'||!!round.catching;
-  for(const p of document.querySelectorAll('.best'))p.textContent=best?(round.throwing?'Throw best':'Dodge best')+' on this device · '+best+' pts':'';
+  for(const p of document.querySelectorAll('.best'))p.textContent=best?(round.survival?'Survival best':round.throwing?'Throw best':'Dodge best')+' on this device · '+best+' pts':'';
 }
-function selectRole(throwing,duel=null){
+function selectRole(throwing,duel=null,survival=false){
   if(!duel)audio?.suspend().catch(()=>{});
-  round=duel||(throwing?new ThrowRound(event):new Round(event));
+  round=duel||(survival?new Survival(event):throwing?new ThrowRound(event):new Round(event));
+  $('.stats').classList.remove('hot');
   main.classList.toggle('duel',!!duel);
   main.classList.toggle('trio',!!round.trio);
   $('#trio-hud').hidden=!round.trio;$('.score').hidden=!!round.trio;
   delete main.dataset.turn;
-  key=throwing?throwKey:dodgeKey;best=Math.max(0,Number(read(key))||0);
+  key=survival?'lj-dandy-survival-best':throwing?throwKey:dodgeKey;best=Math.max(0,Number(read(key))||0);
   court.setRound(round);
-  main.dataset.role=throwing?'throw':'dodge';
+  main.dataset.role=survival?'survival':throwing?'throw':'dodge';
   $('#throw-mode').setAttribute('aria-pressed',String(throwing));
-  $('#dodge-mode').setAttribute('aria-pressed',String(!throwing));
+  $('#dodge-mode').setAttribute('aria-pressed',String(!throwing&&!survival));
+  $('#survival-mode').setAttribute('aria-pressed',String(survival));
+  $('#survival-help').hidden=$('#pace').hidden=!survival;
   lightButtons();setInstructions();
-  $('#start').textContent=throwing?'Start throwing':'Play round';
+  $('#start').textContent=survival?'Play survival':throwing?'Start throwing':'Play round';
   $('#throw-help').hidden=throwButton.hidden=!throwing;
   $('#evade').hidden=$('#dodge-help').hidden=throwing;
+  if(survival)$('#dodge-help').hidden=true;
   $('#controls').classList.remove('waiting');
   $('#controls').setAttribute('aria-label',throwing?'Aim and throw':'Dodge controls');
-  $('#hint').textContent=duel&&throwing?'1–3 height · Arrows aim · Space throws':throwing?'Arrow keys to aim · Space to throw':'Swipe or use arrow keys';
+  $('#hint').textContent=survival?'Step on green · Jump low · Duck high':duel&&throwing?'1–3 height · Arrows aim · Space throws':throwing?'Arrow keys to aim · Space to throw':'Swipe or use arrow keys';
   for(const side of ['left','right'])byAction[side].setAttribute('aria-label',(throwing?'Aim ':'Step ')+side);
   canvas.setAttribute('aria-label',throwing?'Tag the player in yellow. Drag to aim, release to throw. Or use Left and Right and hold Space for speed. Press P to pause.':dodgeLabel);
   $('#swap').textContent=throwing?'Switch to Dodge':'Switch to Throw';
   change('intro');
 }
 function setInstructions(){
+  if(round.survival){
+    $('.tag').innerHTML='3 lives. 4 throwers. <br>Faster every 3 rounds.';
+    return;
+  }
   if(touchLayout.matches){
     $('.tag').textContent=round.throwing?'Slide on Throw to aim. Hold for speed, then lift.':'Swipe the yard or tap a gold button to dodge.';
   }else{
     $('.tag').innerHTML=round.throwing?'Aim at the player in yellow. <br>Hold for speed, then let go.':'Two throwers. One juice box. <br>You’re in the middle.';
   }
 }
-function pick(throwing){
+function pick(throwing,survival=false){
   window.YardLegends?.clear();
-  history.replaceState(history.state,'',location.pathname+location.search+(throwing?'#throw':''));
-  selectRole(throwing);
+  history.replaceState(history.state,'',location.pathname+location.search+(survival?'#survival':throwing?'#throw':''));
+  selectRole(throwing,null,survival);
 }
+$('#survival-mode').onclick=()=>pick(false,true);
 $('#dodge-mode').onclick=()=>pick(false);
 $('#throw-mode').onclick=()=>pick(true);
 $('#swap').onclick=()=>{pick(!round.throwing);$('#start').focus({preventScroll:true})};
 function loadRoute(){
   friends.drop();friends.view='';
-  selectRole(location.hash==='#throw');
+  selectRole(location.hash==='#throw',null,location.hash==='#survival');
   if(location.hash==='#trio')friends.enter('',3);
   else if(location.hash==='#friends'||location.hash.startsWith('#friend='))friends.enter(location.hash.slice(8));
 }
@@ -312,13 +368,13 @@ function play(resuming=false){
   listen();change('playing');
   lastTime=performance.now();lag=0;counter=0;sampleTime=0;
   canvas.focus({preventScroll:true});
-  if(!resuming){ticks=0;plays=[];if(!round.duel){window.YardLegends?.begin();window.LearnAnalytics?.start(round.throwing?'throw':'dodge');}round.start();cue('start')}else cue('resume');
+  if(!resuming){ticks=0;plays=[];if(!round.duel){window.YardLegends?.begin();window.LearnAnalytics?.start(round.survival?'survival':round.throwing?'throw':'dodge');}round.start();cue('start')}else cue('resume');
 }
 function pause(){
   if(state!=='playing')return;
   if(round.duel){friends.pause();return}
   audio?.suspend().catch(()=>{});
-  panel('pause','Time out','Throw '+round.no+' of '+throws,'Resume','Restart');
+  panel('pause','Time out',round.survival?'Survival · Round '+round.number:'Throw '+round.no+' of '+throws,'Resume','Restart');
 }
 function home(){
   round.reset();change('intro');audio?.suspend().catch(()=>{});$('#start').focus({preventScroll:true});
@@ -330,7 +386,7 @@ pauseButton.onclick=pause;
 pauseButton.onpointerup=e=>{
   if(e.pointerType==='touch'&&pauseButton.contains(document.elementFromPoint(e.clientX,e.clientY)))pause();
 };
-$('#how').onclick=()=>round.throwing?
+$('#how').onclick=()=>round.survival?panel('help','Survival','3 lives · Endless','Play survival','Back'):round.throwing?
   panel('help','Throw the box','Arcade rules · 12 throws','Start throwing','Back'):
   panel('help','Dodge the box','Arcade rules · 3 lives · 12 throws','Play round','Back');
 $('#primary').onclick=()=>play(mode==='pause');
@@ -339,7 +395,10 @@ function act(action){
   if(state!=='playing'||round.catching||(round.throwing&&round.stage!=='aim'))return;
   const btn=byAction[action];
   btn.classList.add('pressed');clearTimeout(btn.lit);btn.lit=setTimeout(()=>btn.classList.remove('pressed'),110);
-  if(!round.throwing)logMove(['left','right','jump','duck'].indexOf(action));round.input(action);
+  if(!round.throwing&&!round.survival)logMove(['left','right','jump','duck'].indexOf(action));
+  const was=round.action;
+  round.input(action);
+  if(round.survival&&!was&&round.action)logMove(['left','right','jump','duck'].indexOf(action));
   if(!round.throwing&&btn.classList.contains('prompt'))lightButtons();
   if(thumb){
     thumb.start=thumb.x;thumb.aim=round.target;

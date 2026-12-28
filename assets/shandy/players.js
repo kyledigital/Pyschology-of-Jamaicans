@@ -4,7 +4,9 @@ const ink=0x20162a, gold=0xffbe0c, green=0x075842, chalk=0xfff4dc;
 const kits=[
   {skin:0x965035,hair:0x221624,shirt:gold,edge:green,shorts:0x094d42,trim:gold,shoes:0xf24325},
   {skin:0x713925,hair:0x1c1423,shirt:0x09a2c6,edge:chalk,shorts:0x1b274c,trim:0x07bed0,shoes:0xffba12},
-  {skin:0xbb6942,hair:0x271621,shirt:0xea3925,edge:0xffc622,shorts:0x391e51,trim:chalk,shoes:0x0cad9b}
+  {skin:0xbb6942,hair:0x271621,shirt:0xea3925,edge:0xffc622,shorts:0x391e51,trim:chalk,shoes:0x0cad9b},
+  {skin:0x874025,hair:0x21131a,shirt:0x6228b3,edge:0xffb638,shorts:0x372152,trim:chalk,shoes:0xfb4970},
+  {skin:0x592918,hair:0x241923,shirt:0x00834f,edge:0xfde946,shorts:0x073438,trim:chalk,shoes:0xff6524}
 ];
 
 function hairPuff(p,hair,x,y,z,r,rng,n){
@@ -31,7 +33,16 @@ function makeHead(parent,i){
   line(g,0x572323,[[-.045,-.063,.137],[0,-.074,.145],[.043,-.059,.139]],.0065,7);
   egg(g,hair,0,.067,-.034,.153,.156,.155,true);
   egg(g,hair,0,-.007,-.083,.119,.096,.088,true);
-  if(i===0){
+  if(i===3){
+    for(const s of [-1,1]){
+      hairPuff(g,hair,s*.142,.093,-.09,.096,r,20);
+      egg(g,edge,s*.116,.12,-.028,.034,.032,.025);
+    }
+    hairPuff(g,hair,0,.174,-.05,.123,r,24);
+  }else if(i===4){
+    egg(g,hair,0,.142,-.04,.15,.09,.147,true);
+    egg(g,edge,0,.086,0,.158,.027,.166,true);
+  }else if(i===0){
     for(const s of [-1,1]){
       egg(g,0xf94521,.131*s,.107,-.055,.049,.069,.067);
       hairPuff(g,hair,.184*s,.15,-.077,.115,r,34);
@@ -74,7 +85,7 @@ function torso(p,i){
   }
   // Either end can now run in the middle. Keep the same kit number
   // readable from behind the runner and from both ends of the court.
-  const number=['07','12','23'][i],ink=i?'#fff8df':'#053f36';
+  const number=['07','12','23','16','09'][i],ink=i?'#fff8df':'#053f36';
   const back=texture(256,300,c=>{
     c.fillStyle=ink;c.textAlign='center';c.font='1000 43px ANInk, sans-serif';c.fillText('YARD',128,53);
     c.font='900 247px ANHead, Impact, sans-serif';c.fillText(number,128,265);

@@ -43,6 +43,52 @@ test('fixed-step scoring must replay to the exact finish',async()=>{
  assert.equal(await judge(boards.pushcart,[ticks*6+1],600),Math.round(r.time*100));
  await assert.rejects(judge(boards.pushcart,[(ticks-1)*6+1],600));
 });
+test('Survival keeps increasing pace, crosses doubles and replays until the third hit',async()=>{
+ const {Survival}=await import('../../assets/shandy/survival.mjs');
+ const board=boards['dandy-shandy.survival'];
+ const positions=new Set();
+ for(let seed=0;seed<32;seed++){
+  let ticks=0,misses=0,first,decoy,velocity=1,round=0;
+  const moves=[];
+  const g=new Survival(k=>{
+   if(k==='hit')misses++;
+   if(k==='wind'&&g.pumping)decoy=[g.wing,g.kind];
+   if(k==='clear'){
+    const base=100+(g.skill?50:0)+(g.near?25:0)+Math.min(5,g.streak-1)*10;
+    assert.equal(g.gained,base+(g.streak%5===0?100:0)+(g.trick?50:0)+(g.part===2?100:0));
+   }
+   if(k!=='release')return;
+   assert.equal(g.speed,1+Math.floor((g.number-1)/3));
+   if(g.number%3===1&&round!==g.number)assert.ok(g.flight<velocity);
+   round=g.number;velocity=g.flight;
+   if(g.number>3)assert.equal(Math.abs(g.wing),1);
+   if(g.trick){
+    positions.add(g.number%3);
+    assert.equal(g.wing,-decoy[0]);assert.notEqual(g.kind,decoy[1]);
+   }
+   if(g.part===1)first=[g.number,g.side,g.wing,g.kind];
+   if(g.part===2){
+    assert.deepEqual([g.number,g.side,-g.wing],first.slice(0,3));
+    assert.notEqual(g.kind,first[3]);
+   }
+  });
+  g.start(seed);
+  for(;ticks<20000&&g.stage!=='finished';ticks++){
+   if(g.number<=18&&g.stage==='flight'&&!g.action&&g.clock-g.wind>=.15){
+    const k=g.kind==='low'?2:g.kind==='high'?3:g.spot*g.side===1?0:1;
+    g.input(['left','right','jump','duck'][k]);moves.push([ticks,k]);
+   }
+   g.update(1/120);
+  }
+  assert.equal(g.stage,'finished');assert.equal(misses,3);assert.equal(g.lives,0);
+  assert.equal(g.longest,22);assert.equal(g.pairs,4);assert.equal(g.reads,5);
+  assert.equal(await judge(board,[ticks,seed,moves],ticks/120),g.points);
+  await assert.rejects(judge(board,[ticks-1,seed,moves],ticks/120));
+  await assert.rejects(judge(board,[ticks,-1,moves],ticks/120));
+  g.start(seed);assert.equal(g.points,0);assert.equal(g.lives,3);assert.equal(g.wing,0);
+ }
+ assert.equal(positions.size,3);
+});
 test('a finished zero-point round is scored, then excluded from posting',async()=>{
  const {Round}=await import('../../assets/shandy/round.js');
  const game=new Round(()=>{});game.start();game.input('duck');
@@ -73,7 +119,7 @@ test('every mode has a working scoring rule and rejects a bare total',async()=>{
  for(const b of Object.values(boards)){
   await assert.rejects(judge(b,[999999999],100));
   if(b.id==='coaster')continue;
-  if(['dandy-shandy.dodge','dandy-shandy.throw','pushcart'].includes(b.key))continue;
+  if(['dandy-shandy.dodge','dandy-shandy.throw','dandy-shandy.survival','pushcart'].includes(b.key))continue;
   const size=b.id==='yardie'?(b.key==='yardie.yardie'?10:6):b.id==='yard-quiz-show'?parseInt(b.key.split('.')[1]):5;
   const [proof,expected]=examples[b.key]||examples[b.id]||(b.unit==='right'&&[[size,0],size]);
   assert.equal(await judge(b,proof,1000),expected,b.key);
