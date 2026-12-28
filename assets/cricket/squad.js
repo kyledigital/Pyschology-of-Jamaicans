@@ -124,14 +124,22 @@ function cricketCap(face,trim,gold){
 }
 function bat(parent,map){
  const bat=group(parent),wood=new T.MeshStandardMaterial({map,color:0xffddb6,roughness:.87,bumpMap:map,bumpScale:.003});
+ // A short taped handle with a flared butt, and a rounded, board-cut blade.
  const shape=new T.Shape();
- shape.moveTo(-.018,-.144);shape.lineTo(-.062,-.205);shape.lineTo(-.066,-.833);
- shape.quadraticCurveTo(0,-.854,.067,-.834);shape.lineTo(.063,-.21);shape.lineTo(.018,-.144);shape.closePath();
- mesh(bat,new T.ExtrudeGeometry(shape,{depth:.033,bevelThickness:.006,bevelSize:.006,bevelSegments:3}),wood,0,0,-.017);
- cyl(bat,0,-.017,0,.019,.021,.38,'#1b2723',16);
- for(let i=0;i<14;i++)cyl(bat,0,.157-.021*i,0,.021,.021,.004,i%6?'#323938':'#f0aa24',16);
- for(let j=0;j<3;j++)box(bat,0,-.235-j*.015,0,.139,.01,.051,j===1?'#f4b632':'#125345');
- for(let i=0;i<2;i++)box(bat,0,-.779+i*.022,0,.14,.017,.051,'#c9b380');
+ shape.moveTo(-.016,-.123);shape.quadraticCurveTo(-.018,-.154,-.054,-.18);
+ shape.lineTo(-.058,-.822);shape.quadraticCurveTo(-.058,-.844,0,-.844);
+ shape.quadraticCurveTo(.058,-.844,.058,-.822);shape.lineTo(.054,-.18);
+ shape.quadraticCurveTo(.018,-.154,.016,-.123);shape.closePath();
+ const plank=new T.ExtrudeGeometry(shape,{depth:.027,bevelThickness:.005,bevelSize:.005,bevelSegments:4,steps:1});
+ const {position,uv}=plank.attributes;
+ for(let i=0;i<position.count;i++)uv.setXY(i,-position.getY(i)*1.34,(position.getX(i)+.08)*2.3+position.getZ(i)*.69);
+ mesh(bat,plank,wood,0,0,-.0135);
+ cyl(bat,0,-.012,0,.017,.019,.269,'#1b2723',24);
+ for(let i=0;i<16;i++)cyl(bat,0,.112-.016*i,0,.0177+i*.00013,.0178+i*.00013,.0027,'#3f4641',24);
+ cyl(bat,0,.119,0,.021,.018,.017,'#172021',24);
+ for(const y of [.112,-.11])cyl(bat,0,y,0,.0198,.0198,.005,'#eab235',24);
+ for(let j=0;j<3;j++)box(bat,0,-.205-j*.012,0,.12,.01,.039,j===1?'#f4b632':'#125345');
+ for(let i=0;i<2;i++)box(bat,0,-.779+i*.017,0,.126,.013,.039,'#c9b380');
  batch(bat);return bat;
 }
 
@@ -204,7 +212,9 @@ export function player(scene,{kit,rest,paint,maps,portraits,curves:C},id){
    centre.copy(C.ShotHip(phase)).lerp(C.ShotHip(0),settle);
    turn.copy(C.ShotTwist(phase)).lerp(C.ShotTwist(0),settle);
    centre.y+=.008*still+.063*lift;turn.x-=.123*lift;turn.y-=.155*lift;
-   turn.y+=.49*(1-strike*(1-settle))+.14*(shot?.[1]||0)*.01*strike*(1-settle);
+   const drive=strike*(1-settle),outside=Math.max(0,(shot?.[1]||0)*.01);
+   turn.y+=.49*(1-drive)-(.23+.17*outside)*drive;
+   centre.addScaledVector(vec(1,0,0).applyAxisAngle(up,-root.rotation.y),(.028+.055*outside)*drive);
   }
   const {pelvis,ribs,neck,head}=bones;
   pelvis.position.copy(centre);
@@ -224,11 +234,30 @@ export function player(scene,{kit,rest,paint,maps,portraits,curves:C},id){
   cast.position.set(.61,.013,.398).applyAxisAngle(up,-root.rotation.y);cast.rotation.y=-root.rotation.y+.98;
   if(batting){
    const q=blade(pitch,t,shot);
-   const grounded=1-eased((t+.82)*1.42);
-   const finish=eased((elapsed-.274)*4.45)*(1-settle);
-   const a=mix(mix(mix(q.a,-.25,grounded),-.37,settle)+finish*.39,2.83,lift);
-   stick.position.set(q.x-root.position.x-.052*lift,q.y-.203*grounded+.192*finish-.175*settle+.048*lift,q.z-root.position.z-.12*grounded-.085*finish-.038*lift).applyAxisAngle(up,-root.rotation.y);
-   stick.rotation.set(a,-root.rotation.y-q.yaw-.41*finish,0,'YXZ');
+   // Rest beside the crease, then pick up outside the stumps. Blend onto
+   // the scored path before contact, including a very early swipe.
+   const ready=eased((t+1.04)*1.44);
+   const gather=eased((t-pitch.arrive+.68)/.56);
+   const drop=shot?eased((elapsed-.32)/.23):eased((t-pitch.arrive-.08)*2.4);
+   const backlift=clamp(ready*.19+gather*.81)*(1-drop);
+   const swing=shot?eased(elapsed/.059)*(1-settle):0;
+   const angle=mix(-.19,-.914,backlift)+.018*still;
+   const restX=-.025+.044*backlift,restY=.838+.177*backlift+.006*still,restZ=.072;
+   // Once the contact window closes, fold the shot back across the
+   // front shoulder. A block stays down while a loft finishes high.
+   const power=eased(((shot?.[2]||0)-18)/70);
+   const finish=eased((elapsed-.225)/.115),extend=eased((elapsed-.31)/.16);
+   const follow=.49+1.19*power+.68*power*extend;
+   const a=mix(mix(angle,mix(Math.max(-.86,q.a),follow,finish),swing),2.83,lift);
+   const sx=mix(q.x,-.067-.077*extend+.038*q.yaw,finish);
+   const sy=mix(q.y,1.019+power*(.214+.149*extend),finish);
+   const sz=mix(Math.min(q.z,.779+.85*Math.min(0,Math.sin(a))),-.085+.113*extend,finish);
+   stick.position.set(mix(restX,sx,swing)-.052*lift,mix(restY,sy,swing)+.17*lift,
+    mix(restZ,sz,swing)-.115*lift).sub(root.position).applyAxisAngle(up,-root.rotation.y);
+   // Leave the toe just outside the wicket in the rear camera, then
+   // square the face on the downswing. No roll during the contact window.
+   const roll=.171*(1-swing)*(1-lift);
+   stick.rotation.set(a,-root.rotation.y+mix(.16+.062*backlift,-q.yaw*(1-.67*finish)-.32*power*extend,swing),roll,'YXZ');
   }
   for(const [k,s] of [[0,-1],[1,1]]){
    const i=s===1?'R':'L',leg=stride+k*PI;
@@ -246,7 +275,7 @@ export function player(scene,{kit,rest,paint,maps,portraits,curves:C},id){
    let handle;
    if(batting){
     handle=vec(0,1,0).applyQuaternion(stick.quaternion);
-    palm.copy(stick.position).addScaledVector(handle,s*.052+.008);
+    palm.copy(stick.position).addScaledVector(handle,s*.039+.007);
    }else if(wind){
     const control=C.BowlArm(delivery),angle=control.x+(s===1?0:2.87);
     const high=shoulder.clone().add(vec(.057*s,control.y*.89*Math.cos(angle),control.y*.89*Math.sin(angle)));
@@ -261,14 +290,24 @@ export function player(scene,{kit,rest,paint,maps,portraits,curves:C},id){
     if(id%2||s===1)palm.lerp(vec(.15*s,.996+.024*still,.109),.89);
     if(id===6&&s===1)palm.lerp(vec(.087,1.576+.022*still,.187),.94);
    }
-   const toWrist=shoulder.clone().sub(palm).normalize();
+   let pole=vec(s*.52,-.35,-1);
    if(batting){
-    const z=handle.clone().cross(toWrist).normalize(),y=z.clone().cross(handle);
-    wrist.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(handle,y,z));
-   }else wrist.quaternion.setFromUnitVectors(up,toWrist);
+    // The two thumb sides face the blade. Resolve the wrist sockets in
+    // bat space so a lifted handle never flips a hand around its axis.
+    const x=handle.clone().multiplyScalar(-s);
+    const cock=clamp(-stick.rotation.x);
+    const follow=eased((stick.rotation.x-.036)/1.66);
+    const raised=lift*eased((stick.rotation.x-1.49)/.72);
+    const wristSlope=s>0?-1.25-.2*cock+.74*follow:.92-.7*cock+.13*follow-1.56*raised;
+    const socket=vec(-1,0,wristSlope).normalize().applyQuaternion(stick.quaternion);
+    const y=socket.applyAxisAngle(x,Math.atan2(.043,.062)),z=x.clone().cross(y);
+    wrist.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
+    // The lead elbow points up the lane. The rear elbow tucks in by the hip.
+    pole=(s>0?vec(.17-.63*cock,.38-.71*cock,-1):vec(-.62-.07*follow,-.59-.41*follow,1-.81*follow)).applyAxisAngle(up,-root.rotation.y);
+   }else wrist.quaternion.setFromUnitVectors(up,shoulder.clone().sub(palm).normalize());
    const target=palm.clone().sub(vec(0,-.062,.043).applyQuaternion(wrist.quaternion));
    wrist.position.copy(target);
-   bend(shoulder,target,batting?vec(s,-1,-.45):vec(s*.52,-.35,-1),.314,.284,bones['shoulder'+i],elbow);
+   bend(shoulder,target,pole,.314,.284,bones['shoulder'+i],elbow);
    if(s===1)hand.copy(palm).multiplyScalar(root.scale.x).applyAxisAngle(up,root.rotation.y).add(root.position);
   }
  }
