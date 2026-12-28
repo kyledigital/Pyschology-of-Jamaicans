@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const games = {
+ "bowl-fi-bat":{"name":"Bowl Fi Bat","path":"/alive/bowl-fi-bat.html","art":"/assets/shelf/screen-bowl-fi-bat.jpg"},
  "dandy-shandy":{"name":"Dandy Shandy","path":"/alive/dandy-shandy.html","art":"/assets/shelf/screen-dandy-shandy.jpg"},
  "punchline":{"name":"Guess the Punchline","path":"/comedy.html#punchline","art":"/assets/shelf/screen-punchline.jpg"},
  "island-pickleball":{"name":"Island Pickleball","path":"/alive/pickleball.html","art":"/assets/shelf/screen-island-pickleball.jpg"},
@@ -44,6 +45,7 @@ function add(id,label,unit='pts',mode='',rule=''){
  boards[key]={...game,id,key,label,unit,low,rule:rule||(unit==='cs'?'Fastest finish':low?'Fewest '+unit+' to win':unit==='right'?'Most correct':'Highest score')};
  (game.modes??=[]).push(key);
 }
+add('bowl-fi-bat','12 balls','runs','','Most runs in 12 balls with three wickets');
 add('dandy-shandy','Solo · Dodge','pts','dodge');
 add('dandy-shandy','Solo · Survival','pts','survival','Highest score before losing three lives');
 add('dandy-shandy','Solo · Throw','pts','throw');

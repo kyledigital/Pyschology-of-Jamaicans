@@ -112,3 +112,13 @@ footer{padding-block:16px;background:var(--ink);color:#fff5d5}
  html:not(.quiet) .yl-list li{animation:print-score .22s ease-out backwards}
  @keyframes print-score{from{opacity:.1;transform:translateY(3px)}}
 }
+
+/* Fit the cricket board's title and all four header items on small phones. */
+@media(max-width:680px){
+ main:has(#play[href="/alive/bowl-fi-bat.html"]) .marquee{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 6px;
+ }
+ main:has(#play[href="/alive/bowl-fi-bat.html"]) .marquee #browse{grid-area:1/2;justify-self:end}
+ main:has(#play[href="/alive/bowl-fi-bat.html"]) .marquee a{font-size:clamp(12px,3.5vw,16px);text-align:center}
+ main:has(#play[href="/alive/bowl-fi-bat.html"]) .marquee [data-crown]{padding:12px 8px!important;border-radius:6px}
+}

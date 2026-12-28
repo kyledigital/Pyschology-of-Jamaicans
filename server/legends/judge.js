@@ -63,6 +63,20 @@ module.exports=async function judge(b,x,age){
  const [a,c,d,e,f,g,h]=x;
  let score=0,combo=0;
  switch(b.id){
+ case 'bowl-fi-bat':{
+  const {plan,hz}=await import('../../assets/cricket/innings.mjs');
+  list(x,3,12);let lost=0,runs=0,seconds=0;
+  for(const [n,shot] of x.entries()){
+   check(lost<3);
+   if(shot!==null){
+    list(shot,3,3);int(shot[0],0,220);int(shot[1],-100,100);int(shot[2],0,100);
+   }
+   const result=plan(n,shot);
+   if(shot)check(shot[0]<=Math.ceil(hz*result.finish));
+   seconds+=1.38+result.finish+1.38;runs+=result.runs;if(result.out)lost++;
+  }
+  check(lost===3||x.length===12);clock(seconds,age);return runs;
+ }
  case 'dandy-shandy':
   if(mode==='duo'){
    clock(8,age);list(x,2,2);int(a,0,1);

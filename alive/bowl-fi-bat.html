@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#082f30">
+<title>Bowl Fi Bat | Yard Cricket | Learn Jamaica Arcade</title>
+<meta name="description" content="Swipe to bat on Salt Lane. Play 12 balls, practise your timing or bowl to win your turn at the crease.">
+<link rel="canonical" href="https://learnjamaica.com/alive/bowl-fi-bat.html">
+<meta property="og:title" content="Bowl Fi Bat | Yard Cricket">
+<meta property="og:description" content="Three wickets. Twelve balls. How many runs can you score on Salt Lane?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learnjamaica.com/alive/bowl-fi-bat.html">
+<meta property="og:image" content="https://learnjamaica.com/assets/shelf/screen-bowl-fi-bat.jpg">
+<meta property="og:image:alt" content="A batter facing a tennis ball between painted homes and trees on Salt Lane.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/lj.svg"><link rel="stylesheet" href="/assets/arcade-nav.css">
+<link rel="stylesheet" href="/assets/legends/menu.css"><link rel="stylesheet" href="/assets/cricket/game.css">
+<script src="/assets/motion.js"></script><script defer src="/assets/arcade-nav.js"></script>
+<script src="/assets/legends/boards.js" defer></script><script src="/assets/legends/common.js" defer></script>
+<script src="/assets/legends/entry.js" data-game="bowl-fi-bat" defer></script><script src="/assets/legends/menu.js" data-board="bowl-fi-bat" defer></script>
+<link rel="stylesheet" href="/assets/css/learn-analytics.css"><script defer src="/assets/js/learn-analytics.js"></script>
+<script type="module" src="/assets/cricket/play.js"></script>
+</head>
+<body>
+<nav id="arcade-nav" aria-label="Game navigation"></nav>
+<main data-state="menu">
+<canvas id="lane" tabindex="0" aria-label="Salt Lane. Swipe to bat. Left or right to aim, space to drive, up to loft, down to defend. P pauses."></canvas>
+<div id="shade"></div>
+<section id="menu">
+ <div class="eyebrow"><i></i> Salt Lane &nbsp; / &nbsp; Yard cricket</div>
+ <h1>Bowl<br><em>Fi Bat</em></h1>
+ <div id="choices" role="group" aria-label="Choose your game">
+ <button data-mode="match" aria-pressed="true">12 balls</button><button data-mode="practice" aria-pressed="false">Practice</button><button data-mode="yard" aria-pressed="false">Bowl Fi Bat</button>
+ </div>
+ <p id="rule" aria-live="polite"></p>
+ <div class="actions"><button id="start" disabled>Opening the lane…</button><button id="how">How to play</button></div>
+ <div id="best"></div>
+</section>
+<div id="options"><button id="sound" aria-label="Sound" aria-pressed="true"></button><button id="view" hidden aria-label="Switch camera" title="Switch camera (C)"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button></div>
+<section id="hud" hidden>
+ <div id="score"><b id="runs">0</b> runs <span id="outs"></span><div id="balls"></div></div>
+ <div id="toast" role="status"><small id="comment"></small><strong id="shout"></strong></div>
+ <div id="guide"><b id="cue"></b><div id="timing"><i></i><span></span></div><small id="advice"></small></div>
+ <div id="stroke"></div>
+</section>
+<button id="skip" hidden>Skip replay</button>
+<dialog id="card" aria-labelledby="heading">
+ <div class="eyebrow"><i></i> Salt Lane</div><h2 id="heading"></h2>
+ <div id="help">
+ <p><b>Watch the bounce.</b> Swipe as the marker reaches green. Aim left, straight or right. A short stroke blocks, a firm swipe drives and a long, fast swipe lifts the ball.</p>
+ <p><b>Our lane rules</b> · Pass the first chalk line for one run, the next for two. Reach yellow for four, or clear it on the full for six. A catch before the bounce or a hit on the sticks costs a wicket.</p>
+ <p><b>Bowl Fi Bat</b> · Swipe towards the stumps to earn the bat. Lose your wicket and you bowl again. Each turn uses one of your 12 balls.</p>
+ <p>Use ← or → to aim, Space to drive, ↑ to loft and ↓ to block. Press C for camera and P to pause.</p>
+ <details><summary>From the yard</summary><p>Children have played with bats cut from board or coconut boughs. We chose a board, a tennis ball and three sticks. Each yard has its own rules.</p><a href="https://www.jamaicaobserver.com/2024/03/10/vision-primary-school-cricket/" target="_blank" rel="noopener">Schoolyard cricket</a> · <a href="https://www.jamaicaobserver.com/2025/07/15/true-servant-cricket/" target="_blank" rel="noopener">Homemade bats</a></details>
+ </div>
+ <div id="summary" hidden><strong id="total"></strong><p id="recap"></p><div id="record"></div></div>
+ <div class="actions"><button id="resume"></button><button id="leave">Main menu</button></div>
+</dialog>
+</main></body></html>

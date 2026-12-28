@@ -100,6 +100,7 @@ test('a finished zero-point round is scored, then excluded from posting',async()
 });
 test('every mode has a working scoring rule and rejects a bare total',async()=>{
  const examples={
+  'bowl-fi-bat':[[[135,0,98],null,null,null,null,null],6],
   'dandy-shandy.duo':[[1,Array(12).fill(['body',0,0,0,0])],6],
   'dandy-shandy.trio':[[2,0,Array(18).fill(['low',0,0,0,.55])],6],
   'island-pickleball':[[11,6,12],12],'rolling-calf':[[433,2],433002],
