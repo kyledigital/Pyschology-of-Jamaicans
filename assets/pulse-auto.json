@@ -2,7 +2,7 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-27T12:27:33-05:00",
+   "at": "2026-12-27T20:25:56-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
@@ -145,8 +145,28 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-27T12:27:33-05:00",
+   "checked": "2026-12-27T20:25:56-05:00",
    "items": [
+    {
+     "title": "Man, 65, allegedly held with homemade gun, bullets",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/man-65-allegedly-held-homemade-gun-bullets",
+     "published": "2026-12-27T16:15:03-05:00"
+    },
+    {
+     "title": "Golding family's J$ assets inched up by $9M...statutory declaration certified by IC",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/golding-familys-j-assets-inched-9mstatutory-declaration-certified-ic",
+     "published": "2026-12-27T15:39:03-05:00"
+    },
+    {
+     "title": "Ras Iyah V blasts threat of US military action in Cuba, urges Jamaicans to speak out",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/ras-iyah-v-blasts-threat-us-military-action-cuba-urges-jamaicans-speak-out",
+     "published": "2026-12-27T13:18:02-05:00"
+    },
+    {
+     "title": "Gov't to facilitate return of J'can nationals in Cuba amid rising threat of US military action",
+     "url": "https://jamaica-gleaner.com/article/news/20261227/govt-facilitate-return-jcan-nationals-cuba-amid-rising-threat-us-military",
+     "published": "2026-12-27T12:57:01-05:00"
+    },
     {
      "title": "5 men arrested in connection with illegal gun, ammo released on pre-charge bail",
      "url": "https://jamaica-gleaner.com/article/news/20261227/5-men-arrested-connection-illegal-gun-ammo-released-pre-charge-bail",
@@ -156,66 +176,46 @@
      "title": "Two killed in Boxing Day crash",
      "url": "https://jamaica-gleaner.com/article/news/20261227/two-killed-boxing-day-crash",
      "published": "2026-12-27T09:45:02-05:00"
-    },
-    {
-     "title": "‘PROTECT OUR PEACE’ - - Jamaica urged to reaffirm Caribbean as safe zone amid US-Cuba tensions",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/protect-our-peace-jamaica-urged-reaffirm-caribbean-safe-zone-amid-us-cuba",
-     "published": "2026-12-27T01:09:59-05:00"
-    },
-    {
-     "title": "School violence highlighted as threat to nation - Student voices should not be missing from national violence prevention strategies, says NSSC Chairman",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/school-violence-highlighted-threat-nation-student-voices-should-not-be",
-     "published": "2026-12-27T01:09:57-05:00"
-    },
-    {
-     "title": "Still cut from quality cloth - After 44 years, May Pen textile merchant remains steadfast despite changing shopping habits",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/still-cut-quality-cloth-after-44-years-may-pen-textile-merchant-remains",
-     "published": "2026-12-27T01:09:33-05:00"
-    },
-    {
-     "title": "Altered fortunes - Online shopping and cheaper ready-made clothes changing opportunities for local tailors",
-     "url": "https://jamaica-gleaner.com/article/news/20261227/altered-fortunes-online-shopping-and-cheaper-ready-made-clothes-changing",
-     "published": "2026-12-27T01:09:30-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-27T12:27:33-05:00",
+   "checked": "2026-12-27T20:25:56-05:00",
    "items": [
+    {
+     "title": "St Mary couple dies in crash",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/st-mary-couple-dies-crash/",
+     "published": "2026-12-27T20:03:02-05:00"
+    },
+    {
+     "title": "Car theft suspect shot in St Mary",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/car-theft-suspect-shot-st-mary/",
+     "published": "2026-12-27T19:23:46-05:00"
+    },
+    {
+     "title": "Man hospitalised after machete attack in Stewart Town",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/man-hospitalised-machete-attack-stewart-town/",
+     "published": "2026-12-27T19:08:20-05:00"
+    },
+    {
+     "title": "Olympic finalist Tia Clayton involved in St Elizabeth car crash",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/olympic-finalist-tia-clayton-involved-st-elizabeth-car-crash/",
+     "published": "2026-12-27T13:39:16-05:00"
+    },
+    {
+     "title": "Adventist central region seeks to extend ministry beyond the pulpit through fundraising banquet",
+     "url": "https://www.jamaicaobserver.com/2026/12/27/adventist-central-region-seeks-extend-ministry-beyond-pulpit-fundraising-banquet/",
+     "published": "2026-12-27T12:34:57-05:00"
+    },
     {
      "title": "Falmouth Mayor appeals for patience amid pile-up of garbage in historic town",
      "url": "https://www.jamaicaobserver.com/2026/12/27/falmouth-mayor-appeals-patience-amid-pile-garbage-historic-town/",
      "published": "2026-12-27T11:26:42-05:00"
-    },
-    {
-     "title": "Gov’t to facilitate voluntary evacuation of Jamaican students in Cuba",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/govt-facilitate-voluntary-evacuation-jamaican-students-cuba/",
-     "published": "2026-12-27T10:10:13-05:00"
-    },
-    {
-     "title": "WATCH: Barking Lodge community revives annual Christmas treat",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/watch-barking-lodge-community-revives-annual-christmas-treat/",
-     "published": "2026-12-27T10:04:56-05:00"
-    },
-    {
-     "title": "Pump price divide",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/pump-price-divide/",
-     "published": "2026-12-27T00:20:00-05:00"
-    },
-    {
-     "title": "A Christmas wish answered beyond her dreams",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/christmas-wish-answered-beyond-dreams/",
-     "published": "2026-12-27T00:18:00-05:00"
-    },
-    {
-     "title": "Wave of US military aircraft positioning near Cuba",
-     "url": "https://www.jamaicaobserver.com/2026/12/27/wave-us-military-aircraft-positioning-near-cuba-20261227-0927-240400/",
-     "published": "2026-12-27T00:14:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-27T12:27:33-05:00",
+   "checked": "2026-12-27T20:25:56-05:00",
    "items": [
     {
      "title": "Three beds, no toilet, little hope | Family of 11 seeks a home",
@@ -225,8 +225,18 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-27T12:27:33-05:00",
+   "checked": "2026-12-27T20:25:56-05:00",
    "items": [
+    {
+     "title": "From Bronx to Mayberry: Patrick Bataille talks Jamaican roots, journey in finance",
+     "url": "https://www.youtube.com/watch?v=eSNMjlKU118",
+     "published": "2026-12-27T19:35:09-05:00"
+    },
+    {
+     "title": "Olympic finalist Tia Clayton involved in St Elizabeth car crash",
+     "url": "https://www.youtube.com/watch?v=rx2qVsVend4",
+     "published": "2026-12-27T13:36:18-05:00"
+    },
     {
      "title": "Barking Lodge community revives annual Christmas treat",
      "url": "https://www.youtube.com/watch?v=0WlgYCee9f4",
@@ -246,16 +256,6 @@
      "title": "Holness pledges to protect Drewsland children from criminal gangs",
      "url": "https://www.youtube.com/watch?v=D4jr-V-htNY",
      "published": "2026-12-24T21:11:06-05:00"
-    },
-    {
-     "title": "Chuck urges Jamaicans to embrace peace, tolerance during Christmas season",
-     "url": "https://www.youtube.com/watch?v=itUaOrIz_5k",
-     "published": "2026-12-24T15:19:34-05:00"
-    },
-    {
-     "title": "When to take down Christmas decorations",
-     "url": "https://www.youtube.com/watch?v=aGC6_E3u9vE",
-     "published": "2026-12-24T09:04:26-05:00"
     }
    ]
   }
