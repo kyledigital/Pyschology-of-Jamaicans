@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-29T04:47:45-05:00",
+   "at": "2026-12-29T13:58:06-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 7
+   "added": 3
   },
   {
    "at": "2026-12-28T16:37:03-05:00",
@@ -162,8 +162,18 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-29T04:47:45-05:00",
+   "checked": "2026-12-29T13:58:06-05:00",
    "items": [
+    {
+     "title": "American Airlines cancels more Jamaica-US flights amid Cuban airspace disruption",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/american-airlines-cancels-more-jamaica-us-flights-amid-cuban-airspace",
+     "published": "2026-12-29T12:21:02-05:00"
+    },
+    {
+     "title": "Police warn motorists against parking along Palisadoes Road for fireworks show",
+     "url": "https://jamaica-gleaner.com/article/news/20261229/police-warn-motorists-against-parking-along-palisadoes-road-fireworks-show",
+     "published": "2026-12-29T08:54:02-05:00"
+    },
     {
      "title": "Peace under fire - US strike on Cuba raises fears for Caribbean stability amid division in CARICOM",
      "url": "https://jamaica-gleaner.com/article/news/20261229/peace-under-fire-us-strike-cuba-raises-fears-caribbean-stability-amid",
@@ -173,16 +183,6 @@
      "title": "Warranty showdown - Auto dealer wins right to challenge Trade Board policy but fails to halt enforcement",
      "url": "https://jamaica-gleaner.com/article/news/20261229/warranty-showdown-auto-dealer-wins-right-challenge-trade-board-policy-fails",
      "published": "2026-12-29T01:10:37-05:00"
-    },
-    {
-     "title": "Golding declares $151m in J’can assets, US$926,000 overseas",
-     "url": "https://jamaica-gleaner.com/article/news/20261229/golding-declares-151m-jcan-assets-us926000-overseas",
-     "published": "2026-12-29T01:10:33-05:00"
-    },
-    {
-     "title": "Jamaican robotics team advances to world finals",
-     "url": "https://jamaica-gleaner.com/article/news/20261229/jamaican-robotics-team-advances-world-finals",
-     "published": "2026-12-29T01:10:32-05:00"
     },
     {
      "title": "Growing hearts - Ja-born researcher earns Forbes honour for developing paediatric heart valve technology",
@@ -197,42 +197,42 @@
    ]
   },
   "observer": {
-   "checked": "2026-12-29T04:47:45-05:00",
+   "checked": "2026-12-29T13:58:06-05:00",
    "items": [
+    {
+     "title": "Morant Bay Tax Office to relocate to new urban centre",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/taj-relocates-morant-bay-tax-office-new-location-morant-bay-urban-centre/",
+     "published": "2026-12-29T10:52:11-05:00"
+    },
+    {
+     "title": "Businessman killed by men posing as police in Red Hills",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/businessman-killed-men-posing-police-red-hills/",
+     "published": "2026-12-29T10:02:01-05:00"
+    },
+    {
+     "title": "MIB gives computers and toys to Reddie’s Place of Safety",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/mib-gives-computers-toys-reddies-place-safety/",
+     "published": "2026-12-29T08:46:58-05:00"
+    },
+    {
+     "title": "JN Bank introduces card deposits via JN Pay POS machines",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/jn-bank-introduces-card-deposits-via-jn-pay-pos-machines/",
+     "published": "2026-12-29T08:26:40-05:00"
+    },
+    {
+     "title": "JCF warns against loud music, dangerous behaviour during funeral processions",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/jcf-warns-loud-music-dangerous-behaviour-funeral-processions/",
+     "published": "2026-12-29T08:21:49-05:00"
+    },
     {
      "title": "Crisis talks",
      "url": "https://www.jamaicaobserver.com/2026/12/29/crisis-talks-20261229-0342-193942/",
      "published": "2026-12-29T00:20:00-05:00"
-    },
-    {
-     "title": "14 years of caring",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/14-years-caring/",
-     "published": "2026-12-29T00:18:00-05:00"
-    },
-    {
-     "title": "Flights delayed",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/flights-delayed/",
-     "published": "2026-12-29T00:07:00-05:00"
-    },
-    {
-     "title": "Road deaths climb to 375",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/road-deaths-climb-375/",
-     "published": "2026-12-29T00:07:00-05:00"
-    },
-    {
-     "title": "Trump gives shifting justifications for Cuba strike",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/trump-gives-shifting-justifications-cuba-strike/",
-     "published": "2026-12-29T00:06:00-05:00"
-    },
-    {
-     "title": "‘Nobody here surrenders, damn it!’ says Cuban president",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/nobody-surrenders-damn-says-cuban-president/",
-     "published": "2026-12-29T00:05:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-29T04:47:45-05:00",
+   "checked": "2026-12-29T13:58:06-05:00",
    "items": [
     {
      "title": "Cham arrives at Norman Manley Airport Amid Gun Lyric Controversy",
@@ -247,10 +247,10 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-29T04:47:45-05:00",
+   "checked": "2026-12-29T13:58:06-05:00",
    "items": [
     {
-     "title": "wesley",
+     "title": "Blind man surprises many making a living washing cars",
      "url": "https://www.youtube.com/watch?v=EySn8tyZdWk",
      "published": "2026-12-28T23:09:33-05:00"
     },
@@ -688,6 +688,33 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/retired-academic-advises-caricom-to-lean-on-international-law-to-de-escalate-cuba-us-situation/",
+   "date": "2026-12-29",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-29T11:58:06-05:00",
+   "headline": "Retired academic advises CARICOM to lean on international law to de-escalate Cuba/US situation"
+  },
+  {
+   "source": "https://nationwideradiojm.com/11-people-killed-in-motor-vehicle-crashes-in-5-days-over-christmas/",
+   "date": "2026-12-29",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-29T11:50:41-05:00",
+   "headline": "11 people killed in motor vehicle crashes in 5 days over Christmas"
+  },
+  {
+   "source": "https://nationwideradiojm.com/curbing-domestic-violence-a-priority-for-jcf-in-2027-commissioner/",
+   "date": "2026-12-29",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-29T11:46:59-05:00",
+   "headline": "Curbing domestic violence a priority for JCF in 2027 – commissioner"
+  },
   {
    "source": "https://nationwideradiojm.com/pnp-strongly-condemns-us-strike-on-cuba/",
    "date": "2026-12-28",
