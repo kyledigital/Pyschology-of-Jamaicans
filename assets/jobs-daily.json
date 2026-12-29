@@ -1,10 +1,21 @@
 {
   "version": 1,
-  "attempted": "2026-12-28",
+  "attempted": "2026-12-29",
   "sources": {
     "Sutherland": {
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
       "jobs": [
+        {
+          "id": "su-744000169264329",
+          "title": "Applications Processing Associate -Full Time/Temporary",
+          "role": "support",
+          "place": "Mandeville, Manchester",
+          "url": "https://jobs.smartrecruiters.com/Sutherland/744000169264329-applications-processing-associate-full-time-temporary",
+          "type": "temporary",
+          "fullTime": true,
+          "hours": "unknown",
+          "published": "2026-12-29"
+        },
         {
           "id": "su-744000167769698",
           "title": "Insurance Transaction Customer Service Associate",
@@ -44,17 +55,6 @@
           "role": "support",
           "place": "Kingston, St. Andrew",
           "url": "https://jobs.smartrecruiters.com/Sutherland/744000167299414-banking-support-associate",
-          "type": "full",
-          "fullTime": true,
-          "hours": "shift",
-          "published": "2026-12-15"
-        },
-        {
-          "id": "su-744000167253480",
-          "title": "Insurance Claims Representative-Notice and Proof",
-          "role": "support",
-          "place": "Mandeville, Manchester",
-          "url": "https://jobs.smartrecruiters.com/Sutherland/744000167253480-insurance-claims-representative-notice-and-proof",
           "type": "full",
           "fullTime": true,
           "hours": "shift",
@@ -174,7 +174,7 @@
       "partial": false
     },
     "Canonical": {
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
       "jobs": [
         {
           "id": "ca-6448444",
@@ -235,5 +235,5 @@
       "partial": false
     }
   },
-  "completedAt": "2026-12-28T17:28:08-05:00"
+  "completedAt": "2026-12-29T14:57:44-05:00"
 }
