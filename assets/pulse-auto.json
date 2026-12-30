@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-29T13:58:06-05:00",
+   "at": "2026-12-29T20:59:38-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 3
+   "added": 7
   },
   {
    "at": "2026-12-28T16:37:03-05:00",
@@ -162,17 +162,27 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-29T13:58:06-05:00",
+   "checked": "2026-12-29T20:59:38-05:00",
    "items": [
     {
-     "title": "American Airlines cancels more Jamaica-US flights amid Cuban airspace disruption",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/american-airlines-cancels-more-jamaica-us-flights-amid-cuban-airspace",
-     "published": "2026-12-29T12:21:02-05:00"
+     "title": "Transport Authority to begin motor vehicle examinations January 4",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/transport-authority-begin-motor-vehicle-examinations-january-4",
+     "published": "2026-12-29T18:03:03-05:00"
     },
     {
-     "title": "Police warn motorists against parking along Palisadoes Road for fireworks show",
-     "url": "https://jamaica-gleaner.com/article/news/20261229/police-warn-motorists-against-parking-along-palisadoes-road-fireworks-show",
-     "published": "2026-12-29T08:54:02-05:00"
+     "title": "NHT to accept refund applications only through NHT Online starting January 1; Contributors urged to register and verify accounts",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/nht-accept-refund-applications-only-through-nht-online-starting-january-1",
+     "published": "2026-12-29T16:54:02-05:00"
+    },
+    {
+     "title": "UDC expands Fireworks Festival to seven locations for New Year’s Eve",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/udc-expands-fireworks-festival-seven-locations-new-years-eve",
+     "published": "2026-12-29T16:06:02-05:00"
+    },
+    {
+     "title": "Police warn motorists and hearse drivers against loud, lewd music during funeral processions",
+     "url": "https://jamaica-gleaner.com/article/news/20261229/police-warn-motorists-and-hearse-drivers-against-loud-lewd-music-during",
+     "published": "2026-12-29T11:45:03-05:00"
     },
     {
      "title": "Peace under fire - US strike on Cuba raises fears for Caribbean stability amid division in CARICOM",
@@ -183,56 +193,46 @@
      "title": "Warranty showdown - Auto dealer wins right to challenge Trade Board policy but fails to halt enforcement",
      "url": "https://jamaica-gleaner.com/article/news/20261229/warranty-showdown-auto-dealer-wins-right-challenge-trade-board-policy-fails",
      "published": "2026-12-29T01:10:37-05:00"
-    },
-    {
-     "title": "Growing hearts - Ja-born researcher earns Forbes honour for developing paediatric heart valve technology",
-     "url": "https://jamaica-gleaner.com/article/news/20261229/growing-hearts-ja-born-researcher-earns-forbes-honour-developing-paediatric",
-     "published": "2026-12-29T01:10:24-05:00"
-    },
-    {
-     "title": "UDC expands New Year’s Eve festival",
-     "url": "https://jamaica-gleaner.com/article/news/20261229/udc-expands-new-years-eve-festival",
-     "published": "2026-12-29T01:10:22-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-29T13:58:06-05:00",
+   "checked": "2026-12-29T20:59:38-05:00",
    "items": [
     {
-     "title": "Morant Bay Tax Office to relocate to new urban centre",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/taj-relocates-morant-bay-tax-office-new-location-morant-bay-urban-centre/",
-     "published": "2026-12-29T10:52:11-05:00"
+     "title": "No impact on winter season from Cuba strikes yet — JHTA",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/no-impact-winter-season-cuba-strikes-yet-jhta/",
+     "published": "2026-12-29T16:37:34-05:00"
     },
     {
-     "title": "Businessman killed by men posing as police in Red Hills",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/businessman-killed-men-posing-police-red-hills/",
-     "published": "2026-12-29T10:02:01-05:00"
+     "title": "Phillips calls on Vaz to account for turmoil at JUTC",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/phillips-calls-vaz-account-turmoil-jutc/",
+     "published": "2026-12-29T16:04:41-05:00"
     },
     {
-     "title": "MIB gives computers and toys to Reddie’s Place of Safety",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/mib-gives-computers-toys-reddies-place-safety/",
-     "published": "2026-12-29T08:46:58-05:00"
+     "title": "Road deaths surpass last year’s total with 376 killed as at Dec 29",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/road-deaths-surpass-last-years-total-376-killed-dec-29/",
+     "published": "2026-12-29T14:46:55-05:00"
     },
     {
-     "title": "JN Bank introduces card deposits via JN Pay POS machines",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/jn-bank-introduces-card-deposits-via-jn-pay-pos-machines/",
-     "published": "2026-12-29T08:26:40-05:00"
+     "title": "Digicel wins four awards at CIPS Caribbean Conference",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/digicel-wins-four-awards-cips-caribbean-conference/",
+     "published": "2026-12-29T14:26:22-05:00"
     },
     {
-     "title": "JCF warns against loud music, dangerous behaviour during funeral processions",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/jcf-warns-loud-music-dangerous-behaviour-funeral-processions/",
-     "published": "2026-12-29T08:21:49-05:00"
+     "title": "Westmoreland daughter returns home to help Hurricane Melissa survivors",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/westmoreland-daughter-returns-home-help-hurricane-melissa-survivors/",
+     "published": "2026-12-29T14:16:23-05:00"
     },
     {
-     "title": "Crisis talks",
-     "url": "https://www.jamaicaobserver.com/2026/12/29/crisis-talks-20261229-0342-193942/",
-     "published": "2026-12-29T00:20:00-05:00"
+     "title": "Government offers $5 million reward for information on two St Andrew murders",
+     "url": "https://www.jamaicaobserver.com/2026/12/29/government-offers-5-million-reward-information-two-st-andrew-murders/",
+     "published": "2026-12-29T14:13:45-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-29T13:58:06-05:00",
+   "checked": "2026-12-29T20:59:38-05:00",
    "items": [
     {
      "title": "Cham arrives at Norman Manley Airport Amid Gun Lyric Controversy",
@@ -247,7 +247,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-29T13:58:06-05:00",
+   "checked": "2026-12-29T20:59:38-05:00",
    "items": [
     {
      "title": "Blind man surprises many making a living washing cars",
@@ -688,6 +688,72 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/terrific-gets-revenge-on-sneaky-fox/",
+   "date": "2026-12-29",
+   "topics": [
+    "Sports"
+   ],
+   "published": "2026-12-29T19:16:00-05:00",
+   "headline": "‘Terrific’ gets revenge on ‘Sneaky Fox’"
+  },
+  {
+   "source": "https://nationwideradiojm.com/faa-eases-restrictions-on-cuban-airspace/",
+   "date": "2026-12-29",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-29T18:21:05-05:00",
+   "headline": "FAA eases restrictions on Cuban airspace"
+  },
+  {
+   "source": "https://nationwideradiojm.com/nht-will-only-accept-digital-refund-applications-starting-jan-1/",
+   "date": "2026-12-29",
+   "topics": [
+    "Homes & land",
+    "Technology"
+   ],
+   "published": "2026-12-29T18:15:34-05:00",
+   "headline": "NHT will only accept digital refund applications starting Jan 1"
+  },
+  {
+   "source": "https://nationwideradiojm.com/authorities-offer-5m-reward-for-information-relating-to-st-andrew-murders/",
+   "date": "2026-12-29",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-29T18:14:28-05:00",
+   "headline": "Authorities offer $5m reward for information relating to St Andrew murders"
+  },
+  {
+   "source": "https://nationwideradiojm.com/jcf-threatens-to-clamp-down-on-hearses-funeral-processions/",
+   "date": "2026-12-29",
+   "topics": [
+    "Safety & justice",
+    "Arts & culture"
+   ],
+   "published": "2026-12-29T18:09:44-05:00",
+   "headline": "JCF threatens to clamp down on hearses, funeral processions"
+  },
+  {
+   "source": "https://nationwideradiojm.com/parents-urged-to-ensure-children-have-both-measles-vaccines-as-cases-mount-across-region/",
+   "date": "2026-12-29",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2026-12-29T17:35:39-05:00",
+   "headline": "Parents urged to ensure children have both measles vaccines as cases mount across region"
+  },
+  {
+   "source": "https://jis.gov.jm/morant-bay-mayor-spreads-christmas-cheer/",
+   "date": "2026-12-29",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-29T14:21:20-05:00",
+   "headline": "Morant Bay Mayor Spreads Christmas Cheer"
+  },
   {
    "source": "https://nationwideradiojm.com/retired-academic-advises-caricom-to-lean-on-international-law-to-de-escalate-cuba-us-situation/",
    "date": "2026-12-29",
