@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-30T04:38:45-05:00",
+   "at": "2026-12-30T13:36:37-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 4
+   "added": 6
   },
   {
    "at": "2026-12-29T20:59:38-05:00",
@@ -171,16 +171,26 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-30T04:38:45-05:00",
+   "checked": "2026-12-30T13:36:37-05:00",
    "items": [
     {
-     "title": "Cuba flight delay",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/cuba-flight-delay",
+     "title": "Alleged suspect in murder of Constable Sharene Taylor fatally shot by police in St Ann",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/alleged-suspect-murder-constable-sharene-taylor-fatally-shot-police-st-ann",
+     "published": "2026-12-30T09:09:01-05:00"
+    },
+    {
+     "title": "Cuba flight delay - Jamaican students stranded after evacuation plan stalls; foreign ministry says new arrangements made for today",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/cuba-flight-delay-jamaican-students-stranded-after-evacuation-plan-stalls",
      "published": "2026-12-30T01:07:27-05:00"
     },
     {
-     "title": "Seven nights of silence",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/seven-nights-silence",
+     "title": "Specialist interventions credited with addressing learning gaps after Melissa",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/specialist-interventions-credited-addressing-learning-gaps-after-melissa",
+     "published": "2026-12-30T01:07:11-05:00"
+    },
+    {
+     "title": "Seven nights of silence - Mother refuses to give up hope as search for missing 11-year-old enters second week",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/seven-nights-silence-mother-refuses-give-hope-search-missing-11-year-old",
      "published": "2026-12-30T01:07:07-05:00"
     },
     {
@@ -189,59 +199,49 @@
      "published": "2026-12-30T01:07:05-05:00"
     },
     {
-     "title": "US and Cuban diplomats spar over airstrikes",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/us-and-cuban-diplomats-spar-over-airstrikes",
-     "published": "2026-12-30T01:07:01-05:00"
-    },
-    {
-     "title": "MP ripped over Flames of Freedom cancellation",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/mp-ripped-over-flames-freedom-cancellation",
-     "published": "2026-12-30T01:06:59-05:00"
-    },
-    {
-     "title": "Health Ministry opens third call for research proposals",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/health-ministry-opens-third-call-research-proposals",
-     "published": "2026-12-30T01:06:55-05:00"
+     "title": "Block donates 100 laptops to five Jamaican high schools",
+     "url": "https://jamaica-gleaner.com/article/news/20261230/block-donates-100-laptops-five-jamaican-high-schools",
+     "published": "2026-12-30T01:07:05-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-30T04:38:45-05:00",
+   "checked": "2026-12-30T13:36:37-05:00",
    "items": [
     {
-     "title": "Pressure points",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/pressure-points/",
-     "published": "2026-12-30T00:20:00-05:00"
+     "title": "Chartered flight departs Cuba with Jamaican students",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/chartered-flight-departs-cuba-jamaican-students/",
+     "published": "2026-12-30T13:16:08-05:00"
     },
     {
-     "title": "Battle of the bands",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/battle-of-the-bands-20261230-0425-352700/",
-     "published": "2026-12-30T00:18:00-05:00"
+     "title": "Two charged in murder of Riverton Meadows chef",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/two-charged-murder-riverton-meadows-chef/",
+     "published": "2026-12-30T13:01:49-05:00"
     },
     {
-     "title": "No flood of Cubans expected …but we’re ready, says Chang",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/no-flood-cubans-expected-ready-says-chang/",
-     "published": "2026-12-30T00:09:00-05:00"
+     "title": "Cops kill another suspect in murder of Constable Sharene Taylor",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/cops-kill-another-suspect-murder-constable-sharene-taylor/",
+     "published": "2026-12-30T12:05:14-05:00"
     },
     {
-     "title": "Jamaican students in Cuba expected to return home today",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/jamaican-students-cuba-expected-return-home-today/",
-     "published": "2026-12-30T00:08:00-05:00"
+     "title": "Three people taken to hospital after gas leak in St James",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/three-people-taken-hospital-gas-leak-st-james/",
+     "published": "2026-12-30T10:57:05-05:00"
     },
     {
-     "title": "‘Not a reward for bad behaviour’",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/not-reward-bad-behaviour/",
-     "published": "2026-12-30T00:07:00-05:00"
+     "title": "Chartered flight for Jamaican students now en route to Cuba — Johnson Smith",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/chartered-flight-jamaican-students-now-en-route-cuba-johnson-smith/",
+     "published": "2026-12-30T10:51:40-05:00"
     },
     {
-     "title": "‘Problems on the road’",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/problems-on-the-road/",
-     "published": "2026-12-30T00:05:00-05:00"
+     "title": "Elderly woman dies in West Kingston house fire",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/elderly-woman-dies-west-kingston-house-fire/",
+     "published": "2026-12-30T09:40:29-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-30T04:38:45-05:00",
+   "checked": "2026-12-30T13:36:37-05:00",
    "items": [
     {
      "title": "Cham arrives at Norman Manley Airport Amid Gun Lyric Controversy",
@@ -256,8 +256,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-30T04:38:45-05:00",
+   "checked": "2026-12-30T13:36:37-05:00",
    "items": [
+    {
+     "title": "Battle of the bands",
+     "url": "https://www.youtube.com/watch?v=c9id1feW-XU",
+     "published": "2026-12-30T06:49:48-05:00"
+    },
     {
      "title": "Blind man surprises many making a living washing cars",
      "url": "https://www.youtube.com/watch?v=EySn8tyZdWk",
@@ -282,11 +287,6 @@
      "title": "Barking Lodge community revives annual Christmas treat",
      "url": "https://www.youtube.com/watch?v=0WlgYCee9f4",
      "published": "2026-12-27T10:03:59-05:00"
-    },
-    {
-     "title": "Brook Valley community comes alive with cleanup and beautification exercise",
-     "url": "https://www.youtube.com/watch?v=z6_fwp_2W2A",
-     "published": "2026-12-26T12:09:48-05:00"
     }
    ]
   }
@@ -723,6 +723,60 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/taurus-pistol-seized-5-detained-in-cambridge-st-james/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T13:34:41-05:00",
+   "headline": "Taurus pistol seized, 5 detained in Cambridge, St James"
+  },
+  {
+   "source": "https://nationwideradiojm.com/jamaica-on-track-for-fewer-than-500-murders-with-lowest-quarterly-tally-in-three-decades/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T12:12:44-05:00",
+   "headline": "Jamaica on track for fewer than 500 murders with lowest quarterly tally in three decades"
+  },
+  {
+   "source": "https://nationwideradiojm.com/police-charge-two-with-chefs-murder-under-stay-alive-programme/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T11:26:26-05:00",
+   "headline": "Police charge two with chef’s murder under Stay Alive programme"
+  },
+  {
+   "source": "https://nationwideradiojm.com/second-suspect-in-constable-sharene-taylors-murder-killed-by-police/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T11:24:49-05:00",
+   "headline": "Second suspect in Constable Sharene Taylor’s murder killed by police"
+  },
+  {
+   "source": "https://nationwideradiojm.com/east-kingston-police-extend-curfew-by-48-hours/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T11:23:16-05:00",
+   "headline": "East Kingston police extend curfew by 48 hours"
+  },
+  {
+   "source": "https://jis.gov.jm/road-industry-professionals-strengthen-skills-in-asphalt-paving-inspection/",
+   "date": "2026-12-30",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-30T08:05:03-05:00",
+   "headline": "Road Industry Professionals Strengthen Skills in Asphalt Paving Inspection"
+  },
   {
    "source": "https://nationwideradiojm.com/jcan-students-to-return-from-cuba-on-wednesday-following-airspace-delay/",
    "date": "2026-12-29",
