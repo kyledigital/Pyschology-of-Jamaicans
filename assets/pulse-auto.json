@@ -2,7 +2,7 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-31T04:39:22-05:00",
+   "at": "2026-12-31T13:54:25-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
@@ -180,17 +180,27 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-31T04:39:22-05:00",
+   "checked": "2026-12-31T13:54:25-05:00",
    "items": [
+    {
+     "title": "Police probing US$30,000 copper wire theft at project site in St Catherine",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/police-probing-us30000-copper-wire-theft-project-site-st-catherine",
+     "published": "2026-12-31T12:12:02-05:00"
+    },
+    {
+     "title": "St Catherine man charged for allegedly assaulting woman, threatening her with gun",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/st-catherine-man-charged-allegedly-assaulting-woman-threatening-her-gun",
+     "published": "2026-12-31T10:57:03-05:00"
+    },
+    {
+     "title": "Jamaicans seeking employment in Canada warned against false social media website",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/jamaicans-seeking-employment-canada-warned-against-false-social-media-website",
+     "published": "2026-12-31T09:21:02-05:00"
+    },
     {
      "title": "Cops target suspected mastermind in constable’s murder, second hitman killed",
      "url": "https://jamaica-gleaner.com/article/news/20261231/cops-target-suspected-mastermind-constables-murder-second-hitman-killed",
      "published": "2026-12-31T01:09:36-05:00"
-    },
-    {
-     "title": "China joins global condemnation of US attack as Trump vows a ‘free Cuba’",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/china-joins-global-condemnation-us-attack-trump-vows-free-cuba",
-     "published": "2026-12-31T01:09:35-05:00"
     },
     {
      "title": "Back on home soil",
@@ -201,57 +211,52 @@
      "title": "Used car dealers banking on demonstration plate u-turn",
      "url": "https://jamaica-gleaner.com/article/news/20261231/used-car-dealers-banking-demonstration-plate-u-turn",
      "published": "2026-12-31T01:09:17-05:00"
-    },
-    {
-     "title": "Busy season keeps nail techs, barbers, hairdressers up late at Christmas",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/busy-season-keeps-nail-techs-barbers-hairdressers-late-christmas",
-     "published": "2026-12-31T01:07:16-05:00"
-    },
-    {
-     "title": "Quinn Smith’s wheelchair programme making a positive difference",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/quinn-smiths-wheelchair-programme-making-positive-difference",
-     "published": "2026-12-31T01:07:14-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-31T04:39:22-05:00",
+   "checked": "2026-12-31T13:54:25-05:00",
    "items": [
+    {
+     "title": "JCF thwarts violent attacks under $5 million Stay Alive initiative",
+     "url": "https://www.jamaicaobserver.com/2026/12/31/jcf-thwarts-violent-attacks-5-million-stay-alive-initiative/",
+     "published": "2026-12-31T13:18:02-05:00"
+    },
+    {
+     "title": "250 elderly residents in Middle Quarters benefit from Christmas Day outreach",
+     "url": "https://www.jamaicaobserver.com/2026/12/31/250-elderly-residents-middle-quarters-benefit-christmas-day-outreach/",
+     "published": "2026-12-31T12:43:43-05:00"
+    },
+    {
+     "title": "Showers, cooler temperatures expected across sections of Jamaica this weekend",
+     "url": "https://www.jamaicaobserver.com/2026/12/31/showers-cooler-temperatures-expected-across-sections-jamaica-weekend/",
+     "published": "2026-12-31T11:20:25-05:00"
+    },
+    {
+     "title": "Cher gifted BYD electric car at BPay Holiday grand finale",
+     "url": "https://www.jamaicaobserver.com/2026/12/31/cher-gifted-byd-electric-car-bpay-holiday-grand-finale/",
+     "published": "2026-12-31T11:12:27-05:00"
+    },
+    {
+     "title": "JCF warns against illegal use of fireworks",
+     "url": "https://www.jamaicaobserver.com/2026/12/31/jcf-warns-illegal-use-fireworks/",
+     "published": "2026-12-31T08:08:25-05:00"
+    },
     {
      "title": "Back home, but…",
      "url": "https://www.jamaicaobserver.com/2026/12/31/back-home-but/",
      "published": "2026-12-31T00:20:00-05:00"
-    },
-    {
-     "title": "ITA to target driver’s licences-for-sale scam",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/ita-target-drivers-licences-sale-scam/",
-     "published": "2026-12-31T00:18:00-05:00"
-    },
-    {
-     "title": "Braving Cuba",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/braving-cuba/",
-     "published": "2026-12-31T00:14:00-05:00"
-    },
-    {
-     "title": "Demerit points, safer roads key to cut fatalities, says Jones",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/demerit-points-safer-roads-key-cut-fatalities-says-jones/",
-     "published": "2026-12-31T00:04:00-05:00"
-    },
-    {
-     "title": "Chang warns of unhealed emotional scars despite fall in murders",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/chang-warns-unhealed-emotional-scars-despite-fall-murders/",
-     "published": "2026-12-31T00:03:00-05:00"
-    },
-    {
-     "title": "‘TASH, SAVE ME NUH!’",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/tash-save-nuh/",
-     "published": "2026-12-31T00:03:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-31T04:39:22-05:00",
+   "checked": "2026-12-31T13:54:25-05:00",
    "items": [
+    {
+     "title": "102 Medical students return to Jamaica after US Bombing of Cuba",
+     "url": "https://www.youtube.com/watch?v=MqmIonTldMo",
+     "published": "2026-12-31T11:47:03-05:00"
+    },
     {
      "title": "Cham arrives at Norman Manley Airport Amid Gun Lyric Controversy",
      "url": "https://www.youtube.com/watch?v=rp7LOiEj-Yc",
@@ -265,8 +270,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-31T04:39:22-05:00",
+   "checked": "2026-12-31T13:54:25-05:00",
    "items": [
+    {
+     "title": "‘TASH, SAVE ME NUH!’",
+     "url": "https://www.youtube.com/watch?v=zYMwD1uOubI",
+     "published": "2026-12-31T07:30:50-05:00"
+    },
     {
      "title": "102 Jamaican students return from Cuba amid safety concerns",
      "url": "https://www.youtube.com/watch?v=ERNktWgvax8",
@@ -291,11 +301,6 @@
      "title": "From Bronx to Mayberry: Patrick Bataille talks Jamaican roots, journey in finance",
      "url": "https://www.youtube.com/watch?v=eSNMjlKU118",
      "published": "2026-12-27T19:35:09-05:00"
-    },
-    {
-     "title": "Olympic finalist Tia Clayton involved in St Elizabeth car crash",
-     "url": "https://www.youtube.com/watch?v=rx2qVsVend4",
-     "published": "2026-12-27T13:36:18-05:00"
     }
    ]
   }
@@ -758,6 +763,34 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/church-teachers-college-hosts-special-education-conference-january-8/",
+   "date": "2026-12-31",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-31T12:36:06-05:00",
+   "headline": "Church Teachers’ College Hosts Special Education Conference January 8"
+  },
+  {
+   "source": "https://jis.gov.jm/102-students-return-home-from-cuba/",
+   "date": "2026-12-31",
+   "topics": [
+    "Schools & training",
+    "Homes & land"
+   ],
+   "published": "2026-12-31T09:07:37-05:00",
+   "headline": "102 Students Return Home from Cuba"
+  },
+  {
+   "source": "https://jis.gov.jm/govt-intensifying-hurricane-melissa-recovery-efforts-pm-holness/",
+   "date": "2026-12-31",
+   "topics": [
+    "Weather & recovery"
+   ],
+   "published": "2026-12-31T08:46:16-05:00",
+   "headline": "Gov’t Intensifying Hurricane Melissa Recovery Efforts – PM Holness"
+  },
   {
    "source": "https://nationwideradiojm.com/102-jamaican-students-brought-home-after-tensions-escalate-in-cuba/",
    "date": "2026-12-30",
