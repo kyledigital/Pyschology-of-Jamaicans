@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2026-12-30T13:36:37-05:00",
+   "at": "2026-12-30T20:47:49-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 6
+   "added": 11
   },
   {
    "at": "2026-12-29T20:59:38-05:00",
@@ -171,77 +171,77 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-30T13:36:37-05:00",
+   "checked": "2026-12-30T20:47:49-05:00",
    "items": [
     {
-     "title": "Alleged suspect in murder of Constable Sharene Taylor fatally shot by police in St Ann",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/alleged-suspect-murder-constable-sharene-taylor-fatally-shot-police-st-ann",
-     "published": "2026-12-30T09:09:01-05:00"
+     "title": "Man killed in police confrontation, firearm and ammunition seized in St Mary",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/man-killed-police-confrontation-firearm-and-ammunition-seized-st-mary",
+     "published": "2026-12-30T19:00:01-05:00"
     },
     {
-     "title": "Cuba flight delay - Jamaican students stranded after evacuation plan stalls; foreign ministry says new arrangements made for today",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/cuba-flight-delay-jamaican-students-stranded-after-evacuation-plan-stalls",
-     "published": "2026-12-30T01:07:27-05:00"
+     "title": "itel reopens after gas leak sends 1,000 workers home",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/itel-reopens-after-gas-leak-sends-1000-workers-home",
+     "published": "2026-12-30T18:51:02-05:00"
     },
     {
-     "title": "Specialist interventions credited with addressing learning gaps after Melissa",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/specialist-interventions-credited-addressing-learning-gaps-after-melissa",
-     "published": "2026-12-30T01:07:11-05:00"
+     "title": "St Andrew woman charged after alleged break-in at St Ann home",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/st-andrew-woman-charged-after-alleged-break-st-ann-home",
+     "published": "2026-12-30T17:09:02-05:00"
     },
     {
-     "title": "Seven nights of silence - Mother refuses to give up hope as search for missing 11-year-old enters second week",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/seven-nights-silence-mother-refuses-give-hope-search-missing-11-year-old",
-     "published": "2026-12-30T01:07:07-05:00"
+     "title": "UDC announces traffic changes for New Year's Eve fireworks celebrations",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/udc-announces-traffic-changes-new-years-eve-fireworks-celebrations",
+     "published": "2026-12-30T16:00:03-05:00"
     },
     {
-     "title": "Reward of up to $5m offered for information on St Andrew businessman’s murder",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/reward-5m-offered-information-st-andrew-businessmans-murder",
-     "published": "2026-12-30T01:07:05-05:00"
+     "title": "102 Jamaican students return home safely from Cuba after airspace uncertainty",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/102-jamaican-students-return-home-safely-cuba-after-airspace-uncertainty",
+     "published": "2026-12-30T15:36:02-05:00"
     },
     {
-     "title": "Block donates 100 laptops to five Jamaican high schools",
-     "url": "https://jamaica-gleaner.com/article/news/20261230/block-donates-100-laptops-five-jamaican-high-schools",
-     "published": "2026-12-30T01:07:05-05:00"
+     "title": "Manchester travel agent charged over alleged $895,000 hotel booking fraud",
+     "url": "https://jamaica-gleaner.com/article/news/20261231/manchester-travel-agent-charged-over-alleged-895000-hotel-booking-fraud",
+     "published": "2026-12-30T15:18:02-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-30T13:36:37-05:00",
+   "checked": "2026-12-30T20:47:49-05:00",
    "items": [
     {
-     "title": "Chartered flight departs Cuba with Jamaican students",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/chartered-flight-departs-cuba-jamaican-students/",
-     "published": "2026-12-30T13:16:08-05:00"
+     "title": "Man shot and killed during confrontation with police",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/man-shot-killed-confrontation-police/",
+     "published": "2026-12-30T18:42:20-05:00"
     },
     {
-     "title": "Two charged in murder of Riverton Meadows chef",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/two-charged-murder-riverton-meadows-chef/",
-     "published": "2026-12-30T13:01:49-05:00"
+     "title": "Project STAR brings Christmas cheer to Salt Spring, Savanna-la-Mar residents",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/project-star-brings-christmas-cheer-salt-spring-savanna-la-mar-residents/",
+     "published": "2026-12-30T18:33:23-05:00"
     },
     {
-     "title": "Cops kill another suspect in murder of Constable Sharene Taylor",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/cops-kill-another-suspect-murder-constable-sharene-taylor/",
-     "published": "2026-12-30T12:05:14-05:00"
+     "title": "40 more fishing boats and engines for fishers in 2027",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/40-fishing-boats-engines-fishers-2027/",
+     "published": "2026-12-30T18:20:53-05:00"
     },
     {
-     "title": "Three people taken to hospital after gas leak in St James",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/three-people-taken-hospital-gas-leak-st-james/",
-     "published": "2026-12-30T10:57:05-05:00"
+     "title": "Manchester travel agent charged in $895,000 hotel booking scam",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/manchester-travel-agent-charged-895000-hotel-booking-scam/",
+     "published": "2026-12-30T17:32:15-05:00"
     },
     {
-     "title": "Chartered flight for Jamaican students now en route to Cuba — Johnson Smith",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/chartered-flight-jamaican-students-now-en-route-cuba-johnson-smith/",
-     "published": "2026-12-30T10:51:40-05:00"
+     "title": "WATCH: 102 Jamaican students return from Cuba amid safety concerns",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/watch-102-jamaican-students-return-cuba-amid-safety-concerns/",
+     "published": "2026-12-30T15:54:23-05:00"
     },
     {
-     "title": "Elderly woman dies in West Kingston house fire",
-     "url": "https://www.jamaicaobserver.com/2026/12/30/elderly-woman-dies-west-kingston-house-fire/",
-     "published": "2026-12-30T09:40:29-05:00"
+     "title": "Man fatally shot during police operation in St Ann",
+     "url": "https://www.jamaicaobserver.com/2026/12/30/man-fatally-shot-police-operation-st-ann/",
+     "published": "2026-12-30T14:36:42-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-30T13:36:37-05:00",
+   "checked": "2026-12-30T20:47:49-05:00",
    "items": [
     {
      "title": "Cham arrives at Norman Manley Airport Amid Gun Lyric Controversy",
@@ -256,8 +256,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-30T13:36:37-05:00",
+   "checked": "2026-12-30T20:47:49-05:00",
    "items": [
+    {
+     "title": "102 Jamaican students return from Cuba amid safety concerns",
+     "url": "https://www.youtube.com/watch?v=ERNktWgvax8",
+     "published": "2026-12-30T15:51:52-05:00"
+    },
     {
      "title": "Battle of the bands",
      "url": "https://www.youtube.com/watch?v=c9id1feW-XU",
@@ -282,11 +287,6 @@
      "title": "Olympic finalist Tia Clayton involved in St Elizabeth car crash",
      "url": "https://www.youtube.com/watch?v=rx2qVsVend4",
      "published": "2026-12-27T13:36:18-05:00"
-    },
-    {
-     "title": "Barking Lodge community revives annual Christmas treat",
-     "url": "https://www.youtube.com/watch?v=0WlgYCee9f4",
-     "published": "2026-12-27T10:03:59-05:00"
     }
    ]
   }
@@ -723,6 +723,111 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/102-jamaican-students-brought-home-after-tensions-escalate-in-cuba/",
+   "date": "2026-12-30",
+   "topics": [
+    "Schools & training",
+    "Homes & land"
+   ],
+   "published": "2026-12-30T18:14:53-05:00",
+   "headline": "102 Jamaican students brought home after tensions escalate in Cuba"
+  },
+  {
+   "source": "https://nationwideradiojm.com/govt-seeking-to-accommodate-returned-students-from-cuba-at-local-schools/",
+   "date": "2026-12-30",
+   "topics": [
+    "Schools & training"
+   ],
+   "published": "2026-12-30T18:14:49-05:00",
+   "headline": "Gov’t seeking to accommodate returned students from Cuba at local schools"
+  },
+  {
+   "source": "https://nationwideradiojm.com/flight-cancellations-linked-to-us-cuba-tensions-falling-jcaa/",
+   "date": "2026-12-30",
+   "topics": [
+    "Transport & roads"
+   ],
+   "published": "2026-12-30T17:56:28-05:00",
+   "headline": "Flight cancellations linked to US, Cuba tensions falling – JCAA"
+  },
+  {
+   "source": "https://nationwideradiojm.com/police-warns-public-against-illegal-fireworks/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T17:54:42-05:00",
+   "headline": "Police warns public against illegal fireworks"
+  },
+  {
+   "source": "https://nationwideradiojm.com/cyclist-simon-khouri-signs-to-sports-marketing-agency-mckenzie-culture/",
+   "date": "2026-12-30",
+   "topics": [
+    "Sports",
+    "Arts & culture"
+   ],
+   "published": "2026-12-30T17:44:40-05:00",
+   "headline": "Cyclist Simon Khouri signs to sports marketing agency McKenzie Culture"
+  },
+  {
+   "source": "https://jis.gov.jm/govt-providing-40-additional-boats-to-hurricane-melissa-affected-fishers/",
+   "date": "2026-12-30",
+   "topics": [
+    "Weather & recovery",
+    "Food & farming"
+   ],
+   "published": "2026-12-30T17:22:45-05:00",
+   "headline": "Gov’t Providing 40 Additional Boats to Hurricane Melissa-Affected Fishers"
+  },
+  {
+   "source": "https://jis.gov.jm/repairs-progressing-at-health-centres-in-trelawny/",
+   "date": "2026-12-30",
+   "topics": [
+    "Health care",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-30T17:19:45-05:00",
+   "headline": "Repairs Progressing at Health Centres in Trelawny"
+  },
+  {
+   "source": "https://jis.gov.jm/pm-holness-shares-message-of-unity-optimism-ahead-of-new-year/",
+   "date": "2026-12-30",
+   "topics": [
+    "Government"
+   ],
+   "published": "2026-12-30T16:00:47-05:00",
+   "headline": "PM Holness Shares Message of Unity, Optimism Ahead of New Year"
+  },
+  {
+   "source": "https://jis.gov.jm/jamaicans-at-home-and-abroad-commended-for-collective-resolve-in-recovery-process/",
+   "date": "2026-12-30",
+   "topics": [
+    "Homes & land",
+    "Weather & recovery"
+   ],
+   "published": "2026-12-30T15:57:59-05:00",
+   "headline": "Jamaicans at Home and Abroad Commended for Collective Resolve in Recovery Process"
+  },
+  {
+   "source": "https://jis.gov.jm/nrsc-urges-stronger-partnerships-to-improve-road-safety-in-2027/",
+   "date": "2026-12-30",
+   "topics": [
+    "Transport & roads",
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T15:52:32-05:00",
+   "headline": "NRSC Urges Stronger Partnerships to Improve Road Safety in 2027"
+  },
+  {
+   "source": "https://jis.gov.jm/jcf-warns-against-illegal-use-of-fireworks/",
+   "date": "2026-12-30",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2026-12-30T15:49:00-05:00",
+   "headline": "JCF Warns Against Illegal Use of Fireworks"
+  },
   {
    "source": "https://nationwideradiojm.com/taurus-pistol-seized-5-detained-in-cambridge-st-james/",
    "date": "2026-12-30",
