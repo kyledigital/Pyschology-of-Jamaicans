@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2027-01-01T04:57:32-05:00",
+   "at": "2027-01-01T13:57:10-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 7
+   "added": 5
   },
   {
    "at": "2026-12-31T20:57:53-05:00",
@@ -189,8 +189,13 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2027-01-01T04:57:32-05:00",
+   "checked": "2027-01-01T13:57:10-05:00",
    "items": [
+    {
+     "title": "Leaders call for unity, peace and accountability in New Year messages",
+     "url": "https://jamaica-gleaner.com/article/news/20270102/leaders-call-unity-peace-and-accountability-new-year-messages",
+     "published": "2027-01-01T12:39:02-05:00"
+    },
     {
      "title": "Cops seal wage deal - Agreement includes $80,000 performance payment, one-off grant and 5 per cent increases",
      "url": "https://jamaica-gleaner.com/article/news/20270101/cops-seal-wage-deal-agreement-includes-80000-performance-payment-one-grant",
@@ -200,11 +205,6 @@
      "title": "Jamaica urged to provide no space for US military action against Cuba",
      "url": "https://jamaica-gleaner.com/article/news/20270101/jamaica-urged-provide-no-space-us-military-action-against-cuba",
      "published": "2027-01-01T01:07:13-05:00"
-    },
-    {
-     "title": "UHWI transforming beyond the bedside - Reforms, new technology and expanded services reshape teaching hospital",
-     "url": "https://jamaica-gleaner.com/article/news/20270101/uhwi-transforming-beyond-bedside-reforms-new-technology-and-expanded-services",
-     "published": "2027-01-01T01:07:12-05:00"
     },
     {
      "title": "Fireworks and hopes for peace in 2027",
@@ -217,15 +217,25 @@
      "published": "2027-01-01T01:06:46-05:00"
     },
     {
-     "title": "Road professionals trained in asphalt paving inspection",
-     "url": "https://jamaica-gleaner.com/article/news/20270101/road-professionals-trained-asphalt-paving-inspection",
-     "published": "2027-01-01T01:06:40-05:00"
+     "title": "Gov’t moves to regulate fish catch sizes",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/govt-moves-regulate-fish-catch-sizes",
+     "published": "2027-01-01T01:06:44-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2027-01-01T04:57:32-05:00",
+   "checked": "2027-01-01T13:57:10-05:00",
    "items": [
+    {
+     "title": "PNP marks 223rd anniversary of Haiti’s independence",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/pnp-marks-223rd-anniversary-haitis-independence/",
+     "published": "2027-01-01T10:38:14-05:00"
+    },
+    {
+     "title": "Under 500! Jamaica’s murder toll drops to 37-year low",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/jamaica-records-lowest-murder-count-37-years-says-chang/",
+     "published": "2027-01-01T10:09:24-05:00"
+    },
     {
      "title": "Love at 2026’s last light",
      "url": "https://www.jamaicaobserver.com/2027/01/01/love-2026s-last-light/",
@@ -245,21 +255,11 @@
      "title": "Minimum catch sizes to be established for various species of fish",
      "url": "https://www.jamaicaobserver.com/2027/01/01/minimum-catch-sizes-established-various-species-fish/",
      "published": "2027-01-01T00:06:00-05:00"
-    },
-    {
-     "title": "Bulky waste pick-up delayed in western Jamaica",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/bulky-waste-pick-delayed-western-jamaica/",
-     "published": "2027-01-01T00:04:00-05:00"
-    },
-    {
-     "title": "Fireworks and fatalities usher in 2027 around the world",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/fireworks-fatalities-usher-2027-around-world/",
-     "published": "2027-01-01T00:03:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2027-01-01T04:57:32-05:00",
+   "checked": "2027-01-01T13:57:10-05:00",
    "items": [
     {
      "title": "102 Medical students return to Jamaica after US Bombing of Cuba",
@@ -274,8 +274,13 @@
    ]
   },
   "observer-video": {
-   "checked": "2027-01-01T04:57:32-05:00",
+   "checked": "2027-01-01T13:57:10-05:00",
    "items": [
+    {
+     "title": "Family expands solar business to offgrid eatery near popular St Toolies River",
+     "url": "https://www.youtube.com/watch?v=-wEiAlFH8VM",
+     "published": "2027-01-01T09:11:24-05:00"
+    },
     {
      "title": "How Dis Mek? Thatch Brooms",
      "url": "https://www.youtube.com/watch?v=cPQ_L9weKiQ",
@@ -300,11 +305,6 @@
      "title": "Blind man surprises many making a living washing cars",
      "url": "https://www.youtube.com/watch?v=EySn8tyZdWk",
      "published": "2026-12-28T23:09:33-05:00"
-    },
-    {
-     "title": "Cham says he will continue using music to speak up for Jamaicans",
-     "url": "https://www.youtube.com/watch?v=fw3fe3Y9508",
-     "published": "2026-12-28T15:27:21-05:00"
     }
    ]
   }
@@ -802,6 +802,53 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/minister-changs-2027-new-years-message/",
+   "date": "2027-01-01",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2027-01-01T13:31:09-05:00",
+   "headline": "Minister Chang’s 2027 New Year’s Message"
+  },
+  {
+   "source": "https://jis.gov.jm/portmore-resilience-park-comes-alive-with-udcs-kiddies-village-on-new-years-eve/",
+   "date": "2027-01-01",
+   "topics": [
+    "Children & family"
+   ],
+   "published": "2027-01-01T12:47:06-05:00",
+   "headline": "Portmore Resilience Park Comes Alive With UDC’s Kiddies Village on New Year’s Eve"
+  },
+  {
+   "source": "https://jis.gov.jm/20m-rada-road-rehabilitation-project-in-st-mary-improves-access-for-farmers/",
+   "date": "2027-01-01",
+   "topics": [
+    "Food & farming",
+    "Transport & roads"
+   ],
+   "published": "2027-01-01T10:40:54-05:00",
+   "headline": "$20m Rada Road Rehabilitation Project in St. Mary Improves Access for Farmers"
+  },
+  {
+   "source": "https://jis.gov.jm/government-jamaica-police-federation-sign-wage-agreement/",
+   "date": "2027-01-01",
+   "topics": [
+    "Safety & justice",
+    "Bills & prices"
+   ],
+   "published": "2027-01-01T10:18:29-05:00",
+   "headline": "Government, Jamaica Police Federation Sign Wage Agreement"
+  },
+  {
+   "source": "https://jis.gov.jm/minimum-catch-sizes-to-be-established-for-various-species-of-fish/",
+   "date": "2027-01-01",
+   "topics": [
+    "Food & farming"
+   ],
+   "published": "2027-01-01T09:57:00-05:00",
+   "headline": "Minimum Catch Sizes to Be Established for Various Species of Fish"
+  },
   {
    "source": "https://nationwideradiojm.com/us-navy-ship-on-humanitarian-mission-docks-in-jamaica-for-maintenance/",
    "date": "2027-01-01",
