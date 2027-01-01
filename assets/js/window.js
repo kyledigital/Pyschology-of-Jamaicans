@@ -16,6 +16,9 @@
  ['Explore','Find jobs','find-opportunities.html','populated','jobs openings employers work'],
  ['Explore','Rivers and falls','alive/#field-notes','wetland','rivers waterfall reggae falls'],
 
+  ["Daily","Work, training and benefits","opportunity-guide.html","assets/images/cast/nia.webp","opportunity guide job help HEART NSTA apprenticeships career change qualifications prior learning Each One Teach One"],
+  ["Daily","Check my NHT refund","opportunity-guide.html#nht","assets/images/family-street.svg","national housing trust contributions unclaimed refund years"],
+  ["Daily","Family, study and medicine benefits","opportunity-guide.html#choices","assets/images/crew/4.jpg","PATH JADEP NHF prescription senior support grants student education"],
   ["Daily","Free workshop","workshop.html","assets/images/cast/tash.webp","tools offline kit job work guide each one teach one workshop"],
   ["Daily","Make my CV","workshop.html#cv","assets/images/cast/tash.webp","cv resume builder writing help first job work experience school leaver volunteer application"],
   ["Daily","Price my work","workshop.html#quote","assets/images/cast/roy.webp","quote business freelance price pricing charge service work side hustle sell lunch cost profit estimate customer"],

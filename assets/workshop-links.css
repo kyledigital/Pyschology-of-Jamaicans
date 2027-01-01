@@ -7,6 +7,8 @@
 .print-site .lj-intro span{font:650 11px/1.2 var(--print-mono);letter-spacing:.08em;color:#ffda69;text-transform:uppercase}
 .print-site .lj-intro b{font-size:clamp(24px,2.25vw,33px);letter-spacing:-.045em;line-height:1.1;font-weight:800}
 .print-site .lj-intro em{font:italic 400 1.26em/.97 var(--print-serif);letter-spacing:-.028em;color:#ffe496}
+.print-site .lj-gift a.lj-path{grid-column:1/-1;padding:10px 14px;min-height:46px;font-size:16px;text-align:center;background:#ffda69;color:#113b34;text-decoration:underline;text-underline-offset:3px}
+.print-site .lj-gift a.lj-path:is(:hover,:focus-visible){color:#fffcef;background:#1b5247}
 .print-site .lj-gift .lj-skill{border-left:1px solid #ffffff3b}
 .print-site .lj-gift img{display:block;object-fit:cover;width:clamp(38px,4.85vw,60px);height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #fffcef}
 .print-site .lj-gift a:is(:hover,:focus-visible){outline:3px solid #ffda67;outline-offset:-4px;background:#1b5247}
