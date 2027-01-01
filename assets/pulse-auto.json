@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2027-01-01T04:57:32-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 7
+  },
+  {
    "at": "2026-12-31T20:57:53-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -180,77 +189,77 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2026-12-31T20:57:53-05:00",
+   "checked": "2027-01-01T04:57:32-05:00",
    "items": [
     {
-     "title": "JCF says 18 planned attacks thwarted under Stay Alive programme",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/jcf-says-18-planned-attacks-thwarted-under-stay-alive-programme",
-     "published": "2026-12-31T13:21:02-05:00"
+     "title": "Cops seal wage deal - Agreement includes $80,000 performance payment, one-off grant and 5 per cent increases",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/cops-seal-wage-deal-agreement-includes-80000-performance-payment-one-grant",
+     "published": "2027-01-01T01:07:14-05:00"
     },
     {
-     "title": "Commissioner of Mines Roy Nicholson to proceed on pre-retirement leave",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/commissioner-mines-roy-nicholson-proceed-pre-retirement-leave",
-     "published": "2026-12-31T13:12:03-05:00"
+     "title": "Jamaica urged to provide no space for US military action against Cuba",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/jamaica-urged-provide-no-space-us-military-action-against-cuba",
+     "published": "2027-01-01T01:07:13-05:00"
     },
     {
-     "title": "Jamaicans seeking employment in Canada warned against false social media website",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/jamaicans-seeking-employment-canada-warned-against-false-social-media-website",
-     "published": "2026-12-31T09:21:02-05:00"
+     "title": "UHWI transforming beyond the bedside - Reforms, new technology and expanded services reshape teaching hospital",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/uhwi-transforming-beyond-bedside-reforms-new-technology-and-expanded-services",
+     "published": "2027-01-01T01:07:12-05:00"
     },
     {
-     "title": "Cops target suspected mastermind in constable’s murder, second hitman killed",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/cops-target-suspected-mastermind-constables-murder-second-hitman-killed",
-     "published": "2026-12-31T01:09:36-05:00"
+     "title": "Fireworks and hopes for peace in 2027",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/fireworks-and-hopes-peace-2027",
+     "published": "2027-01-01T01:07:09-05:00"
     },
     {
-     "title": "Back on home soil",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/back-home-soil",
-     "published": "2026-12-31T01:09:17-05:00"
+     "title": "Aundrene Cameron | My Oxford Year",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/aundrene-cameron-my-oxford-year",
+     "published": "2027-01-01T01:06:46-05:00"
     },
     {
-     "title": "Used car dealers banking on demonstration plate u-turn",
-     "url": "https://jamaica-gleaner.com/article/news/20261231/used-car-dealers-banking-demonstration-plate-u-turn",
-     "published": "2026-12-31T01:09:17-05:00"
+     "title": "Road professionals trained in asphalt paving inspection",
+     "url": "https://jamaica-gleaner.com/article/news/20270101/road-professionals-trained-asphalt-paving-inspection",
+     "published": "2027-01-01T01:06:40-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2026-12-31T20:57:53-05:00",
+   "checked": "2027-01-01T04:57:32-05:00",
    "items": [
     {
-     "title": "How Dis Mek? Thatch brooms",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/dis-mek-thatch-brooms/",
-     "published": "2026-12-31T18:46:13-05:00"
+     "title": "Love at 2026’s last light",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/love-2026s-last-light/",
+     "published": "2027-01-01T00:20:00-05:00"
     },
     {
-     "title": "O-Wrapped: 13 biggest local stories of 2026",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/o-wrapped-13-biggest-local-stories-2026/",
-     "published": "2026-12-31T18:08:00-05:00"
+     "title": "Traffic ticket reprieve",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/traffic-ticket-reprieve/",
+     "published": "2027-01-01T00:18:00-05:00"
     },
     {
-     "title": "Forex: $159.02 to one US dollar",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/forex-159-02-one-us-dollar-20261231-2207-201662/",
-     "published": "2026-12-31T17:07:20-05:00"
+     "title": "Police federation, Gov’t sign wage agreement",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/police-federation-govt-sign-wage-agreement/",
+     "published": "2027-01-01T00:07:00-05:00"
     },
     {
-     "title": "US President Trump bans cash remittances to Somalia",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/us-president-trump-bans-cash-remittances-somalia/",
-     "published": "2026-12-31T14:49:25-05:00"
+     "title": "Minimum catch sizes to be established for various species of fish",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/minimum-catch-sizes-established-various-species-fish/",
+     "published": "2027-01-01T00:06:00-05:00"
     },
     {
-     "title": "Commissioner of Mines Roy Nicholson to proceed on pre-retirement leave",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/commissioner-mines-roy-nicholson-proceed-pre-retirement-leave/",
-     "published": "2026-12-31T14:28:46-05:00"
+     "title": "Bulky waste pick-up delayed in western Jamaica",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/bulky-waste-pick-delayed-western-jamaica/",
+     "published": "2027-01-01T00:04:00-05:00"
     },
     {
-     "title": "Jamaica on track to record fewer than 500 murders",
-     "url": "https://www.jamaicaobserver.com/2026/12/31/jamaica-track-record-fewer-500-murders/",
-     "published": "2026-12-31T14:25:04-05:00"
+     "title": "Fireworks and fatalities usher in 2027 around the world",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/fireworks-fatalities-usher-2027-around-world/",
+     "published": "2027-01-01T00:03:00-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2026-12-31T20:57:53-05:00",
+   "checked": "2027-01-01T04:57:32-05:00",
    "items": [
     {
      "title": "102 Medical students return to Jamaica after US Bombing of Cuba",
@@ -265,7 +274,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2026-12-31T20:57:53-05:00",
+   "checked": "2027-01-01T04:57:32-05:00",
    "items": [
     {
      "title": "How Dis Mek? Thatch Brooms",
@@ -301,6 +310,41 @@
   }
  },
  "letters": [
+  {
+   "date": "2027-01-01",
+   "source": "https://jamaica-gleaner.com/article/letters/20270101/letter-day-school-culture-leadership-and-accountability",
+   "topics": [
+    "Schools & training",
+    "Arts & culture"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "https://jamaica-gleaner.com/article/letters/20270101/why-i-support-trumps-strike-cuba",
+   "topics": [
+    "Government",
+    "Schools & training"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "https://jamaica-gleaner.com/article/letters/20270101/south-trelawnys-roads-need-urgent-attention",
+   "topics": [
+    "Transport & roads",
+    "Weather & recovery"
+   ],
+   "tone": "other"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "https://jamaica-gleaner.com/article/letters/20270101/poor-sanitation-coronation-market",
+   "topics": [
+    "Water & sanitation"
+   ],
+   "tone": "other"
+  },
   {
    "date": "2026-12-31",
    "source": "https://jamaica-gleaner.com/article/letters/20261231/letter-day-infrastructure-works-year-progress-and-reflection",
@@ -758,6 +802,34 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://nationwideradiojm.com/us-navy-ship-on-humanitarian-mission-docks-in-jamaica-for-maintenance/",
+   "date": "2027-01-01",
+   "topics": [
+    "Health care"
+   ],
+   "published": "2027-01-01T01:28:15-05:00",
+   "headline": "US Navy ship on humanitarian mission docks in Jamaica for maintenance"
+  },
+  {
+   "source": "https://nationwideradiojm.com/police-federation-signs-three-year-wage-deal-with-government/",
+   "date": "2027-01-01",
+   "topics": [
+    "Safety & justice",
+    "Bills & prices"
+   ],
+   "published": "2027-01-01T01:20:59-05:00",
+   "headline": "Police Federation signs three-year wage deal with government"
+  },
+  {
+   "source": "https://nationwideradiojm.com/2026-a-year-that-will-go-down-in-history-fewer-than-500-people-murdered-in-jamaica1/",
+   "date": "2027-01-01",
+   "topics": [
+    "Safety & justice"
+   ],
+   "published": "2027-01-01T00:00:00-05:00",
+   "headline": "2026, a year that will go down in history! Fewer than 500 people murdered in Jamaica"
+  },
   {
    "source": "https://jis.gov.jm/church-teachers-college-hosts-special-education-conference-january-8/",
    "date": "2026-12-31",
@@ -3128,29 +3200,29 @@
   }
  ],
  "comedy": {
-  "day": "2026-12-31",
-  "checked": "2026-12-31T04:39:22-05:00",
+  "day": "2027-01-01",
+  "checked": "2027-01-01T04:57:32-05:00",
   "channels": {
    "UCsZvLkqj3-l-iRwmsQNSQBA": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "g55Qx3qoXAE",
       "published": "2026-12-21T18:55:42-05:00",
-      "views": 52009,
-      "ratings": 1556,
+      "views": 53252,
+      "ratings": 1573,
       "title": "AM I THE A$&HOLE? ft. Tanaania | QUITE PERRY"
      }
     ]
    },
    "UC3xuyVf6tPuaszvHCcpEOXw": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "Vre55cv9Qyg",
       "published": "2026-12-16T08:00:09-05:00",
-      "views": 27504,
-      "ratings": 718,
+      "views": 27723,
+      "ratings": 721,
       "title": "Vybz Kartel Responds To LGBT Controversy, Shenseea & Skillibeng FLOP? Shaneil Muir's New Body"
      },
      {
@@ -3170,58 +3242,51 @@
      {
       "id": "87Khli2vFp0",
       "published": "2026-12-07T18:56:52-05:00",
-      "views": 300,
+      "views": 301,
       "ratings": 17,
       "title": "Busy Signal Reveals How Artists Get Exploited—and Earn for Life #shorts"
      },
      {
       "id": "Tihqo20YnpU",
       "published": "2026-12-07T09:00:11-05:00",
-      "views": 19436,
+      "views": 19458,
       "ratings": 559,
       "title": "Love Link Caribbean Episode 10 Finale: Did Alicia & Truvaurnie DESERVE to Win?"
      },
      {
       "id": "OEpERMFairg",
       "published": "2026-12-04T20:00:07-05:00",
-      "views": 21168,
-      "ratings": 333,
+      "views": 21188,
+      "ratings": 335,
       "title": "Busy Signal on the King of Dancehall Debate & the Unexpected Success of Watch Out Fi Dis"
      },
      {
       "id": "22T6k0oSwGE",
       "published": "2026-12-04T13:45:52-05:00",
-      "views": 1943,
+      "views": 1947,
       "ratings": 23,
       "title": "Spice Perpetual Album Launch"
      },
      {
       "id": "BvcAcHigdSo",
       "published": "2026-12-04T00:00:07-05:00",
-      "views": 1741,
+      "views": 1743,
       "ratings": 40,
       "title": "Spice On the Blue Carpet at Perpetual Album Launch"
-     },
-     {
-      "id": "JvQCsZ-d79s",
-      "published": "2026-12-01T08:15:07-05:00",
-      "views": 20633,
-      "ratings": 718,
-      "title": "Love Link Caribbean Episode 9 Review: Brad & Angel B vs Everybody?"
      }
     ]
    },
    "UCjuGOuxnZypdD78ehvklu3w": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UCcEgdGHeC_lvt58udVDkLWA": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "xroNuc563pQ",
       "published": "2026-12-20T17:30:06-05:00",
-      "views": 1819,
+      "views": 1830,
       "ratings": 100,
       "title": "A Lonely Birthday Week..."
      },
@@ -3231,132 +3296,125 @@
       "views": 1353,
       "ratings": 80,
       "title": "What Is The Hikki Curry???"
-     },
-     {
-      "id": "_BM0uKdPxvI",
-      "published": "2026-12-01T16:00:09-05:00",
-      "views": 4352,
-      "ratings": 198,
-      "title": "The Secret Fruit Growing In Jamaica!"
      }
     ]
    },
    "UCwwCs4V44QJGddme_sEdQSg": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UClt53a-H3fPPCnTst-BmPKw": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "dOBulQJJmL4",
       "published": "2026-12-30T19:30:20-05:00",
-      "views": 4732,
-      "ratings": 205,
+      "views": 14522,
+      "ratings": 481,
       "title": "The Unfiltered Truth About 2026 (And My 2027 Plan)"
      },
      {
       "id": "Fh97bMujvSk",
       "published": "2026-12-30T15:23:15-05:00",
-      "views": 12890,
-      "ratings": 437,
+      "views": 29678,
+      "ratings": 940,
       "title": "GUESS THE JAMAICAN ICON 👀"
      },
      {
       "id": "6DP8Qnolpqc",
       "published": "2026-12-28T14:08:31-05:00",
-      "views": 7867,
-      "ratings": 414,
+      "views": 9551,
+      "ratings": 474,
       "title": "TAMI & TESSANNE CONFRONT RUSHCAM ABOUT HIS WAYS 😂"
      },
      {
       "id": "LyhhfhxmRNs",
       "published": "2026-12-24T19:00:12-05:00",
-      "views": 102081,
-      "ratings": 2813,
+      "views": 107089,
+      "ratings": 2924,
       "title": "Tami Chin-Mitchell vs Tessanne Chin: Who Will Rule?"
      },
      {
       "id": "w2gDie0IB6U",
       "published": "2026-12-21T19:42:04-05:00",
-      "views": 1041,
-      "ratings": 53,
+      "views": 1139,
+      "ratings": 54,
       "title": "WHO ARE YOU WEARING MATCHING PJS WITH?"
      },
      {
       "id": "5ktZCFGspOw",
       "published": "2026-12-18T18:06:45-05:00",
-      "views": 2341,
-      "ratings": 109,
+      "views": 2416,
+      "ratings": 111,
       "title": "6 INFLUENCERS, 1 CHRISTMAS"
      },
      {
       "id": "ou185sdg4m4",
       "published": "2026-12-18T18:04:42-05:00",
-      "views": 881,
-      "ratings": 43,
+      "views": 1004,
+      "ratings": 47,
       "title": "WORD LADDER GAME: From POOR to RICH"
      },
      {
       "id": "CDwLrAO48N0",
       "published": "2026-12-17T19:11:41-05:00",
-      "views": 27581,
-      "ratings": 867,
+      "views": 28422,
+      "ratings": 884,
       "title": "What’s a Jamaican Dish You Can Cook BETTER THAN YOUR MOM"
      },
      {
       "id": "p9Xz5f24c2w",
       "published": "2026-12-17T19:00:01-05:00",
-      "views": 49518,
-      "ratings": 1470,
+      "views": 49967,
+      "ratings": 1479,
       "title": "6 Influencers, 1 Crazy Christmas Games Night"
      },
      {
       "id": "kMwiBSsm_1g",
       "published": "2026-12-15T08:32:08-05:00",
-      "views": 4089,
-      "ratings": 187,
+      "views": 4244,
+      "ratings": 188,
       "title": "What Are Your Christmas Plans?"
      },
      {
       "id": "YZ_-l4uOYKI",
       "published": "2026-12-13T10:43:36-05:00",
-      "views": 4117,
-      "ratings": 137,
+      "views": 4283,
+      "ratings": 139,
       "title": "ABC FAST OR SLOW…somebody is CHEATING 😂👀"
      },
      {
       "id": "pbmd_72av70",
       "published": "2026-12-12T09:21:59-05:00",
-      "views": 55684,
-      "ratings": 1216,
+      "views": 55912,
+      "ratings": 1224,
       "title": "Name a Food that Jamaicans LOVE But You SECRETLY HATE"
      },
      {
       "id": "LWSmDt0CySE",
       "published": "2026-12-10T19:00:34-05:00",
-      "views": 43128,
-      "ratings": 1145,
+      "views": 43575,
+      "ratings": 1160,
       "title": "Playing Holiday Games Against My Jamaican Mom! (CHAOTIC)"
      },
      {
       "id": "O7qBf4SRdpA",
       "published": "2026-12-10T09:15:14-05:00",
-      "views": 2480,
+      "views": 2539,
       "ratings": 99,
       "title": "LIFE ADVICE: WATER THE SEED THAT YOU CARRY 🌱"
      },
      {
       "id": "iiyhh8HfoKo",
       "published": "2026-12-07T08:56:38-05:00",
-      "views": 15606,
-      "ratings": 500,
+      "views": 15921,
+      "ratings": 509,
       "title": "I WAS AFRAID OF MARRIAGE 🫩🥴"
      }
     ]
    },
    "UCOaUYGqKlgF0OapOYiMBbgQ": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "CRAlbXRM-xs",
@@ -3368,169 +3426,169 @@
      {
       "id": "OAxSMo6kXUo",
       "published": "2026-12-22T18:08:48-05:00",
-      "views": 96,
+      "views": 99,
       "ratings": 6,
       "title": "Be Mine for Christmas | Dextazlab Comedy"
      },
      {
       "id": "-AVQskFXoO4",
       "published": "2026-12-03T17:34:28-05:00",
-      "views": 67,
+      "views": 69,
       "ratings": 6,
       "title": "Hello- wah really a gwan! Adele Remix"
      }
     ]
    },
    "UC7_99Wc7YeVbNrPmc-nXKTg": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "WJTEuuREX1k",
       "published": "2026-12-29T19:42:30-05:00",
-      "views": 3677,
-      "ratings": 158,
+      "views": 6849,
+      "ratings": 261,
       "title": "My Mom’s 12-Year Battle With Mental Illness"
      }
     ]
    },
    "UCtcLyQSf5BaF-aoKbJAEghA": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UCFMnXt6LhVUtg3Puj3D1-1w": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UCSgZkoV1VqYpYYD7GflXDng": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UC-VxjDKBDlJiXS7h4in_Ufw": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UCWO8yN1XabJGuPDPjzwnhNw": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": []
    },
    "UCMpCpDUol6UTMgJXaJUdN-w": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
+     {
+      "id": "aIzTIN_aUzA",
+      "published": "2026-12-31T17:49:19-05:00",
+      "views": 1732,
+      "ratings": 36,
+      "title": "Songs that hit different with Age | Dale Elliott Podcast Clip"
+     },
+     {
+      "id": "5uwnKCLE2IU",
+      "published": "2026-12-31T14:30:35-05:00",
+      "views": 1098,
+      "ratings": 20,
+      "title": "Music converted people | Dancehall artists that made gospel | Dale Elliott Podcast Clip"
+     },
+     {
+      "id": "y1ZJj6W2BLE",
+      "published": "2026-12-31T10:01:00-05:00",
+      "views": 101009,
+      "ratings": 4118,
+      "title": "Jamaican pastors be snitching"
+     },
      {
       "id": "lmxOteeJUNY",
       "published": "2026-12-28T13:55:29-05:00",
-      "views": 2593,
-      "ratings": 60,
+      "views": 3526,
+      "ratings": 81,
       "title": "He Turned Hurricane Debris Into a Roofing Business #shorts"
      },
      {
       "id": "N8uVKI65nGM",
       "published": "2026-12-28T11:54:31-05:00",
-      "views": 414,
-      "ratings": 9,
+      "views": 886,
+      "ratings": 19,
       "title": "The Scariest Scene in This Gangster Gospel Video #shorts"
      },
      {
       "id": "Br_cUS4eA04",
       "published": "2026-12-28T09:55:39-05:00",
-      "views": 1943,
-      "ratings": 53,
+      "views": 2305,
+      "ratings": 61,
       "title": "How Wizkid Started a Whole Music Pandemic #shorts"
      },
      {
       "id": "-_P8I_VK-D4",
       "published": "2026-12-28T07:59:35-05:00",
-      "views": 2124,
-      "ratings": 63,
+      "views": 2492,
+      "ratings": 78,
       "title": "R. Kelly’s Gospel BANGERS You Forgot About #shorts"
      },
      {
       "id": "0a-bGPkXC-w",
       "published": "2026-12-28T06:04:39-05:00",
-      "views": 4159,
-      "ratings": 81,
+      "views": 4823,
+      "ratings": 90,
       "title": "Jamaica’s Winningest School Has the OLDEST Bus—and a Driver Named Deadas #shorts"
      },
      {
       "id": "MiJ-lUv2rI4",
       "published": "2026-12-28T04:04:44-05:00",
-      "views": 2426,
-      "ratings": 78,
+      "views": 2778,
+      "ratings": 86,
       "title": "JABBA Was the School’s Groundsman, PE Coach, AND Ball Boy #shorts"
      },
      {
       "id": "cw2JrlAATtE",
       "published": "2026-12-28T01:56:31-05:00",
-      "views": 1209,
-      "ratings": 54,
+      "views": 1357,
+      "ratings": 58,
       "title": "Jabba Was the Landlord, Groundskeeper, Teacher—and Paramedic #shorts"
      },
      {
       "id": "IztdVpn9GlM",
       "published": "2026-12-27T23:57:21-05:00",
-      "views": 3259,
-      "ratings": 73,
+      "views": 3713,
+      "ratings": 84,
       "title": "Curry Goat or Turkey? This Christmas Dinner Debate Gets REAL #shorts"
      },
      {
       "id": "de6OIhzhNbo",
       "published": "2026-12-27T21:57:20-05:00",
-      "views": 2647,
-      "ratings": 81,
+      "views": 3103,
+      "ratings": 93,
       "title": "He Crashed His Bike and Called It a Glitch in the Matrix #shorts"
      },
      {
       "id": "gAOmkBfRsoc",
       "published": "2026-12-27T20:03:34-05:00",
-      "views": 3399,
-      "ratings": 115,
+      "views": 3640,
+      "ratings": 122,
       "title": "What Happened to Dancehall’s Rasta Roots and Ganja Anthems? #shorts"
      },
      {
       "id": "zN2K4R-1nqw",
       "published": "2026-12-27T18:01:27-05:00",
-      "views": 358,
-      "ratings": 12,
+      "views": 432,
+      "ratings": 13,
       "title": "Rema Went From the Roxy to the Hollywood Bowl #shorts"
      },
      {
       "id": "yjPc1Cbq9BY",
       "published": "2026-12-27T16:04:28-05:00",
-      "views": 331,
+      "views": 381,
       "ratings": 8,
       "title": "Why Rastafari Is Losing Its Influence on Music #shorts"
-     },
-     {
-      "id": "5yIwOky6npQ",
-      "published": "2026-12-27T13:55:28-05:00",
-      "views": 606,
-      "ratings": 14,
-      "title": "Tems Is Underrated, But Her Music Is Too Sad #shorts"
-     },
-     {
-      "id": "Kyskxus1guY",
-      "published": "2026-12-27T13:21:52-05:00",
-      "views": 21373,
-      "ratings": 1023,
-      "title": "How many times a day should someone shower"
-     },
-     {
-      "id": "pnEnZ7SFTyI",
-      "published": "2026-12-27T13:13:30-05:00",
-      "views": 26227,
-      "ratings": 322,
-      "title": "Songs You Thought Were Jamaican Because the Covers Were TOO GOOD! | Dale Elliott Podcast Clip"
      }
     ]
    },
    "UCFXCJSGjoTqU_Zr2Bu9DiOA": {
-    "at": "2026-12-31T04:39:22-05:00",
+    "at": "2027-01-01T04:57:32-05:00",
     "items": [
      {
       "id": "FDjqwOVNnLU",
       "published": "2026-12-29T19:00:07-05:00",
-      "views": 50445,
-      "ratings": 2458,
+      "views": 68423,
+      "ratings": 3001,
       "title": "Certified Sampson link up & spraying my car ( MARKESHA )"
      }
     ]
