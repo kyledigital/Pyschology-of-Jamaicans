@@ -39,6 +39,7 @@ export function slope(g,d,x=0){
 }
 export const wall=d=>d>=32&&d<96||d>=160&&d<240||d>=304&&d<390||d>=462&&d<522;
 export function paving(scene){
+ const spans=[];
  const mat=(map,color,shiny=0)=>new T.MeshPhongMaterial({map:surface(map),color,vertexColors:true,side:T.DoubleSide,specular:shiny?'#37332e':'#090c0b',shininess:shiny||6});
  const road=mat('asphalt','#b1bbca',9),grass=mat('leaves','#88bd44'),stone=mat('gravel','#c2ac86'),rock=mat('gravel','#dcc297');
  // Cross sections carry ambient occlusion at the gutter and faded wheel tracks.
@@ -57,6 +58,9 @@ export function paving(scene){
    })
   }
   const o=mesh(scene,geometry(pos,idx,uv,null,color),m);o.castShadow=false;
+  // A forward-only camera never sees the distant strips of asphalt through the hill.
+  // Retain the full silhouette of the landforms.
+  if(m!==rock&&m!==grass)spans.push([o.geometry,6*(cross.length-1)]);
  }
  const side=[ [0,0,.84],[.76,0,.94],[1.43,0,.76],[2.35,0,.99],[2.94,0,.82],[3.38,0,.88],[4.19,0,.65],[4.55,0,.27],[4.72,0,.14] ];
  ribbon(side.slice(1).reverse().map(([x,y,k])=>[-x,y,k]).concat(side),road,7.9);
@@ -88,7 +92,8 @@ export function paving(scene){
    for(let j=0;j<9;j++){x+=random()*16-7;y+=random()*12;g.lineTo(x,y)}g.stroke()
   }
  }),true),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
- ribbon([[-4.46,.002],[0,.002],[4.46,.002]],marks,8.92)
+ ribbon([[-4.46,.002],[0,.002],[4.46,.002]],marks,8.92);
+ return d=>{for(const [mesh,row] of spans)mesh.setDrawRange(Math.floor(d)*row,264*row)};
 }
 // Adjacent stones share a cross-section. Overlapping flat boxes used to
 // shimmer on long straights and pull apart on the outside of a bend.

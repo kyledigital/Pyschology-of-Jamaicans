@@ -23,9 +23,9 @@ function atmosphere(scene,u){
  void main(){
  vec3 r=normalize(ray);
  float h=max(0.,r.y);
- vec3 sky=mix(vec3(.66,.9,1.),vec3(.036,.49,.91),smoothstep(.0,.33,h));
+ vec3 sky=mix(vec3(.88,.925,.97),vec3(.058,.54,.896),smoothstep(.0,.33,h));
  sky=mix(sky,vec3(.022,.22,.67),smoothstep(.21,.96,h));
- float sun=max(0.,dot(r,normalize(vec3(-.72,.49,-.39))));
+ float sun=max(0.,dot(r,normalize(vec3(-.89,.88,.39))));
  vec2 p=r.xz*3.3/(h+.12)+vec2(sec*.037,2.);
  float f=fb(p*.76)*.75+fb(p*1.74+5.)*.25;
  float m=smoothstep(.505,.57,f)*smoothstep(.003,.095,h);
@@ -45,13 +45,13 @@ function atmosphere(scene,u){
  float k=fb(p*.045);
  float shelf=smoothstep(.27,.72,k);
  vec3 col=mix(vec3(.006,.65,.81),vec3(.17,.98,.87),shelf);
- col=mix(col,vec3(.024,.31,.63),smoothstep(165.,614.,d+139.*(k-.5)));
+ col=mix(col,vec3(.019,.38,.60),smoothstep(165.,614.,d+139.*(k-.5)));
  vec2 a=p*vec2(.63,2.12);
  float w=.63*n(a+sec*.93)+.37*n(a*1.82-sec*.78);
  col+=.172*(w-.47)+.033*sin(.82*p.y+sec*1.4+2.*n(p*.12)+7.*k);
  col+=vec3(1.,1.,.77)*smoothstep(.74,.94,w)*.88;
  col+=vec3(.28,.24,.14)*smoothstep(.56,.95,k);
- gl_FragColor=vec4(mix(col,vec3(.74,.91,1.),smoothstep(510.,1140.,d)),1.);
+ gl_FragColor=vec4(mix(col,vec3(.88,.925,.97),smoothstep(410.,1020.,d)),1.);
  }`}),0,sea,-335);
  water.rotation.x=-PI/2;water.receiveShadow=water.castShadow=false;
  return sky;
@@ -102,14 +102,14 @@ function landforms(scene,u,small){
 export function coast(scene,renderer,small){
  const u={grain:{value:noiseTile()},sec:{value:0}},sky=atmosphere(scene,u),move=landforms(scene,u,small);
  scene.fog=new T.FogExp2('#adddf5',.00239);
- const sun=new T.DirectionalLight('#fff1d5',3.67),fill=new T.HemisphereLight('#dbecff','#c0b5a6',1.96),rim=new T.DirectionalLight('#fff4de',.62);
+ const sun=new T.DirectionalLight('#ffe4bb',3.88),fill=new T.HemisphereLight('#d3e9ff','#d2bfaa',2.13),rim=new T.DirectionalLight('#fff4de',.62);
  rim.position.set(4,5,-9);scene.add(sun,sun.target,fill,rim);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
  sun.castShadow=true;const sh=sun.shadow;
  sh.mapSize.setScalar(small?1024:2048);sh.normalBias=.015;sh.bias=-.00011;sh.radius=2;
  const range=small?16:24;
  Object.assign(sh.camera,{left:-range,right:range,top:range,bottom:-range,near:1,far:146});sh.camera.updateProjectionMatrix();
- const dt=vec(-.78,1,.47).normalize().multiplyScalar(69);
+ const dt=vec(-1.19,1,.47).normalize().multiplyScalar(69);
  return {sun,frame(cam,d,t,quiet){
   const p=track(d+range*.55);const target=sun.target.position,texel=2*range/sh.mapSize.x;
   target.set(p.x,p.y,p.z).multiplyScalar(1/texel).round().multiplyScalar(texel);

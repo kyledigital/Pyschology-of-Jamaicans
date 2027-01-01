@@ -27,7 +27,7 @@ export function hillside(scene,place){
    spectators.push({...viewer,d:at})
   }
  }
- for(const d of [26,119,279,406,538,568]){
+ for(const d of [119,279,406,538,568]){
   const lot=place(scene,group(),d,7.96,.17);
   slope(lot,d,7.96);
   box(lot,0,-.25,0,5.11,.637,7.12,'#b78762');

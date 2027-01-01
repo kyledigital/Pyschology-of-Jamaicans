@@ -60,9 +60,9 @@ export function blocks(scene,small){
   verge(root,start);
   if(i<19)power(props,start+4);
   if(i<19){
-   terrace(props,start+16,wall(start+16)?11.46:10.8,(i*3)%5);
+   terrace(props,i===0?12:start+16,i===0?12.62:wall(start+16)?11.46:10.8,(i*3)%5);
    if([4,12,17].includes(i))terrace(props,start+22,-10,i+2);
-   if([0,3,4,8,12,13,16,17,18].includes(i)){
+   if([3,4,8,12,13,16,17,18].includes(i)){
     for(let j=0;j<2;j++){
      const booth=place(props,group(),start+9+j*4.65,6.94,.21,-1.16,1.26);
      booth.add(stall(j));box(booth,0,-.16,0,2.56,.31,1.41,'#82755a')
@@ -99,13 +99,24 @@ export function blocks(scene,small){
     place(plants,palm((j+i)%3),d,-6.66-r()*2.1,-.99,r()*TAU,(.67+r()*.89)*(i%4===1?.77:1));
     if(i>0&&(j===1||i%4===0))place(plants,spreading(i%3),d+2,-10.4,-2.8,r()*5,.85+r()*.48)
    }
-   place(plants,palm((2*j+i)%3),d+1,8.5+r()*.86,wall(d)?1.88:-.06,r()*TAU,.83+r()*.87);
+   const palmX=8.5+r()*.86,angle=r()*TAU,size=.83+r()*.87;
+   if(i!==0||j===0)place(plants,palm((2*j+i)%3),d+1,palmX,wall(d)?1.88:-.06,angle,size);
   }
   for(const d of [start+7,start+29]){
    place(plants,spreading(i%3),d,10.1,wall(d)?2.03:-.09,1.5,1.35);
    if(i%3===2)place(plants,palm(i%3),d,-11.4,-3.3,r()*TAU,1.85)
   }
-  batch(props);batch(plants);shadow(batch(border),false)
+  batch(props);batch(plants);shadow(batch(border),false);
+  // These fixed street blocks only toggle visibility. Batching leaves empty
+  // placement groups, all of which would otherwise walk the scene every frame.
+  const fixed=[];
+  root.updateMatrixWorld(true);
+  root.traverse(o=>fixed.push(o));
+  for(let j=fixed.length-1;j>=0;j--){
+   const o=fixed[j];
+   if(o.isGroup&&!o.children.length&&o!==border&&o!==root)o.removeFromParent();
+   else o.matrixAutoUpdate=o.matrixWorldAutoUpdate=false;
+  }
  }
  return (d,tier)=>{for(const c of chunks){
   const delta=c.start-d;

@@ -90,16 +90,30 @@ const voice=[
  ['Yuh saving the fancy part for later?','Mi see the little style yuh sneak in.','Yuh playing it cool. Mi watching.','Something tell mi yuh have another gear.','Mi nearly clap. Then mi remember mi holding juice.','Yuh warming up nicely. Mi getting nervous.'],
  ['Who seh Tom fool?','Mi always knew yuh could do it. Since just now.','Mi teach yuh well. Don’t correct mi in public.','Save some glory fi the rest of us!','Yuh want a trophy or a big up on the radio?','Mi taking half the credit. Moral support.']
 ];
+// Keep only the spoken opener in banter history. Never store the run or target.
+const breadfruit=[
+ ['Mi stop fi roast breadfruit. Yuh hear dat chain?', 'Read Chain on the Road', '/folklore.html#calf'],
+ ['Roast breadfruit and jerk? Save some fi mi!', 'Find Jamaican food stops', '/market.html#eat']
+];
+function ridgeGoal(){
+ const stats=document.querySelector('#derby[data-state="end"] #stats');
+ const match=/^([0-8]) of 8 clean bends\b/.exec(stats?.textContent||'');
+ if(!match)return '';
+ const clean=Number(match[1]);
+ if(clean===8)return 'All 8 clean again, faster?';
+ if(!clean)return 'Go fi one clean bend!';
+ return 'Next run, try '+(clean+1)+' clean bends.';
+}
 const recent=new Map();
-function chooseLine(id,grade,main){
+function chooseLine(id,grade,main,stories){
  const key='jp-banter-v1:'+id;
  let past=recent.get(id)||[];
  if(!recent.has(id))try{
    const saved=JSON.parse(sessionStorage.getItem(key));
    if(Array.isArray(saved))past=saved.slice(-6);
  }catch{}
- const special=[main,...(banter[id]||[])].filter(Boolean);
- const pool=quiet.has(id)?special:[...special,...voice[grade]];
+ const special=stories?stories.map(story=>story[0]):[main,...(banter[id]||[])].filter(Boolean);
+ const pool=(stories||quiet.has(id))?special:[...special,...voice[grade]];
  const fresh=xs=>xs.filter(line=>!past.includes(line));
  while(!fresh(pool).length)past=past.slice(1);
  const local=fresh(special);
@@ -169,6 +183,7 @@ function spinCup(root){
 function render(id,grade){
  const [anchor,options,...lines]=notes[id];
  if(['pushcart','pickleball'].includes(id)&&innerHeight<530)return;
+ if(id==='pushcart'&&document.getElementById('derby')?.dataset.state!=='end')return;
  const host=document.getElementById(anchor);
  if(!host||host.closest('[hidden]')||!host.isConnected||document.querySelector('.anansi-book-invite'))return;
  let support=false;
@@ -180,7 +195,8 @@ function render(id,grade){
  const ids=options.split(' '),next=pick(ids.filter(n=>n!==lastGame))||ids[0];
  const [name,path]=routes[next];
  const main=lines[grade]||lines[1];
- const {line,remember}=chooseLine(id,grade,main);
+ const goal=id==='pushcart'&&!support?ridgeGoal():'';
+ const {line,remember}=chooseLine(id,grade,main,goal&&breadfruit);
  const box=document.createElement('aside');
  box.setAttribute('aria-label',support?'Optional support from Nansi':'Anancy after the round');
  box.className='yard-finale';
@@ -197,9 +213,10 @@ function render(id,grade){
  :focus-visible{outline:2px solid white;outline-offset:-2px}
  </style><section><img alt="Anancy" src="/assets/finds/anancy.svg"><div><span role="status"></span><a></a></div><button type="button" title="Hide game tips for this session" aria-label="Hide Anancy game tips for this session">×</button></section>`;
  const a=root.querySelector('a');
- root.querySelector('span').textContent=line;
- a.href=path;
- a.textContent='Try '+name;
+ const story=goal&&breadfruit.find(story=>story[0]===line);
+ root.querySelector('span').textContent=story?line+' '+goal:line;
+ a.href=story?story[2]:path;
+ a.textContent=story?story[1]:'Try '+name;
  }
  const old=document.activeElement;
  const dismiss=()=>{

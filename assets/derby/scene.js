@@ -1,3 +1,4 @@
+import {breadfruitBend} from './bend.js';
 import {mountCamera,exposure,dust} from './lens.js';
 import {hillside} from './hillside.js';
 import {T,group,box,plane,batch,label,ink,print,checkers,flag,PI,clamp,sin,cos,rod} from '../probox3d/kit.js';
@@ -48,7 +49,7 @@ export function trackView(mount){
  renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.44:1.38));mount.replaceChildren(renderer.domElement);
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(59,1,.092,1650),sun=coast(scene,renderer,small);
  const cart=buildCart(scene,undefined,{finishBoards,ripple,curve});
- paving(scene);signage(scene);const visible=blocks(scene,small),animate=hillside(scene,place);
+ const setRoadRange=paving(scene);signage(scene);const visible=blocks(scene,small),animate=hillside(scene,place),bend=breadfruitBend(scene,small);
  const start=group(scene);
  // Removable spectator fencing and the last marshal stand beyond the timing line.
  const finishArea=group(scene);
@@ -86,6 +87,7 @@ export function trackView(mount){
   if(k)rod(spot,[x-.53,4.39-.5*sin((k-1)*PI/17),0],[x,y+.19,0],.021,dark)
  }
  for(let i of [-1,1])box(spot,i*4.7,2,0,.082,4.63,.082,'#49392b');
+ batch(spot);
  const lens=mountCamera(cam),expose=exposure(renderer,small),trail=dust(scene,small);
  let w=0,h=0,prev=0,frames=0,average=16,tier=0;
  function resize(){
@@ -107,7 +109,7 @@ export function trackView(mount){
   }
   prev=t;
   const p=point(r.d,r.x),g=Math.atan(grade(r.d)),inside=status!=='ready'&&status!=='end';
-  start.visible=r.d<20;finishArea.visible=r.d>460;visible(r.d,tier);animate(r.d,t*.001,quiet);
+  setRoadRange(r.d);start.visible=r.d<20;finishArea.visible=r.d>460;visible(r.d,tier);animate(r.d,t*.001,quiet);bend(r.d,t*.001,quiet,tier);
   const cartRoot=cart.base;
   const v=r.v/23,load=clamp((curve(r.d)*r.v*r.v)*.137,-1,1),drift=clamp(Math.atan2(r.slide,r.v),-.25,.25);
   cartRoot.position.set(p.x,p.y+.003+(quiet?0:ripple(r.d)),p.z);
