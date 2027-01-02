@@ -1,0 +1,1589 @@
+{
+ "version": 1,
+ "day": "2027-01-01",
+ "sources": {
+  "vtdi": {
+   "provider": "Vocational Training Development Institute",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Certificate in Customer Engagement and Service Excellence",
+     "parish": "",
+     "place": "Online",
+     "format": "Online",
+     "deadline": "2027-02-05",
+     "start": "2027-01-27",
+     "url": "https://isims.vtdi.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Financial Management",
+     "parish": "",
+     "place": "Online",
+     "format": "Online",
+     "deadline": "2027-02-02",
+     "start": "2027-01-19",
+     "url": "https://isims.vtdi.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Introduction to Human Resource Management",
+     "parish": "",
+     "place": "Online",
+     "format": "Online",
+     "deadline": "2027-02-04",
+     "start": "2027-01-21",
+     "url": "https://isims.vtdi.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Leadership and Conflict Management",
+     "parish": "",
+     "place": "Online",
+     "format": "Online",
+     "deadline": "2027-02-04",
+     "start": "2027-01-21",
+     "url": "https://isims.vtdi.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Supervisory Management",
+     "parish": "",
+     "place": "Online",
+     "format": "Online",
+     "deadline": "2027-01-29",
+     "start": "2027-01-18",
+     "url": "https://isims.vtdi.edu.jm/apply/default.aspx?o=progdetails"
+    }
+   ]
+  },
+  "moneague": {
+   "provider": "The Moneague College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Associate Degree in Early Childhood Education",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-08-31",
+     "start": "2027-08-30",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Applied Climate Smart Agro-Processing",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Associate in Social Work",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Secondary Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Business Administration",
+     "parish": "St Mary",
+     "place": "St. Mary",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Computer Science (UTECH)",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Criminal Justice",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Environmental Studies",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Hospitality & Tourism Management",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Logistics & Supply Chain Management",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc in Management Information Systems",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "BSc in Pyschology",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Bsc. in Applied Computer Engineering Technology",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Continuing Education",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Pre-University Arts",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Pre-University Science",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Sixth Form Technical Pathway - Customer Engagement Operations",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Sixth Form Technical Pathway - Early Childhood Development",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Sixth Form Technical Pathway-Basic Food and Beverage Services",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Sixth Form Technical Pathway-Hospitality Services (Villas and Others)",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Pre-College",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Pre-College",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Diploma in Post Graduate Teaching",
+     "parish": "St Catherine",
+     "place": "Linstead",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    },
+    {
+     "title": "Diploma in Post Graduate Teaching",
+     "parish": "St Ann",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-09-17",
+     "start": "2027-09-01",
+     "url": "https://isims.moneaguecollege.edu.jm/apply/"
+    }
+   ]
+  },
+  "pcc": {
+   "provider": "Portmore Community College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": []
+  },
+  "btcc": {
+   "provider": "Brown’s Town Community College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Bachelor of Science in Business Administration",
+     "parish": "St Ann",
+     "place": "Main Campus (Browns Town)",
+     "format": "Part-time",
+     "deadline": "2027-01-30",
+     "start": "2027-01-03",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "BACHELOR OF SCIENCE IN SOCIAL WORK",
+     "parish": "St Ann",
+     "place": "Main Campus (Browns Town)",
+     "format": "Part-time",
+     "deadline": "2027-01-30",
+     "start": "2027-01-03",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Bsc in Degree In Nursing",
+     "parish": "St Ann",
+     "place": "Nursing Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08-23",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Blue-Print Reading",
+     "parish": "St Ann",
+     "place": "Technical Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-12",
+     "start": "2027-02-01",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Occupational Health & Safety",
+     "parish": "St Ann",
+     "place": "Main Campus (Browns Town)",
+     "format": "Part-time",
+     "deadline": "2027-02-12",
+     "start": "2027-02-01",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "Certificate in Supervisory Management",
+     "parish": "St Ann",
+     "place": "Main Campus (Browns Town)",
+     "format": "Part-time",
+     "deadline": "2027-02-12",
+     "start": "2027-02-01",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    },
+    {
+     "title": "City and Guilds Fabrication, Welding and Pipework",
+     "parish": "St Ann",
+     "place": "Technical Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-12",
+     "start": "2027-02-01",
+     "url": "https://isims.btcc.edu.jm/apply/default.aspx?o=progdetails"
+    }
+   ]
+  },
+  "ctc": {
+   "provider": "Church Teachers’ College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "B.Ed. in Early Childhood Specialist",
+     "parish": "Manchester",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-07-16",
+     "start": "2027-08-03",
+     "url": "https://isims.ctc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education Specialist",
+     "parish": "Manchester",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-07-16",
+     "start": "2027-08-03",
+     "url": "https://isims.ctc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Secondary Education",
+     "parish": "Manchester",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-07-16",
+     "start": "2027-08-03",
+     "url": "https://isims.ctc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Special Education",
+     "parish": "Manchester",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-07-31",
+     "start": "2027-08-03",
+     "url": "https://isims.ctc.edu.jm/apply/"
+    }
+   ]
+  },
+  "case": {
+   "provider": "College of Agriculture, Science and Education",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "A.Sc in General Agriculture - Articulation",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "A.Sc in General Agriculture - Articulation",
+     "parish": "Clarendon",
+     "place": "Ebony Park Heart Academy",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Sc in Agricultural Education - Advanced Standing",
+     "parish": "Clarendon",
+     "place": "Ebony Park Heart Academy",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Sc in Business Administration",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Sc in Business Administration",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Sc in Hospitality & Tourism Management",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Full-time",
+     "deadline": "2028-12-31",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Sc in Plant Science - Advanced Standing",
+     "parish": "Clarendon",
+     "place": "Ebony Park Heart Academy",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Tech in Agri-Prod and Food Sys Mgt - Advanced Standing",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "B.Tech in Environmental Science - Advanced Standing",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "Post Graduate Diploma in Education",
+     "parish": "Portland",
+     "place": "CASE Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    },
+    {
+     "title": "Post Graduate Diploma in Education",
+     "parish": "Clarendon",
+     "place": "Ebony Park Heart Academy",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-04",
+     "url": "https://isims.case.edu.jm/apply/"
+    }
+   ]
+  },
+  "sstc": {
+   "provider": "Sam Sharpe Teachers’ College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Associate of Arts Degree in Music",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Early Childhood Education through Advanced Credit",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education (Specialization)",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education (Specialization)",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Primary Education through Advanced Credit",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in School Counselling",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in School Counselling",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in School Counselling through Advanced Credit",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Secondary Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Secondary Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Special Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Special Education",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "B.Ed. in Special Education through Advanced Credit",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Fundamentals of Music Literacy & Performance (FMLP)",
+     "parish": "St James",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-31",
+     "start": "2027-08",
+     "url": "https://isims.sstc.edu.jm/apply/"
+    }
+   ]
+  },
+  "bmc": {
+   "provider": "Bethlehem Moravian College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Pre-College [ADBUS]",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Pre-College [ADHTM]",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Pre-College [BSCJPC]",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Education in Early Childhood Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Education in Early Childhood Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Part-time · Evening",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Education in Primary Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-16",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Education in Primary Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Part-time · Evening",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Education in Secondary Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Pre-College [TCJ]",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Science Degree in Business Administration",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Science Degree in Criminal Justice",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-31",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Bachelor of Science Degree in Hospitality & Tourism Management",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Continuing Education",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-23",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    },
+    {
+     "title": "Post Graduate Diploma",
+     "parish": "St Elizabeth",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-10-10",
+     "start": "2027-08-13",
+     "url": "https://isims.bmc.edu.jm/apply/"
+    }
+   ]
+  },
+  "mind": {
+   "provider": "Management Institute for National Development",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Associate of Science Degree in Accounting",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-01",
+     "start": "2027-02-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Associate of Science Degree in Human Resource Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-01",
+     "start": "2027-02-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Best Foot Forward: Navigating the Customer Service Frontline",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-21",
+     "start": "2027-01-21",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Administrative Management Level 1",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-31",
+     "start": "2027-02-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Administrative Management Level 2",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-04",
+     "start": "2027-01-04",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Administrative Management Level 2",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-25",
+     "start": "2027-01-25",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Cultivating Resilience: An Imperative for Leading Self and Others",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-12",
+     "start": "2027-01-12",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Effective Corporate Governance",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-12",
+     "start": "2027-02-12",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Effective Report Writing",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-13",
+     "start": "2027-01-13",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Executive Administrative Management (Level 3)",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-11",
+     "start": "2027-01-11",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Finance for Non - Financial Managers",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-18",
+     "start": "2027-01-22",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Fundamentals of Project Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-17",
+     "start": "2027-02-22",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 1",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-19",
+     "start": "2027-02-22",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 2",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-26",
+     "start": "2027-03-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 3",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-13",
+     "start": "2027-01-18",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 4",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-20",
+     "start": "2027-01-25",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 5",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-03",
+     "start": "2027-03-08",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 1 - Module 6",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-27",
+     "start": "2027-02-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 2 - Module 1",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-24",
+     "start": "2027-03-01",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 2 - Module 4",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-15",
+     "start": "2027-01-18",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Government Accounting Level 3",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-03",
+     "start": "2027-03-08",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Leading with Emotional Intelligence",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-03-09",
+     "start": "2027-03-09",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Making Effective Public Policy",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-23",
+     "start": "2027-02-23",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Minute Writing",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-07",
+     "start": "2027-01-08",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Performance Coaching",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-16",
+     "start": "2027-02-16",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Preparing Cabinet Submissions",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-05",
+     "start": "2027-02-05",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Professional Certificate in Industrial Relations",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-05",
+     "start": "2027-03-15",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Protected Disclosures Act 2011: Training for Designated Officers",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-11",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Public Speaking and Presentation Skills",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-27",
+     "start": "2027-01-27",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Records and Information Management Level 2",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-11",
+     "start": "2027-01-11",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Secretarial Qualifying Examination",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-21",
+     "start": "2027-01-22",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Secretarial Qualifying Examination",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-12",
+     "start": "2027-03-19",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Strategic & Corporate Planning",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-12",
+     "start": "2027-01-12",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Supervisory Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-01-25",
+     "start": "2027-01-25",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Supplies Management Module 3",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-08",
+     "start": "2027-01-11",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Supplies Management Module 4",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-03-24",
+     "start": "2027-03-31",
+     "url": "https://isims.mind.edu.jm/apply/"
+    },
+    {
+     "title": "Diploma Administrative Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-01-22",
+     "start": "2027-01-25",
+     "url": "https://isims.mind.edu.jm/apply/"
+    }
+   ]
+  },
+  "ttpc": {
+   "provider": "Trench Town Polytechnic College",
+   "kind": "course",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "ASc. in Business Administration",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "ASc. in Computer Engineering Technology",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "ASc. in Hospitality and Tourism Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "Asc. in Pharmacy Technician",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "ASc. of Science Degree in Social Work",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "BSc. in Business Administration",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "BSc. in Computer Engineering Technology",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "BSc. in Hospitality and Tourism Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "BSc. of Science Degree in Social Work",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Part-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "Certificate in Forklift",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Weekend",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. Executive Housekeeping",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. Fitness Management",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Allied Health (Geriatrics Care)",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Baking and Pastry Operation",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Business Process Outsourcing",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Culinary Arts",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Customer Care and Service",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Renewable Energy",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    },
+    {
+     "title": "OAD. in Restaurant Operations",
+     "parish": "St Andrew",
+     "place": "Main Campus",
+     "format": "Full-time",
+     "deadline": "2027-02-26",
+     "start": "2027-01-04",
+     "url": "https://isims.ttpc.edu.jm/apply/"
+    }
+   ]
+  },
+  "reddys": {
+   "provider": "Dr Reddy's Laboratories Limited",
+   "kind": "job",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "OTC Product Manager",
+     "parish": "St Andrew",
+     "place": "Kingston",
+     "format": "Full-time",
+     "url": "https://jobs.smartrecruiters.com/DrReddysLaboratoriesLimited/744000167716949-otc-product-manager"
+    },
+    {
+     "title": "Professional Sales Representative- Diabetes",
+     "parish": "St Andrew",
+     "place": "Kingston",
+     "format": "Full-time",
+     "url": "https://jobs.smartrecruiters.com/DrReddysLaboratoriesLimited/744000165095919-professional-sales-representative-diabetes"
+    },
+    {
+     "title": "Legal & Compliance Specialist",
+     "parish": "St Andrew",
+     "place": "Kingston",
+     "format": "Full-time",
+     "url": "https://jobs.smartrecruiters.com/DrReddysLaboratoriesLimited/744000165092820-legal-compliance-specialist"
+    },
+    {
+     "title": "Area Sales Manager (New Therapies Portfolio)",
+     "parish": "St Andrew",
+     "place": "Kingston",
+     "format": "Full-time",
+     "url": "https://jobs.smartrecruiters.com/DrReddysLaboratoriesLimited/744000160731275-area-sales-manager-new-therapies-portfolio-"
+    }
+   ]
+  },
+  "mariposa": {
+   "provider": "Grupo Mariposa",
+   "kind": "job",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Production Team Lead",
+     "parish": "St Andrew",
+     "place": "Kingston",
+     "format": "Full-time",
+     "url": "https://jobs.smartrecruiters.com/GrupoMariposa1/3743990017356126-production-team-lead",
+     "expires": "2027-02-07"
+    }
+   ]
+  },
+  "nht": {
+   "provider": "NHT refunds",
+   "kind": "guide",
+   "checked": "2027-01-01",
+   "items": []
+  },
+  "jadep": {
+   "provider": "NHF · JADEP",
+   "kind": "guide",
+   "checked": "2027-01-01",
+   "items": []
+  },
+  "heart": {
+   "provider": "HEART/NSTA office phones",
+   "kind": "guide",
+   "checked": "2027-01-01",
+   "items": []
+  },
+  "china": {
+   "provider": "Ministry of Finance and the Public Service",
+   "kind": "call",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Study in China · 2027/28 scholarships",
+     "deadline": "2027-01-29",
+     "url": "https://www.mof.gov.jm/wp-content/uploads/China-Scholarships-Advertisement-2027-2028.pdf"
+    }
+   ]
+  },
+  "utech": {
+   "provider": "UTech, Jamaica",
+   "kind": "call",
+   "checked": "2027-01-01",
+   "items": [
+    {
+     "title": "Undergraduate study · August 2027",
+     "deadline": "2027-03-31",
+     "url": "https://www.utech.edu.jm/admissions/prospective-students/prospective-undergraduate-students/"
+    }
+   ]
+  }
+ }
+}

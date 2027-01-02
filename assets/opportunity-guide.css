@@ -233,3 +233,69 @@ header a:focus-visible{outline-color:var(--yellow)}
 header .tool-home{color:var(--yellow);font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
 #choices{scroll-margin-top:12px}
 @media(max-width:360px){header .tool-home{font-size:.8rem}header b{font-size:1rem}}
+
+/* The same results panel in the direct directory and the three-question journey. */
+.browse-open{padding-inline:.83rem;background:var(--yellow);border:var(--rule);color:var(--ink)}
+.questions>.district{margin-top:1rem;max-width:24rem}
+.plan .lead,.plan>.local{grid-column:1/-1}
+.first,.direct-board{background:var(--paper);border:var(--rule);box-shadow:4px 4px var(--ink)}
+.plan .ticket img{width:clamp(78px,23%,126px);height:112px;min-height:0}
+.jump button{padding:.47rem;line-height:1.25;flex:1;min-height:46px}
+.jump button:focus-visible{outline:3px solid var(--yellow);outline-offset:-4px}
+.plan .paid-now{margin:0}
+.finder{padding:clamp(.82rem,2vw,1.34rem);scroll-margin-top:6px}
+.finder-title{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.finder-title small{color:var(--teal)}
+.finder-title :is(h2,h3){font:900 clamp(1.8rem,4vw,2.9rem)/1 Headline,Impact,sans-serif;margin:.2rem 0 0;letter-spacing:-.01em;text-transform:uppercase}
+.finder label,.district{display:block;font-size:.83rem;font-weight:760;min-width:0}
+.place-fields{display:grid;width:60%;grid-template-columns:1fr 1fr;gap:.65rem}
+.finder .ask-local{background:transparent;padding:0;color:var(--teal);text-decoration:underline}
+.direct-board .local:focus,.plan .local:focus{outline:3px solid var(--teal)}
+.finder :is(input,select),.district select{display:block;box-sizing:border-box;width:100%;height:46px;color:var(--ink);border:var(--rule);border-radius:2px;background:#fffdf6;padding:0 .5rem;font:600 1rem/1.25 Body,Arial,sans-serif;margin-top:.15rem}
+.district select{background:var(--yellow)}
+.finder :is(input,select):focus-visible,.district select:focus-visible{outline:3px solid #963515;outline-offset:2px}
+.op-fields{display:grid;grid-template-columns:minmax(155px,2fr) 3fr;gap:.65rem;margin-top:.6rem}
+#op-status,.op-fine,.op-sources,#op-checks,.op-news{font-size:.87rem}
+#op-status{padding:.85rem 0 .66rem;font-weight:700}
+#op-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.opening,.op-empty{border:var(--rule);padding:.8rem .85rem;background:#fffefa;font-size:.9rem;line-height:1.34;overflow-wrap:anywhere}
+.opening{display:flex;flex-direction:column;gap:.26rem}
+.opening small{display:block;background:var(--mint);color:var(--ink);margin:-.8rem -.85rem .35rem;padding:.45rem .85rem;border-bottom:var(--rule)}
+.opening[data-kind="job"] small{background:var(--yellow)}
+.opening[data-kind="call"] small{background:#ffb68e}
+.opening h4{font:800 1.08rem/1.18 Body,Arial,sans-serif;margin:0 0 .22rem;letter-spacing:-.02em}
+.opening p{margin:.25rem 0 .6rem}
+.op-go{margin-top:auto;border-top:1px solid #afbdb6;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .4rem;padding-top:.25rem}
+.op-go span,.op-news span{font-size:.78rem}
+.op-go a,.op-news a{display:inline-flex;min-height:44px;align-items:center}
+.op-empty{grid-column:1/-1;background:#e2f1da}
+.op-empty div,#op-steps{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0;justify-content:center}
+.op-empty div{justify-content:start}
+.finder button{background:var(--ink);color:var(--paper);min-height:44px;border:none;font-size:.88rem;font-weight:750;padding:.45rem .85rem}
+.finder button:disabled{background:#e5dcc6;color:#535b55;cursor:default}
+#op-steps[hidden]{display:none}
+.finder .op-fine{margin:.8rem 0 0}
+.op-sources summary{min-height:44px;cursor:pointer;padding:.66rem 0;font-weight:740;text-decoration:underline}
+.op-sources div{padding-bottom:.75rem}
+.direct-board .local,.plan>.local{margin:0;padding:1rem 1.25rem}
+.direct-board .local{border-top:var(--rule)}
+.op-news{margin-top:1rem;background:#e2f1da;border-left:4px solid var(--teal);padding:.7rem}
+.op-news div{margin-top:.35rem}
+@media(max-width:880px){#op-results{grid-template-columns:1fr 1fr}.opening:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:640px){
+ #op-results{grid-template-columns:1fr}
+ .op-fields{grid-template-columns:1fr}
+ .finder-title{display:block}
+ .place-fields{width:100%;margin-top:.5rem;gap:.42rem}
+ .op-fields{grid-template-columns:1fr 1fr;gap:.42rem}
+ .finder :is(input,select){padding:0 .2rem}
+ .finder-title :is(h2,h3){font-size:1.55rem}
+ .finder #op-status{padding-block:.55rem}
+ .jump button{padding:.4rem .18rem}
+ .finder-title small{display:none}
+ .finder input,.finder select,.district select{font-size:16px}
+ .shortcuts .browse-open{margin:.4rem 0}
+ .op-go{font-size:.89rem}
+ .plan .ticket img{height:98px}
+}
+@media(max-width:370px){.finder select{font-size:16px}.op-fields,.place-fields{grid-template-columns:1fr}.finder :is(input,select){padding-inline:.4rem}}

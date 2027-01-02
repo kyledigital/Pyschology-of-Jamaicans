@@ -4,7 +4,8 @@
  const menu=[...document.querySelectorAll('.paths a')];
  const routes={open:'Calls by deadline',jobs:'Jobs & training',start:'Starting a business',support:'Funding & support',international:'International opportunities'};
  const links={open:['#jobs','Find a job or training'],jobs:['#heart','Training with HEART'],start:['pulse.html#first-customer','Try the first-customer exercise'],support:['#farm-prices','Compare farm prices'],international:['#watch-list','Check the latest announcements']};
- const ids=Object.keys(routes),data=window.OPPORTUNITIES;
+ const ids=Object.keys(routes),originals=window.OPPORTUNITIES;
+ let data=originals;
  if(!Array.isArray(data)||!data.length)return;
  const local=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Jamaica',year:'numeric',month:'2-digit',day:'2-digit'});
  const date=()=>local.format(new Date()).split('/').reverse().join('-');
@@ -109,7 +110,25 @@
   if(location.hash===a.hash){e.preventDefault();visit()}
  });
  window.addEventListener('hashchange',()=>visit());
- const refresh=()=>{if(lastDate!==date())render(current,location.hash.slice(1),false)};
+ // Only the reviewed scholarship can inherit a fresh date from the daily checks.
+ function syncCalls(){
+  const source=window.opportunityData?.source('china');
+  const call=source?.items?.[0];
+  data=originals.map(r=>r.id!=='china-study'?r:{...r,...(call&&call.url===r.link&&call.deadline===r.closes&&r.closes>date()
+    ?{checked:source.checked}:{state:'unverified'})});
+ }
+ function update(){
+  const old=data.find(r=>r.id==='china-study');
+  syncCalls();
+  const next=data.find(r=>r.id==='china-study');
+  if(old?.checked===next?.checked&&old?.state===next?.state&&lastDate===date())return;
+  const index=[...$('notices').querySelectorAll('summary')].indexOf(document.activeElement);
+  render(current,location.hash.slice(1),false);
+  if(index>=0)$('notices').querySelectorAll('summary')[index]?.focus({preventScroll:true});
+ }
+ syncCalls();
+ window.addEventListener('openings-ready',update);
+ const refresh=()=>{if(lastDate!==date())update()};
  window.addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000);
  visit();

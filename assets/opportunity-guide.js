@@ -173,7 +173,7 @@ function entry(){
  <div class="pitch"><small>Each one, teach one</small><h1 tabindex="-1">Where could I go <em>next?</em></h1>
  <p>Find work, learn a skill or take a different path. Start with what you want, even if you’ve never had a formal job.</p>
  ${nextStep('goal','Help me find my next step')}<span>3 questions · No sign-up</span></div></section>
- <div class="shortcuts">${goTo('support')}<a href="#choices">Browse all six guides</a></div>`;
+ <div class="shortcuts"><a class="browse-open" href="#openings">See openings by parish</a>${goTo('support')}<a href="#choices">Browse all six guides</a></div>`;
 }
 const stages={
  goal:['What would you like to try?','Pick one to start. You can explore every option.'],
@@ -195,20 +195,24 @@ function enterStage(name){
    <h2 id="qtitle" tabindex="-1">${t}</h2><p>${sub}</p>
    <div class="picks" role="group" aria-labelledby="qtitle">${qs}</div>
    ${i===1?'<button class="text" data-experience="">I’m not sure or I’d rather skip</button>':''}
+   ${i===2?district('Choose a parish (optional)'):''}
    ${i===2?nextStep('plan','Show my options'):''}
    </section><div class="shortcuts">${goTo('support')}<span>Nothing here affects eligibility.</span></div>`;
  }
+ if(i<0)mountOpenings();
  journey.querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function neighbourhood(){
  const spot=heartOffices[picker.parish];
  return spot?`<b>${spot[0]}</b>${dial(spot[1])}`:`<b>HEART/NSTA · National enquiries</b>${dial(contacts.heart[1])}`;
 }
+function district(label='Parish'){
+ return `<label class="district" for="district">${label}<select id="district"><option value="">All Jamaica</option>${Object.keys(heartOffices).map(n=>`<option${picker.parish===n?' selected':''}>${n}</option>`).join('')}</select></label>`;
+}
 function localTraining(){
- return `<div class="local"><label for="district">HEART/NSTA training enquiries</label>
- <select id="district"><option value="">All Jamaica</option>${Object.keys(heartOffices).map(n=>`<option${picker.parish===n?' selected':''}>${n}</option>`).join('')}</select>
+ return `<div class="local" id="enquiries" tabindex="-1"><b>HEART/NSTA training enquiries</b>
  <div id="nearby" aria-live="polite">${neighbourhood()}</div>
- <p class="small">Call to confirm the right office, opening hours and courses before travelling. ${goTo('location')}</p></div>`;
+ <p class="small">Call to confirm the right office, opening hours and courses before travelling. ${goTo('location')}</p><div data-evidence="heart"></div></div>`;
 }
 function phone(key){
  const [name,n,src]=contacts[key];
@@ -240,13 +244,15 @@ function showPlan(){
  return `<div class="plan">
   <section class="lead">
    <div class="ticket">${portrait(r.face)}<div><small>${r.label}</small><h2 tabindex="-1">${r.title}</h2></div></div>
-   <nav class="jump" aria-label="My plan"><button data-jump="call">Who to call</button>${needs.size?'<button data-jump="help">Help now</button>':''}<button data-jump="alternatives">Other paths</button></nav>
-   <div class="first">
+   <nav class="jump" aria-label="My plan"><button data-jump="practice">First step</button><button data-jump="call">Who to call</button>${needs.size?'<button data-jump="help">Help now</button>':''}<button data-jump="alternatives">Other paths</button></nav>
    ${needs.has('income')?'<div class="paid-now"><b>Looking for paid work now?</b> Ask the Labour Ministry about free job matching.'+dial(contacts.labour[1])+'</div>':''}
+   ${boardHTML(false)}
+  </section>
+  <section class="first" tabindex="-1" id="practice">
    <small>One thing to try today</small><p>${personalStep(goal,experience)}</p>
    ${e?`<div class="confidence"><small>A skill you could show</small><h3>${e[1]}</h3><p>“${e[2]}”</p><p class="small">Use your own words. Only say what’s true for you.</p></div>`:''}
    <div class="actions">${goTo(r.tool,null,'btn primary')} ${['paid','business'].includes(goal)?option(goal==='paid'?'job':'sell',goal==='paid'?'Practise an interview':'Test an idea'):''}</div>
-   <p class="week"><b>This week</b> ${r.week}</p></div></section>
+   <p class="week"><b>This week</b> ${r.week}</p><div data-evidence="${goal==='business'?'business':'training'}"></div></section>
   <section class="handoff" tabindex="-1" id="call"><small>Talk to someone</small><h3>${contact==='labour'?'Ask for job guidance':contact==='business'?'Discuss your idea':'Ask about training'}</h3>
    <div class="say">“${askFirst}”</div>
    ${contact==='heart'?localTraining():phone(contact)}
@@ -259,15 +265,36 @@ function showPlan(){
    <p class="small">Check dates, requirements and costs directly. This is a place to ask, with no placement guaranteed.</p>
   </section>
   ${tools}
-  ${contact!=='heart'?`<details class="extra"${[...needs].some(k=>['paper','fare','forms','time'].includes(k))?' open':''}><summary>Find training in your parish</summary>${localTraining()}</details>`:''}
+  ${contact!=='heart'?localTraining():''}
   <section class="options" tabindex="-1" id="alternatives"><h3>Where else could you go?</h3><p>Your choice of work is yours. Switch paths and keep the same answers.</p>
    <div class="picks">${cards(pair)}</div>
    <details><summary>See every other path</summary><div class="picks">${cards(more)}</div></details>
    <div class="shortcuts"><button class="text" data-path="goal">Change my answers</button>${goTo('careers')}${goTo('support')}</div></section>
  </div>`;
 }
-journey.addEventListener('change',event=>{
- if(event.target.id==='district'){picker.parish=event.target.value;document.getElementById('nearby').innerHTML=neighbourhood()}
+const parishes=Object.keys(heartOffices);
+const board=window.opportunityData;
+const boardHTML=standalone=>board?.panel(district(),standalone,picker)||'<a href="/find-opportunities.html">Browse jobs</a>';
+function mountOpenings(){
+ board?.display(picker,parishes,true);
+ board?.annotate();
+}
+function refreshOpenings(){
+ board?.display(picker,parishes);
+ board?.annotate();
+}
+window.addEventListener('openings-ready',refreshOpenings);
+window.addEventListener('jobs-ready',refreshOpenings);
+for(const type of ['change','input','click'])journey.addEventListener(type,event=>{
+ if(type==='change'&&event.target.id==='district'){
+  picker.parish=event.target.value;
+  const nearby=document.getElementById('nearby');
+  if(nearby)nearby.innerHTML=neighbourhood();
+  const group=document.getElementById('op-group');
+  if(group)group.value='local';
+  board?.display(picker,parishes,true);
+ }
+ board?.handle(event,picker,parishes);
 });
 journey.addEventListener('click',event=>{
  const node=event.target.closest('button');
@@ -291,10 +318,18 @@ function paint(moveFocus=true){
  if(!step){
   journey.innerHTML=entry()+'<div class="heading" id="choices" tabindex="-1"><h2>What can I do <em>today?</em></h2><p>Pick what fits you or someone you’re helping. Choose as many as you like.</p></div><div class="filters" role="group" aria-label="Optional situations">'+filters.map(([name,key])=>'<button type="button" data-match="'+key+'">'+name+'</button>').join('')+'</div><div class="count"><span role="status" id="results"></span><button class="text" id="showAll" type="button">Show all</button></div><div class="cards">'+routes.map(r=>'<button class="card" style="--tone:'+r.tone+'" data-to="'+r.goal+'"><img class="art" src="'+art(r)+'" alt=""><span class="copy"><small>'+r.tag+'</small><strong>'+r.name+'</strong><span class="meta">'+r.copy+'</span><span class="start">'+r.label+'</span></span></button>').join('')+'</div>';
   updateGoals();
+  if(board&&board.day()>'2027-12-31')journey.querySelector('[data-to="years"] .meta').textContent='Check the latest contribution year with NHT.';
  }else{
-  const [i,label,title,body]=steps[step], r=routes[i];
+  let [i,label,title,body]=steps[step], r=routes[i];
+  if(i===0&&board&&board.day()>'2027-12-31'){
+   label='NHT refunds';title='Check the latest refund year';body=link('types','Check directly with NHT',true);
+  }
+  const topic=['nht','training','business','family','jadep','study'][i];
+  body+='<div data-evidence="'+topic+'"></div>';
+  if(['study','job'].includes(step))body+='<a class="btn" href="#openings">See current openings</a>';
   journey.innerHTML='<div class="rails"><button class="text" data-to="back">Back</button><button class="text" data-to="home">Start over</button></div><section class="panel" style="--tone:'+r.tone+'"><div class="side"><img src="'+art(r)+'" alt=""><b>'+r.title+'</b></div><div class="content"><span class="kicker">'+label+'</span><h2 tabindex="-1">'+title+'</h2>'+body+'</div></section>';
  }
+ board?.annotate();
  if(moveFocus){journey.querySelector('h1,h2').focus({preventScroll:true});window.scrollTo(0,0)}
 }
 journey.addEventListener('click',event=>{
@@ -313,9 +348,13 @@ journey.addEventListener('click',event=>{
 function clearEntry(){if(location.hash)history.replaceState(null,'',location.pathname)}
 function startLink(){
  const entryPoint=location.hash;
- if(!['#start','#nht','#choices'].includes(entryPoint)) return false;
+ if(!['#start','#nht','#choices','#openings'].includes(entryPoint)) return false;
  forget();stack=[];selected.clear();
- if(entryPoint==='#choices'){
+ if(entryPoint==='#openings'){
+  journey.innerHTML=`<div class="rails"><button class="text" data-path="home">All guides</button><button class="text" data-path="goal">Help me choose</button></div><div class="direct-board">${boardHTML(true)}${localTraining()}</div>`;
+  mountOpenings();
+  document.getElementById('openings')?.focus({preventScroll:true});window.scrollTo(0,0);
+ }else if(entryPoint==='#choices'){
   paint(false);
   const choices=document.getElementById('choices');
   choices.focus({preventScroll:true});
@@ -324,6 +363,6 @@ function startLink(){
  else{stack=['years'];paint()}
  return true;
 }
-window.addEventListener('hashchange', startLink);
+window.addEventListener('hashchange',()=>{if(!startLink()){forget();stack=[];selected.clear();paint()}});
 if(!startLink())paint(false);
 })();

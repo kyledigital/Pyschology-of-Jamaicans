@@ -1,0 +1,68 @@
+name: Parish opportunities daily
+on:
+  schedule:
+    - cron: '47 12 * * *'  # 07:47 Jamaica
+    - cron: '47 16 * * *'  # 11:47 Jamaica, retry incomplete sources
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/*opportunities*.py'
+      - '.github/scripts/*training*.py'
+      - '.github/scripts/*employers*.py'
+      - '.github/workflows/opportunities.yml'
+      - 'assets/opportunity-guide.js'
+
+permissions:
+  contents: write
+concurrency:
+  group: parish-opportunities
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Test parsers and check if an update is due
+        id: due
+        run: |
+          set -eu
+          cd .github/scripts
+          python3 -B -m unittest test_training test_employers test_opportunities
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && python3 -B opportunities.py --fresh; then
+            echo 'done=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read public sources and validate all results
+        if: steps.due.outputs.done != 'yes'
+        id: fetch
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then args+=(--scheduled); fi
+          python3 -B .github/scripts/opportunities.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY" || {
+            status=${PIPESTATUS[0]}
+            if [[ "$status" != 2 ]]; then exit 1; fi
+            echo 'partial=yes' >> "$GITHUB_OUTPUT"
+          }
+          python3 -B .github/scripts/opportunities.py --check
+      - name: Save only the validated data file
+        if: steps.due.outputs.done != 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/opportunities-daily.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          sha="$(git rev-parse "HEAD:$file")"
+          jq -n --arg sha "$sha" --rawfile data "$file" \
+            '{message:"Check Jamaican openings and guidance",branch:"main",sha:$sha,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq .commit.sha
+      - name: Flag missing or changed sources for review
+        run: |
+          test '${{ steps.fetch.outputs.partial }}' != yes
+          python3 -B .github/scripts/opportunities.py --fresh
