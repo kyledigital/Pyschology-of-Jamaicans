@@ -259,7 +259,6 @@ function route(first=false){
 }
 q('kitchen').addEventListener('click',e=>{
  const tag=e.target.closest('button,a');if(!tag)return;
- if(tag.matches('[data-ask]'))document.dispatchEvent(new CustomEvent('ask-anansi',{detail:tag}));
  if(tag.tagName==='A'&&tag.href===location.href){e.preventDefault();route()}
 });
 addEventListener('hashchange',()=>route());

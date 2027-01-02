@@ -2,7 +2,6 @@ import {savedMenu, watchMenu, dishes, pick, cover, urlFor, islandDay, dateLabel,
 import {parishes, themes, defaults, store, saved, useForVisit, onPreference, handoff, openingLink, matches, openData} from './near-you.js';
 const q=id=>document.getElementById('mj-'+id);
 const panel=q('choices'),switcher=q('toggle'),lead=q('lead'),more=q('more'),message=q('status');
-const ask=document.querySelector('.myja [data-ask]');
 let choice=saved()||defaults, day=islandDay(), price=null, active=null;
 const count=(n,noun)=>`${n} ${noun}${n===1?'':'s'}`;
 const recipes='/what-to-cook.html', game=recipes+'#sunday', prices='/life-costs.html#online-changes', heritage='/heritage.html#ethnic-groups';
@@ -48,7 +47,6 @@ q('forget').onclick=()=>{
  message.textContent=store(null)?'Your homepage choices have been cleared.':'Storage is unavailable. Showing the standard view.';
  custom(false);render();
 };
-ask.hidden=false;ask.onclick=()=>document.dispatchEvent(new CustomEvent('ask-anansi',{detail:ask}));
 document.getElementById('my-jamaica').addEventListener('click',e=>{
  if(e.target.closest('[data-local-openings]'))handoff(e,choice);
 });

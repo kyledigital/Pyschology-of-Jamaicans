@@ -93,6 +93,13 @@
   holder.style.display='contents';
   document.body.append(holder);
   const container=mount(holder);
+  const shortcut=page==='index'||page==='kitchen';
+  const styled=shortcut&&new Promise(resolve=>{
+    const sheet=container.getRootNode().querySelector('link');
+    // Finish the guide's initial hash check before replaying an early tap.
+    sheet.addEventListener('load',()=>requestAnimationFrame(()=>resolve(true)),{once:true});
+    sheet.addEventListener('error',()=>resolve(false),{once:true});
+  });
   container.innerHTML='<dialog aria-labelledby="find-name"><div class="slip"></div></dialog>';
   const modal=container.querySelector('dialog'),slip=modal.querySelector('.slip');
   function motion(){
@@ -277,10 +284,36 @@
   window.addEventListener('hashchange',follow);
   window.addEventListener('storage',e=>{if(e.key===stash||e.key===null)refresh()});
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+  // A visitor can tap the kitchen or homepage shortcut before the guide finishes loading.
+  function bindShortcut(ready){
+    const button=document.querySelector('#my-jamaica [data-ask],.kt-nav [data-ask]');
+    if(!button)return;
+    const label=button.lastChild, normal=label.textContent;
+    button.hidden=false;
+    button.disabled=false;
+    button.setAttribute('aria-haspopup','dialog');
+    button.onclick=async()=>{
+      if(button.hasAttribute('aria-busy'))return;
+      const here=location.href;
+      button.setAttribute('aria-busy','true');
+      label.textContent='Loading…';
+      const loaded=await ready;
+      button.removeAttribute('aria-busy');
+      label.textContent=loaded?normal:'Reload to ask Nansi';
+      if(!loaded){button.disabled=true;return}
+      if(button.isConnected&&location.href===here&&!document.hidden)
+        document.dispatchEvent(new CustomEvent('ask-anansi',{detail:button}));
+    };
+  }
   // An explicit hint always works. On ordinary visits the spider can skip a page.
   function start(){
-    if(spots[page]||['kitchen','support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page))import('./guide.js?v=book-invite-1').then(({guide})=>guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect}))
-      .catch(()=>{if(page==='index')hideStory()});
+    if(spots[page]||['kitchen','support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page)){
+      const ready=import('./guide.js?v=book-invite-1').then(({guide})=>{
+        guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect});
+        return styled;
+      }).catch(()=>{if(page==='index')hideStory();return false});
+      if(shortcut)bindShortcut(ready);
+    }
     const chance=saved.length===library.length ? .22 : saved.length ? .58 : .75;
     if(!directed()&&spots[page]&&page!=='index'&&((!saved.length&&page==='events')||Math.random()<chance))hideStory();
     follow();
