@@ -2,6 +2,15 @@
  "schema": 1,
  "checks": [
   {
+   "at": "2027-01-02T04:25:16-05:00",
+   "sources": [
+    "Nationwide 90FM",
+    "JIS",
+    "The Gleaner"
+   ],
+   "added": 0
+  },
+  {
    "at": "2027-01-01T21:04:58-05:00",
    "sources": [
     "Nationwide 90FM",
@@ -189,7 +198,7 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2027-01-01T21:04:58-05:00",
+   "checked": "2027-01-02T04:25:16-05:00",
    "items": [
     {
      "title": "US judge rules detention of cancer-stricken Jamaican likely unconstitutional",
@@ -224,8 +233,23 @@
    ]
   },
   "observer": {
-   "checked": "2027-01-01T21:04:58-05:00",
+   "checked": "2027-01-02T04:25:16-05:00",
    "items": [
+    {
+     "title": "KSAMC serves up hope for the homeless",
+     "url": "https://www.jamaicaobserver.com/2027/01/02/ksamc-serves-hope-homeless/",
+     "published": "2027-01-02T00:30:00-05:00"
+    },
+    {
+     "title": "Peace push",
+     "url": "https://www.jamaicaobserver.com/2027/01/02/peace-push-20270102-0917-029119/",
+     "published": "2027-01-02T00:28:00-05:00"
+    },
+    {
+     "title": "‘Cut off those who serve no purpose’",
+     "url": "https://www.jamaicaobserver.com/2027/01/02/cut-off-serve-no-purpose/",
+     "published": "2027-01-02T00:26:00-05:00"
+    },
     {
      "title": "Motorcyclist dies in New Year’s Day crash in Trelawny",
      "url": "https://www.jamaicaobserver.com/2027/01/01/motorcyclist-dies-new-years-day-crash-trelawny/",
@@ -240,26 +264,11 @@
      "title": "Man shot dead in St James on New Year’s Day",
      "url": "https://www.jamaicaobserver.com/2027/01/01/man-shot-dead-st-james-new-years-day/",
      "published": "2027-01-01T16:06:18-05:00"
-    },
-    {
-     "title": "Jamaica Council of Churches condemns ‘ungodly and unjust’ US military strike on Cuba",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/jamaica-council-churches-condemns-ungodly-unjust-us-military-strike-cuba/",
-     "published": "2027-01-01T14:55:25-05:00"
-    },
-    {
-     "title": "Progress must travel",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/progress-must-travel/",
-     "published": "2027-01-01T14:45:42-05:00"
-    },
-    {
-     "title": "ITA urges caution on the roads on New Year’s Day",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/ita-urges-caution-roads-new-years-day/",
-     "published": "2027-01-01T14:42:04-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2027-01-01T21:04:58-05:00",
+   "checked": "2027-01-02T04:25:16-05:00",
    "items": [
     {
      "title": "102 Medical students return to Jamaica after US Bombing of Cuba",
@@ -274,7 +283,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2027-01-01T21:04:58-05:00",
+   "checked": "2027-01-02T04:25:16-05:00",
    "items": [
     {
      "title": "Family expands solar business to offgrid eatery near popular St Toolies River",
@@ -3265,29 +3274,29 @@
   }
  ],
  "comedy": {
-  "day": "2027-01-01",
-  "checked": "2027-01-01T04:57:32-05:00",
+  "day": "2027-01-02",
+  "checked": "2027-01-02T04:25:16-05:00",
   "channels": {
    "UCsZvLkqj3-l-iRwmsQNSQBA": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "g55Qx3qoXAE",
       "published": "2026-12-21T18:55:42-05:00",
-      "views": 53252,
-      "ratings": 1573,
+      "views": 54386,
+      "ratings": 1594,
       "title": "AM I THE A$&HOLE? ft. Tanaania | QUITE PERRY"
      }
     ]
    },
    "UC3xuyVf6tPuaszvHCcpEOXw": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "Vre55cv9Qyg",
       "published": "2026-12-16T08:00:09-05:00",
-      "views": 27723,
-      "ratings": 721,
+      "views": 27872,
+      "ratings": 723,
       "title": "Vybz Kartel Responds To LGBT Controversy, Shenseea & Skillibeng FLOP? Shaneil Muir's New Body"
      },
      {
@@ -3314,172 +3323,172 @@
      {
       "id": "Tihqo20YnpU",
       "published": "2026-12-07T09:00:11-05:00",
-      "views": 19458,
+      "views": 19487,
       "ratings": 559,
       "title": "Love Link Caribbean Episode 10 Finale: Did Alicia & Truvaurnie DESERVE to Win?"
      },
      {
       "id": "OEpERMFairg",
       "published": "2026-12-04T20:00:07-05:00",
-      "views": 21188,
-      "ratings": 335,
+      "views": 21207,
+      "ratings": 336,
       "title": "Busy Signal on the King of Dancehall Debate & the Unexpected Success of Watch Out Fi Dis"
      },
      {
       "id": "22T6k0oSwGE",
       "published": "2026-12-04T13:45:52-05:00",
-      "views": 1947,
+      "views": 1949,
       "ratings": 23,
       "title": "Spice Perpetual Album Launch"
      },
      {
       "id": "BvcAcHigdSo",
       "published": "2026-12-04T00:00:07-05:00",
-      "views": 1743,
+      "views": 1746,
       "ratings": 40,
       "title": "Spice On the Blue Carpet at Perpetual Album Launch"
      }
     ]
    },
    "UCjuGOuxnZypdD78ehvklu3w": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UCcEgdGHeC_lvt58udVDkLWA": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "xroNuc563pQ",
       "published": "2026-12-20T17:30:06-05:00",
-      "views": 1830,
+      "views": 1837,
       "ratings": 100,
       "title": "A Lonely Birthday Week..."
      },
      {
       "id": "MQsPndjy_OU",
       "published": "2026-12-03T16:30:06-05:00",
-      "views": 1353,
+      "views": 1354,
       "ratings": 80,
       "title": "What Is The Hikki Curry???"
      }
     ]
    },
    "UCwwCs4V44QJGddme_sEdQSg": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UClt53a-H3fPPCnTst-BmPKw": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
+     {
+      "id": "g_7EtVkrmZ4",
+      "published": "2027-01-01T19:46:12-05:00",
+      "views": 964,
+      "ratings": 68,
+      "title": "IN 2027: SPEAK UP!"
+     },
      {
       "id": "dOBulQJJmL4",
       "published": "2026-12-30T19:30:20-05:00",
-      "views": 14522,
-      "ratings": 481,
+      "views": 17911,
+      "ratings": 598,
       "title": "The Unfiltered Truth About 2026 (And My 2027 Plan)"
      },
      {
       "id": "Fh97bMujvSk",
       "published": "2026-12-30T15:23:15-05:00",
-      "views": 29678,
-      "ratings": 940,
+      "views": 35327,
+      "ratings": 1079,
       "title": "GUESS THE JAMAICAN ICON 👀"
      },
      {
       "id": "6DP8Qnolpqc",
       "published": "2026-12-28T14:08:31-05:00",
-      "views": 9551,
-      "ratings": 474,
+      "views": 10903,
+      "ratings": 526,
       "title": "TAMI & TESSANNE CONFRONT RUSHCAM ABOUT HIS WAYS 😂"
      },
      {
       "id": "LyhhfhxmRNs",
       "published": "2026-12-24T19:00:12-05:00",
-      "views": 107089,
-      "ratings": 2924,
+      "views": 110454,
+      "ratings": 3000,
       "title": "Tami Chin-Mitchell vs Tessanne Chin: Who Will Rule?"
      },
      {
       "id": "w2gDie0IB6U",
       "published": "2026-12-21T19:42:04-05:00",
-      "views": 1139,
-      "ratings": 54,
+      "views": 1173,
+      "ratings": 55,
       "title": "WHO ARE YOU WEARING MATCHING PJS WITH?"
      },
      {
       "id": "5ktZCFGspOw",
       "published": "2026-12-18T18:06:45-05:00",
-      "views": 2416,
-      "ratings": 111,
+      "views": 2444,
+      "ratings": 112,
       "title": "6 INFLUENCERS, 1 CHRISTMAS"
      },
      {
       "id": "ou185sdg4m4",
       "published": "2026-12-18T18:04:42-05:00",
-      "views": 1004,
-      "ratings": 47,
+      "views": 1058,
+      "ratings": 50,
       "title": "WORD LADDER GAME: From POOR to RICH"
      },
      {
       "id": "CDwLrAO48N0",
       "published": "2026-12-17T19:11:41-05:00",
-      "views": 28422,
-      "ratings": 884,
+      "views": 28782,
+      "ratings": 889,
       "title": "What’s a Jamaican Dish You Can Cook BETTER THAN YOUR MOM"
      },
      {
       "id": "p9Xz5f24c2w",
       "published": "2026-12-17T19:00:01-05:00",
-      "views": 49967,
-      "ratings": 1479,
+      "views": 50441,
+      "ratings": 1495,
       "title": "6 Influencers, 1 Crazy Christmas Games Night"
      },
      {
       "id": "kMwiBSsm_1g",
       "published": "2026-12-15T08:32:08-05:00",
-      "views": 4244,
-      "ratings": 188,
+      "views": 4295,
+      "ratings": 190,
       "title": "What Are Your Christmas Plans?"
      },
      {
       "id": "YZ_-l4uOYKI",
       "published": "2026-12-13T10:43:36-05:00",
-      "views": 4283,
-      "ratings": 139,
+      "views": 4395,
+      "ratings": 148,
       "title": "ABC FAST OR SLOW…somebody is CHEATING 😂👀"
      },
      {
       "id": "pbmd_72av70",
       "published": "2026-12-12T09:21:59-05:00",
-      "views": 55912,
-      "ratings": 1224,
+      "views": 56104,
+      "ratings": 1228,
       "title": "Name a Food that Jamaicans LOVE But You SECRETLY HATE"
      },
      {
       "id": "LWSmDt0CySE",
       "published": "2026-12-10T19:00:34-05:00",
-      "views": 43575,
-      "ratings": 1160,
+      "views": 43918,
+      "ratings": 1169,
       "title": "Playing Holiday Games Against My Jamaican Mom! (CHAOTIC)"
      },
      {
       "id": "O7qBf4SRdpA",
       "published": "2026-12-10T09:15:14-05:00",
-      "views": 2539,
-      "ratings": 99,
+      "views": 2560,
+      "ratings": 101,
       "title": "LIFE ADVICE: WATER THE SEED THAT YOU CARRY 🌱"
-     },
-     {
-      "id": "iiyhh8HfoKo",
-      "published": "2026-12-07T08:56:38-05:00",
-      "views": 15921,
-      "ratings": 509,
-      "title": "I WAS AFRAID OF MARRIAGE 🫩🥴"
      }
     ]
    },
    "UCOaUYGqKlgF0OapOYiMBbgQ": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "CRAlbXRM-xs",
@@ -3491,7 +3500,7 @@
      {
       "id": "OAxSMo6kXUo",
       "published": "2026-12-22T18:08:48-05:00",
-      "views": 99,
+      "views": 106,
       "ratings": 6,
       "title": "Be Mine for Christmas | Dextazlab Comedy"
      },
@@ -3505,155 +3514,155 @@
     ]
    },
    "UC7_99Wc7YeVbNrPmc-nXKTg": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "WJTEuuREX1k",
       "published": "2026-12-29T19:42:30-05:00",
-      "views": 6849,
-      "ratings": 261,
+      "views": 9862,
+      "ratings": 357,
       "title": "My Mom’s 12-Year Battle With Mental Illness"
      }
     ]
    },
    "UCtcLyQSf5BaF-aoKbJAEghA": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UCFMnXt6LhVUtg3Puj3D1-1w": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UCSgZkoV1VqYpYYD7GflXDng": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UC-VxjDKBDlJiXS7h4in_Ufw": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UCWO8yN1XabJGuPDPjzwnhNw": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": []
    },
    "UCMpCpDUol6UTMgJXaJUdN-w": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
+     {
+      "id": "mtyzwA9oWZU",
+      "published": "2027-01-01T16:00:32-05:00",
+      "views": 2083,
+      "ratings": 45,
+      "title": "How I avoided Chores as a Child in my household"
+     },
+     {
+      "id": "u5M_GiYCA0g",
+      "published": "2027-01-01T09:00:17-05:00",
+      "views": 5240,
+      "ratings": 88,
+      "title": "My Jamaican Family Thought I Was Possessed as a Child! | Dale Elliott Podcast Clip"
+     },
      {
       "id": "aIzTIN_aUzA",
       "published": "2026-12-31T17:49:19-05:00",
-      "views": 1732,
-      "ratings": 36,
+      "views": 2946,
+      "ratings": 52,
       "title": "Songs that hit different with Age | Dale Elliott Podcast Clip"
      },
      {
       "id": "5uwnKCLE2IU",
       "published": "2026-12-31T14:30:35-05:00",
-      "views": 1098,
-      "ratings": 20,
+      "views": 1407,
+      "ratings": 27,
       "title": "Music converted people | Dancehall artists that made gospel | Dale Elliott Podcast Clip"
      },
      {
       "id": "y1ZJj6W2BLE",
       "published": "2026-12-31T10:01:00-05:00",
-      "views": 101009,
-      "ratings": 4118,
+      "views": 156217,
+      "ratings": 5597,
       "title": "Jamaican pastors be snitching"
      },
      {
       "id": "lmxOteeJUNY",
       "published": "2026-12-28T13:55:29-05:00",
-      "views": 3526,
-      "ratings": 81,
+      "views": 4007,
+      "ratings": 86,
       "title": "He Turned Hurricane Debris Into a Roofing Business #shorts"
      },
      {
       "id": "N8uVKI65nGM",
       "published": "2026-12-28T11:54:31-05:00",
-      "views": 886,
-      "ratings": 19,
+      "views": 1145,
+      "ratings": 24,
       "title": "The Scariest Scene in This Gangster Gospel Video #shorts"
      },
      {
       "id": "Br_cUS4eA04",
       "published": "2026-12-28T09:55:39-05:00",
-      "views": 2305,
-      "ratings": 61,
+      "views": 2504,
+      "ratings": 64,
       "title": "How Wizkid Started a Whole Music Pandemic #shorts"
      },
      {
       "id": "-_P8I_VK-D4",
       "published": "2026-12-28T07:59:35-05:00",
-      "views": 2492,
-      "ratings": 78,
+      "views": 2799,
+      "ratings": 82,
       "title": "R. Kelly’s Gospel BANGERS You Forgot About #shorts"
      },
      {
       "id": "0a-bGPkXC-w",
       "published": "2026-12-28T06:04:39-05:00",
-      "views": 4823,
-      "ratings": 90,
+      "views": 5046,
+      "ratings": 93,
       "title": "Jamaica’s Winningest School Has the OLDEST Bus—and a Driver Named Deadas #shorts"
      },
      {
       "id": "MiJ-lUv2rI4",
       "published": "2026-12-28T04:04:44-05:00",
-      "views": 2778,
-      "ratings": 86,
+      "views": 2907,
+      "ratings": 90,
       "title": "JABBA Was the School’s Groundsman, PE Coach, AND Ball Boy #shorts"
      },
      {
       "id": "cw2JrlAATtE",
       "published": "2026-12-28T01:56:31-05:00",
-      "views": 1357,
-      "ratings": 58,
+      "views": 1457,
+      "ratings": 60,
       "title": "Jabba Was the Landlord, Groundskeeper, Teacher—and Paramedic #shorts"
      },
      {
       "id": "IztdVpn9GlM",
       "published": "2026-12-27T23:57:21-05:00",
-      "views": 3713,
-      "ratings": 84,
+      "views": 3821,
+      "ratings": 85,
       "title": "Curry Goat or Turkey? This Christmas Dinner Debate Gets REAL #shorts"
      },
      {
       "id": "de6OIhzhNbo",
       "published": "2026-12-27T21:57:20-05:00",
-      "views": 3103,
-      "ratings": 93,
+      "views": 3206,
+      "ratings": 96,
       "title": "He Crashed His Bike and Called It a Glitch in the Matrix #shorts"
      },
      {
       "id": "gAOmkBfRsoc",
       "published": "2026-12-27T20:03:34-05:00",
-      "views": 3640,
-      "ratings": 122,
+      "views": 3723,
+      "ratings": 123,
       "title": "What Happened to Dancehall’s Rasta Roots and Ganja Anthems? #shorts"
-     },
-     {
-      "id": "zN2K4R-1nqw",
-      "published": "2026-12-27T18:01:27-05:00",
-      "views": 432,
-      "ratings": 13,
-      "title": "Rema Went From the Roxy to the Hollywood Bowl #shorts"
-     },
-     {
-      "id": "yjPc1Cbq9BY",
-      "published": "2026-12-27T16:04:28-05:00",
-      "views": 381,
-      "ratings": 8,
-      "title": "Why Rastafari Is Losing Its Influence on Music #shorts"
      }
     ]
    },
    "UCFXCJSGjoTqU_Zr2Bu9DiOA": {
-    "at": "2027-01-01T04:57:32-05:00",
+    "at": "2027-01-02T04:25:16-05:00",
     "items": [
      {
       "id": "FDjqwOVNnLU",
       "published": "2026-12-29T19:00:07-05:00",
-      "views": 68423,
-      "ratings": 3001,
+      "views": 81352,
+      "ratings": 3410,
       "title": "Certified Sampson link up & spraying my car ( MARKESHA )"
      }
     ]
