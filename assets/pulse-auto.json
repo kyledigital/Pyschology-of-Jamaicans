@@ -2,13 +2,13 @@
  "schema": 1,
  "checks": [
   {
-   "at": "2027-01-01T13:57:10-05:00",
+   "at": "2027-01-01T21:04:58-05:00",
    "sources": [
     "Nationwide 90FM",
     "JIS",
     "The Gleaner"
    ],
-   "added": 5
+   "added": 2
   },
   {
    "at": "2026-12-31T20:57:53-05:00",
@@ -189,8 +189,23 @@
  ],
  "newsroom": {
   "gleaner": {
-   "checked": "2027-01-01T13:57:10-05:00",
+   "checked": "2027-01-01T21:04:58-05:00",
    "items": [
+    {
+     "title": "US judge rules detention of cancer-stricken Jamaican likely unconstitutional",
+     "url": "https://jamaica-gleaner.com/article/news/20270102/us-judge-rules-detention-cancer-stricken-jamaican-likely-unconstitutional",
+     "published": "2027-01-01T15:48:03-05:00"
+    },
+    {
+     "title": "St Catherine North records 67 per cent reduction in murders for 2026",
+     "url": "https://jamaica-gleaner.com/article/news/20270102/st-catherine-north-records-67-cent-reduction-murders-2026",
+     "published": "2027-01-01T15:18:01-05:00"
+    },
+    {
+     "title": "USNS Comfort to make three-day port visit to Jamaica",
+     "url": "https://jamaica-gleaner.com/article/news/20270102/usns-comfort-make-three-day-port-visit-jamaica",
+     "published": "2027-01-01T14:57:01-05:00"
+    },
     {
      "title": "Leaders call for unity, peace and accountability in New Year messages",
      "url": "https://jamaica-gleaner.com/article/news/20270102/leaders-call-unity-peace-and-accountability-new-year-messages",
@@ -205,61 +220,46 @@
      "title": "Jamaica urged to provide no space for US military action against Cuba",
      "url": "https://jamaica-gleaner.com/article/news/20270101/jamaica-urged-provide-no-space-us-military-action-against-cuba",
      "published": "2027-01-01T01:07:13-05:00"
-    },
-    {
-     "title": "Fireworks and hopes for peace in 2027",
-     "url": "https://jamaica-gleaner.com/article/news/20270101/fireworks-and-hopes-peace-2027",
-     "published": "2027-01-01T01:07:09-05:00"
-    },
-    {
-     "title": "Aundrene Cameron | My Oxford Year",
-     "url": "https://jamaica-gleaner.com/article/news/20270101/aundrene-cameron-my-oxford-year",
-     "published": "2027-01-01T01:06:46-05:00"
-    },
-    {
-     "title": "Gov’t moves to regulate fish catch sizes",
-     "url": "https://jamaica-gleaner.com/article/news/20270101/govt-moves-regulate-fish-catch-sizes",
-     "published": "2027-01-01T01:06:44-05:00"
     }
    ]
   },
   "observer": {
-   "checked": "2027-01-01T13:57:10-05:00",
+   "checked": "2027-01-01T21:04:58-05:00",
    "items": [
     {
-     "title": "PNP marks 223rd anniversary of Haiti’s independence",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/pnp-marks-223rd-anniversary-haitis-independence/",
-     "published": "2027-01-01T10:38:14-05:00"
+     "title": "Motorcyclist dies in New Year’s Day crash in Trelawny",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/motorcyclist-dies-new-years-day-crash-trelawny/",
+     "published": "2027-01-01T18:50:04-05:00"
     },
     {
-     "title": "Under 500! Jamaica’s murder toll drops to 37-year low",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/jamaica-records-lowest-murder-count-37-years-says-chang/",
-     "published": "2027-01-01T10:09:24-05:00"
+     "title": "Buchanan urges stronger human rights protections in 2027",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/buchanan-urges-stronger-human-rights-protections-2027/",
+     "published": "2027-01-01T17:07:21-05:00"
     },
     {
-     "title": "Love at 2026’s last light",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/love-2026s-last-light/",
-     "published": "2027-01-01T00:20:00-05:00"
+     "title": "Man shot dead in St James on New Year’s Day",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/man-shot-dead-st-james-new-years-day/",
+     "published": "2027-01-01T16:06:18-05:00"
     },
     {
-     "title": "Traffic ticket reprieve",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/traffic-ticket-reprieve/",
-     "published": "2027-01-01T00:18:00-05:00"
+     "title": "Jamaica Council of Churches condemns ‘ungodly and unjust’ US military strike on Cuba",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/jamaica-council-churches-condemns-ungodly-unjust-us-military-strike-cuba/",
+     "published": "2027-01-01T14:55:25-05:00"
     },
     {
-     "title": "Police federation, Gov’t sign wage agreement",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/police-federation-govt-sign-wage-agreement/",
-     "published": "2027-01-01T00:07:00-05:00"
+     "title": "Progress must travel",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/progress-must-travel/",
+     "published": "2027-01-01T14:45:42-05:00"
     },
     {
-     "title": "Minimum catch sizes to be established for various species of fish",
-     "url": "https://www.jamaicaobserver.com/2027/01/01/minimum-catch-sizes-established-various-species-fish/",
-     "published": "2027-01-01T00:06:00-05:00"
+     "title": "ITA urges caution on the roads on New Year’s Day",
+     "url": "https://www.jamaicaobserver.com/2027/01/01/ita-urges-caution-roads-new-years-day/",
+     "published": "2027-01-01T14:42:04-05:00"
     }
    ]
   },
   "gleaner-video": {
-   "checked": "2027-01-01T13:57:10-05:00",
+   "checked": "2027-01-01T21:04:58-05:00",
    "items": [
     {
      "title": "102 Medical students return to Jamaica after US Bombing of Cuba",
@@ -274,7 +274,7 @@
    ]
   },
   "observer-video": {
-   "checked": "2027-01-01T13:57:10-05:00",
+   "checked": "2027-01-01T21:04:58-05:00",
    "items": [
     {
      "title": "Family expands solar business to offgrid eatery near popular St Toolies River",
@@ -802,6 +802,24 @@
   }
  ],
  "reports": [
+  {
+   "source": "https://jis.gov.jm/436392-2/",
+   "date": "2027-01-01",
+   "topics": [
+    "Bills & prices"
+   ],
+   "published": "2027-01-01T16:00:12-05:00",
+   "headline": "Newly Installed Electricity Line Commissioned in Dampy/Rhules Pen, Clarendon"
+  },
+  {
+   "source": "https://jis.gov.jm/prime-minister-urges-peace-and-unity-in-2027/",
+   "date": "2027-01-01",
+   "topics": [
+    "Government"
+   ],
+   "published": "2027-01-01T15:26:24-05:00",
+   "headline": "Prime Minister Urges Peace and Unity in 2027"
+  },
   {
    "source": "https://jis.gov.jm/minister-changs-2027-new-years-message/",
    "date": "2027-01-01",
