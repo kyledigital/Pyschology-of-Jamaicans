@@ -170,3 +170,9 @@
 .laugh-door strong{margin-left:auto;font:800 clamp(12px,3vw,16px)/1.3 var(--print-body);text-decoration:underline;text-underline-offset:3px}
 .laugh-door:hover b,.laugh-door:focus-visible b{text-decoration:underline}
 @media(max-width:800px){.culture-pair{grid-template-columns:1fr;gap:6px}.laugh-door span{width:50px}}
+
+.culture-hub .culture-supper{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:1rem 0;gap:.35rem 1.2rem;background:#fff5d8;border:2px solid #201c17;padding:.6rem .78rem;box-shadow:3px 3px #201c17}
+.culture-supper a{display:inline-flex;align-items:center;gap:.56rem;min-height:44px;font-weight:800;text-underline-offset:.17em;font-size:1rem;color:#163934}
+.culture-supper a:first-child{text-decoration:none;font:900 1.55rem/1.1 var(--print-display)}
+.culture-supper a small{display:block;font:600 .89rem/1.25 var(--print-body)}
+.culture-supper img{background:#ffce4c;border-radius:50%;object-fit:contain}

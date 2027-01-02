@@ -200,3 +200,6 @@ html[data-look=night] :is(#stories,#origin-link) .origin-art::before{filter:inve
 @media(max-width:405px),(min-width:801px) and (max-width:930px){
  .many-stage{padding-block:25px 32px}
 }
+
+.origin-body .origin-plate{display:flex;align-items:center;gap:.72rem;color:inherit;font-weight:800;line-height:1.2;text-underline-offset:.18em;margin:.65rem 0;width:fit-content}
+.origin-plate img{background:#ffce4c;border:1px solid #201c17;border-radius:50%;object-fit:contain;flex:none;max-width:55px}

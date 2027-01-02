@@ -63,6 +63,7 @@
  choices.forEach((b,i)=>b.onclick=()=>{
   choices.forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
   labels.forEach((el,j)=>el.textContent=amounts[i][j]);
+  $('pot-shop').href='what-to-cook.html#shop-rice-'+b.textContent.trim();
   $('portion-note').textContent='Quantities for '+b.textContent+' people. Use a pot with room for the rice to swell.';
  });
  $('print-meal').hidden=false;$('print-meal').onclick=()=>window.print();

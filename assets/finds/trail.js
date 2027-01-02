@@ -101,6 +101,12 @@
   }
   const shelf=$('finds')?mount($('finds')):null;
   function paintShelf(){
+    const progress=page==='index'&&document.getElementById('mj-stamps');
+    if(progress){
+      progress.dataset.found=saved.length;
+      progress.dataset.available=library.length;
+      progress.dispatchEvent(new Event('finds-updated'));
+    }
     if(!shelf)return;
     const owned=saved.map(k=>facts.get(k));
     const cards=owned.map(f=>'<button type="button" class="kept" data-find="'+f.id+'">'+plate(f,true)+'<span>'+f.title+'</span></button>').join('');
@@ -273,7 +279,7 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
   // An explicit hint always works. On ordinary visits the spider can skip a page.
   function start(){
-    if(spots[page]||['support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page))import('./guide.js?v=book-invite-1').then(({guide})=>guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect}))
+    if(spots[page]||['kitchen','support','slang','find-opportunities','opportunities','village-notes','carnival-signal'].includes(page))import('./guide.js?v=book-invite-1').then(({guide})=>guide({page,canCollect:!!spots[page],mount,container,modal,motion,badge,library,collect}))
       .catch(()=>{if(page==='index')hideStory()});
     const chance=saved.length===library.length ? .22 : saved.length ? .58 : .75;
     if(!directed()&&spots[page]&&page!=='index'&&((!saved.length&&page==='events')||Math.random()<chance))hideStory();

@@ -19,6 +19,11 @@
   ["Daily","Work, training and benefits","opportunity-guide.html","assets/images/cast/nia.webp","opportunity guide job help HEART NSTA apprenticeships career change qualifications prior learning Each One Teach One"],
   ["Daily","Check my NHT refund","opportunity-guide.html#nht","assets/images/family-street.svg","national housing trust contributions unclaimed refund years"],
   ["Daily","Family, study and medicine benefits","opportunity-guide.html#choices","assets/images/crew/4.jpg","PATH JADEP NHF prescription senior support grants student education"],
+  ['Daily','My Jamaica','index.html#my-jamaica','assets/images/cast/nia.webp','personalise personal home parish choices preferences today'],
+  ['Culture','Food stories','what-to-cook.html#food-stories','assets/table/plates/pita.svg','out of many one people heritage food history Jamaican community kitchens traditional dishes Jewish Lebanese Maroon Rastafari ital African Taíno Chinese Indian British Spanish roots'],
+  ['Culture','What to cook','what-to-cook.html','assets/table/plates/bammy.svg','recipes food culture out of many meal dinner kitchen cooking heritage ginger bun cheese chinese indian jamaican Jewish hummus jerk rice peas cassava escovitch bammy yam channa pumpkin sorrel'],
+  ['Play','Sunday Dinner','what-to-cook.html#sunday','assets/table/plates/curry.svg','what to cook budget food game family cooking nansi challenge dinner pass play'],
+  ['Culture','Rice and peas lesson','one-table.html','assets/table/plate.webp','one table kidney beans kitchen sunday food lesson cooking recipe'],
   ["Daily","Free workshop","workshop.html","assets/images/cast/tash.webp","tools offline kit job work guide each one teach one workshop"],
   ["Daily","Make my CV","workshop.html#cv","assets/images/cast/tash.webp","cv resume builder writing help first job work experience school leaver volunteer application"],
   ["Daily","Price my work","workshop.html#quote","assets/images/cast/roy.webp","quote business freelance price pricing charge service work side hustle sell lunch cost profit estimate customer"],
@@ -197,10 +202,14 @@
  let cat='All',requested=false,mpReady=false;
  const normal=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
  const ignore=new Set(['a','my','find','me','the','where','is','for','to','how','of','get','do','i','an','in','are','can','and']);
- function paint(){
+ let previousHits=[];
+ function paint(lateSeats=false){
   const terms=normal(field.value).split(' ').filter(w=>w&&!ignore.has(w)).map(w=>w.length>4&&w.endsWith('s')?w.slice(0,-1):w);
   const found=topics.filter(([t,title,path,img,words])=>(cat==='All'||cat===t)&&terms.every(w=>normal(title+' '+words+' '+t).includes(w)));
   const quick=cat==='All'&&!terms.length,shown=quick?[found[0],topics.find(d=>d[1]==='Ask Anansi'),...found.slice(1,9)]:found;
+  // Loading the MP index must not detach a result someone is already tapping.
+  if(lateSeats===true&&shown.length===previousHits.length&&shown.every((item,i)=>item===previousHits[i]))return;
+  previousHits=shown;
   status.textContent=quick?'Start here':found.length?found.length+' match'+(found.length===1?'':'es'):'No match. Try a shorter name or another topic.';
   results.replaceChildren(...shown.map(([t,title,path,img,words,detail,tile])=>{
    const a=node('a');a.href='/'+path;
@@ -228,7 +237,7 @@
   const seats=window.JAMAICA_REPRESENTATIVES?.bySeat;
   if(!seats||mpReady)return;mpReady=true;
   for(const [seat,p] of Object.entries(seats))topics.push(['People',p.name,'politics.html?seat='+encodeURIComponent(seat)+'#map-district',p.portrait?.src||'populated','MP '+seat+' '+p.party,seat+' · '+p.party]);
-  if(dialog.open)paint()
+  if(dialog.open)paint(true)
  }
  for(const name of ['All','Explore','Daily','People','Culture','Book','Play']){
   const b=node('button','',name);b.onclick=()=>{cat=name;field.value='';paint()};tabs.append(b)

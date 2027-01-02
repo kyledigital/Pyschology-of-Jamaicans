@@ -2,6 +2,7 @@
 import {tour,local} from './local.js';
 import {supportDesk} from '../support/chat.js';
 import {friend} from './friend.js';
+import {nextStep} from './next-step.js';
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’\.]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\bsaint\b/g,'st').trim();
 const has=(phrase,word)=>(' '+phrase+' ').includes(' '+word+' ');
 const roll=arr=>arr[Math.floor(Math.random()*arr.length)];
@@ -58,6 +59,7 @@ const routes=[
 ];
 export function storyteller(library,page){
  const support=supportDesk(),chat=friend(clean,page);
+ let localHelp=nextStep(page);
  let next,question,last,scope,index=0,deck=[],streak=0;
  const fact=id=>library.find(f=>f.id===id);
  const more=['Another one','Quiz me','Show me photos'];
@@ -135,7 +137,11 @@ export function storyteller(library,page){
     .replace(/\b(emancipation statue|redemption song statue)\b/,'emancipation park')
     .replace(/\b(boston beach)\b/,'boston bay beach');
   const aid=support(t);
-  if(aid)chat('');
+  if(aid){chat('');localHelp=nextStep(page)}
+  if(!aid&&!question&&page!=='support'){
+   const result=await localHelp(t);
+   if(result){question=null;scope=null;next=null;chat('');return result}
+  }
   if(!aid&&/\b(folklore|duppy|duppies|rolling calf|river mumma|three foot horse|anancy stories|anansi stories)\b/.test(t))return reply('Yuh hear the chain too? Pick a night story, or catch Anancy trying to get a free mango.',[['Rolling Calf','/folklore.html#calf'],['River Mumma','/folklore.html#comb'],['Three-foot Horse','/folklore.html#horse'],['Anancy and Tiger','/folklore.html#mango']]);
   const around=!aid&&tour(page,t);
   if(around)chat('');

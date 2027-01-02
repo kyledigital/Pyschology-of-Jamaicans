@@ -1,5 +1,6 @@
 // The visitor initiates every conversation.
 import {local} from './local.js';
+import {handoff, openingLink} from '../near-you.js';
 import {moment,visits,claimVisit} from "./visits.js";
 import {actor,web} from './silk.js';
 import {bookInvitation} from './book-invitation.js';
@@ -43,7 +44,8 @@ const greet={
  people:['One headline doesn’t speak for everybody. Want to check the stories behind it?',['Mood Reader','Poll or result?','Find support']],
  roots:['Seven heroes. Eight legs. Mi can carry one story extra. Where we starting?',['National Heroes','Play hero stories','Heroes quiz']],
  heritage:['Pick a name and mi will show you where the story happened.',['Nanny','Paul Bogle','National Heroes']],
- index:['Kyle busy signing books, so mi in charge. What you feel like doing?',['Just one game','Slang of the Day','Tell me a joke','Quiz me','Find support','Read a sample']],
+ index:['Mi know the island and mi know the kitchen. Ask about work in a parish or tell me what’s in the cupboard.',['What to cook?','Work and training','Sunday Dinner challenge','Check NHT refund','Find support','Tell me a joke']],
+ kitchen:['Wah in the kitchen? Try “ginger, 20 minutes” or ask me where a dish came from.',['What to cook?','Quick dinner','No meat','Sunday Dinner challenge','Out of many']],
  alive:['Mi know a shortcut across the island. Give me a parish or a place.',['Portland beaches','Emancipation Park','Show me photos']],
  culture:['One foot in the dance, one in the kitchen. Six left. Where next?',['Who ran the year?','Slang of the Day','Jamaican saying','Food','Music joke']],
  arcade:['Eight legs and mi still lose the bike race. Your turn!',['Yeng Yeng','Jelly King','Quiz me']],
@@ -61,17 +63,18 @@ function el(tag,cl,text){
 }
 export function guide({page,canCollect=true,mount,container,modal,motion,badge,library,collect}){
  const home=page==='index'&&document.getElementById('book-signing');
+ const guideName=page==='index'||page==='kitchen'?'Nansi':'Anansi';
  const foot=el('div','');foot.dataset.askAnansi='';
  const footer=document.querySelector('body > footer');
  if(footer)footer.before(foot);else document.body.append(foot);
  const row=mount(foot);
- row.innerHTML='<div class="ask-line"><button type="button" aria-haspopup="dialog" class="ask">'+badge+'Ask Anansi</button></div>';
+ row.innerHTML='<div class="ask-line"><button type="button" aria-haspopup="dialog" class="ask">'+badge+'Ask '+guideName+'</button></div>';
  const ask=row.querySelector('.ask');
  const chat=el('dialog','talk');
  chat.setAttribute('aria-labelledby','chat-name');
  chat.innerHTML=`
   <header><div class="avatar">${actor}</div>
-    <div><span class="byline">Your island guide</span><h2 id="chat-name">Ask Anansi</h2></div>
+    <div><span class="byline">Your island guide</span><h2 id="chat-name">Ask ${guideName}</h2></div>
     <button type="button" class="shut" aria-label="Close chat" autofocus>×</button>
   </header>
   <section class="scroll" tabindex="0" aria-label="Conversation">
@@ -79,7 +82,7 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
     <div class="ideas" role="group" aria-label="Quick replies"></div>
   </section>
   <form autocomplete="off">
-    <input type="text" placeholder="Ask a question or try a topic" aria-label="Message Anansi" maxlength="220" enterkeyhint="send" autocomplete="off" name="message" required>
+    <input type="text" placeholder="Ask a question or try a topic" aria-label="Message ${guideName}" maxlength="220" enterkeyhint="send" autocomplete="off" name="message" required>
     <button type="submit">Send</button>
   </form>
   <div class="actions-line">
@@ -211,14 +214,20 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
  }
  function addMessage(text,links=[],mine=false,area=''){
    const line=el('div',mine? 'line mine':'line his');
-   const who=el('span','speaker',mine?'You':'Anansi');
+   const who=el('span','speaker',mine?'You':guideName);
    const body=el('p','words',text);
    line.append(who,body);
    if(links.length){
      const group=el('div','sources');
-     for(const [label,path] of links){
+     for(const [label,path,preset] of links){
        if(!/^(?:\/(?!\/)|https?:\/\/)/.test(path)&&!/^tel:(?:119|211|\+1(?:876|888)\d{7})$/.test(path))continue;
        const a=el('a','',label);a.href=path;
+       if(path===openingLink&&preset)a.addEventListener('click',e=>handoff(e,preset));
+       const dish=path.match(/^\/what-to-cook\.html#(?:dish|story|shop|method)-([a-z]+)-[246]$/)?.[1];
+       if(dish){
+         const img=new Image(58,46);img.alt='';img.src='/assets/table/plates/'+dish+'.svg';
+         a.prepend(img);a.className='snap';
+       }
        const hero=window.nationalHeroes?.find(h=>path==='/roots.html#hero-'+h.id);
        if(hero){
          const portrait=new Image(44,44);portrait.src='/'+hero.picture;portrait.alt='';
@@ -293,12 +302,15 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    const prompt=moment(page);
    const here=prompt?.[0]&&scrollY>80;
    const picks=info?info.choices.map(c=>c[0]):[];
-   const list=here?[...prompt.slice(3),...picks,...options]:[...picks,...options];
+   const custom=back?.hasAttribute?.('data-ask')||page==='kitchen';
+   const dish=page==='kitchen'&&/^#(?:dish|shop|method|story)-/.test(location.hash);
+   const list=dish?['What do I need?','Tell me the story','For six','Another dish','Sunday Dinner challenge']:
+    custom?options:here?[...prompt.slice(3),...picks,...options]:[...picks,...options];
    const style=window.yardView?.current;
-   const specific=here?prompt[1]:(info&&scrollY>80?info.msg:msg);
+   const specific=dish?'Want the story behind this dish, or the shopping list? Tell me how many people are coming.':custom?msg:here?prompt[1]:(info&&scrollY>80?info.msg:msg);
    const gentle=style&&style.id!=='original'&&page!=='support';
    const context=local(page)?.msg;
-   addMessage(gentle?style.say+(context&&!style.still?' '+context:''):specific);
+   addMessage(gentle&&!custom?style.say+(context&&!style.still?' '+context:''):specific);
    const topics=[...new Set(list)];
    const compact=topics.filter(t=>!(t==='Just one game'&&topics.includes('Play a game')));
    suggest((style?.still?compact:topics).slice(0,style?.still?3:6),true);scroll.scrollTop=0;
@@ -353,7 +365,8 @@ export function guide({page,canCollect=true,mount,container,modal,motion,badge,l
    if(chat.open||modal.open||document.querySelector('dialog[open]'))return;
    back=button||document.querySelector('.iw-trigger, #find')||actorBtn||ask;
    roaming?.stop?.();park();sync();
-   if(!log.childElementCount){
+   if(page==='kitchen'&&chat.dataset.dish!==location.hash){chat.dataset.dish=location.hash;intro()}
+   else if(!log.childElementCount){
      const aside=button?.closest?.('.jr-note');
      if(aside){
        const nod=aside.dataset.gesture;

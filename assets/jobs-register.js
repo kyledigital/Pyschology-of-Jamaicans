@@ -56,7 +56,7 @@
  async function refresh(){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);
   try{
-   const response=await fetch('assets/jobs-daily.json',{cache:'no-cache',signal:controller.signal});
+   const response=await fetch('/assets/jobs-daily.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
    if(!response.ok)throw Error('Job snapshot unavailable');
    load(await response.json())
   }catch{

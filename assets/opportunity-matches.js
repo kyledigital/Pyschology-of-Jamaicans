@@ -14,7 +14,7 @@
  const request=async path=>{
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),9500);
   try{
-   const r=await fetch('/assets/'+path+'.json',{cache:'no-cache',credentials:'omit',signal:abort.signal});
+   const r=await fetch('/assets/'+path+'.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
    return r.ok?await r.json():null;
   }catch{return null}finally{clearTimeout(timer)}
  };
@@ -193,8 +193,8 @@
    byId('openings').scrollIntoView({block:'start'});
   }
  }
- window.opportunityData={source,panel,display,handle,annotate,day};
- refresh();
+ window.opportunityData={source,panel,display,handle,annotate,day,listed,fits,get pending(){return pending}};
+ window.opportunityData.ready=refresh();
  function revisit(){
   if(document.hidden)return;
   if(oldDay!==day()){oldDay=day();notify();refresh()}

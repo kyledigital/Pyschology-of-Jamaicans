@@ -262,5 +262,13 @@ window.FoodWatch=(()=>{
     }
     return {show,pricesFor,open,paint:()=>{if(!panel.hidden)paint()}};
   }
-  return {ready:load(),fallback,online,mount,date,span,within};
+  function movement(d,today){
+    const last=d?.checks?.online?.checked;
+    if(!last||!d.checks.online.ok||last>today||!within(last,1))return null;
+    const paired=rows(d,true).filter(r=>r.canAdd&&r.prior&&r.current.end===last&&r.prior.end<last);
+    if(!paired.length)return null;
+    const count=key=>paired.filter(r=>r.trend===key).length;
+    return {up:count('up'),down:count('down'),same:count('same'),date:date(last)};
+  }
+  return {ready:load(),fallback,online,mount,date,span,within,movement};
 })();

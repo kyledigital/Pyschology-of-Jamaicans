@@ -1,0 +1,95 @@
+/* My Jamaica • always below Kyle's original book cover */
+#my-jamaica{--jade:#0e3936;--cotton:#fff3d6;--sun:#ffca43;--edge:2px solid #211d19;border:var(--edge);box-shadow:4px 4px #211d19;background:var(--cotton);color:#211d19;margin-block:clamp(1.15rem,2.5vw,2.2rem);line-height:1.35;scroll-margin-top:3.35rem}
+.myja .mj-bar,.mj-tail,.mj-links,.mj-opt{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+.myja .mj-bar{background:var(--jade);color:var(--cotton);border-bottom:var(--edge);padding:.72rem 1.3rem}
+#my-jamaica h2{font:900 clamp(2.25rem,3.7vw,3.3rem)/1 var(--print-display);letter-spacing:-.022em;text-transform:uppercase}
+#my-jamaica h2 em{font:italic 1.07em/.92 var(--print-serif);text-transform:none;letter-spacing:-.04em;color:var(--sun)}
+#my-jamaica :where(a,button,summary){color:inherit;cursor:pointer;min-height:44px;font:800 1rem/1.25 var(--print-body);text-underline-offset:.18em}
+#my-jamaica button{border:0;background:none;padding:0}
+#my-jamaica :is(a,button,summary,select):focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #2357a0;z-index:1;position:relative}
+#my-jamaica :is(.mj-pick small,#mj-date){font:650 .8rem/1.35 var(--print-mono);text-transform:uppercase;letter-spacing:.035em}
+#my-jamaica #mj-date{color:var(--cotton)}
+#my-jamaica #mj-toggle{margin-left:auto;color:var(--sun);display:flex;align-items:center;gap:.6rem;text-decoration:underline}
+#mj-toggle::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#mj-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#mj-choices{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:.9rem 1.2rem;padding:1.25rem;background:#e7efdc;border-bottom:var(--edge)}
+#mj-choices label{font-size:1rem;font-weight:800;min-width:0}
+#mj-choices label span{font-weight:500}
+#mj-choices select{display:block;margin-top:.38rem;font:600 1rem var(--print-body);width:100%;height:47px;padding:0 .65rem;border:var(--edge);color:#211d19;background:#fffaf2;border-radius:0}
+#my-jamaica .mj-opt button,.mj-links a:first-child{display:inline-flex;align-items:center;justify-content:center;background:var(--sun);border:var(--edge);padding:.55rem .87rem;text-decoration:none;box-shadow:2px 2px #211d19}
+#my-jamaica .mj-opt button:first-child{background:var(--cotton)}
+#my-jamaica .mj-opt #mj-forget{text-decoration:underline;background:none;border:0;box-shadow:none}
+#mj-choices p{grid-column:1/-1;font-size:.93rem}
+#mj-status:not(:empty){padding:.6rem 1.25rem;background:#e7efdc;border-bottom:1px solid;font-size:.96rem}
+.mj-body,#mj-lead{display:grid;align-items:stretch;grid-template-columns:minmax(0,1.6fr) minmax(21.5rem,1fr)}
+#mj-lead{grid-template-columns:42% 1fr;border-right:var(--edge)}
+.mj-pick{align-self:center;padding:clamp(1.05rem,2.1vw,1.8rem);min-width:0}
+.mj-pick small{color:#883526}
+#my-jamaica h3{font:900 clamp(2rem,3.1vw,3.35rem)/1 var(--print-display);text-transform:uppercase;letter-spacing:-.016em;text-wrap:balance;margin:.35rem 0 .74rem}
+#my-jamaica .mj-pick p{font:550 1.07rem/1.38 var(--print-body);max-width:35ch}
+.mj-art{display:grid;align-items:center;justify-items:center;position:relative;isolation:isolate;overflow:hidden;min-width:0;background:var(--print-grain) 0 0 /4px 4px,#e9aa5c}
+[data-theme=table] .mj-art{background-color:#ffdfa5;background-image:var(--print-grain),linear-gradient(#a2322878 50%,transparent 50%),linear-gradient(90deg,#a2322878 50%,transparent 50%);background-size:4px 4px,44px 44px,44px 44px}
+[data-theme=prices] .mj-art{background-color:#9fd3bf}
+.mj-art img{width:98%;height:auto;transform:rotate(-7deg);filter:drop-shadow(4px 5px 2px #2a150825)}
+:is([data-theme=work],[data-theme=heritage],[data-theme=play]) .mj-art img{position:absolute;width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.mj-links{margin-top:1rem}
+.mj-links a,.mj-tail button,.mj-tail summary{display:inline-flex;align-items:center;gap:.5rem}
+#mj-more{display:grid;grid-template-columns:1fr 1fr}
+#my-jamaica #mj-more a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.42rem;text-align:center;text-decoration:none;padding:.95rem .6rem}
+#mj-more a:nth-child(odd){border-right:1px solid #806f56}
+#mj-more a:nth-child(-n+2){border-bottom:1px solid #806f56}
+#mj-more img{object-fit:contain;max-width:100%;border-radius:50%}
+#mj-more small{display:block;font-size:.865rem;font-weight:550;margin-top:.18rem}
+#mj-more a:hover,.mj-opt button:hover{background-color:#f5e1a5}
+.mj-tail{padding:.25rem 1.2rem;justify-content:space-between;border-top:var(--edge);background:#e6d3aa;position:relative}
+#my-jamaica .mj-tail button{font-weight:850;text-decoration:underline}
+#my-jamaica .mj-tail summary{display:list-item;min-height:44px;line-height:44px;font-size:.94rem;text-decoration:underline}
+#mj-stamps[open]{width:100%}
+#mj-stamps[open]>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;padding-bottom:.75rem}
+#my-jamaica #mj-stamps a{background:var(--cotton);display:grid;align-items:center;padding:.65rem;border:1px solid var(--jade);text-align:center;font-size:.95rem}
+@media(max-width:1050px){
+ #mj-choices{grid-template-columns:1fr 1fr}
+ .mj-opt{grid-column:1/-1}
+ #mj-lead{grid-template-columns:36% 1fr}
+ .mj-body{grid-template-columns:minmax(0,1fr) minmax(18rem,36%)}
+}
+@media(max-width:780px){
+ #my-jamaica .mj-body{display:block}
+ #mj-lead{border:0;border-bottom:var(--edge);grid-template-columns:38% 1fr}
+ #my-jamaica #mj-more a{flex-direction:row;text-align:left;justify-content:flex-start}
+ #mj-stamps[open]>div{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+ #my-jamaica{width:calc(100% - 1.65rem)}
+ .myja .mj-bar{display:grid;grid-template-columns:1fr auto;padding:.72rem .86rem;gap:.22rem .65rem}
+ #my-jamaica #mj-toggle{grid-column:2;grid-row:1 / 3;font-size:.93rem}
+ #my-jamaica #mj-date{grid-row:2;grid-column:1;font-size:.7rem}
+ #mj-choices{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding:.9rem}
+ #my-jamaica [hidden]{display:none!important}
+ .mj-opt{gap:.6rem}
+ #my-jamaica .mj-opt button{font-size:.94rem;padding:.44rem .64rem}
+ #mj-lead{grid-template-columns:32% 1fr;position:relative;display:block}
+ #mj-lead .mj-art{width:31%;position:absolute;right:.78rem;top:.75rem;aspect-ratio:1;border:1.5px solid;border-radius:50%}
+ #mj-lead .mj-pick{padding:1rem .85rem}
+ #my-jamaica .mj-pick small{font-size:.68rem}
+ #my-jamaica h3{font-size:clamp(1.85rem,8.3vw,2.5rem);max-width:64%;margin:.4rem 0}
+ #my-jamaica .mj-pick p{font-size:.97rem;padding-right:31%;min-height:3.8rem}
+ #mj-lead .mj-links{margin-top:.6rem}
+ #my-jamaica .mj-links a{font-size:.94rem}
+ #my-jamaica #mj-more a{align-items:center;gap:.38rem;flex-direction:column;font-size:.96rem;justify-content:center;text-align:center;padding:.75rem .46rem}
+ #mj-more img{width:38px;height:36px}
+ #mj-more small{font-size:.81rem}
+ .mj-tail{padding:.25rem .78rem;gap:.2rem .64rem}
+ #my-jamaica .mj-tail :is(button,summary){font-size:.91rem}
+}
+@media(max-width:369px){
+ #my-jamaica h2{font-size:1.9rem}
+ #my-jamaica #mj-toggle{font-size:.86rem}
+ #my-jamaica .mj-tail summary{font-size:.86rem}
+ .mj-tail button img{width:30px}
+ #my-jamaica .mj-pick small{display:block;max-width:60%}
+}
+
+
+#my-jamaica #mj-menu{display:block;border-top:2px solid var(--print-ink,#201e19);background:#cfe3a4;color:#123430;font-weight:800;padding:.78rem 1rem;text-align:center}
+#my-jamaica #mj-menu[hidden]{display:none!important}

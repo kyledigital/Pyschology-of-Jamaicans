@@ -1,0 +1,118 @@
+/* Sunday Dinner is a plan-and-play puzzle. All numbers are game values. */
+.sd-game{background:var(--coco);margin-bottom:2rem}
+.sd-bar,.sd-head{padding:.82rem clamp(.85rem,2vw,1.5rem);gap:.3rem}
+.sd-bar{background:var(--mango);padding-block:.6rem;padding-right:6.3rem}
+.sd-game,.sd-head h1,.sd-choices h2,.sd-action button{scroll-margin-block:3.25rem}
+.sd-bar a{min-height:38px;display:flex;align-items:center}
+.sd-head{background:var(--bay);color:var(--coco)}
+.sd-head h1{font-size:clamp(2.8rem,6vw,5.2rem)}
+.sd-head small{display:block;margin-bottom:.45rem}
+.sd-steps{display:flex;gap:.5rem}
+.sd-steps b{border:1px solid;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center}
+.sd-steps .now{background:var(--mango);color:var(--print-ink)}
+.sd-steps .done{background:var(--lime);color:var(--bay)}
+.sd-layout,.sd-end,.sd-quiz{display:grid;grid-template-columns:1fr 1fr}
+.sd-counter,.sd-choices,.sd-end section,.sd-quiz section{padding:clamp(.95rem,2vw,1.5rem);min-width:0}
+.sd-choices,.sd-menu{background:var(--print-grain) 0 0/4px 4px,#efddb8;border-left:var(--line)}
+.sd-nansi{display:flex;align-items:center;gap:1rem;color:var(--jam)}
+.sd-nansi b{font-size:clamp(1.15rem,1.7vw,1.38rem);font-weight:850;line-height:1.22;text-wrap:balance}
+#kitchen .sd-rule{margin:.8rem 0}
+.sd-tally{display:grid;grid-template-columns:repeat(3,1fr);border-block:var(--line);padding:.6rem 0;margin:.65rem 0;gap:.25rem}
+.sd-tally span{font:600 .83rem/1.3 var(--print-mono);text-transform:uppercase}
+.sd-tally span+span{border-left:1px solid var(--print-rule);padding-left:.75rem}
+.sd-tally b{display:block;font:900 clamp(1.55rem,3vw,2rem)/1.1 var(--print-display);color:var(--bay)}
+.sd-tally .sd-over b,.sd-warn{color:#a2191d}
+.sd-table,.sd-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+#kitchen .sd-table button,#kitchen .sd-picks button{display:flex;flex-direction:column;align-items:center;padding:.5rem .3rem;gap:.2rem;line-height:1.17}
+#kitchen .sd-table button{border:1px solid var(--print-rule)}
+.sd-table b{font-size:1rem}
+#kitchen .sd-table button[aria-pressed=true],#kitchen .sd-picks button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--bay);background:#ffdf76;border-color:var(--bay)}
+#kitchen .sd-table img,.sd-blank{height:4.5rem;width:100%;object-fit:contain}
+.sd-blank{display:grid;place-items:center;font:600 2rem/1 var(--print-mono);color:var(--print-muted)}
+.sd-action{display:flex;gap:1.1rem;align-items:center;margin:1rem 0 .5rem}
+.sd-action button{flex:none}
+.sd-help{font-size:.96rem;font-weight:700}
+.sd-choice-head{align-items:baseline;margin-bottom:.8rem;gap:.25rem}
+#kitchen .sd-choices h2{font-size:clamp(1.8rem,3.1vw,2.6rem)}
+.sd-picks{grid-template-columns:1fr 1fr}
+#kitchen .sd-picks button{display:grid;grid-template-columns:5rem 1fr;text-align:left;gap:.28rem;padding:.42rem}
+.sd-picks b{font-size:.96rem}
+#kitchen .sd-picks small,.sd-menu small{display:block;font-family:var(--print-body);font-weight:600;text-transform:none;font-size:.84rem;letter-spacing:0}
+.sd-picks img{background:var(--dish);grid-row:span 2}
+.sd-picks strong{font-weight:900;font-size:1.05rem;color:var(--jam)}
+.sd-options{padding:.75rem 1.5rem;border-top:1px solid var(--print-rule);margin-top:0}
+.sd-quiz .kt-cloth img{width:min(85%,390px)}
+.sd-quiz .kt-cloth span{max-width:85%}
+#kitchen .sd-quiz h2{font-size:clamp(1.7rem,3vw,2.65rem);margin:1.2rem 0}
+.sd-answers{display:flex;flex-direction:column;gap:.52rem}
+#kitchen .sd-answers button{text-align:left}
+.sd-feedback{padding:.8rem 0;font-weight:650}
+.sd-stars{color:var(--jam);font-size:2.75rem;line-height:1.2}
+.sd-end .sd-nansi,.sd-end .sd-versus{margin:1rem 0}
+.sd-versus{font-weight:750}
+.sd-menu h3{font-size:2rem}
+.sd-menu a{display:flex;gap:1rem;align-items:center;border-bottom:1px solid var(--print-rule);text-decoration:none;font-size:1.15rem;padding:.6rem 0}
+.sd-menu a img{width:6.75rem}
+.sd-menu a small,.sd-menu a:last-child{text-decoration:underline}
+@media(max-width:1030px){
+ .sd-picks{grid-template-columns:1fr}
+ #kitchen .sd-picks button{grid-template-columns:4rem 1fr auto;gap:.7rem}
+ #kitchen .sd-picks img{grid-row:auto}
+}
+@media(max-width:800px){
+ .sd-layout,.sd-end,.sd-quiz{grid-template-columns:1fr}
+ .sd-bar{min-height:42px;padding:.18rem .8rem;justify-content:flex-start;gap:1rem}
+ #kitchen .sd-bar,#kitchen .sd-bar small{font-size:.7rem}
+ .sd-choices,.sd-menu{border-left:0;border-top:var(--line)}
+ .sd-nansi img{width:3.6rem}
+ .sd-nansi b{font-size:1.07rem}
+ .sd-nansi{gap:.72rem}
+ .sd-counter,.sd-choices{padding:.75rem}
+ .sd-head h1{font-size:clamp(2rem,8.6vw,3.4rem)}
+ #kitchen .sd-head small{font-size:.68rem}
+ .sd-steps{gap:.3rem}
+ .sd-steps b{width:1.55rem;height:1.55rem;font-size:.83rem}
+ .sd-table{gap:.32rem}
+ #kitchen .sd-table img,.sd-blank{height:3.3rem}
+ .sd-table b{font-size:.89rem}
+ #kitchen .sd-table small{font-size:.66rem}
+ #kitchen .sd-rule{margin:.46rem 0;font-size:.98rem}
+ .sd-tally{margin:.5rem 0;padding:.45rem 0}
+ .sd-tally span+span{padding-left:.36rem}
+ .sd-tally span{font-size:.73rem}
+ .sd-tally b{font-size:1.4rem}
+ .sd-help{font-size:.91rem}
+ .sd-action{gap:.8rem;margin:.68rem 0 0}
+ #kitchen .sd-action .kt-btn{font-size:.93rem;padding:.5rem .65rem}
+ #kitchen .sd-counter .kt-fine{margin-top:.6rem;font-size:.79rem}
+ .sd-quiz .kt-cloth img{width:min(53%,14rem)}
+ .sd-quiz .kt-cloth span{font-size:1.1rem;left:.6rem;bottom:.52rem}
+ .sd-options{padding:.3rem .75rem}
+}
+@media(max-width:380px){
+ .sd-steps{display:none}
+ #kitchen .sd-picks button{grid-template-columns:3.15rem 1fr auto;gap:.44rem}
+ #kitchen .sd-picks b{font-size:.89rem}
+ #kitchen .sd-picks strong{font-size:.95rem}
+ .sd-bar small{display:inline}
+ .sd-options{font-size:.91rem}
+}
+
+.sd-head h1{scroll-margin-top:7.5rem}
+#kitchen .sd-shopping{margin:.95rem 0 .55rem;border:var(--line);background:var(--coco)}
+#kitchen .sd-shopping summary{min-height:44px;background:var(--bay);color:var(--coco);padding:.75rem}
+#kitchen .sd-shopping .kt-list{padding-inline:.75rem;margin-bottom:0}
+#kitchen .sd-shopping p,.sd-shopping .kt-actions,.sd-shopping textarea{margin:.7rem .75rem}
+#kitchen .sd-shopping a{display:inline-flex;font-size:.8rem;text-decoration:underline;padding:.34rem 0;border:0}
+.sd-shopping textarea{max-width:calc(100% - 1.5rem);width:100%}
+.sd-shopping [id=kt-message]:empty{display:none}
+.sd-shopping .kt-actions button.kt-btn{font-size:.95rem}
+.sd-shopping .kt-count{font-weight:800}
+.sd-end h2{scroll-margin-block-start:7rem}
+@media(max-width:800px){
+ .sd-bar{gap:.55rem;justify-content:space-between}
+ .sd-bar a{min-height:42px}
+ .sd-head h1{scroll-margin-top:7rem}
+ .sd-menu .kt-list label{gap:.4rem;font-size:.96rem}
+}
+@media(max-width:380px){#kitchen .sd-bar,#kitchen .sd-bar small{font-size:.66rem}}

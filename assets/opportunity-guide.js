@@ -351,7 +351,23 @@ function startLink(){
  if(!['#start','#nht','#choices','#openings'].includes(entryPoint)) return false;
  forget();stack=[];selected.clear();
  if(entryPoint==='#openings'){
+  // Only a deliberate same-tab guide link can carry these fixed filters. Read once.
+  let preset;
+  try{
+   const key='lj-openings-once';
+   const value=sessionStorage.getItem(key);sessionStorage.removeItem(key);
+   const v=JSON.parse(value);
+   if(v&&v.until>Date.now()&&v.until<=Date.now()+60000){
+    if(parishes.includes(v.parish))picker.parish=v.parish;
+    if(['paid','prior','trade','business','digital'].includes(v.goal))picker.goal=v.goal;
+    preset=v;
+   }
+  }catch{}
   journey.innerHTML=`<div class="rails"><button class="text" data-path="home">All guides</button><button class="text" data-path="goal">Help me choose</button></div><div class="direct-board">${boardHTML(true)}${localTraining()}</div>`;
+  if(preset&&board){
+   if(preset.remote===true)document.getElementById('op-group').value='remote';
+   if(['evening','weekend','part-time','full-time'].includes(preset.hours))document.getElementById('op-query').value=preset.hours;
+  }
   mountOpenings();
   document.getElementById('openings')?.focus({preventScroll:true});window.scrollTo(0,0);
  }else if(entryPoint==='#choices'){

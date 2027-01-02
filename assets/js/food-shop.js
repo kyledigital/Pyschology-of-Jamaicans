@@ -186,7 +186,11 @@
   }
   for(const entry of watch.online(data))items.push(listing(entry));
   const start=items.map(t=>t.initial);
-  let counts=start.slice(),shop=5,pair=[5,1],expanded=false,currency="JMD",budget=100000,cap=null,aisle=-1,page=0;
+  const ingredient=()=>location.hash.match(/^#pantry-([a-z]+)$/)?.[1];
+  const pantry={rice:'rice',yam:'yellow yam',potato:'sweet potato',tomato:'tomato',callaloo:'callaloo',jerk:'jerk seasoning',bun:'spice bun',oil:'oil',carrot:'carrot'};
+  const packNames={tomato:/tomato(?:es)?$/i,jerk:/jerk seasoning/i,oil:/^(?:vegetable|cooking) oil$/i};
+  let fromRecipe='';
+  let counts=Object.hasOwn(pantry,ingredient())?start.map(()=>0):start.slice(),shop=5,pair=[5,1],expanded=false,currency="JMD",budget=100000,cap=null,aisle=-1,page=0;
   const quotes=new Map(),pageSize=6;
   const outlets=[...root.querySelectorAll('[data-outlet]')];
   const wallet=one('#wallet'), ceiling=one('#ceiling'), branch=one('#branch'), search=one('#find-food'), fit=one('#fit');
@@ -276,7 +280,8 @@
     const max=fit.value==='left'?(bill===null?-1:budget-bill):fit.value==='budget'?budget:Infinity;
     const limit=Math.min(max,cap??Infinity);
     const list=items.filter(t=>baseMatch(t)&&(!typeBox.value||t.kind===typeBox.value)&&(!brandBox.value||t.brand===brandBox.value)&&(!sizeBox.value||t.size===sizeBox.value)
-      &&terms.every(term=>t.terms.includes(term)||t.terms.replaceAll(' ','').includes(term))
+      &&(!packNames[fromRecipe]||packNames[fromRecipe].test(t.name))
+      &&terms.every(term=>term==='rice'?/\brice\b/.test(t.terms):t.terms.includes(term)||t.terms.replaceAll(' ','').includes(term))
       &&(limit===Infinity||(value(t)!==null&&value(t)<=limit)));
     if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
     if(['low','high'].includes(sort.value))list.sort((a,b)=>value(a)===null?Number(value(b)!==null):value(b)===null?-1:(value(a)-value(b))*(sort.value==='low'?1:-1));
@@ -301,10 +306,12 @@
     artButtons.set(a,b);one('#food-aisles').append(b);
   }
   function resetFilters(){
+    fromRecipe='';
     typeBox.value=brandBox.value=sizeBox.value=search.value=ceiling.value='';
     cap=null;sort.value='shelf';fit.value='any';scope.value='all';page=0;
   }
   function pick(a){
+    fromRecipe='';
     aisle=a;page=0;search.value=typeBox.value=brandBox.value=sizeBox.value='';
     if(a===10)scope.value='all';
     if(scope.value==='basket'&&!chosen().some(t=>t.group===a||a===-1))scope.value='all';
@@ -617,7 +624,7 @@
   one('#food-empty button').onclick=()=>{resetFilters();refresh();search.focus()};
   stores.forEach((s,i)=>branch.add(new Option(s,i)));
   branch.onchange=()=>setShop(+branch.value);
-  for(const input of [search,fit,scope,typeBox,brandBox,sizeBox,sort])input.oninput=()=>{page=0;refresh()};
+  for(const input of [search,fit,scope,typeBox,brandBox,sizeBox,sort])input.oninput=()=>{if(input===search)fromRecipe='';page=0;refresh()};
   for(const id of ['prior','later'])one('#'+id).onclick=()=>{page+=id==='prior'?-1:1;refresh();showShelf();resetFocus()};
   for(const link of root.querySelectorAll('a[href="#food-lines"]'))link.onclick=e=>{
     e.preventDefault();guide.show(false);if(aisle===10)pick(-1);
@@ -652,10 +659,29 @@
   });
   const route=params.get('aisle');
   controls();pick(Object.hasOwn(deepLinks,route)?deepLinks[route]:-1);
+  // Public ingredient links only. A search must never add products to the basket.
+  function kitchenShelf(){
+    const code=ingredient();
+    if(!Object.hasOwn(pantry,code))return;
+    guide.show(false);resetFilters();pick(-1);
+    fromRecipe=code;
+    search.value=pantry[code];
+    refresh();
+    requestAnimationFrame(()=>{search.focus({preventScroll:true});search.scrollIntoView({block:'center'})});
+  }
+  function shelfRoute(){
+    if(location.hash==='#online-changes'||location.hash==='#price-changes'){
+      guide.show(true);
+      if(data&&location.hash==='#online-changes')one('#retail-view').click();
+      one('#food-mode').scrollIntoView({block:'start'});
+    }else if(location.hash==='#food-shop')guide.show(false);
+    else kitchenShelf();
+  }
   const requested=params.get('currency')?.toUpperCase();
   if(requested&&Object.hasOwn(rates.buy,requested))hundred(requested);
-  if(params.get('view')==='changes'||location.hash==='#price-changes')guide.show(true);
+  if(params.get('view')==='changes')guide.show(true);
   if(params.get('view')==='oats'&&data)guide.open('oats400',true);
   one('.food-stage').hidden=false;
-  if(location.hash==='#price-changes')one('#food-mode').scrollIntoView({block:'start'});
+  window.addEventListener('hashchange',shelfRoute);
+  shelfRoute();
 })();

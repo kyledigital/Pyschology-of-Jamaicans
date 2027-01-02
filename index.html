@@ -12,6 +12,8 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/print.css">
   <link rel="stylesheet" href="assets/css/editorial.css">
+  <link rel="stylesheet" href="/assets/my-jamaica.css">
+  <script type="module" src="/assets/my-jamaica.js"></script>
   <link rel="stylesheet" href="assets/css/pulse-guide.css?book-first">
   <script defer src="assets/js/jamaica-food-prices.js"></script>
   <script defer src="assets/js/price-preview.js"></script>
@@ -75,6 +77,33 @@
         <img src="assets/images/kyle-hector-signing-volume-one.jpg" alt="Kyle Hector smiling over a signed title page, with green-and-gold copies of The Psychology of Jamaicans on the table." width="1122" height="1402" fetchpriority="high">
         <figcaption>Kyle Hector / AI book-signing portrait</figcaption>
       </figure>
+    </section>
+    <section class="wrap myja" id="my-jamaica" data-keep-clear aria-labelledby="mj-title">
+      <div class="mj-bar">
+       <h2 id="mj-title">My <em>Jamaica</em></h2>
+       <span id="mj-date"></span>
+       <button type="button" hidden id="mj-toggle" aria-expanded="false" aria-controls="mj-choices">Personalise</button>
+      </div>
+      <form id="mj-choices" hidden autocomplete="off">
+       <label for="mj-topic">What comes first today?<select id="mj-topic"></select></label>
+       <label for="mj-parish">Parish for openings <span>(optional)</span><select id="mj-parish"><option value="">All Jamaica</option></select></label>
+       <div class="mj-opt">
+        <button name="here" value="guest" type="submit">Try it once</button>
+        <button name="here" value="remember" type="submit">Save on this device</button>
+        <button type="button" id="mj-forget">Reset</button>
+       </div>
+       <p>Try it once for this page. Save to keep these two choices in this browser. Anybody using it can see them. Reset clears both.</p>
+      </form>
+      <p id="mj-status" role="status"></p>
+      <div class="mj-body">
+       <div id="mj-lead"><a href="/what-to-cook.html">What to cook</a></div>
+       <nav aria-label="My Jamaica" id="mj-more"><a href="/opportunity-guide.html#openings">Work and training</a><a href="/what-to-cook.html#sunday">Sunday Dinner</a></nav>
+      </div>
+      <a id="mj-menu" href="/what-to-cook.html#saved" hidden>My saved dinner · Shopping list for six</a>
+      <div class="mj-tail">
+       <button type="button" data-ask hidden><img alt="" width="38" height="36" src="/assets/finds/anancy.svg">Ask Nansi</button>
+       <details id="mj-stamps"><summary>My progress</summary><div></div></details>
+      </div>
     </section>
     <div class="wrap workshop-wrap"><nav class="lj-gift" aria-label="Free hands-on tools"><a class="lj-intro" href="/workshop.html"><span>Free workshop</span><b>Each one, <em>teach one.</em></b></a><a class="lj-skill" href="/workshop.html#cv"><img loading="lazy" width="55" height="55" alt="" src="/assets/images/cast/tash.webp"><span>Make a CV</span></a><a class="lj-skill" href="/workshop.html#quote"><img loading="lazy" width="55" height="55" alt="" src="/assets/images/cast/roy.webp"><span>Price my work</span></a><a class="lj-skill" href="/workshop.html#jobs"><img loading="lazy" width="55" height="55" alt="" src="/assets/images/cast/fitz.webp"><span>Compare jobs</span></a><a class="lj-path" href="/opportunity-guide.html">Find work, training and benefits</a></nav></div><div class="fg-home" id="explore" tabindex="-1"><nav class="fg-index" aria-label="Explore Jamaica">
  <a href="culture.html"><svg viewBox="0 0 100 90" aria-hidden="true">
